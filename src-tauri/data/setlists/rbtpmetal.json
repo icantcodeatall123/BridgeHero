@@ -1,0 +1,154 @@
+{
+  "id": "rbtpmetal",
+  "name": "Rock Band Metal Track Pack",
+  "releaseYear": 2009,
+  "sources": [
+    "https://en.wikipedia.org/wiki/List_of_Rock_Band_track_packs#Rock_Band_Metal_Track_Pack",
+    "https://rockband.fandom.com/wiki/Rock_Band_Metal_Track_Pack",
+    "https://en.wikipedia.org/wiki/List_of_downloadable_songs_for_the_Rock_Band_series",
+    "https://web.archive.org/web/20090927161212/http://www.rockband.com/forums/showthread.php?p=3070645"
+  ],
+  "disc": [
+    {
+      "artist": "Queens of the Stone Age",
+      "title": "3's & 7's",
+      "year": 2007,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Children of Bodom",
+      "title": "Are You Dead Yet?",
+      "year": 2005,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "At the Gates",
+      "title": "Blinded by Fear",
+      "year": 1995,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Rage Against the Machine",
+      "title": "Bulls on Parade",
+      "year": 1996,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Lacuna Coil",
+      "title": "Closer",
+      "year": 2006,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "The Haunted",
+      "title": "D.O.A.",
+      "year": 2003,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "In This Moment",
+      "title": "Forever",
+      "year": 2008,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Nazareth",
+      "title": "Hair of the Dog",
+      "year": 1975,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Godsmack",
+      "title": "I Stand Alone",
+      "year": 2003,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Motörhead",
+      "title": "Killed by Death '08",
+      "year": 2008,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Lamb of God",
+      "title": "Laid to Rest",
+      "year": 2004,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "I Mother Earth",
+      "title": "Levitate",
+      "year": 1993,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Hawkwind",
+      "title": "Master of the Universe",
+      "year": 1971,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Yngwie Malmsteen's Rising Force",
+      "title": "Red Devil",
+      "year": 2008,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Judas Priest",
+      "title": "Screaming for Vengeance",
+      "year": 1982,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Black Tide",
+      "title": "Shockwave",
+      "year": 2008,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Evile",
+      "title": "Thrasher",
+      "year": 2007,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Blue Öyster Cult",
+      "title": "Transmaniacon MC",
+      "year": 1972,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "All That Remains",
+      "title": "Two Weeks",
+      "year": 2008,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Bullet for My Valentine",
+      "title": "Waking the Demon",
+      "year": 2008,
+      "section": null,
+      "bonus": false
+    }
+  ],
+  "dlc": []
+}

@@ -1,0 +1,154 @@
+{
+  "id": "rbtpcr",
+  "name": "Rock Band Track Pack: Classic Rock",
+  "releaseYear": 2009,
+  "sources": [
+    "https://en.wikipedia.org/wiki/List_of_Rock_Band_track_packs#Rock_Band_Track_Pack:_Classic_Rock",
+    "https://rockband.fandom.com/wiki/Rock_Band_Track_Pack:_Classic_Rock",
+    "https://en.wikipedia.org/wiki/List_of_downloadable_songs_for_the_Rock_Band_series",
+    "https://web.archive.org/web/20090326053714/http://www.rockband.com/forums/showthread.php?p=2141199"
+  ],
+  "disc": [
+    {
+      "artist": "Free",
+      "title": "All Right Now",
+      "year": 1970,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "The Who",
+      "title": "Baba O'Riley",
+      "year": 1971,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "George Thorogood & the Destroyers",
+      "title": "Bad to the Bone",
+      "year": 1982,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "The Who",
+      "title": "Behind Blue Eyes",
+      "year": 1971,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Dead Kennedys",
+      "title": "California Über Alles",
+      "year": 1987,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "The Police",
+      "title": "Can't Stand Losing You",
+      "year": 1978,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Rush",
+      "title": "Closer to the Heart",
+      "year": 1977,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "James Gang",
+      "title": "Funk #49",
+      "year": 1970,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Pat Benatar",
+      "title": "Hit Me with Your Best Shot",
+      "year": 1980,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Dead Kennedys",
+      "title": "Holiday in Cambodia",
+      "year": 1987,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Jethro Tull",
+      "title": "Hymn 43",
+      "year": 1971,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Siouxsie and the Banshees",
+      "title": "Kiss Them for Me",
+      "year": 1991,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Lenny Kravitz",
+      "title": "Let Love Rule",
+      "year": 1989,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "The Stone Roses",
+      "title": "Love Spreads",
+      "year": 1994,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Boston",
+      "title": "Peace of Mind",
+      "year": 1976,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Rush",
+      "title": "Red Barchetta",
+      "year": 1981,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Boston",
+      "title": "Rock and Roll Band",
+      "year": 1976,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Steve Miller Band",
+      "title": "Take the Money and Run",
+      "year": 1976,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Steve Miller Band",
+      "title": "The Joker",
+      "year": 1973,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "The Police",
+      "title": "Truth Hits Everybody",
+      "year": 1978,
+      "section": null,
+      "bonus": false
+    }
+  ],
+  "dlc": []
+}

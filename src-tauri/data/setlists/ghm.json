@@ -1,0 +1,376 @@
+{
+  "id": "ghm",
+  "name": "Guitar Hero: Metallica",
+  "releaseYear": 2009,
+  "sources": [
+    "https://en.wikipedia.org/wiki/List_of_songs_in_Guitar_Hero:_Metallica",
+    "https://guitarhero.fandom.com/wiki/Guitar_Hero:_Metallica/Setlist"
+  ],
+  "disc": [
+    {
+      "artist": "Metallica",
+      "title": "For Whom the Bell Tolls",
+      "year": 1984,
+      "section": "1. The Forum",
+      "bonus": false
+    },
+    {
+      "artist": "Metallica",
+      "title": "The Unforgiven",
+      "year": 1991,
+      "section": "1. The Forum",
+      "bonus": false
+    },
+    {
+      "artist": "Bob Seger and the Silver Bullet Band",
+      "title": "Turn the Page",
+      "year": 1976,
+      "section": "2. Tushino Air Field",
+      "bonus": false
+    },
+    {
+      "artist": "Samhain",
+      "title": "Mother of Mercy",
+      "year": 1986,
+      "section": "2. Tushino Air Field",
+      "bonus": false
+    },
+    {
+      "artist": "Alice in Chains",
+      "title": "No Excuses",
+      "year": 1994,
+      "section": "2. Tushino Air Field",
+      "bonus": false
+    },
+    {
+      "artist": "Lynyrd Skynyrd",
+      "title": "Tuesday's Gone",
+      "year": 1973,
+      "section": "2. Tushino Air Field",
+      "bonus": false
+    },
+    {
+      "artist": "Kyuss",
+      "title": "Demon Cleaner",
+      "year": 1994,
+      "section": "2. Tushino Air Field",
+      "bonus": false
+    },
+    {
+      "artist": "Metallica",
+      "title": "Nothing Else Matters",
+      "year": 1991,
+      "section": "3. Metallica at Tushino",
+      "bonus": false
+    },
+    {
+      "artist": "Metallica",
+      "title": "Enter Sandman",
+      "year": 1991,
+      "section": "3. Metallica at Tushino",
+      "bonus": false
+    },
+    {
+      "artist": "Metallica",
+      "title": "King Nothing",
+      "year": 1996,
+      "section": "3. Metallica at Tushino",
+      "bonus": false
+    },
+    {
+      "artist": "Metallica",
+      "title": "Sad but True",
+      "year": 1991,
+      "section": "3. Metallica at Tushino",
+      "bonus": false
+    },
+    {
+      "artist": "Metallica",
+      "title": "No Leaf Clover",
+      "year": 1999,
+      "section": "3. Metallica at Tushino",
+      "bonus": false
+    },
+    {
+      "artist": "Foo Fighters",
+      "title": "Stacked Actors",
+      "year": 1999,
+      "section": "4. Hammersmith Apollo",
+      "bonus": false
+    },
+    {
+      "artist": "System of a Down",
+      "title": "Toxicity",
+      "year": 2001,
+      "section": "4. Hammersmith Apollo",
+      "bonus": false
+    },
+    {
+      "artist": "Michael Schenker Group",
+      "title": "Armed and Ready",
+      "year": 1980,
+      "section": "4. Hammersmith Apollo",
+      "bonus": false
+    },
+    {
+      "artist": "Corrosion of Conformity",
+      "title": "Albatross",
+      "year": 1994,
+      "section": "4. Hammersmith Apollo",
+      "bonus": false
+    },
+    {
+      "artist": "Thin Lizzy",
+      "title": "The Boys Are Back in Town",
+      "year": 1976,
+      "section": "4. Hammersmith Apollo",
+      "bonus": false
+    },
+    {
+      "artist": "Metallica",
+      "title": "Orion",
+      "year": 1986,
+      "section": "4. Hammersmith Apollo",
+      "bonus": false
+    },
+    {
+      "artist": "Metallica",
+      "title": "Fade to Black",
+      "year": 1984,
+      "section": "4. Hammersmith Apollo",
+      "bonus": false
+    },
+    {
+      "artist": "Metallica",
+      "title": "The Memory Remains",
+      "year": 1997,
+      "section": "4. Hammersmith Apollo",
+      "bonus": false
+    },
+    {
+      "artist": "Metallica",
+      "title": "Wherever I May Roam",
+      "year": 1991,
+      "section": "4. Hammersmith Apollo",
+      "bonus": false
+    },
+    {
+      "artist": "Metallica",
+      "title": "Welcome Home (Sanitarium)",
+      "year": 1986,
+      "section": "4. Hammersmith Apollo",
+      "bonus": false
+    },
+    {
+      "artist": "Judas Priest",
+      "title": "Hell Bent for Leather",
+      "year": 1978,
+      "section": "5. Damaged Justice Tour",
+      "bonus": false
+    },
+    {
+      "artist": "The Sword",
+      "title": "The Black River",
+      "year": 2008,
+      "section": "5. Damaged Justice Tour",
+      "bonus": false
+    },
+    {
+      "artist": "Social Distortion",
+      "title": "Mommy's Little Monster",
+      "year": 1998,
+      "section": "5. Damaged Justice Tour",
+      "bonus": false
+    },
+    {
+      "artist": "Suicidal Tendencies",
+      "title": "War Inside My Head",
+      "year": 1990,
+      "section": "5. Damaged Justice Tour",
+      "bonus": false
+    },
+    {
+      "artist": "Motörhead",
+      "title": "Ace of Spades",
+      "year": 1980,
+      "section": "5. Damaged Justice Tour",
+      "bonus": false
+    },
+    {
+      "artist": "Metallica",
+      "title": "Fuel",
+      "year": 1997,
+      "section": "5. Damaged Justice Tour",
+      "bonus": false
+    },
+    {
+      "artist": "Metallica",
+      "title": "Frantic",
+      "year": 2003,
+      "section": "5. Damaged Justice Tour",
+      "bonus": false
+    },
+    {
+      "artist": "Metallica",
+      "title": "One",
+      "year": 1988,
+      "section": "5. Damaged Justice Tour",
+      "bonus": false
+    },
+    {
+      "artist": "Metallica",
+      "title": "All Nightmare Long",
+      "year": 2008,
+      "section": "5. Damaged Justice Tour",
+      "bonus": false
+    },
+    {
+      "artist": "Metallica",
+      "title": "Hit the Lights",
+      "year": 1983,
+      "section": "5. Damaged Justice Tour",
+      "bonus": false
+    },
+    {
+      "artist": "Diamond Head",
+      "title": "Am I Evil?",
+      "year": 1982,
+      "section": "6. The Meadowlands",
+      "bonus": false
+    },
+    {
+      "artist": "Mastodon",
+      "title": "Blood and Thunder",
+      "year": 2004,
+      "section": "6. The Meadowlands",
+      "bonus": false
+    },
+    {
+      "artist": "Queen",
+      "title": "Stone Cold Crazy",
+      "year": 1974,
+      "section": "6. The Meadowlands",
+      "bonus": false
+    },
+    {
+      "artist": "Metallica",
+      "title": "Mercyful Fate",
+      "year": 1998,
+      "section": "6. The Meadowlands",
+      "bonus": false
+    },
+    {
+      "artist": "Metallica",
+      "title": "Seek & Destroy",
+      "year": 1983,
+      "section": "6. The Meadowlands",
+      "bonus": false
+    },
+    {
+      "artist": "Metallica",
+      "title": "Creeping Death",
+      "year": 1984,
+      "section": "6. The Meadowlands",
+      "bonus": false
+    },
+    {
+      "artist": "Metallica",
+      "title": "Master of Puppets",
+      "year": 1986,
+      "section": "6. The Meadowlands",
+      "bonus": false
+    },
+    {
+      "artist": "Metallica",
+      "title": "Battery",
+      "year": 1986,
+      "section": "6. The Meadowlands",
+      "bonus": false
+    },
+    {
+      "artist": "Machine Head",
+      "title": "Beautiful Mourning",
+      "year": 2007,
+      "section": "7. Donington Park",
+      "bonus": false
+    },
+    {
+      "artist": "Slayer",
+      "title": "War Ensemble",
+      "year": 1990,
+      "section": "7. Donington Park",
+      "bonus": false
+    },
+    {
+      "artist": "Mercyful Fate",
+      "title": "Evil",
+      "year": 1983,
+      "section": "7. Donington Park",
+      "bonus": false
+    },
+    {
+      "artist": "Metallica",
+      "title": "The Shortest Straw",
+      "year": 1988,
+      "section": "7. Donington Park",
+      "bonus": false
+    },
+    {
+      "artist": "Metallica",
+      "title": "Whiplash",
+      "year": 1983,
+      "section": "7. Donington Park",
+      "bonus": false
+    },
+    {
+      "artist": "Metallica",
+      "title": "Dyers Eve",
+      "year": 1988,
+      "section": "7. Donington Park",
+      "bonus": false
+    },
+    {
+      "artist": "Metallica",
+      "title": "Disposable Heroes",
+      "year": 1986,
+      "section": "7. Donington Park",
+      "bonus": false
+    },
+    {
+      "artist": "Metallica",
+      "title": "Fight Fire With Fire",
+      "year": 1984,
+      "section": "7. Donington Park",
+      "bonus": false
+    },
+    {
+      "artist": "Metallica",
+      "title": "The Thing That Should Not Be",
+      "year": 1986,
+      "section": "8. The Ice Cave",
+      "bonus": false
+    },
+    {
+      "artist": "Metallica",
+      "title": "Broken, Beat & Scarred",
+      "year": 2008,
+      "section": "9. The Stone Nightclub (PS2/Wii disc only)",
+      "bonus": false
+    },
+    {
+      "artist": "Metallica",
+      "title": "Cyanide",
+      "year": 2008,
+      "section": "9. The Stone Nightclub (PS2/Wii disc only)",
+      "bonus": false
+    },
+    {
+      "artist": "Metallica",
+      "title": "My Apocalypse",
+      "year": 2008,
+      "section": "9. The Stone Nightclub (PS2/Wii disc only)",
+      "bonus": false
+    }
+  ],
+  "dlc": []
+}

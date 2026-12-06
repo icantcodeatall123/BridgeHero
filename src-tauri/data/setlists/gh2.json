@@ -1,0 +1,700 @@
+{
+  "id": "gh2",
+  "name": "Guitar Hero II",
+  "releaseYear": 2006,
+  "sources": [
+    "https://en.wikipedia.org/wiki/List_of_songs_in_Guitar_Hero_II",
+    "https://guitarhero.fandom.com/wiki/Guitar_Hero_II/Setlist",
+    "https://guitarhero.fandom.com/wiki/Downloadable_Content"
+  ],
+  "disc": [
+    {
+      "artist": "Cheap Trick",
+      "title": "Surrender",
+      "year": 1978,
+      "section": "1. Opening Licks",
+      "bonus": false
+    },
+    {
+      "artist": "Toadies",
+      "title": "Possum Kingdom",
+      "year": 1994,
+      "section": "1. Opening Licks",
+      "bonus": false
+    },
+    {
+      "artist": "Nirvana",
+      "title": "Heart-Shaped Box",
+      "year": 1993,
+      "section": "1. Opening Licks",
+      "bonus": false
+    },
+    {
+      "artist": "Rancid",
+      "title": "Salvation",
+      "year": 1994,
+      "section": "1. Opening Licks",
+      "bonus": false
+    },
+    {
+      "artist": "Kiss",
+      "title": "Strutter",
+      "year": 1974,
+      "section": "1. Opening Licks",
+      "bonus": false
+    },
+    {
+      "artist": "Mötley Crüe",
+      "title": "Shout at the Devil",
+      "year": 1983,
+      "section": "1. Opening Licks",
+      "bonus": false
+    },
+    {
+      "artist": "Danzig",
+      "title": "Mother",
+      "year": 1988,
+      "section": "2. Amp Warmers",
+      "bonus": false
+    },
+    {
+      "artist": "Pearl Jam",
+      "title": "Life Wasted",
+      "year": 2006,
+      "section": "2. Amp Warmers",
+      "bonus": false
+    },
+    {
+      "artist": "Warrant",
+      "title": "Cherry Pie",
+      "year": 1990,
+      "section": "2. Amp Warmers",
+      "bonus": false
+    },
+    {
+      "artist": "Wolfmother",
+      "title": "Woman",
+      "year": 2006,
+      "section": "2. Amp Warmers",
+      "bonus": false
+    },
+    {
+      "artist": "Van Halen",
+      "title": "You Really Got Me",
+      "year": 1978,
+      "section": "2. Amp Warmers",
+      "bonus": false
+    },
+    {
+      "artist": "Spinal Tap",
+      "title": "Tonight I'm Gonna Rock You Tonight",
+      "year": 1984,
+      "section": "2. Amp Warmers",
+      "bonus": false
+    },
+    {
+      "artist": "Kansas",
+      "title": "Carry On Wayward Son",
+      "year": 1976,
+      "section": "3. String-Snappers",
+      "bonus": false
+    },
+    {
+      "artist": "Iggy Pop and the Stooges",
+      "title": "Search and Destroy",
+      "year": 1973,
+      "section": "3. String-Snappers",
+      "bonus": false
+    },
+    {
+      "artist": "The Police",
+      "title": "Message in a Bottle",
+      "year": 1979,
+      "section": "3. String-Snappers",
+      "bonus": false
+    },
+    {
+      "artist": "Alice Cooper",
+      "title": "Billion Dollar Babies",
+      "year": 1973,
+      "section": "3. String-Snappers",
+      "bonus": false
+    },
+    {
+      "artist": "Alice in Chains",
+      "title": "Them Bones",
+      "year": 1992,
+      "section": "3. String-Snappers",
+      "bonus": false
+    },
+    {
+      "artist": "Black Sabbath",
+      "title": "War Pigs",
+      "year": 1970,
+      "section": "3. String-Snappers",
+      "bonus": false
+    },
+    {
+      "artist": "Foo Fighters",
+      "title": "Monkey Wrench",
+      "year": 1997,
+      "section": "4. Thrash and Burn",
+      "bonus": false
+    },
+    {
+      "artist": "Deep Purple",
+      "title": "Hush",
+      "year": 1968,
+      "section": "4. Thrash and Burn",
+      "bonus": false
+    },
+    {
+      "artist": "Matthew Sweet",
+      "title": "Girlfriend",
+      "year": 1991,
+      "section": "4. Thrash and Burn",
+      "bonus": false
+    },
+    {
+      "artist": "The Butthole Surfers",
+      "title": "Who Was in My Room Last Night?",
+      "year": 1993,
+      "section": "4. Thrash and Burn",
+      "bonus": false
+    },
+    {
+      "artist": "The Rolling Stones",
+      "title": "Can't You Hear Me Knockin'",
+      "year": 1971,
+      "section": "4. Thrash and Burn",
+      "bonus": false
+    },
+    {
+      "artist": "Guns N' Roses",
+      "title": "Sweet Child o' Mine",
+      "year": 1987,
+      "section": "4. Thrash and Burn",
+      "bonus": false
+    },
+    {
+      "artist": "Rick Derringer",
+      "title": "Rock and Roll, Hoochie Koo",
+      "year": 1973,
+      "section": "5. Return of the Shred",
+      "bonus": false
+    },
+    {
+      "artist": "The Pretenders",
+      "title": "Tattooed Love Boys",
+      "year": 1980,
+      "section": "5. Return of the Shred",
+      "bonus": false
+    },
+    {
+      "artist": "Primus",
+      "title": "John the Fisherman",
+      "year": 1990,
+      "section": "5. Return of the Shred",
+      "bonus": false
+    },
+    {
+      "artist": "The Allman Brothers Band",
+      "title": "Jessica",
+      "year": 1973,
+      "section": "5. Return of the Shred",
+      "bonus": false
+    },
+    {
+      "artist": "Thin Lizzy",
+      "title": "Bad Reputation",
+      "year": 1977,
+      "section": "5. Return of the Shred",
+      "bonus": false
+    },
+    {
+      "artist": "Aerosmith",
+      "title": "Last Child",
+      "year": 1976,
+      "section": "5. Return of the Shred",
+      "bonus": false
+    },
+    {
+      "artist": "Heart",
+      "title": "Crazy on You",
+      "year": 1976,
+      "section": "6. Relentless Riffs",
+      "bonus": false
+    },
+    {
+      "artist": "Stone Temple Pilots",
+      "title": "Trippin' on a Hole in a Paper Heart",
+      "year": 1996,
+      "section": "6. Relentless Riffs",
+      "bonus": false
+    },
+    {
+      "artist": "My Chemical Romance",
+      "title": "Dead!",
+      "year": 2006,
+      "section": "6. Relentless Riffs",
+      "bonus": false
+    },
+    {
+      "artist": "Rage Against the Machine",
+      "title": "Killing in the Name",
+      "year": 1992,
+      "section": "6. Relentless Riffs",
+      "bonus": false
+    },
+    {
+      "artist": "The Sword",
+      "title": "Freya",
+      "year": 2006,
+      "section": "6. Relentless Riffs",
+      "bonus": false
+    },
+    {
+      "artist": "Jane's Addiction",
+      "title": "Stop",
+      "year": 1990,
+      "section": "6. Relentless Riffs",
+      "bonus": false
+    },
+    {
+      "artist": "Anthrax",
+      "title": "Madhouse",
+      "year": 1985,
+      "section": "7. Furious Fretwork",
+      "bonus": false
+    },
+    {
+      "artist": "Iron Maiden",
+      "title": "The Trooper",
+      "year": 1983,
+      "section": "7. Furious Fretwork",
+      "bonus": false
+    },
+    {
+      "artist": "Stray Cats",
+      "title": "Rock This Town",
+      "year": 1981,
+      "section": "7. Furious Fretwork",
+      "bonus": false
+    },
+    {
+      "artist": "Lamb of God",
+      "title": "Laid to Rest",
+      "year": 2004,
+      "section": "7. Furious Fretwork",
+      "bonus": false
+    },
+    {
+      "artist": "Reverend Horton Heat",
+      "title": "Psychobilly Freakout",
+      "year": 1990,
+      "section": "7. Furious Fretwork",
+      "bonus": false
+    },
+    {
+      "artist": "Rush",
+      "title": "YYZ",
+      "year": 1981,
+      "section": "7. Furious Fretwork",
+      "bonus": false
+    },
+    {
+      "artist": "Avenged Sevenfold",
+      "title": "Beast and the Harlot",
+      "year": 2006,
+      "section": "8. Face-Melters",
+      "bonus": false
+    },
+    {
+      "artist": "The Living End",
+      "title": "Carry Me Home",
+      "year": 2000,
+      "section": "8. Face-Melters",
+      "bonus": false
+    },
+    {
+      "artist": "Suicidal Tendencies",
+      "title": "Institutionalized",
+      "year": 1983,
+      "section": "8. Face-Melters",
+      "bonus": false
+    },
+    {
+      "artist": "Dick Dale",
+      "title": "Misirlou",
+      "year": 1962,
+      "section": "8. Face-Melters",
+      "bonus": false
+    },
+    {
+      "artist": "Megadeth",
+      "title": "Hangar 18",
+      "year": 1990,
+      "section": "8. Face-Melters",
+      "bonus": false
+    },
+    {
+      "artist": "Lynyrd Skynyrd",
+      "title": "Free Bird",
+      "year": 1973,
+      "section": "8. Face-Melters",
+      "bonus": false
+    },
+    {
+      "artist": "Drist",
+      "title": "Arterial Black",
+      "year": 2006,
+      "section": "Bonus",
+      "bonus": true
+    },
+    {
+      "artist": "Anarchy Club",
+      "title": "Collide",
+      "year": 2006,
+      "section": "Bonus",
+      "bonus": true
+    },
+    {
+      "artist": "Ounce of Self",
+      "title": "Drink Up",
+      "year": 2006,
+      "section": "Bonus (Xbox 360 only)",
+      "bonus": true
+    },
+    {
+      "artist": "That Handsome Devil",
+      "title": "Elephant Bones",
+      "year": 2006,
+      "section": "Bonus",
+      "bonus": true
+    },
+    {
+      "artist": "Valient Thorr",
+      "title": "Fall of Pangea",
+      "year": 2006,
+      "section": "Bonus",
+      "bonus": true
+    },
+    {
+      "artist": "VAGIANT",
+      "title": "FTK",
+      "year": 2006,
+      "section": "Bonus",
+      "bonus": true
+    },
+    {
+      "artist": "Brian Kahanek",
+      "title": "Gemini",
+      "year": 2004,
+      "section": "Bonus",
+      "bonus": true
+    },
+    {
+      "artist": "Buckethead",
+      "title": "Jordan",
+      "year": 2006,
+      "section": "Bonus",
+      "bonus": true
+    },
+    {
+      "artist": "Noble Rot",
+      "title": "Kicked to the Curb",
+      "year": 2006,
+      "section": "Bonus (Xbox 360 only)",
+      "bonus": true
+    },
+    {
+      "artist": "The Acro-Brats",
+      "title": "Laughtrack",
+      "year": 2006,
+      "section": "Bonus",
+      "bonus": true
+    },
+    {
+      "artist": "Freezepop",
+      "title": "Less Talk More Rokk",
+      "year": 2006,
+      "section": "Bonus",
+      "bonus": true
+    },
+    {
+      "artist": "The Amazing Crowns",
+      "title": "Mr. Fix It",
+      "year": 2000,
+      "section": "Bonus",
+      "bonus": true
+    },
+    {
+      "artist": "The Breaking Wheel",
+      "title": "One for the Road",
+      "year": 2006,
+      "section": "Bonus",
+      "bonus": true
+    },
+    {
+      "artist": "The Neighborhoods",
+      "title": "Parasite",
+      "year": 2006,
+      "section": "Bonus",
+      "bonus": true
+    },
+    {
+      "artist": "Bang Camaro",
+      "title": "Push Push (Lady Lightning)",
+      "year": 2006,
+      "section": "Bonus",
+      "bonus": true
+    },
+    {
+      "artist": "Count Zero",
+      "title": "Radium Eyes",
+      "year": 2006,
+      "section": "Bonus",
+      "bonus": true
+    },
+    {
+      "artist": "The Last Vegas",
+      "title": "Raw Dog",
+      "year": 2006,
+      "section": "Bonus",
+      "bonus": true
+    },
+    {
+      "artist": "Megasus",
+      "title": "Red Lottery",
+      "year": 2006,
+      "section": "Bonus",
+      "bonus": true
+    },
+    {
+      "artist": "All That Remains",
+      "title": "Six",
+      "year": 2006,
+      "section": "Bonus",
+      "bonus": true
+    },
+    {
+      "artist": "Honest Bob and the Factory-to-Dealer Incentives",
+      "title": "Soy Bomb",
+      "year": 2006,
+      "section": "Bonus",
+      "bonus": true
+    },
+    {
+      "artist": "Shadows Fall",
+      "title": "The Light That Blinds",
+      "year": 2004,
+      "section": "Bonus",
+      "bonus": true
+    },
+    {
+      "artist": "Every Time I Die",
+      "title": "The New Black",
+      "year": 2006,
+      "section": "Bonus",
+      "bonus": true
+    },
+    {
+      "artist": "Dethklok",
+      "title": "Thunderhorse",
+      "year": 2006,
+      "section": "Bonus",
+      "bonus": true
+    },
+    {
+      "artist": "Strong Bad",
+      "title": "Trogdor",
+      "year": 2003,
+      "section": "Bonus",
+      "bonus": true
+    },
+    {
+      "artist": "Voivod",
+      "title": "X-Stream",
+      "year": 2006,
+      "section": "Bonus",
+      "bonus": true
+    },
+    {
+      "artist": "Made in Mexico",
+      "title": "Yes We Can",
+      "year": 2006,
+      "section": "Bonus",
+      "bonus": true
+    }
+  ],
+  "dlc": [
+    {
+      "artist": "Ozzy Osbourne",
+      "title": "Bark at the Moon",
+      "year": 1983,
+      "pack": "Guitar Hero Track Pack 1",
+      "released": "2007-04-11"
+    },
+    {
+      "artist": "The Exies",
+      "title": "Hey You",
+      "year": 2004,
+      "pack": "Guitar Hero Track Pack 1",
+      "released": "2007-04-11"
+    },
+    {
+      "artist": "Motörhead",
+      "title": "Ace of Spades",
+      "year": 1980,
+      "pack": "Guitar Hero Track Pack 1",
+      "released": "2007-04-11"
+    },
+    {
+      "artist": "Queen",
+      "title": "Killer Queen",
+      "year": 1974,
+      "pack": "Guitar Hero Track Pack 2",
+      "released": "2007-04-11"
+    },
+    {
+      "artist": "The Donnas",
+      "title": "Take It Off",
+      "year": 2002,
+      "pack": "Guitar Hero Track Pack 2",
+      "released": "2007-04-11"
+    },
+    {
+      "artist": "The Edgar Winter Group",
+      "title": "Frankenstein",
+      "year": 1973,
+      "pack": "Guitar Hero Track Pack 2",
+      "released": "2007-04-11"
+    },
+    {
+      "artist": "Red Hot Chili Peppers",
+      "title": "Higher Ground",
+      "year": 1989,
+      "pack": "Guitar Hero Track Pack 3",
+      "released": "2007-04-11"
+    },
+    {
+      "artist": "Bad Religion",
+      "title": "Infected",
+      "year": 1994,
+      "pack": "Guitar Hero Track Pack 3",
+      "released": "2007-04-11"
+    },
+    {
+      "artist": "Incubus",
+      "title": "Stellar",
+      "year": 2000,
+      "pack": "Guitar Hero Track Pack 3",
+      "released": "2007-04-11"
+    },
+    {
+      "artist": "The Ramones",
+      "title": "I Wanna Be Sedated",
+      "year": 1978,
+      "pack": "Guitar Hero Track Pack 4",
+      "released": "2007-07-11"
+    },
+    {
+      "artist": "Deep Purple",
+      "title": "Smoke on the Water",
+      "year": 1972,
+      "pack": "Guitar Hero Track Pack 4",
+      "released": "2007-07-11"
+    },
+    {
+      "artist": "Judas Priest",
+      "title": "You've Got Another Thing Comin'",
+      "year": 1982,
+      "pack": "Guitar Hero Track Pack 4",
+      "released": "2007-07-11"
+    },
+    {
+      "artist": "My Chemical Romance",
+      "title": "Famous Last Words",
+      "year": 2006,
+      "pack": "My Chemical Romance Pack",
+      "released": "2007-08-14"
+    },
+    {
+      "artist": "My Chemical Romance",
+      "title": "Teenagers",
+      "year": 2006,
+      "pack": "My Chemical Romance Pack",
+      "released": "2007-08-14"
+    },
+    {
+      "artist": "My Chemical Romance",
+      "title": "This Is How I Disappear",
+      "year": 2006,
+      "pack": "My Chemical Romance Pack",
+      "released": "2007-08-14"
+    },
+    {
+      "artist": "Trivium",
+      "title": "Detonation",
+      "year": 2006,
+      "pack": "Guitar Hero Indie Label Pack",
+      "released": "2007-09-28"
+    },
+    {
+      "artist": "Atreyu",
+      "title": "Ex's And Oh's",
+      "year": 2006,
+      "pack": "Guitar Hero Indie Label Pack",
+      "released": "2007-09-28"
+    },
+    {
+      "artist": "Protest the Hero",
+      "title": "Bury the Hatchet",
+      "year": 2005,
+      "pack": "Guitar Hero Indie Label Pack",
+      "released": "2007-09-28"
+    },
+    {
+      "artist": "Los Rodríguez",
+      "title": "Sin Documentos",
+      "year": 1993,
+      "pack": null,
+      "released": "2007-10-15"
+    },
+    {
+      "artist": "Pleymo",
+      "title": "Sept",
+      "year": 2006,
+      "pack": null,
+      "released": "2007-10-15"
+    },
+    {
+      "artist": "Soilwork",
+      "title": "Exile",
+      "year": 2007,
+      "pack": null,
+      "released": "2007-10-15"
+    },
+    {
+      "artist": "Dropkick Murphys",
+      "title": "The State of Massachusetts",
+      "year": 2007,
+      "pack": "Guitar Hero Indie Label Pack II",
+      "released": "2007-11-29"
+    },
+    {
+      "artist": "The Bled",
+      "title": "You Should Be Ashamed of Myself",
+      "year": 2007,
+      "pack": "Guitar Hero Indie Label Pack II",
+      "released": "2007-11-29"
+    },
+    {
+      "artist": "Maylene and the Sons of Disaster",
+      "title": "Memories of the Grove",
+      "year": 2007,
+      "pack": "Guitar Hero Indie Label Pack II",
+      "released": "2007-11-29"
+    }
+  ]
+}

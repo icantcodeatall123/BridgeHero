@@ -1,0 +1,306 @@
+{
+  "id": "ghl",
+  "name": "Guitar Hero Live",
+  "releaseYear": 2015,
+  "sources": [
+    "https://en.wikipedia.org/wiki/List_of_songs_in_Guitar_Hero_Live",
+    "https://guitarhero.fandom.com/wiki/Guitar_Hero_Live/Setlist"
+  ],
+  "disc": [
+    {
+      "artist": "Good Charlotte",
+      "title": "The Anthem",
+      "year": 2002,
+      "section": "Rock the Block: The Ledges",
+      "bonus": false
+    },
+    {
+      "artist": "Neon Trees",
+      "title": "Everybody Talks",
+      "year": 2011,
+      "section": "Rock the Block: The Ledges",
+      "bonus": false
+    },
+    {
+      "artist": "Blink-182",
+      "title": "The Rock Show",
+      "year": 2001,
+      "section": "Rock the Block: The Ledges",
+      "bonus": false
+    },
+    {
+      "artist": "Kasabian",
+      "title": "Club Foot",
+      "year": 2004,
+      "section": "Rock the Block: The Ledges",
+      "bonus": false
+    },
+    {
+      "artist": "Linkin Park",
+      "title": "Wastelands",
+      "year": 2014,
+      "section": "Rock the Block: The Ledges",
+      "bonus": false
+    },
+    {
+      "artist": "Eminem",
+      "title": "Berzerk",
+      "year": 2013,
+      "section": "Rock the Block: The Ledges",
+      "bonus": false
+    },
+    {
+      "artist": "Skrillex featuring Sirah",
+      "title": "Bangarang",
+      "year": 2011,
+      "section": "Rock the Block: The Ledges",
+      "bonus": false
+    },
+    {
+      "artist": "Avril Lavigne",
+      "title": "Here's to Never Growing Up",
+      "year": 2013,
+      "section": "Rock the Block: Strictland Park",
+      "bonus": false
+    },
+    {
+      "artist": "Katy Perry",
+      "title": "Waking Up in Vegas",
+      "year": 2008,
+      "section": "Rock the Block: Strictland Park",
+      "bonus": false
+    },
+    {
+      "artist": "Rihanna",
+      "title": "California King Bed",
+      "year": 2010,
+      "section": "Rock the Block: Strictland Park",
+      "bonus": false
+    },
+    {
+      "artist": "The 1975",
+      "title": "Girls",
+      "year": 2013,
+      "section": "Rock the Block: Strictland Park",
+      "bonus": false
+    },
+    {
+      "artist": "Elbow",
+      "title": "Grounds for Divorce",
+      "year": 2008,
+      "section": "Rock the Block: Strictland Park",
+      "bonus": false
+    },
+    {
+      "artist": "Jack White",
+      "title": "Lazaretto",
+      "year": 2014,
+      "section": "Rock the Block: Strictland Park",
+      "bonus": false
+    },
+    {
+      "artist": "Deap Vally",
+      "title": "Lies",
+      "year": 2013,
+      "section": "Rock the Block: Roadblock",
+      "bonus": false
+    },
+    {
+      "artist": "Halestorm",
+      "title": "Love Bites (So Do I)",
+      "year": 2012,
+      "section": "Rock the Block: Roadblock",
+      "bonus": false
+    },
+    {
+      "artist": "Paramore",
+      "title": "Now",
+      "year": 2013,
+      "section": "Rock the Block: Roadblock",
+      "bonus": false
+    },
+    {
+      "artist": "Green Day",
+      "title": "Nuclear Family",
+      "year": 2012,
+      "section": "Rock the Block: Roadblock",
+      "bonus": false
+    },
+    {
+      "artist": "Soundgarden",
+      "title": "Been Away Too Long",
+      "year": 2012,
+      "section": "Rock the Block: Roadblock",
+      "bonus": false
+    },
+    {
+      "artist": "Pearl Jam",
+      "title": "Mind Your Manners",
+      "year": 2013,
+      "section": "Rock the Block: Roadblock",
+      "bonus": false
+    },
+    {
+      "artist": "Arctic Monkeys",
+      "title": "R U Mine?",
+      "year": 2013,
+      "section": "Rock the Block: Cactus Joe's",
+      "bonus": false
+    },
+    {
+      "artist": "Rival Sons",
+      "title": "Keep on Swinging",
+      "year": 2012,
+      "section": "Rock the Block: Cactus Joe's",
+      "bonus": false
+    },
+    {
+      "artist": "Wolfmother",
+      "title": "Sundial",
+      "year": 2009,
+      "section": "Rock the Block: Cactus Joe's",
+      "bonus": false
+    },
+    {
+      "artist": "The Who",
+      "title": "Won't Get Fooled Again",
+      "year": 1971,
+      "section": "Rock the Block: Cactus Joe's",
+      "bonus": false
+    },
+    {
+      "artist": "The Rolling Stones",
+      "title": "Paint It Black",
+      "year": 1966,
+      "section": "Rock the Block: Cactus Joe's",
+      "bonus": false
+    },
+    {
+      "artist": "Queen",
+      "title": "Tie Your Mother Down",
+      "year": 1976,
+      "section": "Rock the Block: Cactus Joe's",
+      "bonus": false
+    },
+    {
+      "artist": "The Lumineers",
+      "title": "Ho Hey",
+      "year": 2012,
+      "section": "Sounddial: Barn Stage",
+      "bonus": false
+    },
+    {
+      "artist": "Of Monsters and Men",
+      "title": "Mountain Sound",
+      "year": 2012,
+      "section": "Sounddial: Barn Stage",
+      "bonus": false
+    },
+    {
+      "artist": "Mumford & Sons",
+      "title": "I Will Wait",
+      "year": 2012,
+      "section": "Sounddial: Barn Stage",
+      "bonus": false
+    },
+    {
+      "artist": "The Killers",
+      "title": "When You Were Young",
+      "year": 2006,
+      "section": "Sounddial: Barn Stage",
+      "bonus": false
+    },
+    {
+      "artist": "Imagine Dragons",
+      "title": "Demons",
+      "year": 2012,
+      "section": "Sounddial: Barn Stage",
+      "bonus": false
+    },
+    {
+      "artist": "OneRepublic",
+      "title": "Counting Stars",
+      "year": 2013,
+      "section": "Sounddial: Barn Stage",
+      "bonus": false
+    },
+    {
+      "artist": "Fall Out Boy",
+      "title": "My Songs Know What You Did in the Dark (Light Em Up)",
+      "year": 2013,
+      "section": "Sounddial: Fire Pit",
+      "bonus": false
+    },
+    {
+      "artist": "You Me at Six",
+      "title": "Lived a Lie",
+      "year": 2014,
+      "section": "Sounddial: Fire Pit",
+      "bonus": false
+    },
+    {
+      "artist": "Thirty Seconds to Mars",
+      "title": "The Kill",
+      "year": 2005,
+      "section": "Sounddial: Fire Pit",
+      "bonus": false
+    },
+    {
+      "artist": "Bring Me the Horizon",
+      "title": "Shadow Moses",
+      "year": 2013,
+      "section": "Sounddial: Fire Pit",
+      "bonus": false
+    },
+    {
+      "artist": "Pierce the Veil featuring Kellin Quinn",
+      "title": "King for a Day",
+      "year": 2012,
+      "section": "Sounddial: Fire Pit",
+      "bonus": false
+    },
+    {
+      "artist": "Of Mice & Men",
+      "title": "Bones Exposed",
+      "year": 2014,
+      "section": "Sounddial: Fire Pit",
+      "bonus": false
+    },
+    {
+      "artist": "The Black Keys",
+      "title": "Gold on the Ceiling",
+      "year": 2011,
+      "section": "Sounddial: Castle Stage",
+      "bonus": false
+    },
+    {
+      "artist": "The Gaslight Anthem",
+      "title": "45",
+      "year": 2012,
+      "section": "Sounddial: Castle Stage",
+      "bonus": false
+    },
+    {
+      "artist": "Biffy Clyro",
+      "title": "Victory Over the Sun",
+      "year": 2013,
+      "section": "Sounddial: Castle Stage",
+      "bonus": false
+    },
+    {
+      "artist": "Rise Against",
+      "title": "Tragedy + Time",
+      "year": 2014,
+      "section": "Sounddial: Castle Stage",
+      "bonus": false
+    },
+    {
+      "artist": "Royal Blood",
+      "title": "Little Monster",
+      "year": 2014,
+      "section": "Sounddial: Castle Stage",
+      "bonus": false
+    }
+  ],
+  "dlc": []
+}

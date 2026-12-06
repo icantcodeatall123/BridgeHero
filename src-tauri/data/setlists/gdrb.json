@@ -1,0 +1,365 @@
+{
+  "id": "gdrb",
+  "name": "Green Day: Rock Band",
+  "releaseYear": 2010,
+  "sources": [
+    "https://en.wikipedia.org/wiki/List_of_songs_in_Green_Day:_Rock_Band",
+    "https://rockband.fandom.com/wiki/List_of_songs_in_Green_Day:_Rock_Band",
+    "https://en.wikipedia.org/wiki/2009_in_downloadable_songs_for_the_Rock_Band_series",
+    "https://web.archive.org/web/20111116003711/http://music-mix.ew.com/2010/04/09/green-day-rock-band-track-list/"
+  ],
+  "disc": [
+    {
+      "artist": "Green Day",
+      "title": "Pulling Teeth",
+      "year": 1994,
+      "section": "The Warehouse: Set 1",
+      "bonus": false
+    },
+    {
+      "artist": "Green Day",
+      "title": "When I Come Around",
+      "year": 1994,
+      "section": "The Warehouse: Set 1",
+      "bonus": false
+    },
+    {
+      "artist": "Green Day",
+      "title": "F.O.D.",
+      "year": 1994,
+      "section": "The Warehouse: Set 1",
+      "bonus": false
+    },
+    {
+      "artist": "Green Day",
+      "title": "Having a Blast",
+      "year": 1994,
+      "section": "The Warehouse: Set 1",
+      "bonus": false
+    },
+    {
+      "artist": "Green Day",
+      "title": "She",
+      "year": 1994,
+      "section": "The Warehouse: Set 1",
+      "bonus": false
+    },
+    {
+      "artist": "Green Day",
+      "title": "Coming Clean",
+      "year": 1994,
+      "section": "The Warehouse: Set 2",
+      "bonus": false
+    },
+    {
+      "artist": "Green Day",
+      "title": "Sassafras Roots",
+      "year": 1994,
+      "section": "The Warehouse: Set 2",
+      "bonus": false
+    },
+    {
+      "artist": "Green Day",
+      "title": "Basket Case",
+      "year": 1994,
+      "section": "The Warehouse: Set 2",
+      "bonus": false
+    },
+    {
+      "artist": "Green Day",
+      "title": "Emenius Sleepus",
+      "year": 1994,
+      "section": "The Warehouse: Set 2",
+      "bonus": false
+    },
+    {
+      "artist": "Green Day",
+      "title": "Welcome to Paradise",
+      "year": 1994,
+      "section": "The Warehouse: Set 2",
+      "bonus": false
+    },
+    {
+      "artist": "Green Day",
+      "title": "Chump",
+      "year": 1994,
+      "section": "The Warehouse: Set 3",
+      "bonus": false
+    },
+    {
+      "artist": "Green Day",
+      "title": "In the End",
+      "year": 1994,
+      "section": "The Warehouse: Set 3",
+      "bonus": false
+    },
+    {
+      "artist": "Green Day",
+      "title": "Longview",
+      "year": 1994,
+      "section": "The Warehouse: Set 3",
+      "bonus": false
+    },
+    {
+      "artist": "Green Day",
+      "title": "Burnout",
+      "year": 1994,
+      "section": "The Warehouse: Set 3",
+      "bonus": false
+    },
+    {
+      "artist": "Green Day",
+      "title": "Wake Me Up When September Ends",
+      "year": 2004,
+      "section": "Milton Keynes: Set 1",
+      "bonus": false
+    },
+    {
+      "artist": "Green Day",
+      "title": "Warning",
+      "year": 2000,
+      "section": "Milton Keynes: Set 1",
+      "bonus": false
+    },
+    {
+      "artist": "Green Day",
+      "title": "Boulevard of Broken Dreams",
+      "year": 2004,
+      "section": "Milton Keynes: Set 1",
+      "bonus": false
+    },
+    {
+      "artist": "Green Day",
+      "title": "Extraordinary Girl",
+      "year": 2004,
+      "section": "Milton Keynes: Set 1",
+      "bonus": false
+    },
+    {
+      "artist": "Green Day",
+      "title": "Geek Stink Breath",
+      "year": 1995,
+      "section": "Milton Keynes: Set 1",
+      "bonus": false
+    },
+    {
+      "artist": "Green Day",
+      "title": "Whatsername",
+      "year": 2004,
+      "section": "Milton Keynes: Set 2",
+      "bonus": false
+    },
+    {
+      "artist": "Green Day",
+      "title": "Minority",
+      "year": 2000,
+      "section": "Milton Keynes: Set 2",
+      "bonus": false
+    },
+    {
+      "artist": "Green Day",
+      "title": "American Idiot",
+      "year": 2004,
+      "section": "Milton Keynes: Set 2",
+      "bonus": false
+    },
+    {
+      "artist": "Green Day",
+      "title": "Nice Guys Finish Last",
+      "year": 1997,
+      "section": "Milton Keynes: Set 2",
+      "bonus": false
+    },
+    {
+      "artist": "Green Day",
+      "title": "Holiday",
+      "year": 2004,
+      "section": "Milton Keynes: Set 3",
+      "bonus": false
+    },
+    {
+      "artist": "Green Day",
+      "title": "Give Me Novacaine/She's A Rebel",
+      "year": 2004,
+      "section": "Milton Keynes: Set 3",
+      "bonus": false
+    },
+    {
+      "artist": "Green Day",
+      "title": "Hitchin' a Ride",
+      "year": 1997,
+      "section": "Milton Keynes: Set 3",
+      "bonus": false
+    },
+    {
+      "artist": "Green Day",
+      "title": "Jesus of Suburbia",
+      "year": 2004,
+      "section": "Milton Keynes: Set 3",
+      "bonus": false
+    },
+    {
+      "artist": "Green Day",
+      "title": "Letterbomb",
+      "year": 2004,
+      "section": "Milton Keynes: Set 3",
+      "bonus": false
+    },
+    {
+      "artist": "Green Day",
+      "title": "Homecoming",
+      "year": 2004,
+      "section": "Milton Keynes: Set 4",
+      "bonus": false
+    },
+    {
+      "artist": "Green Day",
+      "title": "Are We the Waiting/St. Jimmy",
+      "year": 2004,
+      "section": "Milton Keynes: Set 4",
+      "bonus": false
+    },
+    {
+      "artist": "Green Day",
+      "title": "Brain Stew/Jaded",
+      "year": 1995,
+      "section": "Milton Keynes: Set 4",
+      "bonus": false
+    },
+    {
+      "artist": "Green Day",
+      "title": "Good Riddance (Time of Your Life)",
+      "year": 1997,
+      "section": "Milton Keynes: Set 4",
+      "bonus": false
+    },
+    {
+      "artist": "Green Day",
+      "title": "Song of the Century",
+      "year": 2009,
+      "section": "The Fox Theater – Oakland: Set 1",
+      "bonus": false
+    },
+    {
+      "artist": "Green Day",
+      "title": "Last Night on Earth",
+      "year": 2009,
+      "section": "The Fox Theater – Oakland: Set 1",
+      "bonus": false
+    },
+    {
+      "artist": "Green Day",
+      "title": "¿Viva La Gloria? (Little Girl)",
+      "year": 2009,
+      "section": "The Fox Theater – Oakland: Set 1",
+      "bonus": false
+    },
+    {
+      "artist": "Green Day",
+      "title": "Restless Heart Syndrome",
+      "year": 2009,
+      "section": "The Fox Theater – Oakland: Set 1",
+      "bonus": false
+    },
+    {
+      "artist": "Green Day",
+      "title": "See the Light",
+      "year": 2009,
+      "section": "The Fox Theater – Oakland: Set 2",
+      "bonus": false
+    },
+    {
+      "artist": "Green Day",
+      "title": "American Eulogy",
+      "year": 2009,
+      "section": "The Fox Theater – Oakland: Set 2",
+      "bonus": false
+    },
+    {
+      "artist": "Green Day",
+      "title": "Before the Lobotomy",
+      "year": 2009,
+      "section": "The Fox Theater – Oakland: Set 2",
+      "bonus": false
+    },
+    {
+      "artist": "Green Day",
+      "title": "Murder City",
+      "year": 2009,
+      "section": "The Fox Theater – Oakland: Set 2",
+      "bonus": false
+    },
+    {
+      "artist": "Green Day",
+      "title": "Horseshoes and Handgrenades",
+      "year": 2009,
+      "section": "The Fox Theater – Oakland: Set 3",
+      "bonus": false
+    },
+    {
+      "artist": "Green Day",
+      "title": "The Static Age",
+      "year": 2009,
+      "section": "The Fox Theater – Oakland: Set 3",
+      "bonus": false
+    },
+    {
+      "artist": "Green Day",
+      "title": "Peacemaker",
+      "year": 2009,
+      "section": "The Fox Theater – Oakland: Set 3",
+      "bonus": false
+    },
+    {
+      "artist": "Green Day",
+      "title": "21st Century Breakdown",
+      "year": 2009,
+      "section": "The Fox Theater – Oakland: Set 3",
+      "bonus": false
+    }
+  ],
+  "dlc": [
+    {
+      "artist": "Green Day",
+      "title": "21 Guns",
+      "year": 2009,
+      "pack": "Green Day 01",
+      "released": "2009-07-07"
+    },
+    {
+      "artist": "Green Day",
+      "title": "Christian's Inferno",
+      "year": 2009,
+      "pack": "Green Day 02",
+      "released": "2009-12-15"
+    },
+    {
+      "artist": "Green Day",
+      "title": "East Jesus Nowhere",
+      "year": 2009,
+      "pack": "Green Day 01",
+      "released": "2009-07-07"
+    },
+    {
+      "artist": "Green Day",
+      "title": "Know Your Enemy",
+      "year": 2009,
+      "pack": "Green Day 01",
+      "released": "2009-07-07"
+    },
+    {
+      "artist": "Green Day",
+      "title": "Last of the American Girls",
+      "year": 2009,
+      "pack": "Green Day 02",
+      "released": "2009-12-15"
+    },
+    {
+      "artist": "Green Day",
+      "title": "¡Viva La Gloria!",
+      "year": 2009,
+      "pack": "Green Day 02",
+      "released": "2009-12-15"
+    }
+  ]
+}

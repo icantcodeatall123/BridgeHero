@@ -1,0 +1,1253 @@
+{
+  "id": "ghwor",
+  "name": "Guitar Hero: Warriors of Rock",
+  "releaseYear": 2010,
+  "sources": [
+    "https://en.wikipedia.org/wiki/List_of_songs_in_Guitar_Hero:_Warriors_of_Rock",
+    "https://guitarhero.fandom.com/wiki/Guitar_Hero:_Warriors_of_Rock/Setlist",
+    "https://guitarhero.fandom.com/wiki/Downloadable_Content"
+  ],
+  "disc": [
+    {
+      "artist": "Buzzcocks",
+      "title": "What Do I Get?",
+      "year": 1978,
+      "section": "1. Johnny Napalm",
+      "bonus": false
+    },
+    {
+      "artist": "Twisted Sister",
+      "title": "We're Not Gonna Take It",
+      "year": 1984,
+      "section": "1. Johnny Napalm",
+      "bonus": false
+    },
+    {
+      "artist": "The Runaways",
+      "title": "Cherry Bomb",
+      "year": 1976,
+      "section": "1. Johnny Napalm",
+      "bonus": false
+    },
+    {
+      "artist": "The Offspring",
+      "title": "Self Esteem",
+      "year": 1994,
+      "section": "1. Johnny Napalm",
+      "bonus": false
+    },
+    {
+      "artist": "Sum 41",
+      "title": "Motivation",
+      "year": 2001,
+      "section": "1. Johnny Napalm",
+      "bonus": false
+    },
+    {
+      "artist": "Bad Brains",
+      "title": "Re-Ignition",
+      "year": 1987,
+      "section": "1. Johnny Napalm",
+      "bonus": false
+    },
+    {
+      "artist": "Soundgarden",
+      "title": "Black Rain",
+      "year": 2010,
+      "section": "1. Johnny Napalm",
+      "bonus": false
+    },
+    {
+      "artist": "Ramones",
+      "title": "Theme from Spiderman",
+      "year": 1995,
+      "section": "1. Johnny Napalm",
+      "bonus": false
+    },
+    {
+      "artist": "Linkin Park",
+      "title": "Bleed It Out",
+      "year": 2007,
+      "section": "2. Echo Tesla",
+      "bonus": false
+    },
+    {
+      "artist": "The Hives",
+      "title": "Tick Tick Boom",
+      "year": 2007,
+      "section": "2. Echo Tesla",
+      "bonus": false
+    },
+    {
+      "artist": "The Vines",
+      "title": "Get Free",
+      "year": 2002,
+      "section": "2. Echo Tesla",
+      "bonus": false
+    },
+    {
+      "artist": "Bush",
+      "title": "Machinehead",
+      "year": 1994,
+      "section": "2. Echo Tesla",
+      "bonus": false
+    },
+    {
+      "artist": "Band of Skulls",
+      "title": "I Know What I Am",
+      "year": 2009,
+      "section": "2. Echo Tesla",
+      "bonus": false
+    },
+    {
+      "artist": "Flyleaf",
+      "title": "Again",
+      "year": 2009,
+      "section": "2. Echo Tesla",
+      "bonus": false
+    },
+    {
+      "artist": "Phoenix",
+      "title": "Lasso",
+      "year": 2009,
+      "section": "2. Echo Tesla",
+      "bonus": false
+    },
+    {
+      "artist": "Interpol",
+      "title": "Slow Hands",
+      "year": 2004,
+      "section": "2. Echo Tesla",
+      "bonus": false
+    },
+    {
+      "artist": "Nine Inch Nails",
+      "title": "Wish",
+      "year": 1992,
+      "section": "2. Echo Tesla",
+      "bonus": false
+    },
+    {
+      "artist": "Muse",
+      "title": "Uprising",
+      "year": 2009,
+      "section": "2. Echo Tesla",
+      "bonus": false
+    },
+    {
+      "artist": "Queen",
+      "title": "Bohemian Rhapsody",
+      "year": 1975,
+      "section": "3. Judy Nails",
+      "bonus": false
+    },
+    {
+      "artist": "The White Stripes",
+      "title": "Seven Nation Army",
+      "year": 2003,
+      "section": "3. Judy Nails",
+      "bonus": false
+    },
+    {
+      "artist": "The Cure",
+      "title": "Fascination Street",
+      "year": 1989,
+      "section": "3. Judy Nails",
+      "bonus": false
+    },
+    {
+      "artist": "R.E.M.",
+      "title": "Losing My Religion",
+      "year": 1991,
+      "section": "3. Judy Nails",
+      "bonus": false
+    },
+    {
+      "artist": "Blind Melon",
+      "title": "Tones of Home",
+      "year": 1992,
+      "section": "3. Judy Nails",
+      "bonus": false
+    },
+    {
+      "artist": "Foo Fighters",
+      "title": "No Way Back",
+      "year": 2005,
+      "section": "3. Judy Nails",
+      "bonus": false
+    },
+    {
+      "artist": "Third Eye Blind",
+      "title": "Graduate",
+      "year": 1997,
+      "section": "3. Judy Nails",
+      "bonus": false
+    },
+    {
+      "artist": "Stone Temple Pilots",
+      "title": "Interstate Love Song",
+      "year": 1994,
+      "section": "3. Judy Nails",
+      "bonus": false
+    },
+    {
+      "artist": "Nickelback",
+      "title": "How You Remind Me",
+      "year": 2001,
+      "section": "3. Judy Nails",
+      "bonus": false
+    },
+    {
+      "artist": "Jane's Addiction",
+      "title": "Been Caught Stealing",
+      "year": 1990,
+      "section": "3. Judy Nails",
+      "bonus": false
+    },
+    {
+      "artist": "Red Rider",
+      "title": "Lunatic Fringe",
+      "year": 1981,
+      "section": "4. Austin Tejas",
+      "bonus": false
+    },
+    {
+      "artist": "Creedence Clearwater Revival",
+      "title": "Fortunate Son",
+      "year": 1969,
+      "section": "4. Austin Tejas",
+      "bonus": false
+    },
+    {
+      "artist": "Tom Petty and the Heartbreakers",
+      "title": "Listen to Her Heart",
+      "year": 1978,
+      "section": "4. Austin Tejas",
+      "bonus": false
+    },
+    {
+      "artist": "The Rolling Stones",
+      "title": "Stray Cat Blues",
+      "year": 1968,
+      "section": "4. Austin Tejas",
+      "bonus": false
+    },
+    {
+      "artist": "Blue Öyster Cult",
+      "title": "Burnin' for You",
+      "year": 1981,
+      "section": "4. Austin Tejas",
+      "bonus": false
+    },
+    {
+      "artist": "The Edgar Winter Group",
+      "title": "Free Ride",
+      "year": 1972,
+      "section": "4. Austin Tejas",
+      "bonus": false
+    },
+    {
+      "artist": "Aerosmith",
+      "title": "Cryin'",
+      "year": 1993,
+      "section": "4. Austin Tejas",
+      "bonus": false
+    },
+    {
+      "artist": "Dire Straits",
+      "title": "Money for Nothing",
+      "year": 1985,
+      "section": "4. Austin Tejas",
+      "bonus": false
+    },
+    {
+      "artist": "Neil Young",
+      "title": "Rockin' in the Free World",
+      "year": 1989,
+      "section": "4. Austin Tejas",
+      "bonus": false
+    },
+    {
+      "artist": "Black Sabbath",
+      "title": "Children of the Grave",
+      "year": 1971,
+      "section": "4. Austin Tejas",
+      "bonus": false
+    },
+    {
+      "artist": "Rush",
+      "title": "2112 Pt. 1 – Overture",
+      "year": 1976,
+      "section": "5. Legendary Guitar Stage",
+      "bonus": false
+    },
+    {
+      "artist": "Rush",
+      "title": "2112 Pt. 2 – The Temples of Syrinx",
+      "year": 1976,
+      "section": "5. Legendary Guitar Stage",
+      "bonus": false
+    },
+    {
+      "artist": "Rush",
+      "title": "2112 Pt. 3 – Discovery",
+      "year": 1976,
+      "section": "5. Legendary Guitar Stage",
+      "bonus": false
+    },
+    {
+      "artist": "Rush",
+      "title": "2112 Pt. 4 – Presentation",
+      "year": 1976,
+      "section": "5. Legendary Guitar Stage",
+      "bonus": false
+    },
+    {
+      "artist": "Rush",
+      "title": "2112 Pt. 5 – Oracle: The Dream",
+      "year": 1976,
+      "section": "5. Legendary Guitar Stage",
+      "bonus": false
+    },
+    {
+      "artist": "Rush",
+      "title": "2112 Pt. 6 – Soliloquy",
+      "year": 1976,
+      "section": "5. Legendary Guitar Stage",
+      "bonus": false
+    },
+    {
+      "artist": "Rush",
+      "title": "2112 Pt. 7 – Grand Finale",
+      "year": 1976,
+      "section": "5. Legendary Guitar Stage",
+      "bonus": false
+    },
+    {
+      "artist": "Orianthi",
+      "title": "Suffocated",
+      "year": 2009,
+      "section": "6. Pandora",
+      "bonus": false
+    },
+    {
+      "artist": "My Chemical Romance",
+      "title": "I'm Not Okay (I Promise)",
+      "year": 2004,
+      "section": "6. Pandora",
+      "bonus": false
+    },
+    {
+      "artist": "Silversun Pickups",
+      "title": "There's No Secrets This Year",
+      "year": 2009,
+      "section": "6. Pandora",
+      "bonus": false
+    },
+    {
+      "artist": "Fall Out Boy",
+      "title": "Dance, Dance",
+      "year": 2005,
+      "section": "6. Pandora",
+      "bonus": false
+    },
+    {
+      "artist": "RX Bandits",
+      "title": "It's Only Another Parsec...",
+      "year": 2009,
+      "section": "6. Pandora",
+      "bonus": false
+    },
+    {
+      "artist": "Anberlin",
+      "title": "The Feel Good Drag",
+      "year": 2008,
+      "section": "6. Pandora",
+      "bonus": false
+    },
+    {
+      "artist": "A Perfect Circle",
+      "title": "The Outsider",
+      "year": 2003,
+      "section": "6. Pandora",
+      "bonus": false
+    },
+    {
+      "artist": "Rise Against",
+      "title": "Savior",
+      "year": 2008,
+      "section": "6. Pandora",
+      "bonus": false
+    },
+    {
+      "artist": "Drowning Pool",
+      "title": "Bodies",
+      "year": 2001,
+      "section": "6. Pandora",
+      "bonus": false
+    },
+    {
+      "artist": "Rammstein",
+      "title": "Waidmanns Heil",
+      "year": 2009,
+      "section": "7. Lars Ümlaüt",
+      "bonus": false
+    },
+    {
+      "artist": "Pantera",
+      "title": "I'm Broken",
+      "year": 1994,
+      "section": "7. Lars Ümlaüt",
+      "bonus": false
+    },
+    {
+      "artist": "AFI",
+      "title": "Dancing Through Sunday",
+      "year": 2003,
+      "section": "7. Lars Ümlaüt",
+      "bonus": false
+    },
+    {
+      "artist": "Five Finger Death Punch",
+      "title": "Hard to See",
+      "year": 2009,
+      "section": "7. Lars Ümlaüt",
+      "bonus": false
+    },
+    {
+      "artist": "Dethklok",
+      "title": "Bloodlines",
+      "year": 2009,
+      "section": "7. Lars Ümlaüt",
+      "bonus": false
+    },
+    {
+      "artist": "Atreyu",
+      "title": "Ravenous",
+      "year": 2009,
+      "section": "7. Lars Ümlaüt",
+      "bonus": false
+    },
+    {
+      "artist": "Slipknot",
+      "title": "Psychosocial",
+      "year": 2008,
+      "section": "7. Lars Ümlaüt",
+      "bonus": false
+    },
+    {
+      "artist": "Alter Bridge",
+      "title": "Ties That Bind",
+      "year": 2007,
+      "section": "7. Lars Ümlaüt",
+      "bonus": false
+    },
+    {
+      "artist": "Strung Out",
+      "title": "Calling",
+      "year": 2007,
+      "section": "7. Lars Ümlaüt",
+      "bonus": false
+    },
+    {
+      "artist": "Metallica & Ozzy Osbourne",
+      "title": "Paranoid",
+      "year": 2009,
+      "section": "7. Lars Ümlaüt",
+      "bonus": false
+    },
+    {
+      "artist": "Kiss",
+      "title": "Love Gun",
+      "year": 1977,
+      "section": "8. Casey Lynch",
+      "bonus": false
+    },
+    {
+      "artist": "Alice Cooper",
+      "title": "No More Mr. Nice Guy",
+      "year": 1973,
+      "section": "8. Casey Lynch",
+      "bonus": false
+    },
+    {
+      "artist": "ZZ Top",
+      "title": "Sharp Dressed Man",
+      "year": 1983,
+      "section": "8. Casey Lynch",
+      "bonus": false
+    },
+    {
+      "artist": "Them Crooked Vultures",
+      "title": "Scumbag Blues",
+      "year": 2009,
+      "section": "8. Casey Lynch",
+      "bonus": false
+    },
+    {
+      "artist": "Foreigner",
+      "title": "Feels Like the First Time",
+      "year": 1977,
+      "section": "8. Casey Lynch",
+      "bonus": false
+    },
+    {
+      "artist": "Jethro Tull",
+      "title": "Aqualung",
+      "year": 1971,
+      "section": "8. Casey Lynch",
+      "bonus": false
+    },
+    {
+      "artist": "George Thorogood and the Destroyers",
+      "title": "Move It On Over",
+      "year": 1978,
+      "section": "8. Casey Lynch",
+      "bonus": false
+    },
+    {
+      "artist": "Lynyrd Skynyrd",
+      "title": "Call Me the Breeze",
+      "year": 1974,
+      "section": "8. Casey Lynch",
+      "bonus": false
+    },
+    {
+      "artist": "Styx",
+      "title": "Renegade",
+      "year": 1978,
+      "section": "8. Casey Lynch",
+      "bonus": false
+    },
+    {
+      "artist": "Def Leppard",
+      "title": "Pour Some Sugar on Me",
+      "year": 1987,
+      "section": "9. Axel Steel",
+      "bonus": false
+    },
+    {
+      "artist": "Queensrÿche",
+      "title": "Jet City Woman",
+      "year": 1990,
+      "section": "9. Axel Steel",
+      "bonus": false
+    },
+    {
+      "artist": "Slash featuring Ian Astbury",
+      "title": "Ghost",
+      "year": 2010,
+      "section": "9. Axel Steel",
+      "bonus": false
+    },
+    {
+      "artist": "Poison",
+      "title": "Unskinny Bop",
+      "year": 1990,
+      "section": "9. Axel Steel",
+      "bonus": false
+    },
+    {
+      "artist": "Tesla",
+      "title": "Modern Day Cowboy",
+      "year": 1986,
+      "section": "9. Axel Steel",
+      "bonus": false
+    },
+    {
+      "artist": "Night Ranger",
+      "title": "(You Can Still) Rock in America",
+      "year": 1983,
+      "section": "9. Axel Steel",
+      "bonus": false
+    },
+    {
+      "artist": "Deep Purple",
+      "title": "Burn",
+      "year": 1974,
+      "section": "9. Axel Steel",
+      "bonus": false
+    },
+    {
+      "artist": "Anthrax",
+      "title": "Indians",
+      "year": 1987,
+      "section": "9. Axel Steel",
+      "bonus": false
+    },
+    {
+      "artist": "Avenged Sevenfold",
+      "title": "Bat Country",
+      "year": 2005,
+      "section": "9. Axel Steel",
+      "bonus": false
+    },
+    {
+      "artist": "Megadeth",
+      "title": "Holy Wars... The Punishment Due",
+      "year": 1990,
+      "section": "10. Battle With The Beast",
+      "bonus": false
+    },
+    {
+      "artist": "Megadeth",
+      "title": "This Day We Fight!",
+      "year": 2009,
+      "section": "10. Battle With The Beast",
+      "bonus": false
+    },
+    {
+      "artist": "Megadeth",
+      "title": "Sudden Death",
+      "year": 2010,
+      "section": "10. Battle With The Beast",
+      "bonus": false
+    },
+    {
+      "artist": "The Dillinger Escape Plan",
+      "title": "Setting Fire to Sleeping Giants",
+      "year": 2004,
+      "section": "11. Demigod of Rock",
+      "bonus": false
+    },
+    {
+      "artist": "Steve Vai",
+      "title": "Speeding",
+      "year": 2010,
+      "section": "11. Demigod of Rock",
+      "bonus": false
+    },
+    {
+      "artist": "John 5 featuring Jim Root",
+      "title": "Black Widow of La Porte",
+      "year": 2007,
+      "section": "11. Demigod of Rock",
+      "bonus": false
+    },
+    {
+      "artist": "DragonForce",
+      "title": "Fury of the Storm",
+      "year": 2004,
+      "section": "11. Demigod of Rock",
+      "bonus": false
+    },
+    {
+      "artist": "Arch Enemy",
+      "title": "Nemesis",
+      "year": 2005,
+      "section": "11. Demigod of Rock",
+      "bonus": false
+    },
+    {
+      "artist": "Snot",
+      "title": "Deadfall",
+      "year": 1997,
+      "section": "11. Demigod of Rock",
+      "bonus": false
+    },
+    {
+      "artist": "Children of Bodom",
+      "title": "If You Want Peace... Prepare for War",
+      "year": 2005,
+      "section": "11. Demigod of Rock",
+      "bonus": false
+    },
+    {
+      "artist": "Slayer",
+      "title": "Chemical Warfare",
+      "year": 1984,
+      "section": "11. Demigod of Rock",
+      "bonus": false
+    }
+  ],
+  "dlc": [
+    {
+      "artist": "Soundgarden",
+      "title": "Hunted Down",
+      "year": 1987,
+      "pack": "Telephantasm",
+      "released": "2010-09-28"
+    },
+    {
+      "artist": "Soundgarden",
+      "title": "Hands All Over",
+      "year": 1989,
+      "pack": "Telephantasm",
+      "released": "2010-09-28"
+    },
+    {
+      "artist": "Soundgarden",
+      "title": "Outshined",
+      "year": 1991,
+      "pack": "Telephantasm",
+      "released": "2010-09-28"
+    },
+    {
+      "artist": "Soundgarden",
+      "title": "Rusty Cage",
+      "year": 1992,
+      "pack": "Telephantasm",
+      "released": "2010-09-28"
+    },
+    {
+      "artist": "Soundgarden",
+      "title": "Birth Ritual",
+      "year": 1992,
+      "pack": "Telephantasm",
+      "released": "2010-09-28"
+    },
+    {
+      "artist": "Soundgarden",
+      "title": "Black Hole Sun",
+      "year": 1994,
+      "pack": "Telephantasm",
+      "released": "2010-09-28"
+    },
+    {
+      "artist": "Soundgarden",
+      "title": "Spoonman",
+      "year": 1994,
+      "pack": "Telephantasm",
+      "released": "2010-09-28"
+    },
+    {
+      "artist": "Soundgarden",
+      "title": "My Wave",
+      "year": 1994,
+      "pack": "Telephantasm",
+      "released": "2010-09-28"
+    },
+    {
+      "artist": "Soundgarden",
+      "title": "Fell on Black Days",
+      "year": 1995,
+      "pack": "Telephantasm",
+      "released": "2010-09-28"
+    },
+    {
+      "artist": "Soundgarden",
+      "title": "Burden in My Hand",
+      "year": 1996,
+      "pack": "Telephantasm",
+      "released": "2010-09-28"
+    },
+    {
+      "artist": "Soundgarden",
+      "title": "Blow Up the Outside World",
+      "year": 1996,
+      "pack": "Telephantasm",
+      "released": "2010-09-28"
+    },
+    {
+      "artist": "Disturbed",
+      "title": "The Infection",
+      "year": 2010,
+      "pack": "Rocktober Track Pack",
+      "released": "2010-10-12"
+    },
+    {
+      "artist": "My Chemical Romance",
+      "title": "Na Na Na",
+      "year": 2010,
+      "pack": "Rocktober Track Pack",
+      "released": "2010-10-12"
+    },
+    {
+      "artist": "Muse",
+      "title": "Resistance",
+      "year": 2009,
+      "pack": "Rocktober Track Pack",
+      "released": "2010-10-12"
+    },
+    {
+      "artist": "Linkin Park",
+      "title": "Blackout",
+      "year": 2010,
+      "pack": "A Thousand Suns",
+      "released": "2010-10-19"
+    },
+    {
+      "artist": "Linkin Park",
+      "title": "Burning in the Skies",
+      "year": 2010,
+      "pack": "A Thousand Suns",
+      "released": "2010-10-19"
+    },
+    {
+      "artist": "Linkin Park",
+      "title": "The Catalyst",
+      "year": 2010,
+      "pack": "A Thousand Suns",
+      "released": "2010-10-19"
+    },
+    {
+      "artist": "Linkin Park",
+      "title": "The Messenger",
+      "year": 2010,
+      "pack": "A Thousand Suns",
+      "released": "2010-10-19"
+    },
+    {
+      "artist": "Linkin Park",
+      "title": "Waiting for the End",
+      "year": 2010,
+      "pack": "A Thousand Suns",
+      "released": "2010-10-19"
+    },
+    {
+      "artist": "Linkin Park",
+      "title": "Wretches and Kings",
+      "year": 2010,
+      "pack": "A Thousand Suns",
+      "released": "2010-10-19"
+    },
+    {
+      "artist": "The Rocky Horror Picture Show",
+      "title": "Hot Patootie",
+      "year": 1975,
+      "pack": "Rocky Horror Picture Show Track Pack",
+      "released": "2010-10-26"
+    },
+    {
+      "artist": "The Rocky Horror Picture Show",
+      "title": "Sweet Transvestite",
+      "year": 1975,
+      "pack": "Rocky Horror Picture Show Track Pack",
+      "released": "2010-10-26"
+    },
+    {
+      "artist": "The Rocky Horror Picture Show",
+      "title": "Time Warp",
+      "year": 1975,
+      "pack": "Rocky Horror Picture Show Track Pack",
+      "released": "2010-10-26"
+    },
+    {
+      "artist": "Rush",
+      "title": "Tom Sawyer",
+      "year": 1981,
+      "pack": "Guitar Hero Warriors of Rock Pack 01",
+      "released": "2010-11-09"
+    },
+    {
+      "artist": "Rush",
+      "title": "Red Barchetta",
+      "year": 1981,
+      "pack": "Guitar Hero Warriors of Rock Pack 01",
+      "released": "2010-11-09"
+    },
+    {
+      "artist": "Rush",
+      "title": "Limelight",
+      "year": 1981,
+      "pack": "Guitar Hero Warriors of Rock Pack 01",
+      "released": "2010-11-09"
+    },
+    {
+      "artist": "Tesla",
+      "title": "Love Song",
+      "year": 1989,
+      "pack": "Guitar Hero Warriors of Rock Pack 01",
+      "released": "2010-11-09"
+    },
+    {
+      "artist": "Alice Cooper",
+      "title": "Poison",
+      "year": 1989,
+      "pack": "Guitar Hero Warriors of Rock Pack 01",
+      "released": "2010-11-09"
+    },
+    {
+      "artist": "Alice Cooper",
+      "title": "Elected",
+      "year": 1973,
+      "pack": "Guitar Hero Warriors of Rock Pack 01",
+      "released": "2010-11-09"
+    },
+    {
+      "artist": "Slash (With Iggy Pop)",
+      "title": "We're All Gonna Die",
+      "year": 2010,
+      "pack": "Guitar Hero Warriors of Rock Pack 01",
+      "released": "2010-11-09"
+    },
+    {
+      "artist": "Slash (With M. Shadows)",
+      "title": "Nothing to Say",
+      "year": 2010,
+      "pack": "Guitar Hero Warriors of Rock Pack 01",
+      "released": "2010-11-09"
+    },
+    {
+      "artist": "Slash (With Dave Grohl and Duff McKagan)",
+      "title": "Watch This",
+      "year": 2010,
+      "pack": "Guitar Hero Warriors of Rock Pack 01",
+      "released": "2010-11-09"
+    },
+    {
+      "artist": "Poison",
+      "title": "Talk Dirty To Me",
+      "year": 1986,
+      "pack": "Guitar Hero Warriors of Rock Pack 01",
+      "released": "2010-11-09"
+    },
+    {
+      "artist": "My Chemical Romance",
+      "title": "Teenagers",
+      "year": 2006,
+      "pack": "My Chemical Romance Track Pack",
+      "released": "2010-11-23"
+    },
+    {
+      "artist": "My Chemical Romance",
+      "title": "Bulletproof Heart",
+      "year": 2010,
+      "pack": "My Chemical Romance Track Pack",
+      "released": "2010-11-23"
+    },
+    {
+      "artist": "My Chemical Romance",
+      "title": "Welcome to the Black Parade",
+      "year": 2006,
+      "pack": "My Chemical Romance Track Pack",
+      "released": "2010-11-23"
+    },
+    {
+      "artist": "My Chemical Romance",
+      "title": "Helena",
+      "year": 2004,
+      "pack": "My Chemical Romance Track Pack",
+      "released": "2010-11-23"
+    },
+    {
+      "artist": "Goo Goo Dolls",
+      "title": "Name",
+      "year": 1995,
+      "pack": "90s Track Pack",
+      "released": "2010-12-07"
+    },
+    {
+      "artist": "Matchbox Twenty",
+      "title": "Real World",
+      "year": 1996,
+      "pack": "90s Track Pack",
+      "released": "2010-12-07"
+    },
+    {
+      "artist": "R.E.M.",
+      "title": "What's the Frequency, Kenneth?",
+      "year": 1994,
+      "pack": "90s Track Pack",
+      "released": "2010-12-07"
+    },
+    {
+      "artist": "Marcy Playground",
+      "title": "Sex and Candy",
+      "year": 1997,
+      "pack": "90s Track Pack",
+      "released": "2010-12-07"
+    },
+    {
+      "artist": "Sponge",
+      "title": "Plowed",
+      "year": 1994,
+      "pack": "90s Track Pack",
+      "released": "2010-12-07"
+    },
+    {
+      "artist": "KISS",
+      "title": "Detroit Rock City",
+      "year": 1976,
+      "pack": "Kiss-mas Track Pack",
+      "released": "2010-12-21"
+    },
+    {
+      "artist": "KISS",
+      "title": "Calling Dr. Love",
+      "year": 1976,
+      "pack": "Kiss-mas Track Pack",
+      "released": "2010-12-21"
+    },
+    {
+      "artist": "KISS",
+      "title": "Rock and Roll All Nite",
+      "year": 1975,
+      "pack": "Kiss-mas Track Pack",
+      "released": "2010-12-21"
+    },
+    {
+      "artist": "The Damned Things",
+      "title": "We've Got a Situation Here",
+      "year": 2010,
+      "pack": "January Mega Pack",
+      "released": "2011-01-11"
+    },
+    {
+      "artist": "A Day to Remember",
+      "title": "2nd Sucks",
+      "year": 2010,
+      "pack": "January Mega Pack",
+      "released": "2011-01-11"
+    },
+    {
+      "artist": "A Day to Remember",
+      "title": "All I Want",
+      "year": 2010,
+      "pack": "January Mega Pack",
+      "released": "2011-01-11"
+    },
+    {
+      "artist": "A Day to Remember",
+      "title": "Downfall of Us All",
+      "year": 2009,
+      "pack": "January Mega Pack",
+      "released": "2011-01-11"
+    },
+    {
+      "artist": "Nine Inch Nails",
+      "title": "Closer",
+      "year": 1994,
+      "pack": "January Mega Pack",
+      "released": "2011-01-11"
+    },
+    {
+      "artist": "Nine Inch Nails",
+      "title": "The Hand That Feeds",
+      "year": 2005,
+      "pack": "January Mega Pack",
+      "released": "2011-01-11"
+    },
+    {
+      "artist": "Nine Inch Nails",
+      "title": "Head Like a Hole",
+      "year": 2010,
+      "pack": "January Mega Pack",
+      "released": "2011-01-11"
+    },
+    {
+      "artist": "The Used",
+      "title": "Buried Myself Alive",
+      "year": 2002,
+      "pack": "January Mega Pack",
+      "released": "2011-01-11"
+    },
+    {
+      "artist": "Hawthorne Heights",
+      "title": "Rescue Me",
+      "year": 2008,
+      "pack": "January Mega Pack",
+      "released": "2011-01-11"
+    },
+    {
+      "artist": "HIM",
+      "title": "Wings of a Butterfly",
+      "year": 2005,
+      "pack": "January Mega Pack",
+      "released": "2011-01-11"
+    },
+    {
+      "artist": "Black Label Society",
+      "title": "Parade of the Dead",
+      "year": 2010,
+      "pack": "February Mega Pack",
+      "released": "2011-02-08"
+    },
+    {
+      "artist": "Black Label Society",
+      "title": "Crazy Horse",
+      "year": 2010,
+      "pack": "February Mega Pack",
+      "released": "2011-02-08"
+    },
+    {
+      "artist": "Black Label Society",
+      "title": "Black Sunday",
+      "year": 2010,
+      "pack": "February Mega Pack",
+      "released": "2011-02-08"
+    },
+    {
+      "artist": "Children of Bodom",
+      "title": "Blooddrunk",
+      "year": 2008,
+      "pack": "February Mega Pack",
+      "released": "2011-02-08"
+    },
+    {
+      "artist": "Children of Bodom",
+      "title": "Living Dead Beat",
+      "year": 2005,
+      "pack": "February Mega Pack",
+      "released": "2011-02-08"
+    },
+    {
+      "artist": "Children of Bodom",
+      "title": "Was It Worth It?",
+      "year": 2011,
+      "pack": "February Mega Pack",
+      "released": "2011-02-08"
+    },
+    {
+      "artist": "Firewind",
+      "title": "World on Fire",
+      "year": 2010,
+      "pack": "February Mega Pack",
+      "released": "2011-02-08"
+    },
+    {
+      "artist": "Marilyn Manson",
+      "title": "Get Your Gunn",
+      "year": 1994,
+      "pack": "February Mega Pack",
+      "released": "2011-02-08"
+    },
+    {
+      "artist": "Marilyn Manson",
+      "title": "Coma White",
+      "year": 1998,
+      "pack": "February Mega Pack",
+      "released": "2011-02-08"
+    },
+    {
+      "artist": "Marilyn Manson",
+      "title": "Tourniquet",
+      "year": 1996,
+      "pack": "February Mega Pack",
+      "released": "2011-02-08"
+    },
+    {
+      "artist": "Saliva",
+      "title": "Always",
+      "year": 2002,
+      "pack": "Modern Rock Mega Pack",
+      "released": "2011-03-08"
+    },
+    {
+      "artist": "Queens of the Stone Age",
+      "title": "Little Sister",
+      "year": 2005,
+      "pack": "Modern Rock Mega Pack",
+      "released": "2011-03-08"
+    },
+    {
+      "artist": "Puddle of Mudd",
+      "title": "Psycho",
+      "year": 2007,
+      "pack": "Modern Rock Mega Pack",
+      "released": "2011-03-08"
+    },
+    {
+      "artist": "Brand New",
+      "title": "Sic Transit Gloria... Glory Fades",
+      "year": 2003,
+      "pack": "Modern Rock Mega Pack",
+      "released": "2011-03-08"
+    },
+    {
+      "artist": "Trapt",
+      "title": "Headstrong",
+      "year": 2002,
+      "pack": "Modern Rock Mega Pack",
+      "released": "2011-03-08"
+    },
+    {
+      "artist": "Jet",
+      "title": "She's a Genius",
+      "year": 2009,
+      "pack": "Modern Rock Mega Pack",
+      "released": "2011-03-08"
+    },
+    {
+      "artist": "Snow Patrol",
+      "title": "Hands Open",
+      "year": 2006,
+      "pack": "Modern Rock Mega Pack",
+      "released": "2011-03-08"
+    },
+    {
+      "artist": "Bad Religion",
+      "title": "Sorrow",
+      "year": 2002,
+      "pack": "Modern Rock Mega Pack",
+      "released": "2011-03-08"
+    },
+    {
+      "artist": "Muse",
+      "title": "Supermassive Black Hole",
+      "year": 2006,
+      "pack": "Modern Rock Mega Pack",
+      "released": "2011-03-08"
+    },
+    {
+      "artist": "Middle Class Rut",
+      "title": "New Low",
+      "year": 2010,
+      "pack": "Middle Class Rut Track Pack",
+      "released": "2011-04-12"
+    },
+    {
+      "artist": "Middle Class Rut",
+      "title": "Lifelong Dayshift",
+      "year": 2010,
+      "pack": "Middle Class Rut Track Pack",
+      "released": "2011-04-12"
+    },
+    {
+      "artist": "Middle Class Rut",
+      "title": "Sad to Know",
+      "year": 2010,
+      "pack": "Middle Class Rut Track Pack",
+      "released": "2011-04-12"
+    },
+    {
+      "artist": "Paramore",
+      "title": "Ignorance",
+      "year": 2009,
+      "pack": "Emo Edge Track Pack",
+      "released": "2011-04-12"
+    },
+    {
+      "artist": "Paramore",
+      "title": "That's What You Get",
+      "year": 2007,
+      "pack": "Emo Edge Track Pack",
+      "released": "2011-04-12"
+    },
+    {
+      "artist": "Madina Lake",
+      "title": "Across 5 Oceans",
+      "year": 2010,
+      "pack": "Emo Edge Track Pack",
+      "released": "2011-04-12"
+    },
+    {
+      "artist": "Madina Lake",
+      "title": "Hey Superstar",
+      "year": 2010,
+      "pack": "Emo Edge Track Pack",
+      "released": "2011-04-12"
+    },
+    {
+      "artist": "Darkest Hour",
+      "title": "Savor the Kill",
+      "year": 2011,
+      "pack": "Darkest Hour Track Pack",
+      "released": "2011-04-12"
+    },
+    {
+      "artist": "Darkest Hour",
+      "title": "Beyond the Life You Know",
+      "year": 2011,
+      "pack": "Darkest Hour Track Pack",
+      "released": "2011-04-12"
+    },
+    {
+      "artist": "Darkest Hour",
+      "title": "Doomsayer",
+      "year": 2007,
+      "pack": "Darkest Hour Track Pack",
+      "released": "2011-04-12"
+    }
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  "id": "rbacdc",
+  "name": "AC/DC Live: Rock Band Track Pack",
+  "releaseYear": 2008,
+  "sources": [
+    "https://en.wikipedia.org/wiki/List_of_Rock_Band_track_packs#AC/DC_Live:_Rock_Band_Track_Pack",
+    "https://rockband.fandom.com/wiki/AC/DC_Live:_Rock_Band_Track_Pack"
+  ],
+  "disc": [
+    {
+      "artist": "AC/DC",
+      "title": "Back in Black (Live)",
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "AC/DC",
+      "title": "Dirty Deeds Done Dirt Cheap (Live)",
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "AC/DC",
+      "title": "Fire Your Guns (Live)",
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "AC/DC",
+      "title": "For Those About to Rock (We Salute You) (Live)",
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "AC/DC",
+      "title": "Heatseeker (Live)",
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "AC/DC",
+      "title": "Hell Ain't a Bad Place to Be (Live)",
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "AC/DC",
+      "title": "Hells Bells (Live)",
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "AC/DC",
+      "title": "High Voltage (Live)",
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "AC/DC",
+      "title": "Highway to Hell (Live)",
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "AC/DC",
+      "title": "Jailbreak (Live)",
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "AC/DC",
+      "title": "Let There Be Rock (Live)",
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "AC/DC",
+      "title": "Moneytalks (Live)",
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "AC/DC",
+      "title": "Shoot to Thrill (Live)",
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "AC/DC",
+      "title": "T.N.T. (Live)",
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "AC/DC",
+      "title": "The Jack (Live)",
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "AC/DC",
+      "title": "Thunderstruck (Live)",
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "AC/DC",
+      "title": "Whole Lotta Rosie (Live)",
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "AC/DC",
+      "title": "You Shook Me All Night Long (Live)",
+      "section": null,
+      "bonus": false
+    }
+  ],
+  "dlc": []
+}

@@ -1,0 +1,320 @@
+{
+  "id": "rb4rivals",
+  "name": "Rock Band Rivals",
+  "releaseYear": 2016,
+  "sources": [
+    "https://en.wikipedia.org/wiki/List_of_songs_in_Rock_Band_4#Rivals_expansion_songs",
+    "https://www.harmonixmusic.com/blog/rock-band-rivals-round-up"
+  ],
+  "disc": [
+    {
+      "artist": "Tigerman WOAH",
+      "title": "Alone Time",
+      "year": 2016,
+      "section": "Automatically in song library",
+      "bonus": false
+    },
+    {
+      "artist": "Goddamn Draculas",
+      "title": "Bethany",
+      "year": 2015,
+      "section": "Automatically in song library",
+      "bonus": false
+    },
+    {
+      "artist": "Worshipper",
+      "title": "Black Corridor",
+      "year": 2016,
+      "section": "Automatically in song library",
+      "bonus": false
+    },
+    {
+      "artist": "Arctic Horror",
+      "title": "Black Seas",
+      "year": 2016,
+      "section": "Free Rivals download",
+      "bonus": false
+    },
+    {
+      "artist": "Nemes",
+      "title": "Black Streak",
+      "year": 2014,
+      "section": "Automatically in song library",
+      "bonus": false
+    },
+    {
+      "artist": "In the Valley Below",
+      "title": "Bloodhands (Oh My Fever)",
+      "year": 2017,
+      "section": "Discover: KROQ Locals Only Pack",
+      "bonus": false
+    },
+    {
+      "artist": "The Eiffels",
+      "title": "Body Like That",
+      "year": 2018,
+      "section": "Discover: ReverbNation and Firefly Music Festival Pack",
+      "bonus": false
+    },
+    {
+      "artist": "Littlefoot",
+      "title": "Casablanca",
+      "year": 2016,
+      "section": "Automatically in song library",
+      "bonus": false
+    },
+    {
+      "artist": "The Warning Shots",
+      "title": "Closer, Closer",
+      "year": 2016,
+      "section": "Automatically in song library",
+      "bonus": false
+    },
+    {
+      "artist": "When Particles Collide",
+      "title": "Constant Disaster",
+      "year": 2014,
+      "section": "Automatically in song library",
+      "bonus": false
+    },
+    {
+      "artist": "Michael Christmas",
+      "title": "Cross That Line",
+      "year": 2016,
+      "section": "Automatically in song library",
+      "bonus": false
+    },
+    {
+      "artist": "The Bergamot",
+      "title": "Forget About Tomorrow",
+      "year": 2016,
+      "section": "Discover: ReverbNation and Firefly Music Festival Pack",
+      "bonus": false
+    },
+    {
+      "artist": "STL GLD",
+      "title": "Good",
+      "year": 2016,
+      "section": "Automatically in song library",
+      "bonus": false
+    },
+    {
+      "artist": "Creaturos",
+      "title": "History Repeats",
+      "year": 2016,
+      "section": "Automatically in song library",
+      "bonus": false
+    },
+    {
+      "artist": "The Red Chord",
+      "title": "Hour of Rats",
+      "year": 2009,
+      "section": "Automatically in song library",
+      "bonus": false
+    },
+    {
+      "artist": "Julie Rhodes",
+      "title": "Hurry Up (& Wait for You)",
+      "year": 2016,
+      "section": "Automatically in song library",
+      "bonus": false
+    },
+    {
+      "artist": "Dolly Spartans",
+      "title": "I Hear the Dead",
+      "year": 2017,
+      "section": "Discover: ReverbNation and Firefly Music Festival Pack",
+      "bonus": false
+    },
+    {
+      "artist": "Newfane",
+      "title": "I Recognize",
+      "year": 2016,
+      "section": "Automatically in song library",
+      "bonus": false
+    },
+    {
+      "artist": "Ships Have Sailed",
+      "title": "Let's Just Dance",
+      "year": 2018,
+      "section": "Discover: ReverbNation Pack 01",
+      "bonus": false
+    },
+    {
+      "artist": "PREACHERVAN",
+      "title": "Love That Hurts",
+      "year": 2018,
+      "section": "Discover: ReverbNation Pack 01",
+      "bonus": false
+    },
+    {
+      "artist": "Petty Morals",
+      "title": "Mean Girls",
+      "year": 2016,
+      "section": "Automatically in song library",
+      "bonus": false
+    },
+    {
+      "artist": "Parlour Bells",
+      "title": "Never Let 'Em Hold Ya Back!",
+      "year": 2016,
+      "section": "Automatically in song library",
+      "bonus": false
+    },
+    {
+      "artist": "Black Beach",
+      "title": "No Place for Me",
+      "year": 2016,
+      "section": "Automatically in song library",
+      "bonus": false
+    },
+    {
+      "artist": "Assuming We Survive",
+      "title": "Open Water",
+      "year": 2016,
+      "section": "Discover: KROQ Locals Only Pack",
+      "bonus": false
+    },
+    {
+      "artist": "Ruby Rose Fox",
+      "title": "Pain Killer",
+      "year": 2016,
+      "section": "Automatically in song library",
+      "bonus": false
+    },
+    {
+      "artist": "No Small Children",
+      "title": "Radio",
+      "year": 2017,
+      "section": "Discover: KROQ Locals Only Pack",
+      "bonus": false
+    },
+    {
+      "artist": "Dutch ReBelle",
+      "title": "RudeBoys",
+      "year": 2016,
+      "section": "Automatically in song library",
+      "bonus": false
+    },
+    {
+      "artist": "Skratch'N Snyf",
+      "title": "S.O.M.P",
+      "year": 1990,
+      "section": "Automatically in song library",
+      "bonus": false
+    },
+    {
+      "artist": "tiLLie",
+      "title": "Save Yourself",
+      "year": 2017,
+      "section": "Discover: ReverbNation Pack 01",
+      "bonus": false
+    },
+    {
+      "artist": "Bearstronaut",
+      "title": "Shadow",
+      "year": 2016,
+      "section": "Automatically in song library",
+      "bonus": false
+    },
+    {
+      "artist": "Jocelyn and Chris Arndt",
+      "title": "Shame",
+      "year": 2016,
+      "section": "Discover: ReverbNation and Firefly Music Festival Pack",
+      "bonus": false
+    },
+    {
+      "artist": "Hunny",
+      "title": "Shy",
+      "year": 2017,
+      "section": "Discover: KROQ Locals Only Pack",
+      "bonus": false
+    },
+    {
+      "artist": "Animal Flag",
+      "title": "Sink",
+      "year": 2016,
+      "section": "Automatically in song library",
+      "bonus": false
+    },
+    {
+      "artist": "Ruby Rose Fox",
+      "title": "Skydiver",
+      "year": 2016,
+      "section": "Automatically in song library",
+      "bonus": false
+    },
+    {
+      "artist": "The Warning",
+      "title": "Survive",
+      "year": 2017,
+      "section": "Free Rivals download",
+      "bonus": false
+    },
+    {
+      "artist": "Parks",
+      "title": "Sweater Weather",
+      "year": 2012,
+      "section": "Free Rivals download",
+      "bonus": false
+    },
+    {
+      "artist": "Bent Knee",
+      "title": "These Hands",
+      "year": 2016,
+      "section": "Automatically in song library",
+      "bonus": false
+    },
+    {
+      "artist": "Barely March",
+      "title": "Thinking Emoji",
+      "year": 2018,
+      "section": "Discover: ReverbNation Pack 01",
+      "bonus": false
+    },
+    {
+      "artist": "Jeff Williams feat. Casey Lee Williams",
+      "title": "This Will Be the Day",
+      "year": 2013,
+      "section": "Free Rivals download",
+      "bonus": false
+    },
+    {
+      "artist": "Spirit Kid",
+      "title": "To My Romeo",
+      "year": 2016,
+      "section": "Free Rivals download",
+      "bonus": false
+    },
+    {
+      "artist": "Party Bois",
+      "title": "True Confessional",
+      "year": 2016,
+      "section": "Automatically in song library",
+      "bonus": false
+    },
+    {
+      "artist": "Fly By Midnight",
+      "title": "Vinyl",
+      "year": 2018,
+      "section": "Discover: ReverbNation and Firefly Music Festival Pack",
+      "bonus": false
+    },
+    {
+      "artist": "Nightmare Air",
+      "title": "Who's Your Lover",
+      "year": 2017,
+      "section": "Discover: KROQ Locals Only Pack",
+      "bonus": false
+    },
+    {
+      "artist": "The Black Cheers",
+      "title": "(You're) Breakin' Up",
+      "year": 2015,
+      "section": "Free Rivals download",
+      "bonus": false
+    }
+  ],
+  "dlc": []
+}

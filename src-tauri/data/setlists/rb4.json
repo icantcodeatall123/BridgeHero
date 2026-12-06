@@ -1,0 +1,467 @@
+{
+  "id": "rb4",
+  "name": "Rock Band 4",
+  "releaseYear": 2015,
+  "sources": [
+    "https://en.wikipedia.org/wiki/List_of_songs_in_Rock_Band_4",
+    "https://rockband.fandom.com/wiki/Rock_Band_4_setlist"
+  ],
+  "disc": [
+    {
+      "artist": "Rush",
+      "title": "A Passage to Bangkok",
+      "year": 1976,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Gary Clark Jr.",
+      "title": "Ain't Messin 'Round",
+      "year": 2012,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Eddie Japan",
+      "title": "Albert",
+      "year": 2015,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Live",
+      "title": "All Over You",
+      "year": 1994,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Arctic Monkeys",
+      "title": "Arabella",
+      "year": 2013,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "White Denim",
+      "title": "At Night in Dreams",
+      "year": 2013,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "St. Vincent",
+      "title": "Birth in Reverse",
+      "year": 2014,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Van Morrison",
+      "title": "Brown Eyed Girl",
+      "year": 1967,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": ".38 Special",
+      "title": "Caught Up in You",
+      "year": 1982,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "U2",
+      "title": "Cedarwood Road",
+      "year": 2014,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Fall Out Boy",
+      "title": "Centuries",
+      "year": 2015,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Johnny Blazes and the Pretty Boys",
+      "title": "Cold Clear Light",
+      "year": 2015,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Soul Remnants",
+      "title": "Dead Black (Heart of Ice)",
+      "year": 2013,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Lightning Bolt",
+      "title": "Dream Genie",
+      "year": 2015,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "The Black Keys",
+      "title": "Fever",
+      "year": 2014,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Gin Blossoms",
+      "title": "Follow You Down",
+      "year": 1996,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "The Warning",
+      "title": "Free Falling",
+      "year": 2015,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "The Cure",
+      "title": "Friday I'm In Love",
+      "year": 1992,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Avenged Sevenfold",
+      "title": "Hail to the King",
+      "year": 2013,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Judas Priest",
+      "title": "Halls of Valhalla",
+      "year": 2014,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Heaven's Basement",
+      "title": "I Am Electric",
+      "year": 2013,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Imagine Dragons",
+      "title": "I Bet My Life",
+      "year": 2015,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Halestorm",
+      "title": "I Miss the Misery",
+      "year": 2012,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "U2",
+      "title": "I Will Follow",
+      "year": 1980,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Heart",
+      "title": "Kick It Out",
+      "year": 1977,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Duck & Cover",
+      "title": "Knock Em Down",
+      "year": 2014,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Jack White",
+      "title": "Lazaretto",
+      "year": 2014,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Slydigs",
+      "title": "Light the Fuse",
+      "year": 2015,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "The Protomen",
+      "title": "Light Up the Night",
+      "year": 2009,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Spin Doctors",
+      "title": "Little Miss Can't Be Wrong",
+      "year": 1991,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Little Big Town",
+      "title": "Little White Church",
+      "year": 2010,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Brandi Carlile",
+      "title": "Mainstream Kid",
+      "year": 2015,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Dream Theater",
+      "title": "Metropolis - Part 1 \"The Miracle and the Sleeper\"",
+      "year": 1992,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "The Both",
+      "title": "Milwaukee",
+      "year": 2014,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Ozzy Osbourne",
+      "title": "Miracle Man",
+      "year": 1988,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Queens of the Stone Age",
+      "title": "My God Is the Sun",
+      "year": 2013,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Scorpions",
+      "title": "No One Like You",
+      "year": 1982,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Van Halen",
+      "title": "Panama",
+      "year": 1984,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Tijuana Sweetheart",
+      "title": "Pistol Whipped",
+      "year": 2012,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Disturbed",
+      "title": "Prayer",
+      "year": 2002,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Jeff Allen ft. Noelle LeBlanc and Naoko Takamoto",
+      "title": "Recession",
+      "year": 2015,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Rick Derringer",
+      "title": "Rock and Roll, Hoochie Koo",
+      "year": 1973,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Cake",
+      "title": "Short Skirt/Long Jacket",
+      "year": 2001,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "The Killers",
+      "title": "Somebody Told Me",
+      "year": 2004,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "System of a Down",
+      "title": "Spiders",
+      "year": 1998,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Brad Paisley ft. Keith Urban",
+      "title": "Start a Band",
+      "year": 2008,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Paramore",
+      "title": "Still Into You",
+      "year": 2013,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Soundgarden",
+      "title": "Superunknown",
+      "year": 1994,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Elvis Presley",
+      "title": "Suspicious Minds",
+      "year": 1969,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Lynyrd Skynyrd",
+      "title": "That Smell",
+      "year": 1977,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Foo Fighters",
+      "title": "The Feast and the Famine",
+      "year": 2014,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "The Mighty Mighty Bosstones",
+      "title": "The Impression That I Get",
+      "year": 1997,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "R.E.M.",
+      "title": "The One I Love",
+      "year": 1987,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "The Who",
+      "title": "The Seeker",
+      "year": 1970,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Scandal",
+      "title": "The Warrior",
+      "year": 1984,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Mumford & Sons",
+      "title": "The Wolf",
+      "year": 2015,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Grouplove",
+      "title": "Tongue Tied",
+      "year": 2011,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Aerosmith",
+      "title": "Toys in the Attic",
+      "year": 1975,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Lucius",
+      "title": "Turn it Around",
+      "year": 2013,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Mark Ronson ft. Bruno Mars",
+      "title": "Uptown Funk",
+      "year": 2015,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Dark Wheels",
+      "title": "V-Bomb",
+      "year": 2015,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Benjamin Booker",
+      "title": "Violent Shiver",
+      "year": 2014,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "4 Non Blondes",
+      "title": "What's Up?",
+      "year": 1992,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Fleetwood Mac",
+      "title": "You Make Loving Fun",
+      "year": 1977,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "The Outfield",
+      "title": "Your Love",
+      "year": 1985,
+      "section": null,
+      "bonus": false
+    }
+  ],
+  "dlc": []
+}

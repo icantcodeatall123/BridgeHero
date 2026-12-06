@@ -1,0 +1,525 @@
+{
+  "id": "tbrb",
+  "name": "The Beatles: Rock Band",
+  "releaseYear": 2009,
+  "sources": [
+    "https://en.wikipedia.org/wiki/List_of_songs_in_The_Beatles:_Rock_Band",
+    "https://rockband.fandom.com/wiki/The_Beatles:_Rock_Band_Setlist",
+    "https://web.archive.org/web/20121005011045/http://www.rockband.com/forums/showthread.php?p=3012110"
+  ],
+  "disc": [
+    {
+      "artist": "The Beatles",
+      "title": "Twist and Shout",
+      "year": 1963,
+      "section": "Cavern Club",
+      "bonus": false
+    },
+    {
+      "artist": "The Beatles",
+      "title": "Boys",
+      "year": 1963,
+      "section": "Cavern Club",
+      "bonus": false
+    },
+    {
+      "artist": "The Beatles",
+      "title": "Do You Want to Know a Secret",
+      "year": 1963,
+      "section": "Cavern Club",
+      "bonus": false
+    },
+    {
+      "artist": "The Beatles",
+      "title": "I Saw Her Standing There",
+      "year": 1963,
+      "section": "Cavern Club",
+      "bonus": false
+    },
+    {
+      "artist": "The Beatles",
+      "title": "I Want to Hold Your Hand",
+      "year": 1963,
+      "section": "Ed Sullivan Theater",
+      "bonus": false
+    },
+    {
+      "artist": "The Beatles",
+      "title": "Can't Buy Me Love",
+      "year": 1964,
+      "section": "Ed Sullivan Theater",
+      "bonus": false
+    },
+    {
+      "artist": "The Beatles",
+      "title": "A Hard Day's Night",
+      "year": 1964,
+      "section": "Ed Sullivan Theater",
+      "bonus": false
+    },
+    {
+      "artist": "The Beatles",
+      "title": "I Wanna Be Your Man",
+      "year": 1963,
+      "section": "Ed Sullivan Theater",
+      "bonus": false
+    },
+    {
+      "artist": "The Beatles",
+      "title": "Ticket to Ride",
+      "year": 1965,
+      "section": "Shea Stadium",
+      "bonus": false
+    },
+    {
+      "artist": "The Beatles",
+      "title": "I'm Looking Through You",
+      "year": 1965,
+      "section": "Shea Stadium",
+      "bonus": false
+    },
+    {
+      "artist": "The Beatles",
+      "title": "Eight Days a Week",
+      "year": 1964,
+      "section": "Shea Stadium",
+      "bonus": false
+    },
+    {
+      "artist": "The Beatles",
+      "title": "If I Needed Someone",
+      "year": 1965,
+      "section": "Shea Stadium",
+      "bonus": false
+    },
+    {
+      "artist": "The Beatles",
+      "title": "I Feel Fine",
+      "year": 1964,
+      "section": "Shea Stadium",
+      "bonus": false
+    },
+    {
+      "artist": "The Beatles",
+      "title": "Day Tripper",
+      "year": 1965,
+      "section": "Budokan",
+      "bonus": false
+    },
+    {
+      "artist": "The Beatles",
+      "title": "And Your Bird Can Sing",
+      "year": 1966,
+      "section": "Budokan",
+      "bonus": false
+    },
+    {
+      "artist": "The Beatles",
+      "title": "Drive My Car",
+      "year": 1965,
+      "section": "Budokan",
+      "bonus": false
+    },
+    {
+      "artist": "The Beatles",
+      "title": "Taxman",
+      "year": 1966,
+      "section": "Budokan",
+      "bonus": false
+    },
+    {
+      "artist": "The Beatles",
+      "title": "Paperback Writer",
+      "year": 1966,
+      "section": "Budokan",
+      "bonus": false
+    },
+    {
+      "artist": "The Beatles",
+      "title": "Yellow Submarine",
+      "year": 1966,
+      "section": "Abbey Road Studios '66–67",
+      "bonus": false
+    },
+    {
+      "artist": "The Beatles",
+      "title": "Sgt. Pepper's Lonely Hearts Club Band / With a Little Help from My Friends",
+      "year": 1967,
+      "section": "Abbey Road Studios '66–67",
+      "bonus": false
+    },
+    {
+      "artist": "The Beatles",
+      "title": "Lucy in the Sky with Diamonds",
+      "year": 1967,
+      "section": "Abbey Road Studios '66–67",
+      "bonus": false
+    },
+    {
+      "artist": "The Beatles",
+      "title": "Getting Better",
+      "year": 1967,
+      "section": "Abbey Road Studios '66–67",
+      "bonus": false
+    },
+    {
+      "artist": "The Beatles",
+      "title": "Within You Without You / Tomorrow Never Knows",
+      "year": 2006,
+      "section": "Abbey Road Studios '66–67",
+      "bonus": false
+    },
+    {
+      "artist": "The Beatles",
+      "title": "Good Morning Good Morning",
+      "year": 1967,
+      "section": "Abbey Road Studios '66–67",
+      "bonus": false
+    },
+    {
+      "artist": "The Beatles",
+      "title": "I Am the Walrus",
+      "year": 1967,
+      "section": "Abbey Road Studios '67–68",
+      "bonus": false
+    },
+    {
+      "artist": "The Beatles",
+      "title": "Hello, Goodbye",
+      "year": 1967,
+      "section": "Abbey Road Studios '67–68",
+      "bonus": false
+    },
+    {
+      "artist": "The Beatles",
+      "title": "Hey Bulldog",
+      "year": 1969,
+      "section": "Abbey Road Studios '67–68",
+      "bonus": false
+    },
+    {
+      "artist": "The Beatles",
+      "title": "Back in the U.S.S.R.",
+      "year": 1968,
+      "section": "Abbey Road Studios '67–68",
+      "bonus": false
+    },
+    {
+      "artist": "The Beatles",
+      "title": "Dear Prudence",
+      "year": 1968,
+      "section": "Abbey Road Studios '67–68",
+      "bonus": false
+    },
+    {
+      "artist": "The Beatles",
+      "title": "While My Guitar Gently Weeps",
+      "year": 1968,
+      "section": "Abbey Road Studios '67–68",
+      "bonus": false
+    },
+    {
+      "artist": "The Beatles",
+      "title": "Helter Skelter",
+      "year": 1968,
+      "section": "Abbey Road Studios '68–69",
+      "bonus": false
+    },
+    {
+      "artist": "The Beatles",
+      "title": "Revolution",
+      "year": 1968,
+      "section": "Abbey Road Studios '68–69",
+      "bonus": false
+    },
+    {
+      "artist": "The Beatles",
+      "title": "Birthday",
+      "year": 1968,
+      "section": "Abbey Road Studios '68–69",
+      "bonus": false
+    },
+    {
+      "artist": "The Beatles",
+      "title": "Octopus's Garden",
+      "year": 1969,
+      "section": "Abbey Road Studios '68–69",
+      "bonus": false
+    },
+    {
+      "artist": "The Beatles",
+      "title": "Something",
+      "year": 1969,
+      "section": "Abbey Road Studios '68–69",
+      "bonus": false
+    },
+    {
+      "artist": "The Beatles",
+      "title": "Come Together",
+      "year": 1969,
+      "section": "Abbey Road Studios '68–69",
+      "bonus": false
+    },
+    {
+      "artist": "The Beatles",
+      "title": "Here Comes the Sun",
+      "year": 1969,
+      "section": "Abbey Road Studios '68–69",
+      "bonus": false
+    },
+    {
+      "artist": "The Beatles",
+      "title": "Dig a Pony",
+      "year": 1970,
+      "section": "Rooftop Concert",
+      "bonus": false
+    },
+    {
+      "artist": "The Beatles",
+      "title": "I've Got a Feeling",
+      "year": 1970,
+      "section": "Rooftop Concert",
+      "bonus": false
+    },
+    {
+      "artist": "The Beatles",
+      "title": "Don't Let Me Down",
+      "year": 1969,
+      "section": "Rooftop Concert",
+      "bonus": false
+    },
+    {
+      "artist": "The Beatles",
+      "title": "I Me Mine",
+      "year": 1970,
+      "section": "Rooftop Concert",
+      "bonus": false
+    },
+    {
+      "artist": "The Beatles",
+      "title": "I Want You (She's So Heavy)",
+      "year": 1969,
+      "section": "Rooftop Concert",
+      "bonus": false
+    },
+    {
+      "artist": "The Beatles",
+      "title": "Get Back",
+      "year": 1970,
+      "section": "Rooftop Concert",
+      "bonus": false
+    },
+    {
+      "artist": "The Beatles",
+      "title": "The End",
+      "year": 1969,
+      "section": "Abbey Road Studios (Encore)",
+      "bonus": false
+    }
+  ],
+  "dlc": [
+    {
+      "artist": "The Beatles",
+      "title": "All You Need Is Love",
+      "year": 1967,
+      "pack": null,
+      "released": "2009-09-09"
+    },
+    {
+      "artist": "The Beatles",
+      "title": "Maxwell's Silver Hammer",
+      "year": 1969,
+      "pack": "Abbey Road",
+      "released": "2009-10-20"
+    },
+    {
+      "artist": "The Beatles",
+      "title": "Oh! Darling",
+      "year": 1969,
+      "pack": "Abbey Road",
+      "released": "2009-10-20"
+    },
+    {
+      "artist": "The Beatles",
+      "title": "Because",
+      "year": 1969,
+      "pack": "Abbey Road",
+      "released": "2009-10-20"
+    },
+    {
+      "artist": "The Beatles",
+      "title": "You Never Give Me Your Money",
+      "year": 1969,
+      "pack": "Abbey Road",
+      "released": "2009-10-20"
+    },
+    {
+      "artist": "The Beatles",
+      "title": "Sun King / Mean Mr. Mustard",
+      "year": 1969,
+      "pack": "Abbey Road",
+      "released": "2009-10-20"
+    },
+    {
+      "artist": "The Beatles",
+      "title": "Polythene Pam / She Came in Through the Bathroom Window",
+      "year": 1969,
+      "pack": "Abbey Road",
+      "released": "2009-10-20"
+    },
+    {
+      "artist": "The Beatles",
+      "title": "Golden Slumbers / Carry That Weight / The End",
+      "year": 1969,
+      "pack": "Abbey Road",
+      "released": "2009-10-20"
+    },
+    {
+      "artist": "The Beatles",
+      "title": "Her Majesty",
+      "year": 1969,
+      "pack": "Abbey Road",
+      "released": "2009-10-20"
+    },
+    {
+      "artist": "The Beatles",
+      "title": "Abbey Road Medley",
+      "year": 1969,
+      "pack": "Abbey Road",
+      "released": "2009-10-20"
+    },
+    {
+      "artist": "The Beatles",
+      "title": "Fixing a Hole",
+      "year": 1967,
+      "pack": "Sgt. Pepper's Lonely Hearts Club Band",
+      "released": "2009-11-17"
+    },
+    {
+      "artist": "The Beatles",
+      "title": "She's Leaving Home",
+      "year": 1967,
+      "pack": "Sgt. Pepper's Lonely Hearts Club Band",
+      "released": "2009-11-17"
+    },
+    {
+      "artist": "The Beatles",
+      "title": "Being for the Benefit of Mr. Kite!",
+      "year": 1967,
+      "pack": "Sgt. Pepper's Lonely Hearts Club Band",
+      "released": "2009-11-17"
+    },
+    {
+      "artist": "The Beatles",
+      "title": "Within You Without You",
+      "year": 1967,
+      "pack": "Sgt. Pepper's Lonely Hearts Club Band",
+      "released": "2009-11-17"
+    },
+    {
+      "artist": "The Beatles",
+      "title": "When I'm Sixty-Four",
+      "year": 1967,
+      "pack": "Sgt. Pepper's Lonely Hearts Club Band",
+      "released": "2009-11-17"
+    },
+    {
+      "artist": "The Beatles",
+      "title": "Lovely Rita",
+      "year": 1967,
+      "pack": "Sgt. Pepper's Lonely Hearts Club Band",
+      "released": "2009-11-17"
+    },
+    {
+      "artist": "The Beatles",
+      "title": "Sgt. Pepper's Lonely Hearts Club Band (Reprise)",
+      "year": 1967,
+      "pack": "Sgt. Pepper's Lonely Hearts Club Band",
+      "released": "2009-11-17"
+    },
+    {
+      "artist": "The Beatles",
+      "title": "A Day in the Life",
+      "year": 1967,
+      "pack": "Sgt. Pepper's Lonely Hearts Club Band",
+      "released": "2009-11-17"
+    },
+    {
+      "artist": "The Beatles",
+      "title": "Norwegian Wood (This Bird Has Flown)",
+      "year": 1965,
+      "pack": "Rubber Soul",
+      "released": "2009-12-15"
+    },
+    {
+      "artist": "The Beatles",
+      "title": "You Won't See Me",
+      "year": 1965,
+      "pack": "Rubber Soul",
+      "released": "2009-12-15"
+    },
+    {
+      "artist": "The Beatles",
+      "title": "Nowhere Man",
+      "year": 1965,
+      "pack": "Rubber Soul",
+      "released": "2009-12-15"
+    },
+    {
+      "artist": "The Beatles",
+      "title": "Think for Yourself",
+      "year": 1965,
+      "pack": "Rubber Soul",
+      "released": "2009-12-15"
+    },
+    {
+      "artist": "The Beatles",
+      "title": "The Word",
+      "year": 1965,
+      "pack": "Rubber Soul",
+      "released": "2009-12-15"
+    },
+    {
+      "artist": "The Beatles",
+      "title": "Michelle",
+      "year": 1965,
+      "pack": "Rubber Soul",
+      "released": "2009-12-15"
+    },
+    {
+      "artist": "The Beatles",
+      "title": "What Goes On",
+      "year": 1965,
+      "pack": "Rubber Soul",
+      "released": "2009-12-15"
+    },
+    {
+      "artist": "The Beatles",
+      "title": "Girl",
+      "year": 1965,
+      "pack": "Rubber Soul",
+      "released": "2009-12-15"
+    },
+    {
+      "artist": "The Beatles",
+      "title": "In My Life",
+      "year": 1965,
+      "pack": "Rubber Soul",
+      "released": "2009-12-15"
+    },
+    {
+      "artist": "The Beatles",
+      "title": "Wait",
+      "year": 1965,
+      "pack": "Rubber Soul",
+      "released": "2009-12-15"
+    },
+    {
+      "artist": "The Beatles",
+      "title": "Run for Your Life",
+      "year": 1965,
+      "pack": "Rubber Soul",
+      "released": "2009-12-15"
+    }
+  ]
+}

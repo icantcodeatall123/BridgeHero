@@ -1,0 +1,229 @@
+{
+  "id": "ghot",
+  "name": "Guitar Hero: On Tour",
+  "releaseYear": 2008,
+  "sources": [
+    "https://en.wikipedia.org/wiki/List_of_songs_in_the_Guitar_Hero:_On_Tour_series",
+    "https://guitarhero.fandom.com/wiki/Guitar_Hero:_On_Tour/Setlist"
+  ],
+  "disc": [
+    {
+      "artist": "OK Go",
+      "title": "Do What You Want",
+      "year": 2005,
+      "section": "1. Subway",
+      "bonus": false
+    },
+    {
+      "artist": "Blink-182",
+      "title": "All the Small Things",
+      "year": 1999,
+      "section": "1. Subway",
+      "bonus": false
+    },
+    {
+      "artist": "No Doubt",
+      "title": "Spiderwebs",
+      "year": 1995,
+      "section": "1. Subway",
+      "bonus": false
+    },
+    {
+      "artist": "Jet",
+      "title": "Are You Gonna Be My Girl",
+      "year": 2003,
+      "section": "1. Subway",
+      "bonus": false
+    },
+    {
+      "artist": "Twisted Sister",
+      "title": "We're Not Gonna Take It",
+      "year": 1984,
+      "section": "1. Subway",
+      "bonus": false
+    },
+    {
+      "artist": "Smash Mouth",
+      "title": "All Star",
+      "year": 1999,
+      "section": "2. Rooftop",
+      "bonus": false
+    },
+    {
+      "artist": "Nirvana",
+      "title": "Breed",
+      "year": 1991,
+      "section": "2. Rooftop",
+      "bonus": false
+    },
+    {
+      "artist": "Rick Springfield",
+      "title": "Jessie's Girl",
+      "year": 1981,
+      "section": "2. Rooftop",
+      "bonus": false
+    },
+    {
+      "artist": "Pat Benatar",
+      "title": "Hit Me with Your Best Shot",
+      "year": 1980,
+      "section": "2. Rooftop",
+      "bonus": false
+    },
+    {
+      "artist": "Maroon 5",
+      "title": "This Love",
+      "year": 2002,
+      "section": "2. Rooftop",
+      "bonus": false
+    },
+    {
+      "artist": "Beatsteaks",
+      "title": "Monster",
+      "year": 2004,
+      "section": "2. Rooftop (European version only)",
+      "bonus": false
+    },
+    {
+      "artist": "Los Lonely Boys",
+      "title": "Heaven",
+      "year": 2004,
+      "section": "3. Parade",
+      "bonus": false
+    },
+    {
+      "artist": "Bloc Party",
+      "title": "Helicopter",
+      "year": 2005,
+      "section": "3. Parade",
+      "bonus": false
+    },
+    {
+      "artist": "The Doobie Brothers",
+      "title": "China Grove",
+      "year": 1973,
+      "section": "3. Parade",
+      "bonus": false
+    },
+    {
+      "artist": "Kiss",
+      "title": "Rock and Roll All Nite",
+      "year": 1975,
+      "section": "3. Parade",
+      "bonus": false
+    },
+    {
+      "artist": "Daughtry featuring Slash",
+      "title": "What I Want",
+      "year": 2006,
+      "section": "3. Parade",
+      "bonus": false
+    },
+    {
+      "artist": "Mademoiselle K",
+      "title": "Ça Me Vexe",
+      "year": 2006,
+      "section": "3. Parade (European version only)",
+      "bonus": false
+    },
+    {
+      "artist": "Tokio Hotel",
+      "title": "Monsoon",
+      "year": 2007,
+      "section": "3. Parade (European version only)",
+      "bonus": false
+    },
+    {
+      "artist": "Steve Miller Band",
+      "title": "Jet Airliner",
+      "year": 1977,
+      "section": "4. Greek Arena",
+      "bonus": false
+    },
+    {
+      "artist": "Santana",
+      "title": "Black Magic Woman",
+      "year": 1970,
+      "section": "4. Greek Arena",
+      "bonus": false
+    },
+    {
+      "artist": "Stray Cats",
+      "title": "Stray Cat Strut",
+      "year": 1981,
+      "section": "4. Greek Arena",
+      "bonus": false
+    },
+    {
+      "artist": "ZZ Top",
+      "title": "La Grange",
+      "year": 1973,
+      "section": "4. Greek Arena",
+      "bonus": false
+    },
+    {
+      "artist": "Skid Row",
+      "title": "Youth Gone Wild",
+      "year": 1989,
+      "section": "4. Greek Arena",
+      "bonus": false
+    },
+    {
+      "artist": "Héroes del Silencio",
+      "title": "Avalancha",
+      "year": 1995,
+      "section": "4. Greek Arena (European version only)",
+      "bonus": false
+    },
+    {
+      "artist": "Europe",
+      "title": "Rock the Night",
+      "year": 1986,
+      "section": "4. Greek Arena (European version only)",
+      "bonus": false
+    },
+    {
+      "artist": "Ozzy Osbourne",
+      "title": "I Don't Wanna Stop",
+      "year": 2007,
+      "section": "5. Battleship",
+      "bonus": false
+    },
+    {
+      "artist": "Incubus",
+      "title": "Anna Molly",
+      "year": 2006,
+      "section": "5. Battleship",
+      "bonus": false
+    },
+    {
+      "artist": "Red Hot Chili Peppers",
+      "title": "Knock Me Down",
+      "year": 1989,
+      "section": "5. Battleship",
+      "bonus": false
+    },
+    {
+      "artist": "Stevie Ray Vaughan",
+      "title": "Pride and Joy",
+      "year": 1983,
+      "section": "5. Battleship",
+      "bonus": false
+    },
+    {
+      "artist": "Lynyrd Skynyrd",
+      "title": "I Know a Little",
+      "year": 1977,
+      "section": "5. Battleship",
+      "bonus": false
+    },
+    {
+      "artist": "Freezepop",
+      "title": "I Am Not Your Game Boy",
+      "year": 2004,
+      "section": "Bonus",
+      "bonus": true
+    }
+  ],
+  "dlc": []
+}

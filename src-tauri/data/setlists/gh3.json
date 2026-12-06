@@ -1,0 +1,1001 @@
+{
+  "id": "gh3",
+  "name": "Guitar Hero III: Legends of Rock",
+  "releaseYear": 2007,
+  "sources": [
+    "https://en.wikipedia.org/wiki/List_of_songs_in_Guitar_Hero_III:_Legends_of_Rock",
+    "https://guitarhero.fandom.com/wiki/Guitar_Hero_III:_Legends_of_Rock/Setlist",
+    "https://guitarhero.fandom.com/wiki/Downloadable_Content"
+  ],
+  "disc": [
+    {
+      "artist": "Foghat",
+      "title": "Slow Ride",
+      "year": 1975,
+      "section": "1. Starting Out Small",
+      "bonus": false
+    },
+    {
+      "artist": "Poison",
+      "title": "Talk Dirty to Me",
+      "year": 1987,
+      "section": "1. Starting Out Small",
+      "bonus": false
+    },
+    {
+      "artist": "Pat Benatar",
+      "title": "Hit Me with Your Best Shot",
+      "year": 1980,
+      "section": "1. Starting Out Small",
+      "bonus": false
+    },
+    {
+      "artist": "Social Distortion",
+      "title": "Story of My Life",
+      "year": 1990,
+      "section": "1. Starting Out Small",
+      "bonus": false
+    },
+    {
+      "artist": "Kiss",
+      "title": "Rock and Roll All Nite",
+      "year": 1975,
+      "section": "1. Starting Out Small",
+      "bonus": false
+    },
+    {
+      "artist": "Mountain",
+      "title": "Mississippi Queen",
+      "year": 1970,
+      "section": "2. Your First Real Gig",
+      "bonus": false
+    },
+    {
+      "artist": "Alice Cooper",
+      "title": "School's Out",
+      "year": 1972,
+      "section": "2. Your First Real Gig",
+      "bonus": false
+    },
+    {
+      "artist": "Cream",
+      "title": "Sunshine of Your Love",
+      "year": 1968,
+      "section": "2. Your First Real Gig",
+      "bonus": false
+    },
+    {
+      "artist": "Heart",
+      "title": "Barracuda",
+      "year": 1977,
+      "section": "2. Your First Real Gig",
+      "bonus": false
+    },
+    {
+      "artist": "Tom Morello",
+      "title": "Guitar Battle vs. Tom Morello",
+      "year": 2007,
+      "section": "2. Your First Real Gig (Boss Battle)",
+      "bonus": false
+    },
+    {
+      "artist": "Rage Against the Machine",
+      "title": "Bulls on Parade",
+      "year": 1996,
+      "section": "2. Your First Real Gig",
+      "bonus": false
+    },
+    {
+      "artist": "The Killers",
+      "title": "When You Were Young",
+      "year": 2006,
+      "section": "3. Making the Video",
+      "bonus": false
+    },
+    {
+      "artist": "AFI",
+      "title": "Miss Murder",
+      "year": 2006,
+      "section": "3. Making the Video",
+      "bonus": false
+    },
+    {
+      "artist": "The Who",
+      "title": "The Seeker",
+      "year": 1970,
+      "section": "3. Making the Video",
+      "bonus": false
+    },
+    {
+      "artist": "Priestess",
+      "title": "Lay Down",
+      "year": 2006,
+      "section": "3. Making the Video",
+      "bonus": false
+    },
+    {
+      "artist": "The Rolling Stones",
+      "title": "Paint It Black",
+      "year": 1966,
+      "section": "3. Making the Video",
+      "bonus": false
+    },
+    {
+      "artist": "Black Sabbath",
+      "title": "Paranoid",
+      "year": 1970,
+      "section": "4. European Invasion",
+      "bonus": false
+    },
+    {
+      "artist": "Sex Pistols",
+      "title": "Anarchy in the U.K.",
+      "year": 1976,
+      "section": "4. European Invasion",
+      "bonus": false
+    },
+    {
+      "artist": "Sonic Youth",
+      "title": "Kool Thing",
+      "year": 1990,
+      "section": "4. European Invasion",
+      "bonus": false
+    },
+    {
+      "artist": "Weezer",
+      "title": "My Name Is Jonas",
+      "year": 1994,
+      "section": "4. European Invasion",
+      "bonus": false
+    },
+    {
+      "artist": "Pearl Jam",
+      "title": "Even Flow",
+      "year": 1991,
+      "section": "4. European Invasion",
+      "bonus": false
+    },
+    {
+      "artist": "Dead Kennedys",
+      "title": "Holiday in Cambodia",
+      "year": 1980,
+      "section": "5. Big House Blues",
+      "bonus": false
+    },
+    {
+      "artist": "Scorpions",
+      "title": "Rock You Like a Hurricane",
+      "year": 1984,
+      "section": "5. Big House Blues",
+      "bonus": false
+    },
+    {
+      "artist": "Aerosmith",
+      "title": "Same Old Song and Dance",
+      "year": 1974,
+      "section": "5. Big House Blues",
+      "bonus": false
+    },
+    {
+      "artist": "ZZ Top",
+      "title": "La Grange",
+      "year": 1973,
+      "section": "5. Big House Blues",
+      "bonus": false
+    },
+    {
+      "artist": "Slash",
+      "title": "Guitar Battle vs. Slash",
+      "year": 2007,
+      "section": "5. Big House Blues (Boss Battle)",
+      "bonus": false
+    },
+    {
+      "artist": "Guns N' Roses",
+      "title": "Welcome to the Jungle",
+      "year": 1987,
+      "section": "5. Big House Blues",
+      "bonus": false
+    },
+    {
+      "artist": "Santana",
+      "title": "Black Magic Woman",
+      "year": 1970,
+      "section": "6. Hottest Band on Earth",
+      "bonus": false
+    },
+    {
+      "artist": "The Smashing Pumpkins",
+      "title": "Cherub Rock",
+      "year": 1993,
+      "section": "6. Hottest Band on Earth",
+      "bonus": false
+    },
+    {
+      "artist": "White Zombie",
+      "title": "Black Sunshine",
+      "year": 1992,
+      "section": "6. Hottest Band on Earth",
+      "bonus": false
+    },
+    {
+      "artist": "Tenacious D",
+      "title": "The Metal",
+      "year": 2006,
+      "section": "6. Hottest Band on Earth",
+      "bonus": false
+    },
+    {
+      "artist": "Stevie Ray Vaughan",
+      "title": "Pride and Joy",
+      "year": 1983,
+      "section": "6. Hottest Band on Earth",
+      "bonus": false
+    },
+    {
+      "artist": "Slipknot",
+      "title": "Before I Forget",
+      "year": 2004,
+      "section": "7. Live in Japan",
+      "bonus": false
+    },
+    {
+      "artist": "Disturbed",
+      "title": "Stricken",
+      "year": 2005,
+      "section": "7. Live in Japan",
+      "bonus": false
+    },
+    {
+      "artist": "Queens of the Stone Age",
+      "title": "3's & 7's",
+      "year": 2007,
+      "section": "7. Live in Japan",
+      "bonus": false
+    },
+    {
+      "artist": "Muse",
+      "title": "Knights of Cydonia",
+      "year": 2006,
+      "section": "7. Live in Japan",
+      "bonus": false
+    },
+    {
+      "artist": "Living Colour",
+      "title": "Cult of Personality",
+      "year": 1988,
+      "section": "7. Live in Japan",
+      "bonus": false
+    },
+    {
+      "artist": "Slayer",
+      "title": "Raining Blood",
+      "year": 1986,
+      "section": "8. Battle for Your Soul",
+      "bonus": false
+    },
+    {
+      "artist": "Eric Johnson",
+      "title": "Cliffs of Dover",
+      "year": 1990,
+      "section": "8. Battle for Your Soul",
+      "bonus": false
+    },
+    {
+      "artist": "Iron Maiden",
+      "title": "The Number of the Beast",
+      "year": 1982,
+      "section": "8. Battle for Your Soul",
+      "bonus": false
+    },
+    {
+      "artist": "Metallica",
+      "title": "One",
+      "year": 1988,
+      "section": "8. Battle for Your Soul",
+      "bonus": false
+    },
+    {
+      "artist": "Steve Ouimette",
+      "title": "The Devil Went Down to Georgia",
+      "year": 2007,
+      "section": "8. Battle for Your Soul (Boss Battle)",
+      "bonus": false
+    },
+    {
+      "artist": "Beastie Boys",
+      "title": "Sabotage",
+      "year": 1994,
+      "section": "Co-op Career: 1. Getting a Band Together",
+      "bonus": false
+    },
+    {
+      "artist": "The Strokes",
+      "title": "Reptilia",
+      "year": 2003,
+      "section": "Co-op Career: 2. We Just Wanna Be Famous",
+      "bonus": false
+    },
+    {
+      "artist": "Red Hot Chili Peppers",
+      "title": "Suck My Kiss",
+      "year": 1991,
+      "section": "Co-op Career: 3. Over Night Success",
+      "bonus": false
+    },
+    {
+      "artist": "Blue Öyster Cult",
+      "title": "Cities on Flame with Rock and Roll",
+      "year": 1972,
+      "section": "Co-op Career: 4. Getting the Band Back Together",
+      "bonus": false
+    },
+    {
+      "artist": "Bloc Party",
+      "title": "Helicopter",
+      "year": 2004,
+      "section": "Co-op Career: 5. Jailhouse Rock",
+      "bonus": false
+    },
+    {
+      "artist": "Matchbook Romance",
+      "title": "Monsters",
+      "year": 2006,
+      "section": "Co-op Career: 6. Battle for Your Souls",
+      "bonus": false
+    },
+    {
+      "artist": "Héroes del Silencio",
+      "title": "Avalancha",
+      "year": 1995,
+      "section": "Bonus",
+      "bonus": true
+    },
+    {
+      "artist": "Senses Fail",
+      "title": "Can't Be Saved",
+      "year": 2006,
+      "section": "Bonus",
+      "bonus": true
+    },
+    {
+      "artist": "Lacuna Coil",
+      "title": "Closer",
+      "year": 2006,
+      "section": "Bonus",
+      "bonus": true
+    },
+    {
+      "artist": "The Sleeping",
+      "title": "Don't Hold Back",
+      "year": 2006,
+      "section": "Bonus",
+      "bonus": true
+    },
+    {
+      "artist": "L.A. Slum Lords",
+      "title": "Down 'n Dirty",
+      "year": 2007,
+      "section": "Bonus",
+      "bonus": true
+    },
+    {
+      "artist": "The Fall of Troy",
+      "title": "F.C.P.R.E.M.I.X.",
+      "year": 2005,
+      "section": "Bonus",
+      "bonus": true
+    },
+    {
+      "artist": "Revolverheld",
+      "title": "Generation Rock",
+      "year": 2005,
+      "section": "Bonus",
+      "bonus": true
+    },
+    {
+      "artist": "Bret Michaels Band",
+      "title": "Go That Far",
+      "year": 2006,
+      "section": "Bonus",
+      "bonus": true
+    },
+    {
+      "artist": "Die Toten Hosen",
+      "title": "Hier kommt Alex",
+      "year": 1988,
+      "section": "Bonus",
+      "bonus": true
+    },
+    {
+      "artist": "Hellacopters",
+      "title": "I'm in the Band",
+      "year": 2005,
+      "section": "Bonus",
+      "bonus": true
+    },
+    {
+      "artist": "An Endless Sporadic",
+      "title": "Impulse",
+      "year": 2007,
+      "section": "Bonus",
+      "bonus": true
+    },
+    {
+      "artist": "Scouts of St. Sebastian",
+      "title": "In Love",
+      "year": 2006,
+      "section": "Bonus",
+      "bonus": true
+    },
+    {
+      "artist": "Gallows",
+      "title": "In the Belly of a Shark",
+      "year": 2006,
+      "section": "Bonus",
+      "bonus": true
+    },
+    {
+      "artist": "Naast",
+      "title": "Mauvais Garçon",
+      "year": 2007,
+      "section": "Bonus",
+      "bonus": true
+    },
+    {
+      "artist": "Lions",
+      "title": "Metal Heavy Lady",
+      "year": 2007,
+      "section": "Bonus",
+      "bonus": true
+    },
+    {
+      "artist": "Backyard Babies",
+      "title": "Minus Celsius",
+      "year": 2003,
+      "section": "Bonus",
+      "bonus": true
+    },
+    {
+      "artist": "Killswitch Engage",
+      "title": "My Curse",
+      "year": 2006,
+      "section": "Bonus",
+      "bonus": true
+    },
+    {
+      "artist": "Dope",
+      "title": "Nothing for Me Here",
+      "year": 2007,
+      "section": "Bonus",
+      "bonus": true
+    },
+    {
+      "artist": "Rise Against",
+      "title": "Prayer of the Refugee",
+      "year": 2006,
+      "section": "Bonus",
+      "bonus": true
+    },
+    {
+      "artist": "Superbus",
+      "title": "Radio Song",
+      "year": 2004,
+      "section": "Bonus",
+      "bonus": true
+    },
+    {
+      "artist": "Kaiser Chiefs",
+      "title": "Ruby",
+      "year": 2007,
+      "section": "Bonus",
+      "bonus": true
+    },
+    {
+      "artist": "The Stone Roses",
+      "title": "She Bangs the Drums",
+      "year": 1989,
+      "section": "Bonus",
+      "bonus": true
+    },
+    {
+      "artist": "In Flames",
+      "title": "Take This Life",
+      "year": 2006,
+      "section": "Bonus",
+      "bonus": true
+    },
+    {
+      "artist": "Prototype",
+      "title": "The Way It Ends",
+      "year": 2006,
+      "section": "Bonus",
+      "bonus": true
+    },
+    {
+      "artist": "DragonForce",
+      "title": "Through the Fire and Flames",
+      "year": 2006,
+      "section": "Bonus",
+      "bonus": true
+    }
+  ],
+  "dlc": [
+    {
+      "artist": "AFI",
+      "title": "Carcinogen Crush",
+      "year": 2007,
+      "pack": "Companion Pack",
+      "released": "2007-10-31"
+    },
+    {
+      "artist": "Flyleaf",
+      "title": "Tina",
+      "year": 2007,
+      "pack": "Companion Pack",
+      "released": "2007-10-31"
+    },
+    {
+      "artist": "Marilyn Manson",
+      "title": "Putting Holes in Happiness",
+      "year": 2007,
+      "pack": "Companion Pack",
+      "released": "2007-10-31"
+    },
+    {
+      "artist": "Foo Fighters",
+      "title": "All My Life",
+      "year": 2002,
+      "pack": "Foo Fighters Pack",
+      "released": "2007-11-08"
+    },
+    {
+      "artist": "Foo Fighters",
+      "title": "The Pretender",
+      "year": 2007,
+      "pack": "Foo Fighters Pack",
+      "released": "2007-11-08"
+    },
+    {
+      "artist": "Foo Fighters",
+      "title": "This Is a Call",
+      "year": 1995,
+      "pack": "Foo Fighters Pack",
+      "released": "2007-11-08"
+    },
+    {
+      "artist": "Velvet Revolver",
+      "title": "She Builds Quick Machines",
+      "year": 2007,
+      "pack": "Velvet Revolver Pack",
+      "released": "2007-11-08"
+    },
+    {
+      "artist": "Velvet Revolver",
+      "title": "Slither",
+      "year": 2004,
+      "pack": "Velvet Revolver Pack",
+      "released": "2007-11-08"
+    },
+    {
+      "artist": "Velvet Revolver",
+      "title": "Messages",
+      "year": 2007,
+      "pack": "Velvet Revolver Pack",
+      "released": "2007-11-08"
+    },
+    {
+      "artist": "Tom Morello",
+      "title": "Tom Morello Guitar Battle",
+      "year": 2007,
+      "pack": "Boss Battle Pack",
+      "released": "2007-11-15"
+    },
+    {
+      "artist": "Slash",
+      "title": "Slash Guitar Battle",
+      "year": 2007,
+      "pack": "Boss Battle Pack",
+      "released": "2007-11-15"
+    },
+    {
+      "artist": "Steve Ouimette",
+      "title": "The Devil Went Down to Georgia",
+      "year": 2007,
+      "pack": "Boss Battle Pack",
+      "released": "2007-11-15"
+    },
+    {
+      "artist": "O'Donnell/Salvatori/Vai",
+      "title": "Halo Theme MJOLNIR Mix",
+      "year": 2004,
+      "pack": null,
+      "released": "2007-11-22"
+    },
+    {
+      "artist": "Die Fantastischen Vier",
+      "title": "Ernten Was Wir Säen",
+      "year": 2007,
+      "pack": null,
+      "released": "2007-12-20"
+    },
+    {
+      "artist": "Extremoduro",
+      "title": "So Payaso",
+      "year": 1996,
+      "pack": null,
+      "released": "2007-12-20"
+    },
+    {
+      "artist": "Trust",
+      "title": "Antisocial",
+      "year": 1980,
+      "pack": null,
+      "released": "2007-12-20"
+    },
+    {
+      "artist": "Steve Ouimette",
+      "title": "We Three Kings",
+      "year": 2007,
+      "pack": null,
+      "released": "2007-12-20"
+    },
+    {
+      "artist": "The Used",
+      "title": "Pretty Handsome Awkward",
+      "year": 2007,
+      "pack": "Warner/Reprise Track Pack",
+      "released": "2007-12-20"
+    },
+    {
+      "artist": "Linkin Park",
+      "title": "No More Sorrow",
+      "year": 2007,
+      "pack": "Warner/Reprise Track Pack",
+      "released": "2007-12-20"
+    },
+    {
+      "artist": "Mastodon",
+      "title": "Sleeping Giant",
+      "year": 2006,
+      "pack": "Warner/Reprise Track Pack",
+      "released": "2007-12-20"
+    },
+    {
+      "artist": "Journey",
+      "title": "Any Way You Want It",
+      "year": 1980,
+      "pack": "Classic Rock Track Pack",
+      "released": "2008-01-24"
+    },
+    {
+      "artist": "Foreigner",
+      "title": "Jukebox Hero",
+      "year": 1981,
+      "pack": "Classic Rock Track Pack",
+      "released": "2008-01-24"
+    },
+    {
+      "artist": "Boston",
+      "title": "Peace of Mind",
+      "year": 1976,
+      "pack": "Classic Rock Track Pack",
+      "released": "2008-01-24"
+    },
+    {
+      "artist": "Aerosmith",
+      "title": "Dream On",
+      "year": 1973,
+      "pack": null,
+      "released": "2008-02-16"
+    },
+    {
+      "artist": "No Doubt",
+      "title": "Excuse Me Mr.",
+      "year": 1996,
+      "pack": "No Doubt Track Pack",
+      "released": "2008-02-28"
+    },
+    {
+      "artist": "No Doubt",
+      "title": "Don't Speak",
+      "year": 1996,
+      "pack": "No Doubt Track Pack",
+      "released": "2008-02-28"
+    },
+    {
+      "artist": "No Doubt",
+      "title": "Sunday Morning",
+      "year": 1996,
+      "pack": "No Doubt Track Pack",
+      "released": "2008-02-28"
+    },
+    {
+      "artist": "Thrice",
+      "title": "The Arsonist",
+      "year": 2007,
+      "pack": "Modern Metal Track Pack",
+      "released": "2008-03-06"
+    },
+    {
+      "artist": "Deftones",
+      "title": "Hole in the Earth",
+      "year": 2006,
+      "pack": "Modern Metal Track Pack",
+      "released": "2008-03-06"
+    },
+    {
+      "artist": "Avenged Sevenfold",
+      "title": "Almost Easy",
+      "year": 2007,
+      "pack": "Modern Metal Track Pack",
+      "released": "2008-03-06"
+    },
+    {
+      "artist": "Dropkick Murphys",
+      "title": "Famous For Nothing",
+      "year": 2007,
+      "pack": "Dropkick Murphys Track Pack",
+      "released": "2008-03-13"
+    },
+    {
+      "artist": "Dropkick Murphys",
+      "title": "(F)lannigan's Ball",
+      "year": 2007,
+      "pack": "Dropkick Murphys Track Pack",
+      "released": "2008-03-13"
+    },
+    {
+      "artist": "Dropkick Murphys",
+      "title": "Johnny, I Hardly Knew Ya",
+      "year": 2007,
+      "pack": "Dropkick Murphys Track Pack",
+      "released": "2008-03-13"
+    },
+    {
+      "artist": "Def Leppard",
+      "title": "Nine Lives",
+      "year": 2008,
+      "pack": "Def Leppard Track Pack",
+      "released": "2008-04-24"
+    },
+    {
+      "artist": "Def Leppard",
+      "title": "Rock of Ages",
+      "year": 1983,
+      "pack": "Def Leppard Track Pack",
+      "released": "2008-04-24"
+    },
+    {
+      "artist": "Def Leppard",
+      "title": "Photograph",
+      "year": 1983,
+      "pack": "Def Leppard Track Pack",
+      "released": "2008-04-24"
+    },
+    {
+      "artist": "Muse",
+      "title": "Exo-Politics",
+      "year": 2006,
+      "pack": "Muse Track Pack",
+      "released": "2008-05-08"
+    },
+    {
+      "artist": "Muse",
+      "title": "Supermassive Black Hole",
+      "year": 2006,
+      "pack": "Muse Track Pack",
+      "released": "2008-05-08"
+    },
+    {
+      "artist": "Muse",
+      "title": "Stockholm Syndrome",
+      "year": 2003,
+      "pack": "Muse Track Pack",
+      "released": "2008-05-08"
+    },
+    {
+      "artist": "Motörhead",
+      "title": "(We Are) The Road Crew",
+      "year": 2008,
+      "pack": "Motörhead Track Pack",
+      "released": "2008-06-05"
+    },
+    {
+      "artist": "Motörhead",
+      "title": "Stay Clean",
+      "year": 2008,
+      "pack": "Motörhead Track Pack",
+      "released": "2008-06-05"
+    },
+    {
+      "artist": "Motörhead",
+      "title": "Motorhead",
+      "year": 2008,
+      "pack": "Motörhead Track Pack",
+      "released": "2008-06-05"
+    },
+    {
+      "artist": "Gerard Marino",
+      "title": "The End Begins (to Rock)",
+      "year": 2008,
+      "pack": null,
+      "released": "2008-06-07"
+    },
+    {
+      "artist": "Kasabian",
+      "title": "Shoot the Runner",
+      "year": 2006,
+      "pack": "Isle of Wight Festival Track Pack",
+      "released": "2008-06-12"
+    },
+    {
+      "artist": "Kaiser Chiefs",
+      "title": "I Predict a Riot",
+      "year": 2004,
+      "pack": "Isle of Wight Festival Track Pack",
+      "released": "2008-06-12"
+    },
+    {
+      "artist": "Sex Pistols",
+      "title": "Problems",
+      "year": 2008,
+      "pack": "Isle of Wight Festival Track Pack",
+      "released": "2008-06-12"
+    },
+    {
+      "artist": "Coldplay",
+      "title": "Violet Hill",
+      "year": 2008,
+      "pack": "Coldplay Track Pack",
+      "released": "2008-06-19"
+    },
+    {
+      "artist": "Coldplay",
+      "title": "Yellow",
+      "year": 2000,
+      "pack": "Coldplay Track Pack",
+      "released": "2008-06-19"
+    },
+    {
+      "artist": "Coldplay",
+      "title": "God Put a Smile upon Your Face",
+      "year": 2002,
+      "pack": "Coldplay Track Pack",
+      "released": "2008-06-19"
+    },
+    {
+      "artist": "L70ETC",
+      "title": "I Am Murloc",
+      "year": 2008,
+      "pack": null,
+      "released": "2008-06-26"
+    },
+    {
+      "artist": "Steve Ouimette",
+      "title": "Top Gun Anthem",
+      "year": 1986,
+      "pack": null,
+      "released": "2008-07-03"
+    },
+    {
+      "artist": "Joe Satriani",
+      "title": "Surfing with the Alien",
+      "year": 1987,
+      "pack": "Guitar Virtuoso Track Pack",
+      "released": "2008-07-24"
+    },
+    {
+      "artist": "Steve Vai",
+      "title": "For the Love of God",
+      "year": 1990,
+      "pack": "Guitar Virtuoso Track Pack",
+      "released": "2008-07-24"
+    },
+    {
+      "artist": "Buckethead",
+      "title": "Soothsayer",
+      "year": 2006,
+      "pack": "Guitar Virtuoso Track Pack",
+      "released": "2008-07-24"
+    },
+    {
+      "artist": "DragonForce",
+      "title": "Operation Ground and Pound",
+      "year": 2006,
+      "pack": "DragonForce Track Pack",
+      "released": "2008-08-21"
+    },
+    {
+      "artist": "DragonForce",
+      "title": "Revolution Deathsquad",
+      "year": 2006,
+      "pack": "DragonForce Track Pack",
+      "released": "2008-08-21"
+    },
+    {
+      "artist": "DragonForce",
+      "title": "Heroes of Our Time",
+      "year": 2008,
+      "pack": "DragonForce Track Pack",
+      "released": "2008-08-21"
+    },
+    {
+      "artist": "Metallica",
+      "title": "That Was Just Your Life",
+      "year": 2008,
+      "pack": "Death Magnetic",
+      "released": "2008-09-12"
+    },
+    {
+      "artist": "Metallica",
+      "title": "The End of the Line",
+      "year": 2008,
+      "pack": "Death Magnetic",
+      "released": "2008-09-12"
+    },
+    {
+      "artist": "Metallica",
+      "title": "Broken, Beat & Scarred",
+      "year": 2008,
+      "pack": "Death Magnetic",
+      "released": "2008-09-12"
+    },
+    {
+      "artist": "Metallica",
+      "title": "The Day That Never Comes",
+      "year": 2008,
+      "pack": "Death Magnetic",
+      "released": "2008-09-12"
+    },
+    {
+      "artist": "Metallica",
+      "title": "All Nightmare Long",
+      "year": 2008,
+      "pack": "Death Magnetic",
+      "released": "2008-09-12"
+    },
+    {
+      "artist": "Metallica",
+      "title": "Cyanide",
+      "year": 2008,
+      "pack": "Death Magnetic",
+      "released": "2008-09-12"
+    },
+    {
+      "artist": "Metallica",
+      "title": "The Unforgiven III",
+      "year": 2008,
+      "pack": "Death Magnetic",
+      "released": "2008-09-12"
+    },
+    {
+      "artist": "Metallica",
+      "title": "The Judas Kiss",
+      "year": 2008,
+      "pack": "Death Magnetic",
+      "released": "2008-09-12"
+    },
+    {
+      "artist": "Metallica",
+      "title": "Suicide & Redemption J.H.",
+      "year": 2008,
+      "pack": "Death Magnetic",
+      "released": "2008-09-12"
+    },
+    {
+      "artist": "Metallica",
+      "title": "Suicide & Redemption K.H.",
+      "year": 2008,
+      "pack": "Death Magnetic",
+      "released": "2008-09-12"
+    },
+    {
+      "artist": "Metallica",
+      "title": "My Apocalypse",
+      "year": 2008,
+      "pack": "Death Magnetic",
+      "released": "2008-09-12"
+    }
+  ]
+}

@@ -1,0 +1,161 @@
+{
+  "id": "rbtpcountry2",
+  "name": "Rock Band Country Track Pack 2",
+  "releaseYear": 2011,
+  "sources": [
+    "https://en.wikipedia.org/wiki/List_of_Rock_Band_track_packs#Rock_Band_Country_Track_Pack_2",
+    "https://rockband.fandom.com/wiki/Rock_Band_Country_Track_Pack_2",
+    "https://en.wikipedia.org/wiki/List_of_downloadable_songs_for_the_Rock_Band_series",
+    "https://web.archive.org/web/20110115004001/http://www.rockband.com/blog/country-tp2-in-stores"
+  ],
+  "disc": [
+    {
+      "artist": "Darius Rucker",
+      "title": "Alright",
+      "year": 2008,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Darryl Worley",
+      "title": "Awful, Beautiful Life",
+      "year": 2004,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Justin Moore",
+      "title": "Backwoods",
+      "year": 2009,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Jason Aldean",
+      "title": "Crazy Town",
+      "year": 2009,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Laura Bell Bundy",
+      "title": "Giddy On Up",
+      "year": 2010,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Dwight Yoakam",
+      "title": "Intentional Heartache",
+      "year": 2005,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Keith Urban",
+      "title": "Kiss a Girl",
+      "year": 2009,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Merle Haggard",
+      "title": "Mama Tried",
+      "year": 1968,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Gary Allan",
+      "title": "Man of Me",
+      "year": 2001,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Shania Twain",
+      "title": "Party for Two (With Billy Currington)",
+      "year": 2004,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Lady Antebellum",
+      "title": "Perfect Day",
+      "year": 2010,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Luke Bryan",
+      "title": "Rain is a Good Thing",
+      "year": 2009,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Trace Adkins",
+      "title": "Ride",
+      "year": 2006,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Johnny Cash",
+      "title": "Ring of Fire",
+      "year": 1963,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Sugarland",
+      "title": "Settlin'",
+      "year": 2006,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Dierks Bentley",
+      "title": "Sideways",
+      "year": 2009,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Chely Wright",
+      "title": "Single White Female",
+      "year": 1999,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Rascal Flatts",
+      "title": "Summer Nights",
+      "year": 2009,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Billy Currington",
+      "title": "That's How Country Boys Roll",
+      "year": 2008,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Reba McEntire",
+      "title": "The Night the Lights Went Out in Georgia",
+      "year": 1991,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "George Strait",
+      "title": "Twang",
+      "year": 2009,
+      "section": null,
+      "bonus": false
+    }
+  ],
+  "dlc": []
+}

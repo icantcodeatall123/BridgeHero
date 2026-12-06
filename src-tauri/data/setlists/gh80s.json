@@ -1,0 +1,222 @@
+{
+  "id": "gh80s",
+  "name": "Guitar Hero Encore: Rocks the 80s",
+  "releaseYear": 2007,
+  "sources": [
+    "https://en.wikipedia.org/wiki/Guitar_Hero_Encore:_Rocks_the_80s",
+    "https://guitarhero.fandom.com/wiki/Guitar_Hero_Encore:_Rocks_the_80s/Setlist"
+  ],
+  "disc": [
+    {
+      "artist": "Quiet Riot",
+      "title": "(Bang Your Head) Metal Health",
+      "year": 1983,
+      "section": "1. Opening Licks",
+      "bonus": false
+    },
+    {
+      "artist": "The Go-Go's",
+      "title": "We Got the Beat",
+      "year": 1982,
+      "section": "1. Opening Licks",
+      "bonus": false
+    },
+    {
+      "artist": "A Flock of Seagulls",
+      "title": "I Ran (So Far Away)",
+      "year": 1982,
+      "section": "1. Opening Licks",
+      "bonus": false
+    },
+    {
+      "artist": "Accept",
+      "title": "Balls to the Wall",
+      "year": 1984,
+      "section": "1. Opening Licks",
+      "bonus": false
+    },
+    {
+      "artist": "Skid Row",
+      "title": "18 and Life",
+      "year": 1989,
+      "section": "1. Opening Licks",
+      "bonus": false
+    },
+    {
+      "artist": "Scorpions",
+      "title": "No One Like You",
+      "year": 1982,
+      "section": "2. Amp Warmers",
+      "bonus": false
+    },
+    {
+      "artist": "Eddie Money",
+      "title": "Shakin'",
+      "year": 1982,
+      "section": "2. Amp Warmers",
+      "bonus": false
+    },
+    {
+      "artist": "Asia",
+      "title": "Heat of the Moment",
+      "year": 1982,
+      "section": "2. Amp Warmers",
+      "bonus": false
+    },
+    {
+      "artist": "White Lion",
+      "title": "Radar Love",
+      "year": 1989,
+      "section": "2. Amp Warmers",
+      "bonus": false
+    },
+    {
+      "artist": "Limozeen",
+      "title": "Because, It's Midnite",
+      "year": 2003,
+      "section": "2. Amp Warmers",
+      "bonus": false
+    },
+    {
+      "artist": "Dio",
+      "title": "Holy Diver",
+      "year": 1983,
+      "section": "3. String Snappers",
+      "bonus": false
+    },
+    {
+      "artist": "The Vapors",
+      "title": "Turning Japanese",
+      "year": 1980,
+      "section": "3. String Snappers",
+      "bonus": false
+    },
+    {
+      "artist": ".38 Special",
+      "title": "Hold on Loosely",
+      "year": 1981,
+      "section": "3. String Snappers",
+      "bonus": false
+    },
+    {
+      "artist": "Scandal",
+      "title": "The Warrior",
+      "year": 1984,
+      "section": "3. String Snappers",
+      "bonus": false
+    },
+    {
+      "artist": "Twisted Sister",
+      "title": "I Wanna Rock",
+      "year": 1984,
+      "section": "3. String Snappers",
+      "bonus": false
+    },
+    {
+      "artist": "The Romantics",
+      "title": "What I Like About You",
+      "year": 1980,
+      "section": "4. Return of the Shred",
+      "bonus": false
+    },
+    {
+      "artist": "The Police",
+      "title": "Synchronicity II",
+      "year": 1983,
+      "section": "4. Return of the Shred",
+      "bonus": false
+    },
+    {
+      "artist": "Krokus",
+      "title": "Ballroom Blitz",
+      "year": 1984,
+      "section": "4. Return of the Shred",
+      "bonus": false
+    },
+    {
+      "artist": "Oingo Boingo",
+      "title": "Only a Lad",
+      "year": 1981,
+      "section": "4. Return of the Shred",
+      "bonus": false
+    },
+    {
+      "artist": "Ratt",
+      "title": "Round and Round",
+      "year": 1984,
+      "section": "4. Return of the Shred",
+      "bonus": false
+    },
+    {
+      "artist": "Poison",
+      "title": "Ain't Nothin' But a Good Time",
+      "year": 1988,
+      "section": "5. Relentless Riffs",
+      "bonus": false
+    },
+    {
+      "artist": "Billy Squier",
+      "title": "Lonely Is the Night",
+      "year": 1981,
+      "section": "5. Relentless Riffs",
+      "bonus": false
+    },
+    {
+      "artist": "Faster Pussycat",
+      "title": "Bathroom Wall",
+      "year": 1987,
+      "section": "5. Relentless Riffs",
+      "bonus": false
+    },
+    {
+      "artist": "X",
+      "title": "Los Angeles",
+      "year": 1980,
+      "section": "5. Relentless Riffs",
+      "bonus": false
+    },
+    {
+      "artist": "Iron Maiden",
+      "title": "Wrathchild",
+      "year": 1981,
+      "section": "5. Relentless Riffs",
+      "bonus": false
+    },
+    {
+      "artist": "Judas Priest",
+      "title": "Electric Eye",
+      "year": 1982,
+      "section": "6. Furious Fretwork",
+      "bonus": false
+    },
+    {
+      "artist": "Dead Kennedys",
+      "title": "Police Truck",
+      "year": 1980,
+      "section": "6. Furious Fretwork",
+      "bonus": false
+    },
+    {
+      "artist": "Winger",
+      "title": "Seventeen",
+      "year": 1988,
+      "section": "6. Furious Fretwork",
+      "bonus": false
+    },
+    {
+      "artist": "Anthrax",
+      "title": "Caught in a Mosh",
+      "year": 1987,
+      "section": "6. Furious Fretwork",
+      "bonus": false
+    },
+    {
+      "artist": "Extreme",
+      "title": "Play with Me",
+      "year": 1989,
+      "section": "6. Furious Fretwork",
+      "bonus": false
+    }
+  ],
+  "dlc": []
+}

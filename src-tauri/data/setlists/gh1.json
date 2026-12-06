@@ -1,0 +1,341 @@
+{
+  "id": "gh1",
+  "name": "Guitar Hero",
+  "releaseYear": 2005,
+  "sources": [
+    "https://en.wikipedia.org/wiki/List_of_songs_in_Guitar_Hero",
+    "https://guitarhero.fandom.com/wiki/Guitar_Hero/Setlist"
+  ],
+  "disc": [
+    {
+      "artist": "Joan Jett & the Blackhearts",
+      "title": "I Love Rock 'n Roll",
+      "year": 1982,
+      "section": "1. Opening Licks",
+      "bonus": false
+    },
+    {
+      "artist": "Ramones",
+      "title": "I Wanna Be Sedated",
+      "year": 1978,
+      "section": "1. Opening Licks",
+      "bonus": false
+    },
+    {
+      "artist": "White Zombie",
+      "title": "Thunder Kiss '65",
+      "year": 1992,
+      "section": "1. Opening Licks",
+      "bonus": false
+    },
+    {
+      "artist": "Deep Purple",
+      "title": "Smoke on the Water",
+      "year": 1972,
+      "section": "1. Opening Licks",
+      "bonus": false
+    },
+    {
+      "artist": "Bad Religion",
+      "title": "Infected",
+      "year": 1994,
+      "section": "1. Opening Licks",
+      "bonus": false
+    },
+    {
+      "artist": "Black Sabbath",
+      "title": "Iron Man",
+      "year": 1970,
+      "section": "2. Axe-Grinders",
+      "bonus": false
+    },
+    {
+      "artist": "Boston",
+      "title": "More Than a Feeling",
+      "year": 1976,
+      "section": "2. Axe-Grinders",
+      "bonus": false
+    },
+    {
+      "artist": "Judas Priest",
+      "title": "You've Got Another Thing Comin'",
+      "year": 1982,
+      "section": "2. Axe-Grinders",
+      "bonus": false
+    },
+    {
+      "artist": "Franz Ferdinand",
+      "title": "Take Me Out",
+      "year": 2004,
+      "section": "2. Axe-Grinders",
+      "bonus": false
+    },
+    {
+      "artist": "ZZ Top",
+      "title": "Sharp Dressed Man",
+      "year": 1983,
+      "section": "2. Axe-Grinders",
+      "bonus": false
+    },
+    {
+      "artist": "Queen",
+      "title": "Killer Queen",
+      "year": 1974,
+      "section": "3. Thrash and Burn",
+      "bonus": false
+    },
+    {
+      "artist": "The Exies",
+      "title": "Hey You",
+      "year": 2004,
+      "section": "3. Thrash and Burn",
+      "bonus": false
+    },
+    {
+      "artist": "Incubus",
+      "title": "Stellar",
+      "year": 1999,
+      "section": "3. Thrash and Burn",
+      "bonus": false
+    },
+    {
+      "artist": "Burning Brides",
+      "title": "Heart Full of Black",
+      "year": 2004,
+      "section": "3. Thrash and Burn",
+      "bonus": false
+    },
+    {
+      "artist": "Megadeth",
+      "title": "Symphony of Destruction",
+      "year": 1992,
+      "section": "3. Thrash and Burn",
+      "bonus": false
+    },
+    {
+      "artist": "David Bowie",
+      "title": "Ziggy Stardust",
+      "year": 1972,
+      "section": "4. Return of the Shred",
+      "bonus": false
+    },
+    {
+      "artist": "Sum 41",
+      "title": "Fat Lip",
+      "year": 2001,
+      "section": "4. Return of the Shred",
+      "bonus": false
+    },
+    {
+      "artist": "Audioslave",
+      "title": "Cochise",
+      "year": 2002,
+      "section": "4. Return of the Shred",
+      "bonus": false
+    },
+    {
+      "artist": "The Donnas",
+      "title": "Take It Off",
+      "year": 2002,
+      "section": "4. Return of the Shred",
+      "bonus": false
+    },
+    {
+      "artist": "Helmet",
+      "title": "Unsung",
+      "year": 1992,
+      "section": "4. Return of the Shred",
+      "bonus": false
+    },
+    {
+      "artist": "The Jimi Hendrix Experience",
+      "title": "Spanish Castle Magic",
+      "year": 1967,
+      "section": "5. Fret-Burners",
+      "bonus": false
+    },
+    {
+      "artist": "Red Hot Chili Peppers",
+      "title": "Higher Ground",
+      "year": 1989,
+      "section": "5. Fret-Burners",
+      "bonus": false
+    },
+    {
+      "artist": "Queens of the Stone Age",
+      "title": "No One Knows",
+      "year": 2002,
+      "section": "5. Fret-Burners",
+      "bonus": false
+    },
+    {
+      "artist": "Motörhead",
+      "title": "Ace of Spades",
+      "year": 1980,
+      "section": "5. Fret-Burners",
+      "bonus": false
+    },
+    {
+      "artist": "Cream",
+      "title": "Crossroads",
+      "year": 1968,
+      "section": "5. Fret-Burners",
+      "bonus": false
+    },
+    {
+      "artist": "Blue Öyster Cult",
+      "title": "Godzilla",
+      "year": 1977,
+      "section": "6. Face Melters",
+      "bonus": false
+    },
+    {
+      "artist": "Stevie Ray Vaughan",
+      "title": "Texas Flood",
+      "year": 1983,
+      "section": "6. Face Melters",
+      "bonus": false
+    },
+    {
+      "artist": "The Edgar Winter Group",
+      "title": "Frankenstein",
+      "year": 1972,
+      "section": "6. Face Melters",
+      "bonus": false
+    },
+    {
+      "artist": "Pantera",
+      "title": "Cowboys from Hell",
+      "year": 1990,
+      "section": "6. Face Melters",
+      "bonus": false
+    },
+    {
+      "artist": "Ozzy Osbourne",
+      "title": "Bark at the Moon",
+      "year": 1983,
+      "section": "6. Face Melters",
+      "bonus": false
+    },
+    {
+      "artist": "Shaimus",
+      "title": "All of This",
+      "year": 2005,
+      "section": "Bonus",
+      "bonus": true
+    },
+    {
+      "artist": "Anarchy Club",
+      "title": "Behind the Mask",
+      "year": 2005,
+      "section": "Bonus",
+      "bonus": true
+    },
+    {
+      "artist": "Artillery",
+      "title": "The Breaking Wheel",
+      "year": 2005,
+      "section": "Bonus",
+      "bonus": true
+    },
+    {
+      "artist": "The Acro-Brats",
+      "title": "Callout",
+      "year": 2005,
+      "section": "Bonus",
+      "bonus": true
+    },
+    {
+      "artist": "The Bags",
+      "title": "Cavemen Rejoice",
+      "year": 2005,
+      "section": "Bonus",
+      "bonus": true
+    },
+    {
+      "artist": "Graveyard BBQ",
+      "title": "Cheat on the Church",
+      "year": 2005,
+      "section": "Bonus",
+      "bonus": true
+    },
+    {
+      "artist": "Drist",
+      "title": "Decontrol",
+      "year": 2005,
+      "section": "Bonus",
+      "bonus": true
+    },
+    {
+      "artist": "The Upper Crust",
+      "title": "Eureka, I've Found Love",
+      "year": 2000,
+      "section": "Bonus",
+      "bonus": true
+    },
+    {
+      "artist": "The Slip",
+      "title": "Even Rats",
+      "year": 2005,
+      "section": "Bonus",
+      "bonus": true
+    },
+    {
+      "artist": "Made in Mexico",
+      "title": "Farewell Myth",
+      "year": 2005,
+      "section": "Bonus",
+      "bonus": true
+    },
+    {
+      "artist": "Black Label Society",
+      "title": "Fire It Up",
+      "year": 2005,
+      "section": "Bonus",
+      "bonus": true
+    },
+    {
+      "artist": "Din",
+      "title": "Fly on the Wall",
+      "year": 2005,
+      "section": "Bonus",
+      "bonus": true
+    },
+    {
+      "artist": "Freezepop",
+      "title": "Get Ready 2 Rokk",
+      "year": 2000,
+      "section": "Bonus",
+      "bonus": true
+    },
+    {
+      "artist": "Monkey Steals the Peach",
+      "title": "Guitar Hero",
+      "year": 2005,
+      "section": "Bonus",
+      "bonus": true
+    },
+    {
+      "artist": "Honest Bob and the Factory-to-Dealer Incentives",
+      "title": "Hey",
+      "year": 2004,
+      "section": "Bonus",
+      "bonus": true
+    },
+    {
+      "artist": "Count Zero",
+      "title": "Sail Your Ship By",
+      "year": 2005,
+      "section": "Bonus",
+      "bonus": true
+    },
+    {
+      "artist": "The Model Sons",
+      "title": "Story of My Love",
+      "year": 2005,
+      "section": "Bonus",
+      "bonus": true
+    }
+  ],
+  "dlc": []
+}

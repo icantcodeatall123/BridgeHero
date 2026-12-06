@@ -1,0 +1,1722 @@
+{
+  "id": "ghwt",
+  "name": "Guitar Hero World Tour",
+  "releaseYear": 2008,
+  "sources": [
+    "https://en.wikipedia.org/wiki/List_of_songs_in_Guitar_Hero_World_Tour",
+    "https://guitarhero.fandom.com/wiki/Guitar_Hero_World_Tour/Setlist",
+    "https://guitarhero.fandom.com/wiki/Downloadable_Content"
+  ],
+  "disc": [
+    {
+      "artist": "Bon Jovi",
+      "title": "Livin' on a Prayer",
+      "year": 1986,
+      "section": "1. Phi Psi Kappa (USA)",
+      "bonus": false
+    },
+    {
+      "artist": "Nirvana",
+      "title": "About a Girl",
+      "year": 1994,
+      "section": "1. Phi Psi Kappa (USA)",
+      "bonus": false
+    },
+    {
+      "artist": "Jane's Addiction",
+      "title": "Mountain Song",
+      "year": 1988,
+      "section": "1. Phi Psi Kappa (USA)",
+      "bonus": false
+    },
+    {
+      "artist": "311",
+      "title": "Beautiful Disaster",
+      "year": 1997,
+      "section": "2. Wilted Orchid (Sweden)",
+      "bonus": false
+    },
+    {
+      "artist": "Interpol",
+      "title": "Obstacle 1",
+      "year": 2002,
+      "section": "2. Wilted Orchid (Sweden)",
+      "bonus": false
+    },
+    {
+      "artist": "R.E.M.",
+      "title": "The One I Love",
+      "year": 1987,
+      "section": "2. Wilted Orchid (Sweden)",
+      "bonus": false
+    },
+    {
+      "artist": "Oasis",
+      "title": "Some Might Say",
+      "year": 1995,
+      "section": "3. Bone Church (Poland)",
+      "bonus": false
+    },
+    {
+      "artist": "The Smashing Pumpkins",
+      "title": "Today",
+      "year": 1993,
+      "section": "3. Bone Church (Poland)",
+      "bonus": false
+    },
+    {
+      "artist": "Linkin Park",
+      "title": "What I've Done",
+      "year": 2007,
+      "section": "3. Bone Church (Poland)",
+      "bonus": false
+    },
+    {
+      "artist": "Wings",
+      "title": "Band on the Run",
+      "year": 1973,
+      "section": "4. Pang Tang Bay (Hong Kong)",
+      "bonus": false
+    },
+    {
+      "artist": "HushPuppies",
+      "title": "You're Gonna Say Yeah!",
+      "year": 2006,
+      "section": "4. Pang Tang Bay (Hong Kong)",
+      "bonus": false
+    },
+    {
+      "artist": "Creedence Clearwater Revival",
+      "title": "Up Around the Bend",
+      "year": 1970,
+      "section": "4. Pang Tang Bay (Hong Kong)",
+      "bonus": false
+    },
+    {
+      "artist": "Beastie Boys featuring Kerry King",
+      "title": "No Sleep Till Brooklyn",
+      "year": 1986,
+      "section": "4. Pang Tang Bay (Hong Kong)",
+      "bonus": false
+    },
+    {
+      "artist": "Steve Miller Band",
+      "title": "The Joker",
+      "year": 1973,
+      "section": "5. Amoeba Records (Los Angeles)",
+      "bonus": false
+    },
+    {
+      "artist": "Korn",
+      "title": "Freak on a Leash",
+      "year": 1998,
+      "section": "5. Amoeba Records (Los Angeles)",
+      "bonus": false
+    },
+    {
+      "artist": "Paramore",
+      "title": "Misery Business",
+      "year": 2007,
+      "section": "5. Amoeba Records (Los Angeles)",
+      "bonus": false
+    },
+    {
+      "artist": "Eagles",
+      "title": "Hotel California",
+      "year": 1976,
+      "section": "5. Amoeba Records (Los Angeles)",
+      "bonus": false
+    },
+    {
+      "artist": "Tool",
+      "title": "Parabola",
+      "year": 2002,
+      "section": "6. Tool (USA)",
+      "bonus": false
+    },
+    {
+      "artist": "Tool",
+      "title": "Schism",
+      "year": 2001,
+      "section": "6. Tool (USA)",
+      "bonus": false
+    },
+    {
+      "artist": "Tool",
+      "title": "Vicarious",
+      "year": 2006,
+      "section": "6. Tool (USA)",
+      "bonus": false
+    },
+    {
+      "artist": "Survivor",
+      "title": "Eye of the Tiger",
+      "year": 1982,
+      "section": "7. Swamp Shack (Louisiana)",
+      "bonus": false
+    },
+    {
+      "artist": "No Doubt",
+      "title": "Spiderwebs",
+      "year": 1995,
+      "section": "7. Swamp Shack (Louisiana)",
+      "bonus": false
+    },
+    {
+      "artist": "Blondie",
+      "title": "One Way or Another",
+      "year": 1978,
+      "section": "7. Swamp Shack (Louisiana)",
+      "bonus": false
+    },
+    {
+      "artist": "Steely Dan",
+      "title": "Do It Again",
+      "year": 1972,
+      "section": "7. Swamp Shack (Louisiana)",
+      "bonus": false
+    },
+    {
+      "artist": "Zakk Wylde",
+      "title": "Zakk Wylde Guitar Duel",
+      "year": 2008,
+      "section": "7. Swamp Shack (Louisiana) (Boss Battle)",
+      "bonus": false
+    },
+    {
+      "artist": "Black Label Society",
+      "title": "Stillborn",
+      "year": 2003,
+      "section": "7. Swamp Shack (Louisiana)",
+      "bonus": false
+    },
+    {
+      "artist": "Jimmy Eat World",
+      "title": "The Middle",
+      "year": 2001,
+      "section": "8. Rock Brigade (The Pacific)",
+      "bonus": false
+    },
+    {
+      "artist": "Filter",
+      "title": "Hey Man, Nice Shot",
+      "year": 1995,
+      "section": "8. Rock Brigade (The Pacific)",
+      "bonus": false
+    },
+    {
+      "artist": "Dinosaur Jr.",
+      "title": "Feel the Pain",
+      "year": 1994,
+      "section": "8. Rock Brigade (The Pacific)",
+      "bonus": false
+    },
+    {
+      "artist": "Blink-182",
+      "title": "Dammit",
+      "year": 1997,
+      "section": "8. Rock Brigade (The Pacific)",
+      "bonus": false
+    },
+    {
+      "artist": "Foo Fighters",
+      "title": "Everlong",
+      "year": 1997,
+      "section": "8. Rock Brigade (The Pacific)",
+      "bonus": false
+    },
+    {
+      "artist": "Pat Benatar",
+      "title": "Heartbreaker",
+      "year": 1979,
+      "section": "9. Strutter's Farm (Kentucky)",
+      "bonus": false
+    },
+    {
+      "artist": "The Guess Who",
+      "title": "American Woman",
+      "year": 1970,
+      "section": "9. Strutter's Farm (Kentucky)",
+      "bonus": false
+    },
+    {
+      "artist": "The Allman Brothers Band",
+      "title": "Ramblin' Man",
+      "year": 1973,
+      "section": "9. Strutter's Farm (Kentucky)",
+      "bonus": false
+    },
+    {
+      "artist": "Fleetwood Mac",
+      "title": "Go Your Own Way",
+      "year": 1977,
+      "section": "9. Strutter's Farm (Kentucky)",
+      "bonus": false
+    },
+    {
+      "artist": "Ted Nugent",
+      "title": "Ted Nugent Guitar Duel",
+      "year": 2008,
+      "section": "9. Strutter's Farm (Kentucky) (Boss Battle)",
+      "bonus": false
+    },
+    {
+      "artist": "Ted Nugent",
+      "title": "Stranglehold",
+      "year": 1975,
+      "section": "9. Strutter's Farm (Kentucky)",
+      "bonus": false
+    },
+    {
+      "artist": "The Mars Volta",
+      "title": "L'Via L'Viaquez",
+      "year": 2005,
+      "section": "10. House of Blues (Los Angeles)",
+      "bonus": false
+    },
+    {
+      "artist": "MC5's Wayne Kramer",
+      "title": "Kick Out the Jams",
+      "year": 1969,
+      "section": "10. House of Blues (Los Angeles)",
+      "bonus": false
+    },
+    {
+      "artist": "Sublime",
+      "title": "Santeria",
+      "year": 1996,
+      "section": "10. House of Blues (Los Angeles)",
+      "bonus": false
+    },
+    {
+      "artist": "Willie Nelson",
+      "title": "On the Road Again",
+      "year": 1980,
+      "section": "10. House of Blues (Los Angeles)",
+      "bonus": false
+    },
+    {
+      "artist": "The Doors",
+      "title": "Love Me Two Times",
+      "year": 1967,
+      "section": "10. House of Blues (Los Angeles)",
+      "bonus": false
+    },
+    {
+      "artist": "Tokio Hotel",
+      "title": "Monsoon",
+      "year": 2005,
+      "section": "11. Ted's Tiki Hut (Tahiti)",
+      "bonus": false
+    },
+    {
+      "artist": "The Enemy",
+      "title": "Aggro",
+      "year": 2007,
+      "section": "11. Ted's Tiki Hut (Tahiti)",
+      "bonus": false
+    },
+    {
+      "artist": "Lostprophets",
+      "title": "Rooftops (A Liberation Broadcast)",
+      "year": 2006,
+      "section": "11. Ted's Tiki Hut (Tahiti)",
+      "bonus": false
+    },
+    {
+      "artist": "Anouk",
+      "title": "Good God",
+      "year": 2007,
+      "section": "11. Ted's Tiki Hut (Tahiti)",
+      "bonus": false
+    },
+    {
+      "artist": "At the Drive-In",
+      "title": "One Armed Scissor",
+      "year": 2000,
+      "section": "11. Ted's Tiki Hut (Tahiti)",
+      "bonus": false
+    },
+    {
+      "artist": "Thirty Seconds to Mars",
+      "title": "The Kill",
+      "year": 2005,
+      "section": "12. Will Heilm's Keep (England)",
+      "bonus": false
+    },
+    {
+      "artist": "Coldplay",
+      "title": "Shiver",
+      "year": 2000,
+      "section": "12. Will Heilm's Keep (England)",
+      "bonus": false
+    },
+    {
+      "artist": "Billy Idol",
+      "title": "Rebel Yell",
+      "year": 1984,
+      "section": "12. Will Heilm's Keep (England)",
+      "bonus": false
+    },
+    {
+      "artist": "Sting",
+      "title": "Demolition Man",
+      "year": 2005,
+      "section": "12. Will Heilm's Keep (England)",
+      "bonus": false
+    },
+    {
+      "artist": "Michael Jackson",
+      "title": "Beat It",
+      "year": 1982,
+      "section": "12. Will Heilm's Keep (England)",
+      "bonus": false
+    },
+    {
+      "artist": "Silversun Pickups",
+      "title": "Lazy Eye",
+      "year": 2006,
+      "section": "13. Recording Studio (Canada)",
+      "bonus": false
+    },
+    {
+      "artist": "Airbourne",
+      "title": "Too Much, Too Young, Too Fast",
+      "year": 2007,
+      "section": "13. Recording Studio (Canada)",
+      "bonus": false
+    },
+    {
+      "artist": "Modest Mouse",
+      "title": "Float On",
+      "year": 2004,
+      "section": "13. Recording Studio (Canada)",
+      "bonus": false
+    },
+    {
+      "artist": "Negramaro",
+      "title": "Nuvole E Lenzuola",
+      "year": 2006,
+      "section": "13. Recording Studio (Canada)",
+      "bonus": false
+    },
+    {
+      "artist": "Sex Pistols",
+      "title": "Pretty Vacant",
+      "year": 1977,
+      "section": "13. Recording Studio (Canada)",
+      "bonus": false
+    },
+    {
+      "artist": "Lenny Kravitz",
+      "title": "Are You Gonna Go My Way",
+      "year": 1993,
+      "section": "14. AT&T Park (San Francisco)",
+      "bonus": false
+    },
+    {
+      "artist": "Lynyrd Skynyrd",
+      "title": "Sweet Home Alabama",
+      "year": 1973,
+      "section": "14. AT&T Park (San Francisco)",
+      "bonus": false
+    },
+    {
+      "artist": "Muse",
+      "title": "Assassin",
+      "year": 2006,
+      "section": "14. AT&T Park (San Francisco)",
+      "bonus": false
+    },
+    {
+      "artist": "Radio Futura",
+      "title": "Escuela de Calor",
+      "year": 1984,
+      "section": "14. AT&T Park (San Francisco)",
+      "bonus": false
+    },
+    {
+      "artist": "The Jimi Hendrix Experience",
+      "title": "The Wind Cries Mary",
+      "year": 1967,
+      "section": "14. AT&T Park (San Francisco)",
+      "bonus": false
+    },
+    {
+      "artist": "The Jimi Hendrix Experience",
+      "title": "Purple Haze",
+      "year": 1968,
+      "section": "14. AT&T Park (San Francisco)",
+      "bonus": false
+    },
+    {
+      "artist": "Stuck in the Sound",
+      "title": "Toy Boy",
+      "year": 2006,
+      "section": "15. Tesla's Coil (Australia)",
+      "bonus": false
+    },
+    {
+      "artist": "Beatsteaks",
+      "title": "Hail to the Freaks",
+      "year": 2008,
+      "section": "15. Tesla's Coil (Australia)",
+      "bonus": false
+    },
+    {
+      "artist": "Kent",
+      "title": "VinterNoll2",
+      "year": 2002,
+      "section": "15. Tesla's Coil (Australia)",
+      "bonus": false
+    },
+    {
+      "artist": "Bob Seger & The Silver Bullet Band",
+      "title": "Hollywood Nights",
+      "year": 1978,
+      "section": "15. Tesla's Coil (Australia)",
+      "bonus": false
+    },
+    {
+      "artist": "NOFX",
+      "title": "Soul Doubt",
+      "year": 1992,
+      "section": "15. Tesla's Coil (Australia)",
+      "bonus": false
+    },
+    {
+      "artist": "The Cult",
+      "title": "Love Removal Machine",
+      "year": 1987,
+      "section": "16. Ozzfest (Germany)",
+      "bonus": false
+    },
+    {
+      "artist": "Lacuna Coil",
+      "title": "Our Truth",
+      "year": 2006,
+      "section": "16. Ozzfest (Germany)",
+      "bonus": false
+    },
+    {
+      "artist": "Trust",
+      "title": "Antisocial",
+      "year": 1980,
+      "section": "16. Ozzfest (Germany)",
+      "bonus": false
+    },
+    {
+      "artist": "The Living End",
+      "title": "Prisoner of Society",
+      "year": 1998,
+      "section": "16. Ozzfest (Germany)",
+      "bonus": false
+    },
+    {
+      "artist": "Ozzy Osbourne",
+      "title": "Mr. Crowley",
+      "year": 1980,
+      "section": "16. Ozzfest (Germany)",
+      "bonus": false
+    },
+    {
+      "artist": "Ozzy Osbourne",
+      "title": "Crazy Train",
+      "year": 1980,
+      "section": "16. Ozzfest (Germany)",
+      "bonus": false
+    },
+    {
+      "artist": "Rise Against",
+      "title": "Re-Education (Through Labor)",
+      "year": 2008,
+      "section": "17. Times Square (New York City)",
+      "bonus": false
+    },
+    {
+      "artist": "Los Lobos",
+      "title": "La Bamba",
+      "year": 1987,
+      "section": "17. Times Square (New York City)",
+      "bonus": false
+    },
+    {
+      "artist": "Bullet for My Valentine",
+      "title": "Scream Aim Fire",
+      "year": 2008,
+      "section": "17. Times Square (New York City)",
+      "bonus": false
+    },
+    {
+      "artist": "Motörhead",
+      "title": "Overkill",
+      "year": 1979,
+      "section": "17. Times Square (New York City)",
+      "bonus": false
+    },
+    {
+      "artist": "Metallica",
+      "title": "Trapped Under Ice",
+      "year": 1984,
+      "section": "17. Times Square (New York City)",
+      "bonus": false
+    },
+    {
+      "artist": "System of a Down",
+      "title": "B.Y.O.B.",
+      "year": 2005,
+      "section": "17. Times Square (New York City)",
+      "bonus": false
+    },
+    {
+      "artist": "Van Halen",
+      "title": "Hot for Teacher",
+      "year": 1984,
+      "section": "17. Times Square (New York City)",
+      "bonus": false
+    },
+    {
+      "artist": "The Stone Roses",
+      "title": "Love Spreads",
+      "year": 1994,
+      "section": "18. Sunna's Chariot (Asgard)",
+      "bonus": false
+    },
+    {
+      "artist": "The Answer",
+      "title": "Never Too Late",
+      "year": 2005,
+      "section": "18. Sunna's Chariot (Asgard)",
+      "bonus": false
+    },
+    {
+      "artist": "Black Rebel Motorcycle Club",
+      "title": "Weapon of Choice",
+      "year": 2007,
+      "section": "18. Sunna's Chariot (Asgard)",
+      "bonus": false
+    },
+    {
+      "artist": "Dream Theater",
+      "title": "Pull Me Under",
+      "year": 1992,
+      "section": "18. Sunna's Chariot (Asgard)",
+      "bonus": false
+    },
+    {
+      "artist": "Joe Satriani",
+      "title": "Satch Boogie",
+      "year": 1987,
+      "section": "18. Sunna's Chariot (Asgard)",
+      "bonus": false
+    }
+  ],
+  "dlc": [
+    {
+      "artist": "Metallica",
+      "title": "That Was Just Your Life",
+      "year": 2008,
+      "pack": "Death Magnetic",
+      "released": "2008-09-12"
+    },
+    {
+      "artist": "Metallica",
+      "title": "The End of the Line",
+      "year": 2008,
+      "pack": "Death Magnetic",
+      "released": "2008-09-12"
+    },
+    {
+      "artist": "Metallica",
+      "title": "Broken, Beat & Scarred",
+      "year": 2008,
+      "pack": "Death Magnetic",
+      "released": "2008-09-12"
+    },
+    {
+      "artist": "Metallica",
+      "title": "The Day That Never Comes",
+      "year": 2008,
+      "pack": "Death Magnetic",
+      "released": "2008-09-12"
+    },
+    {
+      "artist": "Metallica",
+      "title": "All Nightmare Long",
+      "year": 2008,
+      "pack": "Death Magnetic",
+      "released": "2008-09-12"
+    },
+    {
+      "artist": "Metallica",
+      "title": "Cyanide",
+      "year": 2008,
+      "pack": "Death Magnetic",
+      "released": "2008-09-12"
+    },
+    {
+      "artist": "Metallica",
+      "title": "The Unforgiven III",
+      "year": 2008,
+      "pack": "Death Magnetic",
+      "released": "2008-09-12"
+    },
+    {
+      "artist": "Metallica",
+      "title": "The Judas Kiss",
+      "year": 2008,
+      "pack": "Death Magnetic",
+      "released": "2008-09-12"
+    },
+    {
+      "artist": "Metallica",
+      "title": "Suicide & Redemption J.H.",
+      "year": 2008,
+      "pack": "Death Magnetic",
+      "released": "2008-09-12"
+    },
+    {
+      "artist": "Metallica",
+      "title": "Suicide & Redemption K.H.",
+      "year": 2008,
+      "pack": "Death Magnetic",
+      "released": "2008-09-12"
+    },
+    {
+      "artist": "Metallica",
+      "title": "My Apocalypse",
+      "year": 2008,
+      "pack": "Death Magnetic",
+      "released": "2008-09-12"
+    },
+    {
+      "artist": "Boston",
+      "title": "Rock and Roll Band",
+      "year": 1976,
+      "pack": "Classic Rock Track Pack",
+      "released": "2008-10-23"
+    },
+    {
+      "artist": "Foreigner",
+      "title": "Hot Blooded",
+      "year": 1978,
+      "pack": "Classic Rock Track Pack",
+      "released": "2008-10-23"
+    },
+    {
+      "artist": "Rick Springfield",
+      "title": "Jessie's Girl",
+      "year": 1981,
+      "pack": "Classic Rock Track Pack",
+      "released": "2008-10-23"
+    },
+    {
+      "artist": "Blind Melon",
+      "title": "No Rain",
+      "year": 1992,
+      "pack": null,
+      "released": "2008-10-23"
+    },
+    {
+      "artist": "Ted Nugent",
+      "title": "Ted Nugent Guitar Duel",
+      "year": 2008,
+      "pack": "Boss Battle Track Pack",
+      "released": "2008-10-23"
+    },
+    {
+      "artist": "Zakk Wylde",
+      "title": "Zakk Wylde Guitar Duel",
+      "year": 2008,
+      "pack": "Boss Battle Track Pack",
+      "released": "2008-10-23"
+    },
+    {
+      "artist": "An Endless Sporadic",
+      "title": "Anything",
+      "year": 2008,
+      "pack": "Neversoft Track Pack",
+      "released": "2008-10-23"
+    },
+    {
+      "artist": "Sworn",
+      "title": "Electro Rock",
+      "year": 2008,
+      "pack": "Neversoft Track Pack",
+      "released": "2008-10-23"
+    },
+    {
+      "artist": "R.E.M.",
+      "title": "Horse to Water",
+      "year": 2008,
+      "pack": "R.E.M. Track Pack",
+      "released": "2008-10-30"
+    },
+    {
+      "artist": "R.E.M.",
+      "title": "Man-Sized Wreath",
+      "year": 2008,
+      "pack": "R.E.M. Track Pack",
+      "released": "2008-10-30"
+    },
+    {
+      "artist": "R.E.M.",
+      "title": "Supernatural Superserious",
+      "year": 2008,
+      "pack": "R.E.M. Track Pack",
+      "released": "2008-10-30"
+    },
+    {
+      "artist": "Oasis",
+      "title": "Bag It Up",
+      "year": 2008,
+      "pack": "Oasis Track Pack",
+      "released": "2008-11-06"
+    },
+    {
+      "artist": "Oasis",
+      "title": "Waiting for the Rapture",
+      "year": 2008,
+      "pack": "Oasis Track Pack",
+      "released": "2008-11-06"
+    },
+    {
+      "artist": "Oasis",
+      "title": "The Shock of the Lightning",
+      "year": 2008,
+      "pack": "Oasis Track Pack",
+      "released": "2008-11-06"
+    },
+    {
+      "artist": "Jack White & Alicia Keys",
+      "title": "Another Way to Die",
+      "year": 2007,
+      "pack": null,
+      "released": "2008-11-07"
+    },
+    {
+      "artist": "Jimi Hendrix",
+      "title": "If 6 Was 9",
+      "year": 1967,
+      "pack": "The Jimi Hendrix Track Pack",
+      "released": "2008-11-13"
+    },
+    {
+      "artist": "Jimi Hendrix",
+      "title": "Little Wing",
+      "year": 1967,
+      "pack": "The Jimi Hendrix Track Pack",
+      "released": "2008-11-13"
+    },
+    {
+      "artist": "Jimi Hendrix",
+      "title": "Fire",
+      "year": 1969,
+      "pack": "The Jimi Hendrix Track Pack",
+      "released": "2008-11-13"
+    },
+    {
+      "artist": "The Raconteurs",
+      "title": "Salute Your Solution",
+      "year": 2006,
+      "pack": "The Raconteurs Track Pack",
+      "released": "2008-11-20"
+    },
+    {
+      "artist": "The Raconteurs",
+      "title": "Hold Up",
+      "year": 2008,
+      "pack": "The Raconteurs Track Pack",
+      "released": "2008-11-20"
+    },
+    {
+      "artist": "The Raconteurs",
+      "title": "Consoler of the Lonely",
+      "year": 2008,
+      "pack": "The Raconteurs Track Pack",
+      "released": "2008-11-20"
+    },
+    {
+      "artist": "The Killers",
+      "title": "Mr. Brightside",
+      "year": 2004,
+      "pack": "The Killers Track Pack",
+      "released": "2008-11-25"
+    },
+    {
+      "artist": "The Killers",
+      "title": "Losing Touch",
+      "year": 2008,
+      "pack": "The Killers Track Pack",
+      "released": "2008-11-25"
+    },
+    {
+      "artist": "The Killers",
+      "title": "Human",
+      "year": 2008,
+      "pack": "The Killers Track Pack",
+      "released": "2008-11-25"
+    },
+    {
+      "artist": "The Smashing Pumpkins",
+      "title": "G.L.O.W.",
+      "year": 2008,
+      "pack": "The Smashing Pumpkins Track Pack",
+      "released": "2008-12-04"
+    },
+    {
+      "artist": "The Smashing Pumpkins",
+      "title": "1979",
+      "year": 1995,
+      "pack": "The Smashing Pumpkins Track Pack",
+      "released": "2008-12-04"
+    },
+    {
+      "artist": "The Smashing Pumpkins",
+      "title": "The Everlasting Gaze",
+      "year": 1999,
+      "pack": "The Smashing Pumpkins Track Pack",
+      "released": "2008-12-04"
+    },
+    {
+      "artist": "Nirvana",
+      "title": "You Know You're Right",
+      "year": 2002,
+      "pack": "Nirvana Track Pack",
+      "released": "2008-12-11"
+    },
+    {
+      "artist": "Nirvana",
+      "title": "Sliver",
+      "year": 1990,
+      "pack": "Nirvana Track Pack",
+      "released": "2008-12-11"
+    },
+    {
+      "artist": "Nirvana",
+      "title": "Negative Creep",
+      "year": 1989,
+      "pack": "Nirvana Track Pack",
+      "released": "2008-12-11"
+    },
+    {
+      "artist": "Sportfreunde Stiller",
+      "title": "'54, '74, '90, 2010",
+      "year": 2006,
+      "pack": "European Track Pack 01",
+      "released": "2008-12-11"
+    },
+    {
+      "artist": "BB Brunes",
+      "title": "Dis-Moi",
+      "year": 2007,
+      "pack": "European Track Pack 01",
+      "released": "2008-12-11"
+    },
+    {
+      "artist": "Negrita",
+      "title": "Mama Maè",
+      "year": 2008,
+      "pack": "European Track Pack 01",
+      "released": "2008-12-11"
+    },
+    {
+      "artist": "Eagles",
+      "title": "Frail Grasp on the Big Picture",
+      "year": 2007,
+      "pack": "Eagles Track Pack",
+      "released": "2008-12-18"
+    },
+    {
+      "artist": "Eagles",
+      "title": "Life in the Fast Lane",
+      "year": 1976,
+      "pack": "Eagles Track Pack",
+      "released": "2008-12-18"
+    },
+    {
+      "artist": "Eagles",
+      "title": "One of These Nights",
+      "year": 1975,
+      "pack": "Eagles Track Pack",
+      "released": "2008-12-18"
+    },
+    {
+      "artist": "Slightly Stoopid",
+      "title": "Jimi",
+      "year": 2007,
+      "pack": "Reggae Rock Track Pack",
+      "released": "2008-12-23"
+    },
+    {
+      "artist": "Pepper",
+      "title": "Your Face",
+      "year": 2006,
+      "pack": "Reggae Rock Track Pack",
+      "released": "2008-12-23"
+    },
+    {
+      "artist": "Expendables",
+      "title": "Sacrifice",
+      "year": 2004,
+      "pack": "Reggae Rock Track Pack",
+      "released": "2008-12-23"
+    },
+    {
+      "artist": "Hinder",
+      "title": "Use Me",
+      "year": 2008,
+      "pack": "Hard Rock Track Pack",
+      "released": "2008-12-23"
+    },
+    {
+      "artist": "Nickelback",
+      "title": "Because of You",
+      "year": 2003,
+      "pack": "Hard Rock Track Pack",
+      "released": "2008-12-23"
+    },
+    {
+      "artist": "Rev Theory",
+      "title": "Light It Up",
+      "year": 2008,
+      "pack": "Hard Rock Track Pack",
+      "released": "2008-12-23"
+    },
+    {
+      "artist": "Backyard Babies",
+      "title": "Degenerated",
+      "year": 2008,
+      "pack": "European Track Pack 02",
+      "released": "2008-12-30"
+    },
+    {
+      "artist": "Fito & Fitipaldis",
+      "title": "Por la Boca Vive el Pez",
+      "year": 2006,
+      "pack": "European Track Pack 02",
+      "released": "2008-12-30"
+    },
+    {
+      "artist": "Di-rect",
+      "title": "Johnny",
+      "year": 2007,
+      "pack": "European Track Pack 02",
+      "released": "2008-12-30"
+    },
+    {
+      "artist": "Rascal Flatts",
+      "title": "Me and My Gang",
+      "year": 2006,
+      "pack": "Country Rock Track Pack",
+      "released": "2009-01-08"
+    },
+    {
+      "artist": "Brad Paisley",
+      "title": "Ticks",
+      "year": 2007,
+      "pack": "Country Rock Track Pack",
+      "released": "2009-01-08"
+    },
+    {
+      "artist": "Brooks & Dunn",
+      "title": "Hillbilly Deluxe",
+      "year": 2005,
+      "pack": "Country Rock Track Pack",
+      "released": "2009-01-08"
+    },
+    {
+      "artist": "Blink-182",
+      "title": "What's My Age Again?",
+      "year": 1999,
+      "pack": "Travis Barker Track Pack",
+      "released": "2009-01-15"
+    },
+    {
+      "artist": "+44",
+      "title": "Lycanthrope",
+      "year": 2006,
+      "pack": "Travis Barker Track Pack",
+      "released": "2009-01-15"
+    },
+    {
+      "artist": "Flo Rida featuring T-Pain",
+      "title": "Low",
+      "year": 2008,
+      "pack": "Travis Barker Track Pack",
+      "released": "2009-01-15"
+    },
+    {
+      "artist": "Silverchair",
+      "title": "Tomorrow",
+      "year": 1995,
+      "pack": "Australian Rock Track Pack",
+      "released": "2009-01-22"
+    },
+    {
+      "artist": "Wolfmother",
+      "title": "Dimension",
+      "year": 2006,
+      "pack": "Australian Rock Track Pack",
+      "released": "2009-01-22"
+    },
+    {
+      "artist": "The Vines",
+      "title": "Outtathaway!",
+      "year": 2002,
+      "pack": "Australian Rock Track Pack",
+      "released": "2009-01-22"
+    },
+    {
+      "artist": "Bruce Springsteen",
+      "title": "Born to Run",
+      "year": 1975,
+      "pack": "Bruce Springsteen Pack",
+      "released": "2009-01-27"
+    },
+    {
+      "artist": "Bruce Springsteen",
+      "title": "My Lucky Day",
+      "year": 2008,
+      "pack": "Bruce Springsteen Pack",
+      "released": "2009-01-27"
+    },
+    {
+      "artist": "Oasis",
+      "title": "The Turning",
+      "year": 2008,
+      "pack": "Dig Out Your Soul",
+      "released": "2009-01-29"
+    },
+    {
+      "artist": "Oasis",
+      "title": "I'm Outta Time",
+      "year": 2008,
+      "pack": "Dig Out Your Soul",
+      "released": "2009-01-29"
+    },
+    {
+      "artist": "Oasis",
+      "title": "(Get Off Your) High Horse Lady",
+      "year": 2008,
+      "pack": "Dig Out Your Soul",
+      "released": "2009-01-29"
+    },
+    {
+      "artist": "Oasis",
+      "title": "Falling Down",
+      "year": 2008,
+      "pack": "Dig Out Your Soul",
+      "released": "2009-01-29"
+    },
+    {
+      "artist": "Oasis",
+      "title": "To Be Where There's Life",
+      "year": 2008,
+      "pack": "Dig Out Your Soul",
+      "released": "2009-01-29"
+    },
+    {
+      "artist": "Oasis",
+      "title": "Ain't Got Nothin'",
+      "year": 2008,
+      "pack": "Dig Out Your Soul",
+      "released": "2009-01-29"
+    },
+    {
+      "artist": "Oasis",
+      "title": "The Nature of Reality",
+      "year": 2008,
+      "pack": "Dig Out Your Soul",
+      "released": "2009-01-29"
+    },
+    {
+      "artist": "Oasis",
+      "title": "Soldier On",
+      "year": 2008,
+      "pack": "Dig Out Your Soul",
+      "released": "2009-01-29"
+    },
+    {
+      "artist": "Creedence Clearwater Revival",
+      "title": "Commotion",
+      "year": 1969,
+      "pack": "Southern Rock Track Pack",
+      "released": "2009-02-05"
+    },
+    {
+      "artist": "Ram Jam",
+      "title": "Black Betty",
+      "year": 2008,
+      "pack": "Southern Rock Track Pack",
+      "released": "2009-02-05"
+    },
+    {
+      "artist": "ZZ Top",
+      "title": "Gimme All Your Lovin'",
+      "year": 2008,
+      "pack": "Southern Rock Track Pack",
+      "released": "2009-02-05"
+    },
+    {
+      "artist": "The Shins",
+      "title": "New Slang",
+      "year": 2001,
+      "pack": "Acoustic Track Pack",
+      "released": "2009-02-12"
+    },
+    {
+      "artist": "Incubus",
+      "title": "Drive",
+      "year": 1999,
+      "pack": "Acoustic Track Pack",
+      "released": "2009-02-12"
+    },
+    {
+      "artist": "Ryan Adams",
+      "title": "Wonderwall",
+      "year": 2004,
+      "pack": "Acoustic Track Pack",
+      "released": "2009-02-12"
+    },
+    {
+      "artist": "Wings",
+      "title": "Jet",
+      "year": 1973,
+      "pack": "Wings Track Pack",
+      "released": "2009-02-19"
+    },
+    {
+      "artist": "Wings",
+      "title": "Hi Hi Hi",
+      "year": 1972,
+      "pack": "Wings Track Pack",
+      "released": "2009-02-19"
+    },
+    {
+      "artist": "Wings",
+      "title": "Junior's Farm",
+      "year": 1974,
+      "pack": "Wings Track Pack",
+      "released": "2009-02-19"
+    },
+    {
+      "artist": "Bob Seger & the Silver Bullet Band",
+      "title": "Old Time Rock and Roll",
+      "year": 1978,
+      "pack": "Bob Seger Track Pack",
+      "released": "2009-02-26"
+    },
+    {
+      "artist": "Bob Seger & the Silver Bullet Band",
+      "title": "Her Strut",
+      "year": 1980,
+      "pack": "Bob Seger Track Pack",
+      "released": "2009-02-26"
+    },
+    {
+      "artist": "Bob Seger",
+      "title": "Get Out of Denver",
+      "year": 2008,
+      "pack": "Bob Seger Track Pack",
+      "released": "2009-02-26"
+    },
+    {
+      "artist": "Vanilla Sky",
+      "title": "Break It Out",
+      "year": 2007,
+      "pack": "European Track Pack 03",
+      "released": "2009-03-05"
+    },
+    {
+      "artist": "The Rasmus",
+      "title": "In the Shadows",
+      "year": 2003,
+      "pack": "European Track Pack 03",
+      "released": "2009-03-05"
+    },
+    {
+      "artist": "Les Rita Mitsouko",
+      "title": "C'est Comme Ça",
+      "year": 1986,
+      "pack": "European Track Pack 03",
+      "released": "2009-03-05"
+    },
+    {
+      "artist": "Rise Against",
+      "title": "Death Blossoms",
+      "year": 2009,
+      "pack": "Rise Against Track Pack",
+      "released": "2009-03-12"
+    },
+    {
+      "artist": "Rise Against",
+      "title": "Audience of One",
+      "year": 2008,
+      "pack": "Rise Against Track Pack",
+      "released": "2009-03-12"
+    },
+    {
+      "artist": "Rise Against",
+      "title": "Ready to Fall",
+      "year": 2006,
+      "pack": "Rise Against Track Pack",
+      "released": "2009-03-12"
+    },
+    {
+      "artist": "Within Temptation",
+      "title": "What Have You Done",
+      "year": 2007,
+      "pack": "European Track Pack 04",
+      "released": "2009-03-19"
+    },
+    {
+      "artist": "Die Toten Hosen",
+      "title": "Hier kommt Alex",
+      "year": 1988,
+      "pack": "European Track Pack 04",
+      "released": "2009-03-19"
+    },
+    {
+      "artist": "M-Clan",
+      "title": "Carolina",
+      "year": 2001,
+      "pack": "European Track Pack 04",
+      "released": "2009-03-19"
+    },
+    {
+      "artist": "Jimi Hendrix",
+      "title": "Freedom",
+      "year": 1971,
+      "pack": "The Jimi Hendrix Track Pack 02",
+      "released": "2009-03-19"
+    },
+    {
+      "artist": "Jimi Hendrix",
+      "title": "Angel",
+      "year": 1971,
+      "pack": "The Jimi Hendrix Track Pack 02",
+      "released": "2009-03-19"
+    },
+    {
+      "artist": "Jimi Hendrix",
+      "title": "Foxy Lady",
+      "year": 1969,
+      "pack": "The Jimi Hendrix Track Pack 02",
+      "released": "2009-03-19"
+    },
+    {
+      "artist": "Queen",
+      "title": "We Are the Champions",
+      "year": 1977,
+      "pack": "Queen Track Pack",
+      "released": "2009-03-26"
+    },
+    {
+      "artist": "Queen",
+      "title": "Fat Bottomed Girls",
+      "year": 1978,
+      "pack": "Queen Track Pack",
+      "released": "2009-03-26"
+    },
+    {
+      "artist": "Queen + Paul Rodgers",
+      "title": "C-lebrity",
+      "year": 2008,
+      "pack": "Queen Track Pack",
+      "released": "2009-03-26"
+    },
+    {
+      "artist": "Richard Fortus",
+      "title": "The James Bond Theme",
+      "year": 2008,
+      "pack": null,
+      "released": "2009-03-26"
+    },
+    {
+      "artist": "Pixies",
+      "title": "Debaser",
+      "year": 1989,
+      "pack": "Pixies Track Pack",
+      "released": "2009-04-02"
+    },
+    {
+      "artist": "Pixies",
+      "title": "Monkey Gone to Heaven",
+      "year": 1989,
+      "pack": "Pixies Track Pack",
+      "released": "2009-04-02"
+    },
+    {
+      "artist": "Pixies",
+      "title": "The Sad Punk",
+      "year": 1991,
+      "pack": "Pixies Track Pack",
+      "released": "2009-04-02"
+    },
+    {
+      "artist": "Silversun Pickups",
+      "title": "Panic Switch",
+      "year": 2009,
+      "pack": "Silversun Pickups Track Pack",
+      "released": "2009-04-09"
+    },
+    {
+      "artist": "Silversun Pickups",
+      "title": "It's Nice to Know You Work Alone",
+      "year": 2008,
+      "pack": "Silversun Pickups Track Pack",
+      "released": "2009-04-09"
+    },
+    {
+      "artist": "Silversun Pickups",
+      "title": "Well Thought Out Twinkles",
+      "year": 2008,
+      "pack": "Silversun Pickups Track Pack",
+      "released": "2009-04-09"
+    },
+    {
+      "artist": "Steely Dan",
+      "title": "Black Friday",
+      "year": 1975,
+      "pack": "Steely Dan Track Pack",
+      "released": "2009-04-16"
+    },
+    {
+      "artist": "Steely Dan",
+      "title": "Kid Charlemagne",
+      "year": 1976,
+      "pack": "Steely Dan Track Pack",
+      "released": "2009-04-16"
+    },
+    {
+      "artist": "Steely Dan",
+      "title": "Bodhisattva",
+      "year": 1973,
+      "pack": "Steely Dan Track Pack",
+      "released": "2009-04-16"
+    },
+    {
+      "artist": "Motörhead",
+      "title": "Jailbait",
+      "year": 2008,
+      "pack": "Motörhead Track Pack",
+      "released": "2009-04-23"
+    },
+    {
+      "artist": "Motörhead",
+      "title": "Love Me Like a Reptile",
+      "year": 2008,
+      "pack": "Motörhead Track Pack",
+      "released": "2009-04-23"
+    },
+    {
+      "artist": "Motörhead",
+      "title": "Iron Fist",
+      "year": 2008,
+      "pack": "Motörhead Track Pack",
+      "released": "2009-04-23"
+    },
+    {
+      "artist": "Nirvana",
+      "title": "Very Ape",
+      "year": 1993,
+      "pack": "Nirvana Track Pack 02",
+      "released": "2009-04-30"
+    },
+    {
+      "artist": "Nirvana",
+      "title": "Sappy",
+      "year": 1993,
+      "pack": "Nirvana Track Pack 02",
+      "released": "2009-04-30"
+    },
+    {
+      "artist": "Nirvana",
+      "title": "Stay Away",
+      "year": 1991,
+      "pack": "Nirvana Track Pack 02",
+      "released": "2009-04-30"
+    },
+    {
+      "artist": "Chimaira",
+      "title": "On Broken Glass",
+      "year": 2009,
+      "pack": "Ferret/Metal Blade Track Pack",
+      "released": "2009-05-07"
+    },
+    {
+      "artist": "The Devil Wears Prada",
+      "title": "Dez Moines",
+      "year": 2009,
+      "pack": "Ferret/Metal Blade Track Pack",
+      "released": "2009-05-07"
+    },
+    {
+      "artist": "Unearth",
+      "title": "Grave of Opportunity",
+      "year": 2008,
+      "pack": "Ferret/Metal Blade Track Pack",
+      "released": "2009-05-07"
+    },
+    {
+      "artist": "Pink",
+      "title": "So What",
+      "year": 2008,
+      "pack": "Pop Rock Track Pack",
+      "released": "2009-05-14"
+    },
+    {
+      "artist": "OneRepublic",
+      "title": "Stop and Stare",
+      "year": 2007,
+      "pack": "Pop Rock Track Pack",
+      "released": "2009-05-14"
+    },
+    {
+      "artist": "Angels & Airwaves",
+      "title": "Everything's Magic",
+      "year": 2007,
+      "pack": "Pop Rock Track Pack",
+      "released": "2009-05-14"
+    },
+    {
+      "artist": "In Flames",
+      "title": "Disconnected",
+      "year": 2008,
+      "pack": "European Track Pack 05",
+      "released": "2009-05-21"
+    },
+    {
+      "artist": "Housse de Racket",
+      "title": "Oh Yeah!",
+      "year": 2008,
+      "pack": "European Track Pack 05",
+      "released": "2009-05-21"
+    },
+    {
+      "artist": "Cody ChesnuTT",
+      "title": "Look Good in Leather",
+      "year": 2009,
+      "pack": "European Track Pack 05",
+      "released": "2009-05-21"
+    },
+    {
+      "artist": "Stan Bush",
+      "title": "The Touch",
+      "year": 2007,
+      "pack": null,
+      "released": "2009-05-28"
+    },
+    {
+      "artist": "S.U.P.R.A.H.U.M.A.N. - ProtoShredanoid",
+      "title": "Guitar Hero On Tour: Modern Hits Theme",
+      "year": 2008,
+      "pack": null,
+      "released": "2009-06-04"
+    },
+    {
+      "artist": "Placebo",
+      "title": "The Bitter End",
+      "year": 2003,
+      "pack": "European Track Pack 06",
+      "released": "2009-06-11"
+    },
+    {
+      "artist": "Loquillo y Trogloditas",
+      "title": "Cadillac Solitario",
+      "year": 1989,
+      "pack": "European Track Pack 06",
+      "released": "2009-06-11"
+    },
+    {
+      "artist": "Finley",
+      "title": "Adrenalina",
+      "year": 2007,
+      "pack": "European Track Pack 06",
+      "released": "2009-06-11"
+    },
+    {
+      "artist": "Ben Harper and Relentless7",
+      "title": "Number with No Name",
+      "year": 2009,
+      "pack": "Ben Harper Track Pack",
+      "released": "2009-06-18"
+    },
+    {
+      "artist": "Ben Harper and Relentless7",
+      "title": "Shimmer & Shine",
+      "year": 2009,
+      "pack": "Ben Harper Track Pack",
+      "released": "2009-06-18"
+    },
+    {
+      "artist": "Ben Harper and Relentless7",
+      "title": "Fly One Time",
+      "year": 2009,
+      "pack": "Ben Harper Track Pack",
+      "released": "2009-06-18"
+    },
+    {
+      "artist": "Phish",
+      "title": "Sample in a Jar",
+      "year": 1994,
+      "pack": "Phish Live Track Pack",
+      "released": "2009-06-25"
+    },
+    {
+      "artist": "Phish",
+      "title": "Down with Disease",
+      "year": 1995,
+      "pack": "Phish Live Track Pack",
+      "released": "2009-06-25"
+    },
+    {
+      "artist": "Phish",
+      "title": "Chalk Dust Torture",
+      "year": 1994,
+      "pack": "Phish Live Track Pack",
+      "released": "2009-06-25"
+    },
+    {
+      "artist": "Bad Religion",
+      "title": "21st Century (Digital Boy)",
+      "year": 2004,
+      "pack": "Epitaph Punk-O-Rama Track Pack",
+      "released": "2009-07-02"
+    },
+    {
+      "artist": "NOFX",
+      "title": "Linoleum",
+      "year": 1994,
+      "pack": "Epitaph Punk-O-Rama Track Pack",
+      "released": "2009-07-02"
+    },
+    {
+      "artist": "Rancid",
+      "title": "Ruby Soho",
+      "year": 1995,
+      "pack": "Epitaph Punk-O-Rama Track Pack",
+      "released": "2009-07-02"
+    },
+    {
+      "artist": "A Day to Remember",
+      "title": "NJ Legion Iced Tea",
+      "year": 2009,
+      "pack": "Victory Track Pack",
+      "released": "2009-07-09"
+    },
+    {
+      "artist": "The Sleeping",
+      "title": "Bomb the World",
+      "year": 2009,
+      "pack": "Victory Track Pack",
+      "released": "2009-07-09"
+    },
+    {
+      "artist": "Silverstein",
+      "title": "I Am the Arsonist",
+      "year": 2009,
+      "pack": "Victory Track Pack",
+      "released": "2009-07-09"
+    },
+    {
+      "artist": "Eagles of Death Metal",
+      "title": "Anything 'Cept the Truth",
+      "year": 2008,
+      "pack": "Eagles of Death Metal Track Pack",
+      "released": "2009-07-16"
+    },
+    {
+      "artist": "Eagles of Death Metal",
+      "title": "Cherry Cola",
+      "year": 2006,
+      "pack": "Eagles of Death Metal Track Pack",
+      "released": "2009-07-16"
+    },
+    {
+      "artist": "Eagles of Death Metal",
+      "title": "I Only Want You",
+      "year": 2004,
+      "pack": "Eagles of Death Metal Track Pack",
+      "released": "2009-07-16"
+    },
+    {
+      "artist": "Thrice",
+      "title": "All the World Is Mad",
+      "year": 2009,
+      "pack": "Vagrant Records Track Pack",
+      "released": "2009-07-23"
+    },
+    {
+      "artist": "Alexisonfire",
+      "title": "Young Cardinals",
+      "year": 2009,
+      "pack": "Vagrant Records Track Pack",
+      "released": "2009-07-23"
+    },
+    {
+      "artist": "Senses Fail",
+      "title": "The Martyr",
+      "year": 2009,
+      "pack": "Vagrant Records Track Pack",
+      "released": "2009-07-23"
+    },
+    {
+      "artist": "Protest the Hero",
+      "title": "Bloodmeat",
+      "year": 2008,
+      "pack": "Knuckle Sandwich Track Pack",
+      "released": "2009-07-30"
+    },
+    {
+      "artist": "Dropkick Murphys",
+      "title": "I'm Shipping Up to Boston",
+      "year": 2005,
+      "pack": "Knuckle Sandwich Track Pack",
+      "released": "2009-07-30"
+    },
+    {
+      "artist": "Against Me!",
+      "title": "New Wave",
+      "year": 2007,
+      "pack": "Knuckle Sandwich Track Pack",
+      "released": "2009-07-30"
+    },
+    {
+      "artist": "Eric Johnson",
+      "title": "Camel's Night Out",
+      "year": 1996,
+      "pack": null,
+      "released": "2009-08-06"
+    },
+    {
+      "artist": "Awaken",
+      "title": "The Silence Is Deafening",
+      "year": 2009,
+      "pack": "Activision Music Track Pack",
+      "released": "2009-08-13"
+    },
+    {
+      "artist": "H Is Orange",
+      "title": "Nothing All the Time",
+      "year": 2009,
+      "pack": "Activision Music Track Pack",
+      "released": "2009-08-13"
+    },
+    {
+      "artist": "Hundred Reasons",
+      "title": "I'll Never Know",
+      "year": 2009,
+      "pack": "Activision Music Track Pack",
+      "released": "2009-08-13"
+    },
+    {
+      "artist": "Steve Ouimette",
+      "title": "Dueling Banjos",
+      "year": 2009,
+      "pack": null,
+      "released": "2009-08-20"
+    }
+  ]
+}

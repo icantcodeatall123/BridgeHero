@@ -1,0 +1,505 @@
+{
+  "id": "rb1",
+  "name": "Rock Band",
+  "releaseYear": 2007,
+  "sources": [
+    "https://en.wikipedia.org/wiki/List_of_songs_in_Rock_Band",
+    "https://rockband.fandom.com/wiki/Rock_Band_Setlist",
+    "https://en.wikipedia.org/wiki/List_of_downloadable_songs_for_the_Rock_Band_series",
+    "https://web.archive.org/web/20080713102401/http://xboxlive.ign.com/articles/838/838218p1.html"
+  ],
+  "disc": [
+    {
+      "artist": "Jet",
+      "title": "Are You Gonna Be My Girl",
+      "year": 2003,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Sweet",
+      "title": "Ballroom Blitz",
+      "year": 1973,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Soundgarden",
+      "title": "Black Hole Sun",
+      "year": 1994,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Ramones",
+      "title": "Blitzkrieg Bop",
+      "year": 1976,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Hole",
+      "title": "Celebrity Skin",
+      "year": 1998,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Smashing Pumpkins",
+      "title": "Cherub Rock",
+      "year": 1993,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Radiohead",
+      "title": "Creep",
+      "year": 1992,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Red Hot Chili Peppers",
+      "title": "Dani California",
+      "year": 2006,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Fall Out Boy",
+      "title": "Dead on Arrival",
+      "year": 2003,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Kiss",
+      "title": "Detroit Rock City",
+      "year": 1976,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Blue Öyster Cult",
+      "title": "(Don't Fear) The Reaper",
+      "year": 1976,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "The New Pornographers",
+      "title": "Electric Version",
+      "year": 2003,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Metallica",
+      "title": "Enter Sandman",
+      "year": 1991,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Faith No More",
+      "title": "Epic",
+      "year": 1989,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Molly Hatchet",
+      "title": "Flirtin' with Disaster",
+      "year": 1979,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Boston",
+      "title": "Foreplay/Long Time",
+      "year": 1977,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "The Rolling Stones",
+      "title": "Gimme Shelter",
+      "year": 1969,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Queens of the Stone Age",
+      "title": "Go with the Flow",
+      "year": 2002,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "The Outlaws",
+      "title": "Green Grass and High Tides",
+      "year": 1975,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "OK Go",
+      "title": "Here It Goes Again",
+      "year": 2005,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Deep Purple",
+      "title": "Highway Star",
+      "year": 1972,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Garbage",
+      "title": "I Think I'm Paranoid",
+      "year": 1998,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Nirvana",
+      "title": "In Bloom",
+      "year": 1991,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Foo Fighters",
+      "title": "Learn to Fly",
+      "year": 1999,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "The Hives",
+      "title": "Main Offender",
+      "year": 2000,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Yeah Yeah Yeahs",
+      "title": "Maps",
+      "year": 2003,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Mountain",
+      "title": "Mississippi Queen",
+      "year": 1970,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "The Police",
+      "title": "Next to You",
+      "year": 1978,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "R.E.M.",
+      "title": "Orange Crush",
+      "year": 1988,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Black Sabbath",
+      "title": "Paranoid",
+      "year": 1970,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "The Strokes",
+      "title": "Reptilia",
+      "year": 2003,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Iron Maiden",
+      "title": "Run to the Hills",
+      "year": 1982,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Beastie Boys",
+      "title": "Sabotage",
+      "year": 1994,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Weezer",
+      "title": "Say It Ain't So",
+      "year": 1994,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "The Clash",
+      "title": "Should I Stay or Should I Go",
+      "year": 1982,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "David Bowie",
+      "title": "Suffragette City",
+      "year": 1972,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Nine Inch Nails",
+      "title": "The Hand That Feeds",
+      "year": 2005,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Rush",
+      "title": "Tom Sawyer",
+      "year": 1981,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Aerosmith",
+      "title": "Train Kept A-Rollin'",
+      "year": 1974,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Stone Temple Pilots",
+      "title": "Vasoline",
+      "year": 1994,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Bon Jovi",
+      "title": "Wanted Dead or Alive",
+      "year": 1986,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Pixies",
+      "title": "Wave of Mutilation",
+      "year": 1989,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Coheed and Cambria",
+      "title": "Welcome Home",
+      "year": 2005,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "The Killers",
+      "title": "When You Were Young",
+      "year": 2006,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "The Who",
+      "title": "Won't Get Fooled Again",
+      "year": 1971,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "The Konks",
+      "title": "29 Fingers",
+      "section": null,
+      "bonus": true
+    },
+    {
+      "artist": "Anarchy Club",
+      "title": "Blood Doll",
+      "section": null,
+      "bonus": true
+    },
+    {
+      "artist": "Freezepop",
+      "title": "Brainpower",
+      "section": null,
+      "bonus": true
+    },
+    {
+      "artist": "Death of the Cool",
+      "title": "Can't Let Go",
+      "section": null,
+      "bonus": true
+    },
+    {
+      "artist": "The Acro-Brats",
+      "title": "Day Late, Dollar Short",
+      "section": null,
+      "bonus": true
+    },
+    {
+      "artist": "Honest Bob and the Factory to Dealer Incentives",
+      "title": "I Get By",
+      "section": null,
+      "bonus": true
+    },
+    {
+      "artist": "Flyleaf",
+      "title": "I'm So Sick",
+      "section": null,
+      "bonus": true
+    },
+    {
+      "artist": "Crooked X",
+      "title": "Nightmare",
+      "section": null,
+      "bonus": true
+    },
+    {
+      "artist": "Tribe",
+      "title": "Outside",
+      "section": null,
+      "bonus": true
+    },
+    {
+      "artist": "Bang Camaro",
+      "title": "Pleasure (Pleasure)",
+      "section": null,
+      "bonus": true
+    },
+    {
+      "artist": "Vagiant",
+      "title": "Seven",
+      "section": null,
+      "bonus": true
+    },
+    {
+      "artist": "The Mother Hips",
+      "title": "Time We Had",
+      "section": null,
+      "bonus": true
+    },
+    {
+      "artist": "Timmy and the Lords of the Underworld",
+      "title": "Timmy and the Lords of the Underworld",
+      "section": null,
+      "bonus": true
+    },
+    {
+      "artist": "The All-American Rejects",
+      "title": "Dirty Little Secret",
+      "year": 2005,
+      "section": "Wii version extra",
+      "bonus": false
+    },
+    {
+      "artist": "Oasis",
+      "title": "Don't Look Back in Anger",
+      "year": 1995,
+      "section": "Wii version extra",
+      "bonus": false
+    },
+    {
+      "artist": "The B-52's",
+      "title": "Roam",
+      "year": 1989,
+      "section": "Wii version extra",
+      "bonus": false
+    },
+    {
+      "artist": "Ramones",
+      "title": "Rockaway Beach",
+      "year": 1977,
+      "section": "Wii version extra",
+      "bonus": false
+    },
+    {
+      "artist": "The Police",
+      "title": "Roxanne",
+      "year": 1978,
+      "section": "Wii version extra",
+      "bonus": false
+    },
+    {
+      "artist": "Blur",
+      "title": "Beetlebum",
+      "year": 1997,
+      "section": "European version extra",
+      "bonus": false
+    },
+    {
+      "artist": "H-Blockx",
+      "title": "Countdown to Insanity",
+      "year": 2007,
+      "section": "European version extra",
+      "bonus": false
+    },
+    {
+      "artist": "Die Toten Hosen",
+      "title": "Hier Kommt Alex",
+      "year": 1988,
+      "section": "European version extra",
+      "bonus": false
+    },
+    {
+      "artist": "Muse",
+      "title": "Hysteria",
+      "year": 2003,
+      "section": "European version extra",
+      "bonus": false
+    },
+    {
+      "artist": "Les Wampas",
+      "title": "Manu Chao",
+      "year": 2003,
+      "section": "European version extra",
+      "bonus": false
+    },
+    {
+      "artist": "Tokio Hotel",
+      "title": "Monsoon",
+      "year": 2005,
+      "section": "European version extra",
+      "bonus": false
+    },
+    {
+      "artist": "Pleymo",
+      "title": "New Wave",
+      "year": 2002,
+      "section": "European version extra",
+      "bonus": false
+    },
+    {
+      "artist": "Juli",
+      "title": "Perfekte Welle",
+      "year": 2004,
+      "section": "European version extra",
+      "bonus": false
+    },
+    {
+      "artist": "Oasis",
+      "title": "Rock 'n' Roll Star",
+      "year": 1994,
+      "section": "European version extra",
+      "bonus": false
+    }
+  ],
+  "dlc": []
+}

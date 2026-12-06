@@ -1,0 +1,154 @@
+{
+  "id": "rbtp2",
+  "name": "Rock Band Track Pack Volume 2",
+  "releaseYear": 2008,
+  "sources": [
+    "https://en.wikipedia.org/wiki/List_of_Rock_Band_track_packs#Rock_Band_Track_Pack_Vol._2",
+    "https://rockband.fandom.com/wiki/Rock_Band_Track_Pack_Vol._2",
+    "https://en.wikipedia.org/wiki/List_of_downloadable_songs_for_the_Rock_Band_series",
+    "https://web.archive.org/web/20081021063614/http://www.gamestop.com/Catalog/ProductDetails.aspx?product_id=72652"
+  ],
+  "disc": [
+    {
+      "artist": "Avenged Sevenfold",
+      "title": "Afterlife",
+      "year": 2007,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Blondie",
+      "title": "Call Me",
+      "year": 1981,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Weezer",
+      "title": "El Scorcho",
+      "year": 1996,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Devo",
+      "title": "Girl U Want",
+      "year": 1980,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Maxïmo Park",
+      "title": "Girls Who Play Guitars",
+      "year": 2007,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Disturbed",
+      "title": "Indestructible",
+      "year": 2008,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Angels & Airwaves",
+      "title": "It Hurts",
+      "year": 2006,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "The Cars",
+      "title": "Just What I Needed",
+      "year": 1978,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "The Police",
+      "title": "Message in a Bottle",
+      "year": 1979,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Pixies",
+      "title": "Monkey Gone to Heaven",
+      "year": 1989,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Duran Duran",
+      "title": "Rio",
+      "year": 1982,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Mötley Crüe",
+      "title": "Saints of Los Angeles",
+      "year": 2008,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Lynyrd Skynyrd",
+      "title": "Simple Man",
+      "year": 1973,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Red Hot Chili Peppers",
+      "title": "Snow ((Hey Oh))",
+      "year": 2006,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Nine Inch Nails",
+      "title": "The Perfect Drug",
+      "year": 1997,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Fall Out Boy",
+      "title": "This Ain't a Scene, It's an Arms Race",
+      "year": 2007,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Papa Roach",
+      "title": "Time Is Running Out",
+      "year": 2006,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Garbage",
+      "title": "Why Do You Love Me",
+      "year": 2005,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Judas Priest",
+      "title": "You've Got Another Thing Comin'",
+      "year": 1982,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "The Smashing Pumpkins",
+      "title": "Zero",
+      "year": 1995,
+      "section": null,
+      "bonus": false
+    }
+  ],
+  "dlc": []
+}

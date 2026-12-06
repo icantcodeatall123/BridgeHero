@@ -1,0 +1,1758 @@
+{
+  "id": "gh5",
+  "name": "Guitar Hero 5",
+  "releaseYear": 2009,
+  "sources": [
+    "https://en.wikipedia.org/wiki/List_of_songs_in_Guitar_Hero_5",
+    "https://guitarhero.fandom.com/wiki/Guitar_Hero_5/Setlist",
+    "https://guitarhero.fandom.com/wiki/Downloadable_Content",
+    "https://www.gamingnexus.com/FullNews/Get-select-National-Anthems-for-free-for-Guitar-Hero-5Band-Hero/Item18086.aspx"
+  ],
+  "disc": [
+    {
+      "artist": "Blur",
+      "title": "Song 2",
+      "year": 1997,
+      "section": "1. The 13th Rail",
+      "bonus": false
+    },
+    {
+      "artist": "Scars on Broadway",
+      "title": "They Say",
+      "year": 2008,
+      "section": "1. The 13th Rail",
+      "bonus": false
+    },
+    {
+      "artist": "Beck",
+      "title": "Gamma Ray",
+      "year": 2008,
+      "section": "1. The 13th Rail",
+      "bonus": false
+    },
+    {
+      "artist": "Coldplay",
+      "title": "In My Place",
+      "year": 2002,
+      "section": "1. The 13th Rail",
+      "bonus": false
+    },
+    {
+      "artist": "Gorillaz",
+      "title": "Feel Good Inc.",
+      "year": 2005,
+      "section": "1. The 13th Rail",
+      "bonus": false
+    },
+    {
+      "artist": "Bob Dylan",
+      "title": "All Along the Watchtower",
+      "year": 1967,
+      "section": "1. The 13th Rail",
+      "bonus": false
+    },
+    {
+      "artist": "The Rolling Stones",
+      "title": "Sympathy for the Devil",
+      "year": 1968,
+      "section": "1. The 13th Rail",
+      "bonus": false
+    },
+    {
+      "artist": "The Raconteurs",
+      "title": "Steady, As She Goes",
+      "year": 2006,
+      "section": "2. Club Boson",
+      "bonus": false
+    },
+    {
+      "artist": "Darker My Love",
+      "title": "Blue Day",
+      "year": 2008,
+      "section": "2. Club Boson",
+      "bonus": false
+    },
+    {
+      "artist": "Beastie Boys",
+      "title": "Gratitude",
+      "year": 1992,
+      "section": "2. Club Boson",
+      "bonus": false
+    },
+    {
+      "artist": "Brand New",
+      "title": "Sowing Season (Yeah)",
+      "year": 2006,
+      "section": "2. Club Boson",
+      "bonus": false
+    },
+    {
+      "artist": "Garbage",
+      "title": "Only Happy When It Rains",
+      "year": 1995,
+      "section": "2. Club Boson",
+      "bonus": false
+    },
+    {
+      "artist": "The White Stripes",
+      "title": "Blue Orchid",
+      "year": 2005,
+      "section": "2. Club Boson",
+      "bonus": false
+    },
+    {
+      "artist": "John Mellencamp",
+      "title": "Hurts So Good",
+      "year": 1982,
+      "section": "2. Club Boson",
+      "bonus": false
+    },
+    {
+      "artist": "Wild Cherry",
+      "title": "Play That Funky Music",
+      "year": 1976,
+      "section": "3. Sideshow",
+      "bonus": false
+    },
+    {
+      "artist": "David Bowie",
+      "title": "Fame",
+      "year": 1975,
+      "section": "3. Sideshow",
+      "bonus": false
+    },
+    {
+      "artist": "No Doubt",
+      "title": "Ex-Girlfriend",
+      "year": 2000,
+      "section": "3. Sideshow",
+      "bonus": false
+    },
+    {
+      "artist": "Band of Horses",
+      "title": "Cigarettes, Wedding Bands",
+      "year": 2007,
+      "section": "3. Sideshow",
+      "bonus": false
+    },
+    {
+      "artist": "Deep Purple",
+      "title": "Woman From Tokyo",
+      "year": 1999,
+      "section": "3. Sideshow",
+      "bonus": false
+    },
+    {
+      "artist": "Queen and David Bowie",
+      "title": "Under Pressure",
+      "year": 1982,
+      "section": "3. Sideshow",
+      "bonus": false
+    },
+    {
+      "artist": "Kings of Leon",
+      "title": "Sex on Fire",
+      "year": 2008,
+      "section": "3. Sideshow",
+      "bonus": false
+    },
+    {
+      "artist": "3 Doors Down",
+      "title": "Kryptonite",
+      "year": 2000,
+      "section": "4. Angel's Crypt",
+      "bonus": false
+    },
+    {
+      "artist": "The Duke Spirit",
+      "title": "Send a Little Love Token",
+      "year": 2008,
+      "section": "4. Angel's Crypt",
+      "bonus": false
+    },
+    {
+      "artist": "Love and Rockets",
+      "title": "Mirror People",
+      "year": 2008,
+      "section": "4. Angel's Crypt",
+      "bonus": false
+    },
+    {
+      "artist": "Bush",
+      "title": "Comedown",
+      "year": 1994,
+      "section": "4. Angel's Crypt",
+      "bonus": false
+    },
+    {
+      "artist": "Kaiser Chiefs",
+      "title": "Never Miss a Beat",
+      "year": 2008,
+      "section": "4. Angel's Crypt",
+      "bonus": false
+    },
+    {
+      "artist": "Billy Idol",
+      "title": "Dancing with Myself",
+      "year": 1982,
+      "section": "4. Angel's Crypt",
+      "bonus": false
+    },
+    {
+      "artist": "Kiss",
+      "title": "Shout It Out Loud",
+      "year": 1976,
+      "section": "4. Angel's Crypt",
+      "bonus": false
+    },
+    {
+      "artist": "Bon Jovi",
+      "title": "You Give Love a Bad Name",
+      "year": 1986,
+      "section": "5. O'Connell's Corner",
+      "bonus": false
+    },
+    {
+      "artist": "Spacehog",
+      "title": "In the Meantime",
+      "year": 2007,
+      "section": "5. O'Connell's Corner",
+      "bonus": false
+    },
+    {
+      "artist": "Attack! Attack!",
+      "title": "You and Me",
+      "year": 2008,
+      "section": "5. O'Connell's Corner",
+      "bonus": false
+    },
+    {
+      "artist": "Elliott Smith",
+      "title": "L.A.",
+      "year": 2000,
+      "section": "5. O'Connell's Corner",
+      "bonus": false
+    },
+    {
+      "artist": "Queens of the Stone Age",
+      "title": "Make It wit Chu",
+      "year": 2007,
+      "section": "5. O'Connell's Corner",
+      "bonus": false
+    },
+    {
+      "artist": "Muse",
+      "title": "Plug In Baby",
+      "year": 2001,
+      "section": "5. O'Connell's Corner",
+      "bonus": false
+    },
+    {
+      "artist": "Stevie Wonder",
+      "title": "Superstition",
+      "year": 1972,
+      "section": "5. O'Connell's Corner",
+      "bonus": false
+    },
+    {
+      "artist": "Dire Straits",
+      "title": "Sultans of Swing",
+      "year": 1978,
+      "section": "5. O'Connell's Corner",
+      "bonus": false
+    },
+    {
+      "artist": "Weezer",
+      "title": "Why Bother?",
+      "year": 1996,
+      "section": "6. The Aqueduct",
+      "bonus": false
+    },
+    {
+      "artist": "Thin Lizzy",
+      "title": "Jailbreak",
+      "year": 1976,
+      "section": "6. The Aqueduct",
+      "bonus": false
+    },
+    {
+      "artist": "Blink-182",
+      "title": "The Rock Show",
+      "year": 2001,
+      "section": "6. The Aqueduct",
+      "bonus": false
+    },
+    {
+      "artist": "Jimmy Eat World",
+      "title": "Bleed American",
+      "year": 2001,
+      "section": "6. The Aqueduct",
+      "bonus": false
+    },
+    {
+      "artist": "Duran Duran",
+      "title": "Hungry Like the Wolf",
+      "year": 1982,
+      "section": "6. The Aqueduct",
+      "bonus": false
+    },
+    {
+      "artist": "Mötley Crüe",
+      "title": "Looks That Kill",
+      "year": 1983,
+      "section": "6. The Aqueduct",
+      "bonus": false
+    },
+    {
+      "artist": "Billy Squier",
+      "title": "Lonely Is the Night",
+      "year": 1981,
+      "section": "7. Guitarhenge",
+      "bonus": false
+    },
+    {
+      "artist": "Eagles of Death Metal",
+      "title": "Wannabe in L.A.",
+      "year": 2008,
+      "section": "7. Guitarhenge",
+      "bonus": false
+    },
+    {
+      "artist": "Screaming Trees",
+      "title": "Nearly Lost You",
+      "year": 1992,
+      "section": "7. Guitarhenge",
+      "bonus": false
+    },
+    {
+      "artist": "Nirvana",
+      "title": "Smells Like Teen Spirit",
+      "year": 1991,
+      "section": "7. Guitarhenge",
+      "bonus": false
+    },
+    {
+      "artist": "Nirvana",
+      "title": "Lithium",
+      "year": 1992,
+      "section": "7. Guitarhenge",
+      "bonus": false
+    },
+    {
+      "artist": "The Killers",
+      "title": "All The Pretty Faces",
+      "year": 2006,
+      "section": "7. Guitarhenge",
+      "bonus": false
+    },
+    {
+      "artist": "T. Rex",
+      "title": "20th Century Boy",
+      "year": 1973,
+      "section": "8. Neon Oasis",
+      "bonus": false
+    },
+    {
+      "artist": "Sublime",
+      "title": "What I Got",
+      "year": 1996,
+      "section": "8. Neon Oasis",
+      "bonus": false
+    },
+    {
+      "artist": "Vampire Weekend",
+      "title": "A-Punk",
+      "year": 2008,
+      "section": "8. Neon Oasis",
+      "bonus": false
+    },
+    {
+      "artist": "Sunny Day Real Estate",
+      "title": "Seven",
+      "year": 1994,
+      "section": "8. Neon Oasis",
+      "bonus": false
+    },
+    {
+      "artist": "Public Enemy featuring Zakk Wylde",
+      "title": "Bring the Noise 20XX",
+      "year": 2009,
+      "section": "8. Neon Oasis",
+      "bonus": false
+    },
+    {
+      "artist": "Rammstein",
+      "title": "Du Hast",
+      "year": 1997,
+      "section": "8. Neon Oasis",
+      "bonus": false
+    },
+    {
+      "artist": "Johnny Cash",
+      "title": "Ring of Fire",
+      "year": 1963,
+      "section": "9. Electric Honky Tonk",
+      "bonus": false
+    },
+    {
+      "artist": "Face to Face",
+      "title": "Disconnected",
+      "year": 1995,
+      "section": "9. Electric Honky Tonk",
+      "bonus": false
+    },
+    {
+      "artist": "The Smashing Pumpkins",
+      "title": "Bullet with Butterfly Wings",
+      "year": 1995,
+      "section": "9. Electric Honky Tonk",
+      "bonus": false
+    },
+    {
+      "artist": "My Morning Jacket",
+      "title": "One Big Holiday",
+      "year": 2003,
+      "section": "9. Electric Honky Tonk",
+      "bonus": false
+    },
+    {
+      "artist": "Grand Funk Railroad",
+      "title": "We're an American Band",
+      "year": 1973,
+      "section": "9. Electric Honky Tonk",
+      "bonus": false
+    },
+    {
+      "artist": "Sonic Youth",
+      "title": "Incinerate",
+      "year": 2006,
+      "section": "10. Calavera Square",
+      "bonus": false
+    },
+    {
+      "artist": "The Sword",
+      "title": "Maiden, Mother & Crone",
+      "year": 2008,
+      "section": "10. Calavera Square",
+      "bonus": false
+    },
+    {
+      "artist": "TV on the Radio",
+      "title": "Wolf Like Me",
+      "year": 2006,
+      "section": "10. Calavera Square",
+      "bonus": false
+    },
+    {
+      "artist": "The Police",
+      "title": "So Lonely",
+      "year": 1978,
+      "section": "10. Calavera Square",
+      "bonus": false
+    },
+    {
+      "artist": "Santana",
+      "title": "No One to Depend On",
+      "year": 1993,
+      "section": "10. Calavera Square",
+      "bonus": false
+    },
+    {
+      "artist": "Tom Petty",
+      "title": "Runnin' Down a Dream",
+      "year": 1989,
+      "section": "10. Calavera Square",
+      "bonus": false
+    },
+    {
+      "artist": "Elton John",
+      "title": "Saturday Night's Alright for Fighting",
+      "year": 1973,
+      "section": "11. Cairo Bazaar",
+      "bonus": false
+    },
+    {
+      "artist": "The Derek Trucks Band",
+      "title": "Younk Funk",
+      "year": 1998,
+      "section": "11. Cairo Bazaar",
+      "bonus": false
+    },
+    {
+      "artist": "Rose Hill Drive",
+      "title": "Sneak Out",
+      "year": 2008,
+      "section": "11. Cairo Bazaar",
+      "bonus": false
+    },
+    {
+      "artist": "Gov't Mule",
+      "title": "Streamline Woman",
+      "year": 2006,
+      "section": "11. Cairo Bazaar",
+      "bonus": false
+    },
+    {
+      "artist": "Wolfmother",
+      "title": "Back Round",
+      "year": 2009,
+      "section": "11. Cairo Bazaar",
+      "bonus": false
+    },
+    {
+      "artist": "AFI",
+      "title": "Medicate",
+      "year": 2009,
+      "section": "11. Cairo Bazaar",
+      "bonus": false
+    },
+    {
+      "artist": "The Bronx",
+      "title": "Six Days a Week",
+      "year": 2008,
+      "section": "12. The Golden Gate",
+      "bonus": false
+    },
+    {
+      "artist": "Tom Petty and the Heartbreakers",
+      "title": "American Girl",
+      "year": 1976,
+      "section": "12. The Golden Gate",
+      "bonus": false
+    },
+    {
+      "artist": "A Perfect Circle",
+      "title": "Judith",
+      "year": 2000,
+      "section": "12. The Golden Gate",
+      "bonus": false
+    },
+    {
+      "artist": "Thrice",
+      "title": "Deadbolt",
+      "year": 2002,
+      "section": "12. The Golden Gate",
+      "bonus": false
+    },
+    {
+      "artist": "Arctic Monkeys",
+      "title": "Brianstorm",
+      "year": 2007,
+      "section": "12. The Golden Gate",
+      "bonus": false
+    },
+    {
+      "artist": "Iron Maiden",
+      "title": "2 Minutes to Midnight",
+      "year": 1984,
+      "section": "12. The Golden Gate",
+      "bonus": false
+    },
+    {
+      "artist": "Iggy Pop",
+      "title": "Lust for Life",
+      "year": 1993,
+      "section": "13. Fjord of Swords",
+      "bonus": false
+    },
+    {
+      "artist": "Megadeth",
+      "title": "Sweating Bullets",
+      "year": 1992,
+      "section": "13. Fjord of Swords",
+      "bonus": false
+    },
+    {
+      "artist": "Peter Frampton",
+      "title": "Do You Feel Like We Do?",
+      "year": 1976,
+      "section": "13. Fjord of Swords",
+      "bonus": false
+    },
+    {
+      "artist": "Darkest Hour",
+      "title": "Demon(s)",
+      "year": 2007,
+      "section": "13. Fjord of Swords",
+      "bonus": false
+    },
+    {
+      "artist": "Jeff Beck",
+      "title": "Scatterbrain",
+      "year": 2008,
+      "section": "13. Fjord of Swords",
+      "bonus": false
+    },
+    {
+      "artist": "Children of Bodom",
+      "title": "Done with Everything, Die for Nothing",
+      "year": 2008,
+      "section": "13. Fjord of Swords",
+      "bonus": false
+    },
+    {
+      "artist": "Rush",
+      "title": "The Spirit of Radio",
+      "year": 1980,
+      "section": "13. Fjord of Swords",
+      "bonus": false
+    },
+    {
+      "artist": "King Crimson",
+      "title": "21st Century Schizoid Man",
+      "year": 1969,
+      "section": "14. Hypersphere",
+      "bonus": false
+    }
+  ],
+  "dlc": [
+    {
+      "artist": "The Rolling Stones",
+      "title": "Prodigal Son",
+      "year": 1969,
+      "pack": "The Rolling Stones Live Track Pack",
+      "released": "2009-09-03"
+    },
+    {
+      "artist": "The Rolling Stones",
+      "title": "You Gotta Move",
+      "year": 1969,
+      "pack": "The Rolling Stones Live Track Pack",
+      "released": "2009-09-03"
+    },
+    {
+      "artist": "The Rolling Stones",
+      "title": "Under My Thumb",
+      "year": 1969,
+      "pack": "The Rolling Stones Live Track Pack",
+      "released": "2009-09-03"
+    },
+    {
+      "artist": "The Rolling Stones",
+      "title": "I'm Free",
+      "year": 1969,
+      "pack": "The Rolling Stones Live Track Pack",
+      "released": "2009-09-03"
+    },
+    {
+      "artist": "The Rolling Stones",
+      "title": "(I Can't Get No) Satisfaction",
+      "year": 1969,
+      "pack": "The Rolling Stones Live Track Pack",
+      "released": "2009-09-03"
+    },
+    {
+      "artist": "Street Sweeper Social Club",
+      "title": "100 Little Curses",
+      "year": 2009,
+      "pack": "Street Sweeper Social Club Track Pack",
+      "released": "2009-09-10"
+    },
+    {
+      "artist": "Street Sweeper Social Club",
+      "title": "Fight! Smash! Win!",
+      "year": 2009,
+      "pack": "Street Sweeper Social Club Track Pack",
+      "released": "2009-09-10"
+    },
+    {
+      "artist": "Street Sweeper Social Club",
+      "title": "Somewhere in the World It's Midnight",
+      "year": 2009,
+      "pack": "Street Sweeper Social Club Track Pack",
+      "released": "2009-09-10"
+    },
+    {
+      "artist": "AFI",
+      "title": "Beautiful Thieves",
+      "year": 2009,
+      "pack": "AFI Track Pack",
+      "released": "2009-09-17"
+    },
+    {
+      "artist": "AFI",
+      "title": "Girl's Not Grey",
+      "year": 2003,
+      "pack": "AFI Track Pack",
+      "released": "2009-09-17"
+    },
+    {
+      "artist": "AFI",
+      "title": "The Missing Frame",
+      "year": 2006,
+      "pack": "AFI Track Pack",
+      "released": "2009-09-17"
+    },
+    {
+      "artist": "Editors",
+      "title": "Munich",
+      "year": 2005,
+      "pack": "Yeah Yeah Yeahs/The Faint/Editors Track Pack",
+      "released": "2009-09-24"
+    },
+    {
+      "artist": "The Faint",
+      "title": "The Geeks Were Right",
+      "year": 2008,
+      "pack": "Yeah Yeah Yeahs/The Faint/Editors Track Pack",
+      "released": "2009-09-24"
+    },
+    {
+      "artist": "Yeah Yeah Yeahs",
+      "title": "Dull Life",
+      "year": 2009,
+      "pack": "Yeah Yeah Yeahs/The Faint/Editors Track Pack",
+      "released": "2009-09-24"
+    },
+    {
+      "artist": "Queens of the Stone Age",
+      "title": "Mexicola",
+      "year": 1998,
+      "pack": "Queens of the Stone Age Track Pack",
+      "released": "2009-10-01"
+    },
+    {
+      "artist": "Queens of the Stone Age",
+      "title": "Avon",
+      "year": 1998,
+      "pack": "Queens of the Stone Age Track Pack",
+      "released": "2009-10-01"
+    },
+    {
+      "artist": "Queens of the Stone Age",
+      "title": "How to Handle a Rope",
+      "year": 1998,
+      "pack": "Queens of the Stone Age Track Pack",
+      "released": "2009-10-01"
+    },
+    {
+      "artist": "Billy Squier",
+      "title": "The Stroke",
+      "year": 1981,
+      "pack": "Billy Squier Track Pack",
+      "released": "2009-10-08"
+    },
+    {
+      "artist": "Billy Squier",
+      "title": "Everybody Wants You",
+      "year": 1982,
+      "pack": "Billy Squier Track Pack",
+      "released": "2009-10-08"
+    },
+    {
+      "artist": "Billy Squier",
+      "title": "When She Comes to Me",
+      "year": 2009,
+      "pack": "Billy Squier Track Pack",
+      "released": "2009-10-08"
+    },
+    {
+      "artist": "Wolfmother",
+      "title": "Pilgrim",
+      "year": 2009,
+      "pack": "Wolfmother Track Pack",
+      "released": "2009-10-15"
+    },
+    {
+      "artist": "Wolfmother",
+      "title": "California Queen",
+      "year": 2009,
+      "pack": "Wolfmother Track Pack",
+      "released": "2009-10-15"
+    },
+    {
+      "artist": "Wolfmother",
+      "title": "Cosmic Egg",
+      "year": 2009,
+      "pack": "Wolfmother Track Pack",
+      "released": "2009-10-15"
+    },
+    {
+      "artist": "The J. Geils Band",
+      "title": "Freeze Frame",
+      "year": 1981,
+      "pack": "Classic Rock 2 Track Pack",
+      "released": "2009-10-22"
+    },
+    {
+      "artist": "Peter Frampton",
+      "title": "Show Me the Way",
+      "year": 1975,
+      "pack": "Classic Rock 2 Track Pack",
+      "released": "2009-10-22"
+    },
+    {
+      "artist": "Triumph",
+      "title": "Lay It on the Line",
+      "year": 1979,
+      "pack": "Classic Rock 2 Track Pack",
+      "released": "2009-10-22"
+    },
+    {
+      "artist": "Gwar",
+      "title": "Gor-Gor",
+      "year": 1992,
+      "pack": "All Hallows' Eve Track Pack",
+      "released": "2009-10-29"
+    },
+    {
+      "artist": "Marilyn Manson",
+      "title": "The Beautiful People",
+      "year": 1996,
+      "pack": "All Hallows' Eve Track Pack",
+      "released": "2009-10-29"
+    },
+    {
+      "artist": "Misfits",
+      "title": "Astro Zombies",
+      "year": 1982,
+      "pack": "All Hallows' Eve Track Pack",
+      "released": "2009-10-29"
+    },
+    {
+      "artist": "Lenny Kravitz",
+      "title": "Fly Away",
+      "year": 1998,
+      "pack": "Lenny Kravitz Track Pack",
+      "released": "2009-11-12"
+    },
+    {
+      "artist": "Lenny Kravitz",
+      "title": "Lady",
+      "year": 2004,
+      "pack": "Lenny Kravitz Track Pack",
+      "released": "2009-11-12"
+    },
+    {
+      "artist": "Lenny Kravitz",
+      "title": "Let Love Rule",
+      "year": 1989,
+      "pack": "Lenny Kravitz Track Pack",
+      "released": "2009-11-12"
+    },
+    {
+      "artist": "Kiss",
+      "title": "I Was Made for Lovin' You",
+      "year": 1979,
+      "pack": "Kiss Track Pack",
+      "released": "2009-11-19"
+    },
+    {
+      "artist": "Kiss",
+      "title": "Lick It Up",
+      "year": 1983,
+      "pack": "Kiss Track Pack",
+      "released": "2009-11-19"
+    },
+    {
+      "artist": "Kiss",
+      "title": "Modern Day Delilah",
+      "year": 2009,
+      "pack": "Kiss Track Pack",
+      "released": "2009-11-19"
+    },
+    {
+      "artist": "Bunny Knutson",
+      "title": "Lemon Frosting",
+      "year": 2006,
+      "pack": "Neversoft Thanks the Fans Track Pack",
+      "released": "2009-11-24"
+    },
+    {
+      "artist": "Nancy Fullforce",
+      "title": "RockNRola",
+      "year": 2009,
+      "pack": "Neversoft Thanks the Fans Track Pack",
+      "released": "2009-11-24"
+    },
+    {
+      "artist": "An Endless Sporadic",
+      "title": "From the Blue/Point of No Return/T.T.R.T.S",
+      "year": 2009,
+      "pack": "Neversoft Thanks the Fans Track Pack",
+      "released": "2009-11-24"
+    },
+    {
+      "artist": "Dom Liberati",
+      "title": "Love Holds It Down",
+      "year": 2009,
+      "pack": "Neversoft Thanks the Fans Track Pack",
+      "released": "2009-11-24"
+    },
+    {
+      "artist": "Davidicus",
+      "title": "You Really Like Me",
+      "year": 2009,
+      "pack": "Neversoft Thanks the Fans Track Pack",
+      "released": "2009-11-24"
+    },
+    {
+      "artist": "Tony Solis",
+      "title": "Guilty Pleasures",
+      "year": 2009,
+      "pack": "Neversoft Thanks the Fans Track Pack",
+      "released": "2009-11-24"
+    },
+    {
+      "artist": "The Fall of Troy",
+      "title": "Panic Attack!",
+      "year": 2009,
+      "pack": "The Fall of Troy Track Pack",
+      "released": "2009-12-03"
+    },
+    {
+      "artist": "The Fall of Troy",
+      "title": "A Classic Case of Transference",
+      "year": 2009,
+      "pack": "The Fall of Troy Track Pack",
+      "released": "2009-12-03"
+    },
+    {
+      "artist": "The Fall of Troy",
+      "title": "Single",
+      "year": 2009,
+      "pack": "The Fall of Troy Track Pack",
+      "released": "2009-12-03"
+    },
+    {
+      "artist": "OneRepublic",
+      "title": "All the Right Moves",
+      "year": 2009,
+      "pack": "OneRepublic Track Pack",
+      "released": "2009-12-10"
+    },
+    {
+      "artist": "OneRepublic",
+      "title": "Everybody Loves Me",
+      "year": 2009,
+      "pack": "OneRepublic Track Pack",
+      "released": "2009-12-10"
+    },
+    {
+      "artist": "OneRepublic",
+      "title": "Mercy",
+      "year": 2007,
+      "pack": "OneRepublic Track Pack",
+      "released": "2009-12-10"
+    },
+    {
+      "artist": "Nada Surf",
+      "title": "Hi-Speed Soul",
+      "year": 2003,
+      "pack": "Indie Rock Track Pack",
+      "released": "2009-12-17"
+    },
+    {
+      "artist": "Pavement",
+      "title": "Cut Your Hair",
+      "year": 1994,
+      "pack": "Indie Rock Track Pack",
+      "released": "2009-12-17"
+    },
+    {
+      "artist": "Spoon",
+      "title": "Sister Jack",
+      "year": 2005,
+      "pack": "Indie Rock Track Pack",
+      "released": "2009-12-17"
+    },
+    {
+      "artist": "Steve Ouimette",
+      "title": "Hark! The Herald Angels Sing",
+      "year": 2008,
+      "pack": null,
+      "released": "2009-12-22"
+    },
+    {
+      "artist": "Taylor Swift",
+      "title": "Our Song",
+      "year": 2006,
+      "pack": "Celebrity New Years Rock Track Pack",
+      "released": "2009-12-22"
+    },
+    {
+      "artist": "Maroon 5",
+      "title": "Harder to Breathe",
+      "year": 2002,
+      "pack": "Celebrity New Years Rock Track Pack",
+      "released": "2009-12-22"
+    },
+    {
+      "artist": "No Doubt",
+      "title": "New",
+      "year": 2000,
+      "pack": "Celebrity New Years Rock Track Pack",
+      "released": "2009-12-22"
+    },
+    {
+      "artist": "Joe Bonamassa",
+      "title": "Lonesome Road Blues",
+      "year": 2009,
+      "pack": "New Blues Masters Track Pack",
+      "released": "2010-01-07"
+    },
+    {
+      "artist": "Tyler Bryant",
+      "title": "Who I Am",
+      "year": 2009,
+      "pack": "New Blues Masters Track Pack",
+      "released": "2010-01-07"
+    },
+    {
+      "artist": "Scott McKeon",
+      "title": "Broken Man",
+      "year": 2009,
+      "pack": "New Blues Masters Track Pack",
+      "released": "2010-01-07"
+    },
+    {
+      "artist": "Vampire Weekend",
+      "title": "Holiday",
+      "year": 2010,
+      "pack": "Vampire Weekend Track Pack",
+      "released": "2010-01-14"
+    },
+    {
+      "artist": "Vampire Weekend",
+      "title": "The Kids Don't Stand a Chance",
+      "year": 2008,
+      "pack": "Vampire Weekend Track Pack",
+      "released": "2010-01-14"
+    },
+    {
+      "artist": "Vampire Weekend",
+      "title": "Cousins",
+      "year": 2010,
+      "pack": "Vampire Weekend Track Pack",
+      "released": "2010-01-14"
+    },
+    {
+      "artist": "Dethklok",
+      "title": "Laser Cannon Deth Sentence",
+      "year": 2009,
+      "pack": "Metal Track Pack",
+      "released": "2010-01-21"
+    },
+    {
+      "artist": "Shadows Fall",
+      "title": "Still I Rise",
+      "year": 2009,
+      "pack": "Metal Track Pack",
+      "released": "2010-01-21"
+    },
+    {
+      "artist": "Amon Amarth",
+      "title": "Twilight of the Thunder God",
+      "year": 2009,
+      "pack": "Metal Track Pack",
+      "released": "2010-01-21"
+    },
+    {
+      "artist": "Creedence Clearwater Revival",
+      "title": "Travelin' Band",
+      "year": 1970,
+      "pack": "Creedence Clearwater Revival Track Pack",
+      "released": "2010-01-28"
+    },
+    {
+      "artist": "Creedence Clearwater Revival",
+      "title": "Bad Moon Rising",
+      "year": 1969,
+      "pack": "Creedence Clearwater Revival Track Pack",
+      "released": "2010-01-28"
+    },
+    {
+      "artist": "Creedence Clearwater Revival",
+      "title": "Proud Mary",
+      "year": 1969,
+      "pack": "Creedence Clearwater Revival Track Pack",
+      "released": "2010-01-28"
+    },
+    {
+      "artist": "Thirty Seconds to Mars",
+      "title": "Attack",
+      "year": 2005,
+      "pack": "30 Seconds to Mars Track Pack",
+      "released": "2010-02-04"
+    },
+    {
+      "artist": "Thirty Seconds to Mars",
+      "title": "From Yesterday",
+      "year": 2005,
+      "pack": "30 Seconds to Mars Track Pack",
+      "released": "2010-02-04"
+    },
+    {
+      "artist": "Thirty Seconds to Mars",
+      "title": "Kings and Queens",
+      "year": 2009,
+      "pack": "30 Seconds to Mars Track Pack",
+      "released": "2010-02-04"
+    },
+    {
+      "artist": "Breaking Benjamin",
+      "title": "Sooner or Later",
+      "year": 2004,
+      "pack": "Breaking Benjamin Track Pack",
+      "released": "2010-02-11"
+    },
+    {
+      "artist": "Breaking Benjamin",
+      "title": "Until the End",
+      "year": 2006,
+      "pack": "Breaking Benjamin Track Pack",
+      "released": "2010-02-11"
+    },
+    {
+      "artist": "Breaking Benjamin",
+      "title": "Give Me a Sign",
+      "year": 2009,
+      "pack": "Breaking Benjamin Track Pack",
+      "released": "2010-02-11"
+    },
+    {
+      "artist": "Third Eye Blind",
+      "title": "Can You Take Me",
+      "year": 2009,
+      "pack": "Third Eye Blind Track Pack",
+      "released": "2010-02-25"
+    },
+    {
+      "artist": "Third Eye Blind",
+      "title": "Losing a Whole Year",
+      "year": 1997,
+      "pack": "Third Eye Blind Track Pack",
+      "released": "2010-02-25"
+    },
+    {
+      "artist": "Third Eye Blind",
+      "title": "Never Let You Go",
+      "year": 1999,
+      "pack": "Third Eye Blind Track Pack",
+      "released": "2010-02-25"
+    },
+    {
+      "artist": "Blink-182",
+      "title": "First Date",
+      "year": 2001,
+      "pack": "Blink-182 Track Pack",
+      "released": "2010-03-04"
+    },
+    {
+      "artist": "Blink-182",
+      "title": "All the Small Things",
+      "year": 1999,
+      "pack": "Blink-182 Track Pack",
+      "released": "2010-03-04"
+    },
+    {
+      "artist": "Blink-182",
+      "title": "Adam's Song",
+      "year": 1999,
+      "pack": "Blink-182 Track Pack",
+      "released": "2010-03-04"
+    },
+    {
+      "artist": "OK Go",
+      "title": "Here It Goes Again",
+      "year": 2005,
+      "pack": "OK Go Track Pack",
+      "released": "2010-03-11"
+    },
+    {
+      "artist": "OK Go",
+      "title": "Do What You Want",
+      "year": 2005,
+      "pack": "OK Go Track Pack",
+      "released": "2010-03-11"
+    },
+    {
+      "artist": "OK Go",
+      "title": "Get Over It",
+      "year": 2002,
+      "pack": "OK Go Track Pack",
+      "released": "2010-03-11"
+    },
+    {
+      "artist": "Flogging Molly",
+      "title": "Requiem for a Dying Song",
+      "year": 2008,
+      "pack": "Flogging Molly Track Pack",
+      "released": "2010-03-18"
+    },
+    {
+      "artist": "Flogging Molly",
+      "title": "(No More) Paddy's Lament",
+      "year": 2008,
+      "pack": "Flogging Molly Track Pack",
+      "released": "2010-03-18"
+    },
+    {
+      "artist": "Flogging Molly",
+      "title": "The Seven Deadly Sins",
+      "year": 2004,
+      "pack": "Flogging Molly Track Pack",
+      "released": "2010-03-18"
+    },
+    {
+      "artist": "Mötley Crüe",
+      "title": "Girls, Girls, Girls",
+      "year": 1987,
+      "pack": "80's Track Pack",
+      "released": "2010-03-25"
+    },
+    {
+      "artist": "The Go-Go's",
+      "title": "We Got the Beat",
+      "year": 1981,
+      "pack": "80's Track Pack",
+      "released": "2010-03-25"
+    },
+    {
+      "artist": "Night Ranger",
+      "title": "Sister Christian",
+      "year": 1983,
+      "pack": "80's Track Pack",
+      "released": "2010-03-25"
+    },
+    {
+      "artist": "Lynyrd Skynyrd",
+      "title": "Free Bird",
+      "year": 1973,
+      "pack": "Lynyrd Skynyrd Track Pack",
+      "released": "2010-04-01"
+    },
+    {
+      "artist": "Lynyrd Skynyrd",
+      "title": "Simple Man",
+      "year": 1973,
+      "pack": "Lynyrd Skynyrd Track Pack",
+      "released": "2010-04-01"
+    },
+    {
+      "artist": "Lynyrd Skynyrd",
+      "title": "Gimme Three Steps",
+      "year": 1973,
+      "pack": "Lynyrd Skynyrd Track Pack",
+      "released": "2010-04-01"
+    },
+    {
+      "artist": "Fall Out Boy",
+      "title": "Thnks fr th Mmrs",
+      "year": 2007,
+      "pack": "Fall Out Boy Track Pack",
+      "released": "2010-04-08"
+    },
+    {
+      "artist": "Fall Out Boy",
+      "title": "This Ain't a Scene, It's an Arms Race",
+      "year": 2007,
+      "pack": "Fall Out Boy Track Pack",
+      "released": "2010-04-08"
+    },
+    {
+      "artist": "Fall Out Boy",
+      "title": "The Take Over, the Breaks Over",
+      "year": 2007,
+      "pack": "Fall Out Boy Track Pack",
+      "released": "2010-04-08"
+    },
+    {
+      "artist": "The All-American Rejects",
+      "title": "Gives You Hell",
+      "year": 2008,
+      "pack": "Mixed Singles 1",
+      "released": "2010-04-15"
+    },
+    {
+      "artist": "Blur",
+      "title": "There's No Other Way",
+      "year": 1991,
+      "pack": "Mixed Singles 1",
+      "released": "2010-04-15"
+    },
+    {
+      "artist": "Saving Abel",
+      "title": "Addicted",
+      "year": 2008,
+      "pack": "Mixed Singles 1",
+      "released": "2010-04-15"
+    },
+    {
+      "artist": "Phoenix",
+      "title": "Everything Is Everything",
+      "year": 2005,
+      "pack": "Phoenix Track Pack",
+      "released": "2010-04-22"
+    },
+    {
+      "artist": "Phoenix",
+      "title": "1901",
+      "year": 2009,
+      "pack": "Phoenix Track Pack",
+      "released": "2010-04-22"
+    },
+    {
+      "artist": "Phoenix",
+      "title": "Lisztomania",
+      "year": 2009,
+      "pack": "Phoenix Track Pack",
+      "released": "2010-04-22"
+    },
+    {
+      "artist": "Black Sabbath",
+      "title": "After Forever",
+      "year": 1971,
+      "pack": "Black Sabbath Track Pack",
+      "released": "2010-04-29"
+    },
+    {
+      "artist": "Black Sabbath",
+      "title": "Into the Void",
+      "year": 1971,
+      "pack": "Black Sabbath Track Pack",
+      "released": "2010-04-29"
+    },
+    {
+      "artist": "Black Sabbath",
+      "title": "Sweet Leaf",
+      "year": 1971,
+      "pack": "Black Sabbath Track Pack",
+      "released": "2010-04-29"
+    },
+    {
+      "artist": "Foreigner",
+      "title": "Juke Box Hero",
+      "year": 1981,
+      "pack": "Classic Rock 3 Track Pack",
+      "released": "2010-05-06"
+    },
+    {
+      "artist": "Lynyrd Skynyrd",
+      "title": "Sweet Home Alabama",
+      "year": 1976,
+      "pack": "Classic Rock 3 Track Pack",
+      "released": "2010-05-06"
+    },
+    {
+      "artist": "Steve Miller Band",
+      "title": "Take the Money and Run",
+      "year": 1976,
+      "pack": "Classic Rock 3 Track Pack",
+      "released": "2010-05-06"
+    },
+    {
+      "artist": "Alpha Rev",
+      "title": "Face Down",
+      "year": 2010,
+      "pack": "Alternative Pop 1 Track Pack",
+      "released": "2010-05-11"
+    },
+    {
+      "artist": "Capra",
+      "title": "Low Day",
+      "year": 2009,
+      "pack": "Alternative Pop 1 Track Pack",
+      "released": "2010-05-11"
+    },
+    {
+      "artist": "Snow Patrol",
+      "title": "You're All I Have",
+      "year": 2006,
+      "pack": "Alternative Pop 1 Track Pack",
+      "released": "2010-05-11"
+    },
+    {
+      "artist": "Aerosmith",
+      "title": "Livin' on the Edge",
+      "year": 1993,
+      "pack": "Aerosmith Track Pack",
+      "released": "2010-05-18"
+    },
+    {
+      "artist": "Aerosmith",
+      "title": "Love in an Elevator",
+      "year": 1989,
+      "pack": "Aerosmith Track Pack",
+      "released": "2010-05-18"
+    },
+    {
+      "artist": "Aerosmith",
+      "title": "Rag Doll",
+      "year": 1987,
+      "pack": "Aerosmith Track Pack",
+      "released": "2010-05-18"
+    },
+    {
+      "artist": "Miley Cyrus",
+      "title": "7 Things",
+      "year": 2008,
+      "pack": "Band Hero 1 Track Pack",
+      "released": "2010-05-18"
+    },
+    {
+      "artist": "Demi Lovato",
+      "title": "Here We Go Again",
+      "year": 2009,
+      "pack": "Band Hero 1 Track Pack",
+      "released": "2010-05-18"
+    },
+    {
+      "artist": "Selena Gomez & the Scene",
+      "title": "Falling Down",
+      "year": 2009,
+      "pack": "Band Hero 1 Track Pack",
+      "released": "2010-05-18"
+    },
+    {
+      "artist": "Stone Temple Pilots",
+      "title": "Between the Lines",
+      "year": 2010,
+      "pack": "Stone Temple Pilots Track Pack",
+      "released": "2010-06-01"
+    },
+    {
+      "artist": "Stone Temple Pilots",
+      "title": "Plush",
+      "year": 1993,
+      "pack": "Stone Temple Pilots Track Pack",
+      "released": "2010-06-01"
+    },
+    {
+      "artist": "Stone Temple Pilots",
+      "title": "Sex Type Thing",
+      "year": 1992,
+      "pack": "Stone Temple Pilots Track Pack",
+      "released": "2010-06-01"
+    },
+    {
+      "artist": "Steve Ouimette",
+      "title": "God Save the Queen",
+      "year": 2010,
+      "pack": "National Anthem Track Pack",
+      "released": "2010-06-08"
+    },
+    {
+      "artist": "Steve Ouimette",
+      "title": "Il Canto degli Italiani",
+      "year": 2010,
+      "pack": "National Anthem Track Pack",
+      "released": "2010-06-08"
+    },
+    {
+      "artist": "Steve Ouimette",
+      "title": "La Marseillaise",
+      "year": 2010,
+      "pack": "National Anthem Track Pack",
+      "released": "2010-06-08"
+    },
+    {
+      "artist": "Steve Ouimette",
+      "title": "Lied der Deutschen",
+      "year": 2010,
+      "pack": "National Anthem Track Pack",
+      "released": "2010-06-08"
+    },
+    {
+      "artist": "Steve Ouimette",
+      "title": "The Star-Spangled Banner",
+      "year": 2010,
+      "pack": "National Anthem Track Pack",
+      "released": "2010-06-08"
+    },
+    {
+      "artist": "Alice Cooper",
+      "title": "I'm Eighteen",
+      "year": 1971,
+      "pack": "Alice Cooper Track Pack",
+      "released": "2010-06-15"
+    },
+    {
+      "artist": "Alice Cooper",
+      "title": "School's Out",
+      "year": 1972,
+      "pack": "Alice Cooper Track Pack",
+      "released": "2010-06-15"
+    },
+    {
+      "artist": "Alice Cooper",
+      "title": "Welcome to My Nightmare",
+      "year": 1975,
+      "pack": "Alice Cooper Track Pack",
+      "released": "2010-06-15"
+    },
+    {
+      "artist": "All Time Low",
+      "title": "Dear Maria, Count Me In",
+      "year": 2007,
+      "pack": "All Time Low Track Pack",
+      "released": "2010-06-22"
+    },
+    {
+      "artist": "All Time Low",
+      "title": "Weightless",
+      "year": 2009,
+      "pack": "All Time Low Track Pack",
+      "released": "2010-06-22"
+    },
+    {
+      "artist": "All Time Low",
+      "title": "Damned If I Do Ya (Damned If I Don't)",
+      "year": 2010,
+      "pack": "All Time Low Track Pack",
+      "released": "2010-06-22"
+    },
+    {
+      "artist": "Owl City",
+      "title": "Fireflies",
+      "year": 2009,
+      "pack": "Pop 1 Track Pack",
+      "released": "2010-06-29"
+    },
+    {
+      "artist": "Lady Gaga featuring Colby O'Donis",
+      "title": "Just Dance",
+      "year": 2008,
+      "pack": "Pop 1 Track Pack",
+      "released": "2010-06-29"
+    },
+    {
+      "artist": "Maroon 5",
+      "title": "This Love",
+      "year": 2002,
+      "pack": "Pop 1 Track Pack",
+      "released": "2010-06-29"
+    },
+    {
+      "artist": "Queen",
+      "title": "Crazy Little Thing Called Love",
+      "year": 1979,
+      "pack": "Queen 2 Track Pack",
+      "released": "2010-07-06"
+    },
+    {
+      "artist": "Queen",
+      "title": "Killer Queen",
+      "year": 1974,
+      "pack": "Queen 2 Track Pack",
+      "released": "2010-07-06"
+    },
+    {
+      "artist": "Queen",
+      "title": "Somebody to Love",
+      "year": 1976,
+      "pack": "Queen 2 Track Pack",
+      "released": "2010-07-06"
+    },
+    {
+      "artist": "Avenged Sevenfold",
+      "title": "Afterlife",
+      "year": 2007,
+      "pack": "Avenged Sevenfold Track Pack",
+      "released": "2010-07-13"
+    },
+    {
+      "artist": "Avenged Sevenfold",
+      "title": "Almost Easy",
+      "year": 2007,
+      "pack": "Avenged Sevenfold Track Pack",
+      "released": "2010-07-13"
+    },
+    {
+      "artist": "Avenged Sevenfold",
+      "title": "Scream",
+      "year": 2007,
+      "pack": "Avenged Sevenfold Track Pack",
+      "released": "2010-07-13"
+    },
+    {
+      "artist": "Disturbed",
+      "title": "Down With The Sickness",
+      "year": 2000,
+      "pack": "Disturbed Track Pack",
+      "released": "2010-07-20"
+    },
+    {
+      "artist": "Disturbed",
+      "title": "Indestructible",
+      "year": 2008,
+      "pack": "Disturbed Track Pack",
+      "released": "2010-07-20"
+    },
+    {
+      "artist": "Disturbed",
+      "title": "Stricken",
+      "year": 2005,
+      "pack": "Disturbed Track Pack",
+      "released": "2010-07-20"
+    },
+    {
+      "artist": "Shinedown",
+      "title": "Devour",
+      "year": 2008,
+      "pack": "Shinedown Track Pack",
+      "released": "2010-07-27"
+    },
+    {
+      "artist": "Shinedown",
+      "title": "Second Chance",
+      "year": 2008,
+      "pack": "Shinedown Track Pack",
+      "released": "2010-07-27"
+    },
+    {
+      "artist": "Shinedown",
+      "title": "Sound of Madness",
+      "year": 2008,
+      "pack": "Shinedown Track Pack",
+      "released": "2010-07-27"
+    },
+    {
+      "artist": "The Used",
+      "title": "The Taste of Ink",
+      "year": 2002,
+      "pack": "The Used Track Pack",
+      "released": "2010-08-03"
+    },
+    {
+      "artist": "The Used",
+      "title": "The Bird and the Worm",
+      "year": 2007,
+      "pack": "The Used Track Pack",
+      "released": "2010-08-03"
+    },
+    {
+      "artist": "The Used",
+      "title": "Pretty Handsome Awkward",
+      "year": 2007,
+      "pack": "The Used Track Pack",
+      "released": "2010-08-03"
+    },
+    {
+      "artist": "Sum 41",
+      "title": "Fat Lip",
+      "year": 2001,
+      "pack": "Sum 41 Track Pack",
+      "released": "2010-08-10"
+    },
+    {
+      "artist": "Sum 41",
+      "title": "In Too Deep",
+      "year": 2001,
+      "pack": "Sum 41 Track Pack",
+      "released": "2010-08-10"
+    },
+    {
+      "artist": "Sum 41",
+      "title": "Still Waiting",
+      "year": 2002,
+      "pack": "Sum 41 Track Pack",
+      "released": "2010-08-10"
+    },
+    {
+      "artist": "Weezer",
+      "title": "Beverly Hills",
+      "year": 2005,
+      "pack": "Weezer Track Pack",
+      "released": "2010-08-17"
+    },
+    {
+      "artist": "Weezer",
+      "title": "Pork and Beans",
+      "year": 2008,
+      "pack": "Weezer Track Pack",
+      "released": "2010-08-17"
+    },
+    {
+      "artist": "Weezer",
+      "title": "Island in the Sun",
+      "year": 2001,
+      "pack": "Weezer Track Pack",
+      "released": "2010-08-17"
+    },
+    {
+      "artist": "Megadeth",
+      "title": "Symphony of Destruction",
+      "year": 1992,
+      "pack": "Megadeth Track Pack",
+      "released": "2010-08-24"
+    },
+    {
+      "artist": "Megadeth",
+      "title": "Hangar 18",
+      "year": 1990,
+      "pack": "Megadeth Track Pack",
+      "released": "2010-08-24"
+    },
+    {
+      "artist": "Megadeth",
+      "title": "Peace Sells",
+      "year": 1986,
+      "pack": "Megadeth Track Pack",
+      "released": "2010-08-24"
+    },
+    {
+      "artist": "P.O.D.",
+      "title": "Southtown",
+      "year": 2000,
+      "pack": "P.O.D. Track Pack",
+      "released": "2010-08-31"
+    },
+    {
+      "artist": "P.O.D.",
+      "title": "Youth of the Nation",
+      "year": 2001,
+      "pack": "P.O.D. Track Pack",
+      "released": "2010-08-31"
+    },
+    {
+      "artist": "P.O.D.",
+      "title": "Boom",
+      "year": 2002,
+      "pack": "P.O.D. Track Pack",
+      "released": "2010-08-31"
+    },
+    {
+      "artist": "Godsmack",
+      "title": "I Stand Alone",
+      "year": 2003,
+      "pack": "Rock 1 Track Pack",
+      "released": "2010-09-07"
+    },
+    {
+      "artist": "Papa Roach",
+      "title": "Last Resort",
+      "year": 2000,
+      "pack": "Rock 1 Track Pack",
+      "released": "2010-09-07"
+    },
+    {
+      "artist": "Marilyn Manson",
+      "title": "The Dope Show",
+      "year": 1998,
+      "pack": "Rock 1 Track Pack",
+      "released": "2010-09-07"
+    },
+    {
+      "artist": "Orgy",
+      "title": "Blue Monday",
+      "year": 1998,
+      "pack": "Rock 1 Track Pack",
+      "released": "2010-09-07"
+    },
+    {
+      "artist": "Limp Bizkit",
+      "title": "Nookie",
+      "year": 1999,
+      "pack": "Rock 1 Track Pack",
+      "released": "2010-09-07"
+    },
+    {
+      "artist": "Faith No More",
+      "title": "Epic",
+      "year": 1989,
+      "pack": "Rock 1 Track Pack",
+      "released": "2010-09-07"
+    }
+  ]
+}

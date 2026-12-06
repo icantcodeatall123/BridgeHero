@@ -1,0 +1,257 @@
+{
+  "id": "ghotd",
+  "name": "Guitar Hero On Tour: Decades",
+  "releaseYear": 2008,
+  "sources": [
+    "https://en.wikipedia.org/wiki/List_of_songs_in_the_Guitar_Hero:_On_Tour_series",
+    "https://guitarhero.fandom.com/wiki/Guitar_Hero_On_Tour:_Decades/Setlist"
+  ],
+  "disc": [
+    {
+      "artist": "The All-American Rejects",
+      "title": "Dirty Little Secret",
+      "year": 2005,
+      "section": "1. Modern",
+      "bonus": false
+    },
+    {
+      "artist": "Paramore",
+      "title": "Crushcrushcrush",
+      "year": 2007,
+      "section": "1. Modern",
+      "bonus": false
+    },
+    {
+      "artist": "Fall Out Boy",
+      "title": "The Take Over, the Breaks Over",
+      "year": 2007,
+      "section": "1. Modern",
+      "bonus": false
+    },
+    {
+      "artist": "Foo Fighters",
+      "title": "The Pretender",
+      "year": 2007,
+      "section": "1. Modern",
+      "bonus": false
+    },
+    {
+      "artist": "The Smashing Pumpkins",
+      "title": "Tarantula",
+      "year": 2007,
+      "section": "1. Modern",
+      "bonus": false
+    },
+    {
+      "artist": "Finley",
+      "title": "Diventerai Una Star",
+      "year": 2006,
+      "section": "1. Modern (European version only)",
+      "bonus": false
+    },
+    {
+      "artist": "Pereza",
+      "title": "Estrella Polar",
+      "year": 2007,
+      "section": "1. Modern (European version only)",
+      "bonus": false
+    },
+    {
+      "artist": "Tokio Hotel",
+      "title": "Ready, Set, Go!",
+      "year": 2007,
+      "section": "1. Modern (European/UK/NL/Australian versions only)",
+      "bonus": false
+    },
+    {
+      "artist": "Linkin Park",
+      "title": "One Step Closer",
+      "year": 2000,
+      "section": "2. 2000s",
+      "bonus": false
+    },
+    {
+      "artist": "Seether",
+      "title": "Remedy",
+      "year": 2004,
+      "section": "2. 2000s",
+      "bonus": false
+    },
+    {
+      "artist": "Jimmy Eat World",
+      "title": "The Middle",
+      "year": 2001,
+      "section": "2. 2000s",
+      "bonus": false
+    },
+    {
+      "artist": "Red Hot Chili Peppers",
+      "title": "Can't Stop",
+      "year": 2003,
+      "section": "2. 2000s",
+      "bonus": false
+    },
+    {
+      "artist": "The Darkness",
+      "title": "I Believe in a Thing Called Love",
+      "year": 2003,
+      "section": "2. 2000s",
+      "bonus": false
+    },
+    {
+      "artist": "Phoenix",
+      "title": "Everything is Everything",
+      "year": 2004,
+      "section": "2. 2000s (European/UK/NL/Australian versions only)",
+      "bonus": false
+    },
+    {
+      "artist": "Guano Apes",
+      "title": "You Can't Stop Me",
+      "year": 2003,
+      "section": "2. 2000s (European version only)",
+      "bonus": false
+    },
+    {
+      "artist": "Weezer",
+      "title": "Buddy Holly",
+      "year": 1994,
+      "section": "3. 1990s",
+      "bonus": false
+    },
+    {
+      "artist": "Lenny Kravitz",
+      "title": "Are You Gonna Go My Way",
+      "year": 1993,
+      "section": "3. 1990s",
+      "bonus": false
+    },
+    {
+      "artist": "Blind Melon",
+      "title": "No Rain",
+      "year": 1992,
+      "section": "3. 1990s",
+      "bonus": false
+    },
+    {
+      "artist": "Veruca Salt",
+      "title": "Volcano Girls",
+      "year": 1997,
+      "section": "3. 1990s",
+      "bonus": false
+    },
+    {
+      "artist": "Stone Temple Pilots",
+      "title": "Down",
+      "year": 1999,
+      "section": "3. 1990s",
+      "bonus": false
+    },
+    {
+      "artist": "Oasis",
+      "title": "Some Might Say",
+      "year": 1995,
+      "section": "3. 1990s (European/UK/NL/Australian versions only)",
+      "bonus": false
+    },
+    {
+      "artist": "Sammy Hagar",
+      "title": "I Can't Drive 55",
+      "year": 1984,
+      "section": "4. 1980s",
+      "bonus": false
+    },
+    {
+      "artist": "R.E.M.",
+      "title": "The One I Love",
+      "year": 1987,
+      "section": "4. 1980s",
+      "bonus": false
+    },
+    {
+      "artist": "Los Lobos",
+      "title": "La Bamba",
+      "year": 1987,
+      "section": "4. 1980s",
+      "bonus": false
+    },
+    {
+      "artist": "Journey",
+      "title": "Any Way You Want It",
+      "year": 1980,
+      "section": "4. 1980s",
+      "bonus": false
+    },
+    {
+      "artist": "Bon Jovi",
+      "title": "You Give Love a Bad Name",
+      "year": 1986,
+      "section": "4. 1980s",
+      "bonus": false
+    },
+    {
+      "artist": "Survivor",
+      "title": "Eye of the Tiger",
+      "year": 1982,
+      "section": "4. 1980s (European/UK/NL/Australian versions only)",
+      "bonus": false
+    },
+    {
+      "artist": "Free",
+      "title": "All Right Now",
+      "year": 1970,
+      "section": "5. 1970s",
+      "bonus": false
+    },
+    {
+      "artist": "Blondie",
+      "title": "One Way or Another",
+      "year": 1978,
+      "section": "5. 1970s",
+      "bonus": false
+    },
+    {
+      "artist": "Edgar Winter Group",
+      "title": "Free Ride",
+      "year": 1972,
+      "section": "5. 1970s",
+      "bonus": false
+    },
+    {
+      "artist": "Boston",
+      "title": "Rock and Roll Band",
+      "year": 1976,
+      "section": "5. 1970s",
+      "bonus": false
+    },
+    {
+      "artist": "Lynyrd Skynyrd",
+      "title": "Sweet Home Alabama",
+      "year": 1976,
+      "section": "5. 1970s",
+      "bonus": false
+    },
+    {
+      "artist": "Queen",
+      "title": "We Are the Champions",
+      "year": 1977,
+      "section": "Bonus",
+      "bonus": true
+    },
+    {
+      "artist": "Alien Ant Farm",
+      "title": "Smooth Criminal",
+      "year": 2001,
+      "section": "Bonus",
+      "bonus": true
+    },
+    {
+      "artist": "Joe Satriani",
+      "title": "Satch Boogie",
+      "year": 1987,
+      "section": "Bonus",
+      "bonus": true
+    }
+  ],
+  "dlc": []
+}

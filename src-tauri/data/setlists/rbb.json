@@ -1,0 +1,188 @@
+{
+  "id": "rbb",
+  "name": "Rock Band Blitz",
+  "releaseYear": 2012,
+  "sources": [
+    "https://en.wikipedia.org/wiki/Rock_Band_Blitz#Soundtrack",
+    "https://rockband.fandom.com/wiki/Rock_Band_Blitz_Setlist",
+    "https://web.archive.org/web/20120816030434/http://www.rockband.com/blog/full-rock-band-blitz-setlist-announced"
+  ],
+  "disc": [
+    {
+      "artist": "Fall Out Boy",
+      "title": "A Little Less Sixteen Candles, a Little More \"Touch Me\"",
+      "year": 2005,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Blink-182",
+      "title": "Always",
+      "year": 2003,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Quiet Riot",
+      "title": "Bang Your Head (Metal Health)",
+      "year": 1983,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Living Colour",
+      "title": "Cult of Personality",
+      "year": 1988,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Queen",
+      "title": "Death on Two Legs (Dedicated To...)",
+      "year": 1975,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Shinedown",
+      "title": "Diamond Eyes (Boom-Lay Boom-Lay Boom)",
+      "year": 2010,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Red Hot Chili Peppers",
+      "title": "Give It Away",
+      "year": 1991,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Elton John",
+      "title": "I'm Still Standing",
+      "year": 1983,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Rick Springfield",
+      "title": "Jessie's Girl",
+      "year": 1981,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Kool & the Gang",
+      "title": "Jungle Boogie",
+      "year": 1973,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "All-American Rejects",
+      "title": "Kids in the Street",
+      "year": 2012,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Maroon 5 feat. Christina Aguilera",
+      "title": "Moves Like Jagger",
+      "year": 2011,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Great White",
+      "title": "Once Bitten, Twice Shy",
+      "year": 1989,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Barenaked Ladies",
+      "title": "One Week",
+      "year": 1998,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Foster the People",
+      "title": "Pumped Up Kicks",
+      "year": 2011,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "P!nk",
+      "title": "Raise Your Glass",
+      "year": 2010,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Collective Soul",
+      "title": "Shine",
+      "year": 1994,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Tears for Fears",
+      "title": "Shout",
+      "year": 1985,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "My Chemical Romance",
+      "title": "Sing",
+      "year": 2010,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Avenged Sevenfold",
+      "title": "So Far Away",
+      "year": 2010,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Soundgarden",
+      "title": "Spoonman",
+      "year": 1994,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Kelly Clarkson",
+      "title": "Stronger (What Doesn't Kill You)",
+      "year": 2011,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Iron Maiden",
+      "title": "The Wicker Man",
+      "year": 2000,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Foo Fighters",
+      "title": "These Days",
+      "year": 2011,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "fun. feat. Janelle Monáe",
+      "title": "We Are Young",
+      "year": 2012,
+      "section": null,
+      "bonus": false
+    }
+  ],
+  "dlc": []
+}

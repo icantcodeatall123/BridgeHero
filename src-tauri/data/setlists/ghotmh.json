@@ -1,0 +1,292 @@
+{
+  "id": "ghotmh",
+  "name": "Guitar Hero On Tour: Modern Hits",
+  "releaseYear": 2009,
+  "sources": [
+    "https://en.wikipedia.org/wiki/List_of_songs_in_the_Guitar_Hero:_On_Tour_series",
+    "https://guitarhero.fandom.com/wiki/Guitar_Hero_On_Tour:_Modern_Hits/Setlist"
+  ],
+  "disc": [
+    {
+      "artist": "Wolfmother",
+      "title": "Dimension",
+      "year": 2006,
+      "section": "1. Rusty Rocco's - Opening Act",
+      "bonus": false
+    },
+    {
+      "artist": "Coldplay",
+      "title": "Violet Hill",
+      "year": 2008,
+      "section": "1. Rusty Rocco's - Opening Act",
+      "bonus": false
+    },
+    {
+      "artist": "Lenny Kravitz",
+      "title": "Where Are We Runnin'?",
+      "year": 2004,
+      "section": "1. Rusty Rocco's - Opening Act",
+      "bonus": false
+    },
+    {
+      "artist": "Avril Lavigne",
+      "title": "When You're Gone",
+      "year": 2007,
+      "section": "1. Rusty Rocco's - Opening Act (European/UK versions only)",
+      "bonus": false
+    },
+    {
+      "artist": "Klaxons",
+      "title": "Golden Skans",
+      "year": 2007,
+      "section": "1. Rusty Rocco's - Opening Act (European/UK versions only)",
+      "bonus": false
+    },
+    {
+      "artist": "Phantom Planet",
+      "title": "Do the Panic",
+      "year": 2008,
+      "section": "2. County Fair - Opening Act",
+      "bonus": false
+    },
+    {
+      "artist": "The Fratellis",
+      "title": "Chelsea Dagger",
+      "year": 2006,
+      "section": "2. County Fair - Opening Act",
+      "bonus": false
+    },
+    {
+      "artist": "The Rasmus",
+      "title": "In the Shadows",
+      "year": 2003,
+      "section": "2. County Fair - Opening Act (European/UK versions only)",
+      "bonus": false
+    },
+    {
+      "artist": "Evanescence",
+      "title": "Sweet Sacrifice",
+      "year": 2007,
+      "section": "3. Rusty Rocco's - Headline Act",
+      "bonus": false
+    },
+    {
+      "artist": "The Strokes",
+      "title": "Reptilia",
+      "year": 2003,
+      "section": "3. Rusty Rocco's - Headline Act",
+      "bonus": false
+    },
+    {
+      "artist": "The Bravery",
+      "title": "Unconditional",
+      "year": 2005,
+      "section": "3. Rusty Rocco's - Headline Act",
+      "bonus": false
+    },
+    {
+      "artist": "Deluxe",
+      "title": "Que No",
+      "year": 2004,
+      "section": "3. Rusty Rocco's - Headline Act (European version only)",
+      "bonus": false
+    },
+    {
+      "artist": "Kings of Leon",
+      "title": "On Call",
+      "year": 2007,
+      "section": "3. Rusty Rocco's - Headline Act (European/UK versions only)",
+      "bonus": false
+    },
+    {
+      "artist": "The Dandy Warhols",
+      "title": "Bohemian Like You",
+      "year": 2000,
+      "section": "3. Rusty Rocco's - Headline Act (European/UK versions only)",
+      "bonus": false
+    },
+    {
+      "artist": "The Offspring",
+      "title": "Half-Truism",
+      "year": 2008,
+      "section": "4. Laser Lights - Opening Act",
+      "bonus": false
+    },
+    {
+      "artist": "Franz Ferdinand",
+      "title": "The Fallen",
+      "year": 2005,
+      "section": "4. Laser Lights - Opening Act",
+      "bonus": false
+    },
+    {
+      "artist": "Sportfreunde Stiller",
+      "title": "'54, '74, '90, 2010",
+      "year": 2006,
+      "section": "4. Laser Lights - Opening Act (European version only)",
+      "bonus": false
+    },
+    {
+      "artist": "Modest Mouse",
+      "title": "Dashboard",
+      "year": 2007,
+      "section": "5. County Fair - Headline Act",
+      "bonus": false
+    },
+    {
+      "artist": "The Duke Spirit",
+      "title": "Lassoo",
+      "year": 2008,
+      "section": "5. County Fair - Headline Act",
+      "bonus": false
+    },
+    {
+      "artist": "Angels & Airwaves",
+      "title": "Call to Arms",
+      "year": 2007,
+      "section": "5. County Fair - Headline Act",
+      "bonus": false
+    },
+    {
+      "artist": "Maxïmo Park",
+      "title": "Our Velocity",
+      "year": 2007,
+      "section": "5. County Fair - Headline Act (European/UK versions only)",
+      "bonus": false
+    },
+    {
+      "artist": "Phoenix",
+      "title": "Napoleon Says",
+      "year": 2006,
+      "section": "5. County Fair - Headline Act (European version only)",
+      "bonus": false
+    },
+    {
+      "artist": "Fall Out Boy",
+      "title": "This Ain't a Scene, It's an Arms Race",
+      "year": 2006,
+      "section": "6. Casino Vicarious - Opening Act",
+      "bonus": false
+    },
+    {
+      "artist": "Weezer",
+      "title": "Everybody Get Dangerous",
+      "year": 2008,
+      "section": "6. Casino Vicarious - Opening Act",
+      "bonus": false
+    },
+    {
+      "artist": "Kaiser Chiefs",
+      "title": "Ruby",
+      "year": 2007,
+      "section": "6. Casino Vicarious - Opening Act",
+      "bonus": false
+    },
+    {
+      "artist": "Placebo",
+      "title": "The Bitter End",
+      "year": 2003,
+      "section": "6. Casino Vicarious - Opening Act (European/UK versions only)",
+      "bonus": false
+    },
+    {
+      "artist": "Yellowcard",
+      "title": "Lights and Sounds",
+      "year": 2005,
+      "section": "7. Laser Lights - Headline Act",
+      "bonus": false
+    },
+    {
+      "artist": "AFI",
+      "title": "Miss Murder",
+      "year": 2005,
+      "section": "7. Laser Lights - Headline Act",
+      "bonus": false
+    },
+    {
+      "artist": "Sum 41",
+      "title": "Still Waiting",
+      "year": 2002,
+      "section": "7. Laser Lights - Headline Act",
+      "bonus": false
+    },
+    {
+      "artist": "Negramaro",
+      "title": "Via Le Mani Dagli Occhi",
+      "year": 2008,
+      "section": "7. Laser Lights - Headline Act (European version only)",
+      "bonus": false
+    },
+    {
+      "artist": "The Donnas",
+      "title": "What Do I Have to Do",
+      "year": 2007,
+      "section": "8. Shanghai - Opening Act",
+      "bonus": false
+    },
+    {
+      "artist": "The Kooks",
+      "title": "Always Where I Need to Be",
+      "year": 2008,
+      "section": "8. Shanghai - Opening Act",
+      "bonus": false
+    },
+    {
+      "artist": "Foo Fighters",
+      "title": "All My Life",
+      "year": 2002,
+      "section": "8. Shanghai - Opening Act",
+      "bonus": false
+    },
+    {
+      "artist": "12 Stones",
+      "title": "Adrenaline",
+      "year": 2008,
+      "section": "9. Casino Vicarious - Headline Act",
+      "bonus": false
+    },
+    {
+      "artist": "Tenacious D",
+      "title": "The Metal",
+      "year": 2006,
+      "section": "9. Casino Vicarious - Headline Act",
+      "bonus": false
+    },
+    {
+      "artist": "Atreyu",
+      "title": "Falling Down",
+      "year": 2008,
+      "section": "9. Casino Vicarious - Headline Act",
+      "bonus": false
+    },
+    {
+      "artist": "Finger Eleven",
+      "title": "Paralyzer",
+      "year": 2007,
+      "section": "10. Shanghai - Headline Act",
+      "bonus": false
+    },
+    {
+      "artist": "Endeverafter",
+      "title": "I Wanna Be Your Man",
+      "year": 2007,
+      "section": "10. Shanghai - Headline Act",
+      "bonus": false
+    },
+    {
+      "artist": "Black Tide",
+      "title": "Shockwave",
+      "year": 2008,
+      "section": "10. Shanghai - Headline Act",
+      "bonus": false
+    },
+    {
+      "artist": "Bullet For My Valentine",
+      "title": "Scream Aim Fire",
+      "year": 2008,
+      "section": "10. Shanghai - Headline Act (European/UK versions only)",
+      "bonus": false
+    }
+  ],
+  "dlc": []
+}

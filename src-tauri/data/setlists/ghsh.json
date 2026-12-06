@@ -1,0 +1,348 @@
+{
+  "id": "ghsh",
+  "name": "Guitar Hero Smash Hits",
+  "releaseYear": 2009,
+  "sources": [
+    "https://en.wikipedia.org/wiki/Guitar_Hero_Smash_Hits",
+    "https://guitarhero.fandom.com/wiki/Guitar_Hero:_Smash_Hits/Setlist"
+  ],
+  "disc": [
+    {
+      "artist": "Joan Jett and the Blackhearts",
+      "title": "I Love Rock 'n Roll",
+      "year": 1982,
+      "section": "1. Amazon Rain Forest",
+      "bonus": false
+    },
+    {
+      "artist": "Kiss",
+      "title": "Rock and Roll All Nite",
+      "year": 1975,
+      "section": "1. Amazon Rain Forest",
+      "bonus": false
+    },
+    {
+      "artist": "Deep Purple",
+      "title": "Smoke on the Water",
+      "year": 1972,
+      "section": "1. Amazon Rain Forest",
+      "bonus": false
+    },
+    {
+      "artist": "Mötley Crüe",
+      "title": "Shout at the Devil",
+      "year": 1983,
+      "section": "1. Amazon Rain Forest",
+      "bonus": false
+    },
+    {
+      "artist": "Pat Benatar",
+      "title": "Hit Me with Your Best Shot",
+      "year": 1980,
+      "section": "1. Amazon Rain Forest",
+      "bonus": false
+    },
+    {
+      "artist": "Nirvana",
+      "title": "Heart-Shaped Box",
+      "year": 1993,
+      "section": "1. Amazon Rain Forest",
+      "bonus": false
+    },
+    {
+      "artist": "Queen",
+      "title": "Killer Queen",
+      "year": 1974,
+      "section": "1. Amazon Rain Forest",
+      "bonus": false
+    },
+    {
+      "artist": "Franz Ferdinand",
+      "title": "Take Me Out",
+      "year": 2004,
+      "section": "2. Grand Canyon",
+      "bonus": false
+    },
+    {
+      "artist": "Boston",
+      "title": "More Than a Feeling",
+      "year": 1976,
+      "section": "2. Grand Canyon",
+      "bonus": false
+    },
+    {
+      "artist": "Wolfmother",
+      "title": "Woman",
+      "year": 2006,
+      "section": "2. Grand Canyon",
+      "bonus": false
+    },
+    {
+      "artist": "Warrant",
+      "title": "Cherry Pie",
+      "year": 1990,
+      "section": "2. Grand Canyon",
+      "bonus": false
+    },
+    {
+      "artist": "The Police",
+      "title": "Message in a Bottle",
+      "year": 1979,
+      "section": "2. Grand Canyon",
+      "bonus": false
+    },
+    {
+      "artist": "The Exies",
+      "title": "Hey You",
+      "year": 2004,
+      "section": "2. Grand Canyon",
+      "bonus": false
+    },
+    {
+      "artist": "Incubus",
+      "title": "Stellar",
+      "year": 1999,
+      "section": "2. Grand Canyon",
+      "bonus": false
+    },
+    {
+      "artist": "Heart",
+      "title": "Barracuda",
+      "year": 1977,
+      "section": "3. Polar Ice Caps",
+      "bonus": false
+    },
+    {
+      "artist": "Priestess",
+      "title": "Lay Down",
+      "year": 2006,
+      "section": "3. Polar Ice Caps",
+      "bonus": false
+    },
+    {
+      "artist": "Rage Against the Machine",
+      "title": "Killing in the Name",
+      "year": 1992,
+      "section": "3. Polar Ice Caps",
+      "bonus": false
+    },
+    {
+      "artist": "Helmet",
+      "title": "Unsung",
+      "year": 1992,
+      "section": "3. Polar Ice Caps",
+      "bonus": false
+    },
+    {
+      "artist": "Alice in Chains",
+      "title": "Them Bones",
+      "year": 1992,
+      "section": "3. Polar Ice Caps",
+      "bonus": false
+    },
+    {
+      "artist": "Blue Öyster Cult",
+      "title": "Godzilla",
+      "year": 1977,
+      "section": "3. Polar Ice Caps",
+      "bonus": false
+    },
+    {
+      "artist": "Twisted Sister",
+      "title": "I Wanna Rock",
+      "year": 1984,
+      "section": "3. Polar Ice Caps",
+      "bonus": false
+    },
+    {
+      "artist": "Kansas",
+      "title": "Carry On Wayward Son",
+      "year": 1976,
+      "section": "4. London Sewerage System",
+      "bonus": false
+    },
+    {
+      "artist": "AFI",
+      "title": "Miss Murder",
+      "year": 2006,
+      "section": "4. London Sewerage System",
+      "bonus": false
+    },
+    {
+      "artist": "White Zombie",
+      "title": "Thunder Kiss '65",
+      "year": 1992,
+      "section": "4. London Sewerage System",
+      "bonus": false
+    },
+    {
+      "artist": "Danzig",
+      "title": "Mother",
+      "year": 1988,
+      "section": "4. London Sewerage System",
+      "bonus": false
+    },
+    {
+      "artist": "Aerosmith",
+      "title": "Back in the Saddle",
+      "year": 1977,
+      "section": "4. London Sewerage System",
+      "bonus": false
+    },
+    {
+      "artist": "Queens of the Stone Age",
+      "title": "No One Knows",
+      "year": 2002,
+      "section": "4. London Sewerage System",
+      "bonus": false
+    },
+    {
+      "artist": "Ratt",
+      "title": "Round and Round",
+      "year": 1984,
+      "section": "4. London Sewerage System",
+      "bonus": false
+    },
+    {
+      "artist": "Foo Fighters",
+      "title": "Monkey Wrench",
+      "year": 1997,
+      "section": "5. The Sphinx",
+      "bonus": false
+    },
+    {
+      "artist": "Stone Temple Pilots",
+      "title": "Trippin' on a Hole in a Paper Heart",
+      "year": 1996,
+      "section": "5. The Sphinx",
+      "bonus": false
+    },
+    {
+      "artist": "The Sword",
+      "title": "Freya",
+      "year": 2006,
+      "section": "5. The Sphinx",
+      "bonus": false
+    },
+    {
+      "artist": "Poison",
+      "title": "Nothin' but a Good Time",
+      "year": 1988,
+      "section": "5. The Sphinx",
+      "bonus": false
+    },
+    {
+      "artist": "The Donnas",
+      "title": "Take It Off",
+      "year": 2002,
+      "section": "5. The Sphinx",
+      "bonus": false
+    },
+    {
+      "artist": "Jane's Addiction",
+      "title": "Stop!",
+      "year": 1990,
+      "section": "5. The Sphinx",
+      "bonus": false
+    },
+    {
+      "artist": "Rush",
+      "title": "YYZ",
+      "year": 1981,
+      "section": "5. The Sphinx",
+      "bonus": false
+    },
+    {
+      "artist": "Pantera",
+      "title": "Cowboys from Hell",
+      "year": 1991,
+      "section": "6. Great Wall of China",
+      "bonus": false
+    },
+    {
+      "artist": "Anthrax",
+      "title": "Caught in a Mosh",
+      "year": 1987,
+      "section": "6. Great Wall of China",
+      "bonus": false
+    },
+    {
+      "artist": "Judas Priest",
+      "title": "Electric Eye",
+      "year": 1982,
+      "section": "6. Great Wall of China",
+      "bonus": false
+    },
+    {
+      "artist": "Lamb of God",
+      "title": "Laid to Rest",
+      "year": 2004,
+      "section": "6. Great Wall of China",
+      "bonus": false
+    },
+    {
+      "artist": "Living Colour",
+      "title": "Cult of Personality",
+      "year": 1988,
+      "section": "6. Great Wall of China",
+      "bonus": false
+    },
+    {
+      "artist": "Iron Maiden",
+      "title": "The Trooper",
+      "year": 1983,
+      "section": "6. Great Wall of China",
+      "bonus": false
+    },
+    {
+      "artist": "Avenged Sevenfold",
+      "title": "Beast and the Harlot",
+      "year": 2005,
+      "section": "6. Great Wall of China",
+      "bonus": false
+    },
+    {
+      "artist": "Ozzy Osbourne",
+      "title": "Bark at the Moon",
+      "year": 1983,
+      "section": "7. The Lost City of Atlantis",
+      "bonus": false
+    },
+    {
+      "artist": "The Reverend Horton Heat",
+      "title": "Psychobilly Freakout",
+      "year": 1990,
+      "section": "7. The Lost City of Atlantis",
+      "bonus": false
+    },
+    {
+      "artist": "Lynyrd Skynyrd",
+      "title": "Free Bird",
+      "year": 1973,
+      "section": "7. The Lost City of Atlantis",
+      "bonus": false
+    },
+    {
+      "artist": "Slayer",
+      "title": "Raining Blood",
+      "year": 1986,
+      "section": "7. The Lost City of Atlantis",
+      "bonus": false
+    },
+    {
+      "artist": "Extreme",
+      "title": "Play with Me",
+      "year": 1989,
+      "section": "7. The Lost City of Atlantis",
+      "bonus": false
+    },
+    {
+      "artist": "DragonForce",
+      "title": "Through the Fire and Flames",
+      "year": 2006,
+      "section": "8. Quebec City",
+      "bonus": false
+    }
+  ],
+  "dlc": []
+}

@@ -1,0 +1,532 @@
+{
+  "id": "bh",
+  "name": "Band Hero",
+  "releaseYear": 2009,
+  "sources": [
+    "https://en.wikipedia.org/wiki/Band_Hero",
+    "https://guitarhero.fandom.com/wiki/Band_Hero/Setlist",
+    "https://guitarhero.fandom.com/wiki/Guitar_Hero_5/Setlist"
+  ],
+  "disc": [
+    {
+      "artist": "Cold War Kids",
+      "title": "Hang Me Up to Dry",
+      "year": 2007,
+      "section": "1. Mall Of Fame Tour",
+      "bonus": false
+    },
+    {
+      "artist": "Culture Club",
+      "title": "Do You Really Want to Hurt Me",
+      "year": 1982,
+      "section": "1. Mall Of Fame Tour",
+      "bonus": false
+    },
+    {
+      "artist": "The Turtles",
+      "title": "Happy Together",
+      "year": 1967,
+      "section": "1. Mall Of Fame Tour",
+      "bonus": false
+    },
+    {
+      "artist": "OK Go",
+      "title": "A Million Ways",
+      "year": 2005,
+      "section": "1. Mall Of Fame Tour",
+      "bonus": false
+    },
+    {
+      "artist": "Evanescence",
+      "title": "Bring Me to Life",
+      "year": 2003,
+      "section": "1. Mall Of Fame Tour",
+      "bonus": false
+    },
+    {
+      "artist": "David Bowie",
+      "title": "Let's Dance",
+      "year": 1983,
+      "section": "1. Mall Of Fame Tour",
+      "bonus": false
+    },
+    {
+      "artist": "Roy Orbison",
+      "title": "Oh, Pretty Woman",
+      "year": 1964,
+      "section": "1. Mall Of Fame Tour",
+      "bonus": false
+    },
+    {
+      "artist": "Hilary Duff",
+      "title": "So Yesterday",
+      "year": 2003,
+      "section": "2. Smoke & Water Festival",
+      "bonus": false
+    },
+    {
+      "artist": "The Bravery",
+      "title": "Believe",
+      "year": 2007,
+      "section": "2. Smoke & Water Festival",
+      "bonus": false
+    },
+    {
+      "artist": "Hinder",
+      "title": "Lips of an Angel",
+      "year": 2005,
+      "section": "2. Smoke & Water Festival",
+      "bonus": false
+    },
+    {
+      "artist": "N.E.R.D.",
+      "title": "Rock Star",
+      "year": 2002,
+      "section": "2. Smoke & Water Festival",
+      "bonus": false
+    },
+    {
+      "artist": "The Go-Go's",
+      "title": "Our Lips Are Sealed",
+      "year": 1981,
+      "section": "2. Smoke & Water Festival",
+      "bonus": false
+    },
+    {
+      "artist": "Marvin Gaye",
+      "title": "I Heard It Through the Grapevine",
+      "year": 1968,
+      "section": "2. Smoke & Water Festival",
+      "bonus": false
+    },
+    {
+      "artist": "The Jackson 5",
+      "title": "ABC",
+      "year": 1970,
+      "section": "2. Smoke & Water Festival",
+      "bonus": false
+    },
+    {
+      "artist": "The All-American Rejects",
+      "title": "Dirty Little Secret",
+      "year": 2005,
+      "section": "3. Club La Noza",
+      "bonus": false
+    },
+    {
+      "artist": "Santigold",
+      "title": "L.E.S. Artistes",
+      "year": 2008,
+      "section": "3. Club La Noza",
+      "bonus": false
+    },
+    {
+      "artist": "Spice Girls",
+      "title": "Wannabe",
+      "year": 1996,
+      "section": "3. Club La Noza",
+      "bonus": false
+    },
+    {
+      "artist": "Tonic",
+      "title": "If You Could Only See",
+      "year": 1996,
+      "section": "3. Club La Noza",
+      "bonus": false
+    },
+    {
+      "artist": "Everclear",
+      "title": "Santa Monica",
+      "year": 1995,
+      "section": "3. Club La Noza",
+      "bonus": false
+    },
+    {
+      "artist": "Lily Allen",
+      "title": "Take What You Take",
+      "year": 2006,
+      "section": "3. Club La Noza",
+      "bonus": false
+    },
+    {
+      "artist": "Joan Jett",
+      "title": "Bad Reputation",
+      "year": 1981,
+      "section": "3. Club La Noza",
+      "bonus": false
+    },
+    {
+      "artist": "Devo",
+      "title": "Whip It",
+      "year": 1980,
+      "section": "4. Summer Park Festival",
+      "bonus": false
+    },
+    {
+      "artist": "The Last Goodnight",
+      "title": "Pictures of You",
+      "year": 2007,
+      "section": "4. Summer Park Festival",
+      "bonus": false
+    },
+    {
+      "artist": "Snow Patrol",
+      "title": "Take Back the City",
+      "year": 2008,
+      "section": "4. Summer Park Festival",
+      "bonus": false
+    },
+    {
+      "artist": "Ben Harper and the Innocent Criminals",
+      "title": "Steal My Kisses",
+      "year": 1999,
+      "section": "4. Summer Park Festival",
+      "bonus": false
+    },
+    {
+      "artist": "Taylor Swift",
+      "title": "Love Story",
+      "year": 2008,
+      "section": "4. Summer Park Festival",
+      "bonus": false
+    },
+    {
+      "artist": "The Rolling Stones",
+      "title": "Honky Tonk Women",
+      "year": 1969,
+      "section": "4. Summer Park Festival",
+      "bonus": false
+    },
+    {
+      "artist": "Styx",
+      "title": "Mr. Roboto",
+      "year": 1983,
+      "section": "4. Summer Park Festival",
+      "bonus": false
+    },
+    {
+      "artist": "Poison",
+      "title": "Every Rose Has Its Thorn",
+      "year": 1988,
+      "section": "5. Harajuku",
+      "bonus": false
+    },
+    {
+      "artist": "Yellowcard",
+      "title": "Ocean Avenue",
+      "year": 2003,
+      "section": "5. Harajuku",
+      "bonus": false
+    },
+    {
+      "artist": "Pat Benatar",
+      "title": "Love Is a Battlefield",
+      "year": 1983,
+      "section": "5. Harajuku",
+      "bonus": false
+    },
+    {
+      "artist": "Corinne Bailey Rae",
+      "title": "Put Your Records On",
+      "year": 2006,
+      "section": "5. Harajuku",
+      "bonus": false
+    },
+    {
+      "artist": "Maroon 5",
+      "title": "She Will Be Loved",
+      "year": 2004,
+      "section": "5. Harajuku",
+      "bonus": false
+    },
+    {
+      "artist": "Janet Jackson",
+      "title": "Black Cat",
+      "year": 1989,
+      "section": "5. Harajuku",
+      "bonus": false
+    },
+    {
+      "artist": "Fall Out Boy",
+      "title": "Sugar, We're Goin Down",
+      "year": 2005,
+      "section": "5. Harajuku",
+      "bonus": false
+    },
+    {
+      "artist": "3 Doors Down",
+      "title": "When I'm Gone",
+      "year": 2002,
+      "section": "6. La Luz De Madrid",
+      "bonus": false
+    },
+    {
+      "artist": "Duffy",
+      "title": "Warwick Avenue",
+      "year": 2008,
+      "section": "6. La Luz De Madrid",
+      "bonus": false
+    },
+    {
+      "artist": "Big Country",
+      "title": "In a Big Country",
+      "year": 1983,
+      "section": "6. La Luz De Madrid",
+      "bonus": false
+    },
+    {
+      "artist": "Finger Eleven",
+      "title": "Paralyzer",
+      "year": 2007,
+      "section": "6. La Luz De Madrid",
+      "bonus": false
+    },
+    {
+      "artist": "Cheap Trick",
+      "title": "I Want You to Want Me",
+      "year": 1979,
+      "section": "6. La Luz De Madrid",
+      "bonus": false
+    },
+    {
+      "artist": "Katrina and the Waves",
+      "title": "Walking on Sunshine",
+      "year": 1985,
+      "section": "6. La Luz De Madrid",
+      "bonus": false
+    },
+    {
+      "artist": "Angels & Airwaves",
+      "title": "The Adventure",
+      "year": 2006,
+      "section": "6. La Luz De Madrid",
+      "bonus": false
+    },
+    {
+      "artist": "Counting Crows",
+      "title": "Angels of the Silences",
+      "year": 1996,
+      "section": "7. Everpop Awards",
+      "bonus": false
+    },
+    {
+      "artist": "Jesse McCartney",
+      "title": "Beautiful Soul",
+      "year": 2004,
+      "section": "7. Everpop Awards",
+      "bonus": false
+    },
+    {
+      "artist": "Alphabeat",
+      "title": "Fascination",
+      "year": 2008,
+      "section": "7. Everpop Awards",
+      "bonus": false
+    },
+    {
+      "artist": "Filter",
+      "title": "Take a Picture",
+      "year": 1999,
+      "section": "7. Everpop Awards",
+      "bonus": false
+    },
+    {
+      "artist": "No Doubt",
+      "title": "Don't Speak",
+      "year": 1995,
+      "section": "7. Everpop Awards",
+      "bonus": false
+    },
+    {
+      "artist": "Nelly Furtado",
+      "title": "Turn Off the Light",
+      "year": 2000,
+      "section": "7. Everpop Awards",
+      "bonus": false
+    },
+    {
+      "artist": "Village People",
+      "title": "Y.M.C.A.",
+      "year": 1978,
+      "section": "7. Everpop Awards",
+      "bonus": false
+    },
+    {
+      "artist": "Dashboard Confessional",
+      "title": "Hands Down",
+      "year": 2003,
+      "section": "8. Red River Canyon",
+      "bonus": false
+    },
+    {
+      "artist": "Carl Douglas",
+      "title": "Kung Fu Fighting",
+      "year": 1974,
+      "section": "8. Red River Canyon",
+      "bonus": false
+    },
+    {
+      "artist": "Aly & AJ",
+      "title": "Like Whoa",
+      "year": 2007,
+      "section": "8. Red River Canyon",
+      "bonus": false
+    },
+    {
+      "artist": "Taylor Swift",
+      "title": "Picture to Burn",
+      "year": 2006,
+      "section": "8. Red River Canyon",
+      "bonus": false
+    },
+    {
+      "artist": "Taylor Swift",
+      "title": "You Belong with Me",
+      "year": 2008,
+      "section": "8. Red River Canyon",
+      "bonus": false
+    },
+    {
+      "artist": "Duran Duran",
+      "title": "Rio",
+      "year": 1982,
+      "section": "8. Red River Canyon",
+      "bonus": false
+    },
+    {
+      "artist": "KT Tunstall",
+      "title": "Black Horse and the Cherry Tree",
+      "year": 2005,
+      "section": "9. Paris",
+      "bonus": false
+    },
+    {
+      "artist": "Robbie Williams and Kylie Minogue",
+      "title": "Kids",
+      "year": 2000,
+      "section": "9. Paris",
+      "bonus": false
+    },
+    {
+      "artist": "Parachute",
+      "title": "Back Again",
+      "year": 2009,
+      "section": "9. Paris",
+      "bonus": false
+    },
+    {
+      "artist": "No Doubt",
+      "title": "Just a Girl",
+      "year": 1995,
+      "section": "9. Paris",
+      "bonus": false
+    },
+    {
+      "artist": "Papa Roach",
+      "title": "Lifeline",
+      "year": 2009,
+      "section": "9. Paris",
+      "bonus": false
+    },
+    {
+      "artist": "The Airborne Toxic Event",
+      "title": "Gasoline",
+      "year": 2008,
+      "section": "10. Amp Orbiter",
+      "bonus": false
+    },
+    {
+      "artist": "The Kooks",
+      "title": "Naïve",
+      "year": 2006,
+      "section": "10. Amp Orbiter",
+      "bonus": false
+    },
+    {
+      "artist": "Joss Stone",
+      "title": "You Had Me",
+      "year": 2004,
+      "section": "10. Amp Orbiter",
+      "bonus": false
+    },
+    {
+      "artist": "The Mighty Mighty Bosstones",
+      "title": "The Impression That I Get",
+      "year": 1997,
+      "section": "10. Amp Orbiter",
+      "bonus": false
+    },
+    {
+      "artist": "Don McLean",
+      "title": "American Pie",
+      "year": 1971,
+      "section": "11. Hyperspace",
+      "bonus": false
+    }
+  ],
+  "dlc": [
+    {
+      "artist": "Taylor Swift",
+      "title": "Our Song",
+      "year": 2006,
+      "pack": "Celebrity New Years Rock Track Pack",
+      "released": "2009-12-22"
+    },
+    {
+      "artist": "Maroon 5",
+      "title": "Harder to Breathe",
+      "year": 2002,
+      "pack": "Celebrity New Years Rock Track Pack",
+      "released": "2009-12-22"
+    },
+    {
+      "artist": "No Doubt",
+      "title": "New",
+      "year": 2000,
+      "pack": "Celebrity New Years Rock Track Pack",
+      "released": "2009-12-22"
+    },
+    {
+      "artist": "Miley Cyrus",
+      "title": "7 Things",
+      "year": 2008,
+      "pack": "Band Hero 1 Track Pack",
+      "released": "2010-05-18"
+    },
+    {
+      "artist": "Demi Lovato",
+      "title": "Here We Go Again",
+      "year": 2009,
+      "pack": "Band Hero 1 Track Pack",
+      "released": "2010-05-18"
+    },
+    {
+      "artist": "Selena Gomez & the Scene",
+      "title": "Falling Down",
+      "year": 2009,
+      "pack": "Band Hero 1 Track Pack",
+      "released": "2010-05-18"
+    },
+    {
+      "artist": "Owl City",
+      "title": "Fireflies",
+      "year": 2009,
+      "pack": "Pop 1 Track Pack",
+      "released": "2010-06-29"
+    },
+    {
+      "artist": "Lady Gaga featuring Colby O'Donis",
+      "title": "Just Dance",
+      "year": 2008,
+      "pack": "Pop 1 Track Pack",
+      "released": "2010-06-29"
+    },
+    {
+      "artist": "Maroon 5",
+      "title": "This Love",
+      "year": 2002,
+      "pack": "Pop 1 Track Pack",
+      "released": "2010-06-29"
+    }
+  ]
+}

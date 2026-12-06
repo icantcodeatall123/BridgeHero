@@ -1,0 +1,161 @@
+{
+  "id": "rbtpcountry",
+  "name": "Rock Band Country Track Pack",
+  "releaseYear": 2009,
+  "sources": [
+    "https://en.wikipedia.org/wiki/List_of_Rock_Band_track_packs#Rock_Band_Country_Track_Pack",
+    "https://rockband.fandom.com/wiki/Rock_Band_Country_Track_Pack",
+    "https://en.wikipedia.org/wiki/List_of_downloadable_songs_for_the_Rock_Band_series",
+    "https://web.archive.org/web/20090619203119/http://www.rockband.com/forums/showthread.php?t=146156"
+  ],
+  "disc": [
+    {
+      "artist": "Drive-By Truckers",
+      "title": "3 Dimes Down",
+      "year": 2008,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Shania Twain",
+      "title": "Any Man of Mine",
+      "year": 1995,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Lucinda Williams",
+      "title": "Can't Let Go",
+      "year": 1998,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Cross Canadian Ragweed",
+      "title": "Cry Lonely",
+      "year": 2007,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Dierks Bentley",
+      "title": "Free and Easy (Down the Road I Go)",
+      "year": 2006,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Montgomery Gentry",
+      "title": "Gone",
+      "year": 2004,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Alan Jackson",
+      "title": "Good Time",
+      "year": 2008,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Miranda Lambert",
+      "title": "Gunpowder & Lead",
+      "year": 2007,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Brooks & Dunn",
+      "title": "Hillbilly Deluxe",
+      "year": 2005,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Keith Urban",
+      "title": "I Told You So",
+      "year": 2006,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Rascal Flatts",
+      "title": "Me and My Gang",
+      "year": 2006,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Brad Paisley",
+      "title": "Mud on the Tires",
+      "year": 2003,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Willie Nelson",
+      "title": "On the Road Again",
+      "year": 1980,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Steve Earle",
+      "title": "Satellite Radio",
+      "year": 2007,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Kenny Chesney",
+      "title": "She Thinks My Tractor's Sexy",
+      "year": 1999,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Jason Aldean",
+      "title": "She's Country",
+      "year": 2009,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Dixie Chicks",
+      "title": "Sin Wagon",
+      "year": 1999,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Sara Evans",
+      "title": "Suds in the Bucket",
+      "year": 2003,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Trace Adkins",
+      "title": "Swing",
+      "year": 2006,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Kenny Rogers",
+      "title": "The Gambler",
+      "year": 1978,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Martina McBride",
+      "title": "This One's for the Girls",
+      "year": 2003,
+      "section": null,
+      "bonus": false
+    }
+  ],
+  "dlc": []
+}

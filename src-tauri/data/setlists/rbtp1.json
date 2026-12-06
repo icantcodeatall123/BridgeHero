@@ -1,0 +1,154 @@
+{
+  "id": "rbtp1",
+  "name": "Rock Band Track Pack Volume 1",
+  "releaseYear": 2008,
+  "sources": [
+    "https://en.wikipedia.org/wiki/List_of_Rock_Band_track_packs#Rock_Band_Track_Pack_Vol._1",
+    "https://rockband.fandom.com/wiki/Rock_Band_Track_Pack_Vol._1",
+    "https://en.wikipedia.org/wiki/List_of_downloadable_songs_for_the_Rock_Band_series",
+    "https://web.archive.org/web/20080707142455/http://www.rockband.com/forums/showpost.php?p=591953&postcount=1"
+  ],
+  "disc": [
+    {
+      "artist": "Blink-182",
+      "title": "All the Small Things",
+      "year": 1999,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Weezer",
+      "title": "Buddy Holly",
+      "year": 1994,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Kiss",
+      "title": "Calling Dr. Love",
+      "year": 1976,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Paramore",
+      "title": "Crushcrushcrush",
+      "year": 2007,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "The Hives",
+      "title": "Die, All Right!",
+      "year": 2000,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Lynyrd Skynyrd",
+      "title": "Gimme Three Steps",
+      "year": 1973,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Stone Temple Pilots",
+      "title": "Interstate Love Song",
+      "year": 1994,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Wolfmother",
+      "title": "Joker & the Thief",
+      "year": 2005,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Queens of the Stone Age",
+      "title": "Little Sister",
+      "year": 2005,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Oasis",
+      "title": "Live Forever",
+      "year": 1994,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Nine Inch Nails",
+      "title": "March of the Pigs",
+      "year": 1994,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "David Bowie",
+      "title": "Moonage Daydream",
+      "year": 1972,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Boston",
+      "title": "More Than a Feeling",
+      "year": 1976,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "The All-American Rejects",
+      "title": "Move Along",
+      "year": 2005,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "The Smashing Pumpkins",
+      "title": "Siva",
+      "year": 1991,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "The Police",
+      "title": "Synchronicity II",
+      "year": 1983,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Ramones",
+      "title": "Teenage Lobotomy",
+      "year": 1977,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Thirty Seconds to Mars",
+      "title": "The Kill",
+      "year": 2005,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Grateful Dead",
+      "title": "Truckin'",
+      "year": 1970,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Faith No More",
+      "title": "We Care a Lot",
+      "year": 1987,
+      "section": null,
+      "bonus": false
+    }
+  ],
+  "dlc": []
+}

@@ -1,0 +1,594 @@
+{
+  "id": "rb3",
+  "name": "Rock Band 3",
+  "releaseYear": 2010,
+  "sources": [
+    "https://en.wikipedia.org/wiki/List_of_songs_in_Rock_Band_3",
+    "https://rockband.fandom.com/wiki/Rock_Band_3_Setlist",
+    "https://web.archive.org/web/20110816182511/http://www.rockband.com/zine/rock-band-3-full-setlist"
+  ],
+  "disc": [
+    {
+      "artist": "T. Rex",
+      "title": "20th Century Boy",
+      "year": 1973,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Chicago",
+      "title": "25 or 6 to 4",
+      "year": 1970,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Poni Hoax",
+      "title": "Antibodies",
+      "year": 2008,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Avenged Sevenfold",
+      "title": "Beast and the Harlot",
+      "year": 2005,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Jane's Addiction",
+      "title": "Been Caught Stealing",
+      "year": 1990,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Slipknot",
+      "title": "Before I Forget",
+      "year": 2004,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Queen",
+      "title": "Bohemian Rhapsody",
+      "year": 1975,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "The Doors",
+      "title": "Break on Through (To the Other Side)",
+      "year": 1967,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Anthrax",
+      "title": "Caught in a Mosh",
+      "year": 1987,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "The J. Geils Band",
+      "title": "Centerfold",
+      "year": 1981,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "The Doobie Brothers",
+      "title": "China Grove",
+      "year": 1973,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Foreigner",
+      "title": "Cold as Ice",
+      "year": 1977,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Metric",
+      "title": "Combat Baby",
+      "year": 2003,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Ozzy Osbourne",
+      "title": "Crazy Train",
+      "year": 1980,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "The Jimi Hendrix Experience",
+      "title": "Crosstown Traffic",
+      "year": 1968,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Them Crooked Vultures",
+      "title": "Dead End Friends",
+      "year": 2009,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Riverboat Gamblers",
+      "title": "Don't Bury Me... I'm Still Not Dead",
+      "year": 2006,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "The Police",
+      "title": "Don't Stand So Close to Me",
+      "year": 1980,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Rammstein",
+      "title": "Du Hast",
+      "year": 1997,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Tears for Fears",
+      "title": "Everybody Wants to Rule the World",
+      "year": 1985,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "The Bronx",
+      "title": "False Alarm",
+      "year": 2003,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Steve Miller Band",
+      "title": "Fly Like an Eagle",
+      "year": 1976,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Def Leppard",
+      "title": "Foolin'",
+      "year": 1983,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Lynyrd Skynyrd",
+      "title": "Free Bird",
+      "year": 1973,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "The Vines",
+      "title": "Get Free",
+      "year": 2002,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Bob Marley and the Wailers",
+      "title": "Get Up, Stand Up",
+      "year": 1973,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "The Beach Boys",
+      "title": "Good Vibrations (Live)",
+      "year": 1968,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Blondie",
+      "title": "Heart of Glass",
+      "year": 1978,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Whitesnake",
+      "title": "Here I Go Again",
+      "year": 1987,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Filter",
+      "title": "Hey Man, Nice Shot",
+      "year": 1995,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Tokio Hotel",
+      "title": "Humanoid",
+      "year": 2009,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "The Who",
+      "title": "I Can See for Miles",
+      "year": 1967,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "James Brown",
+      "title": "I Got You (I Feel Good)",
+      "year": 1974,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Joan Jett & The Blackhearts",
+      "title": "I Love Rock N' Roll",
+      "year": 1981,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Tom Petty and the Heartbreakers",
+      "title": "I Need to Know",
+      "year": 1978,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Ramones",
+      "title": "I Wanna Be Sedated",
+      "year": 1978,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "John Lennon",
+      "title": "Imagine",
+      "year": 1971,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Big Country",
+      "title": "In a Big Country",
+      "year": 1983,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Spacehog",
+      "title": "In the Meantime",
+      "year": 1995,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Primus",
+      "title": "Jerry Was a Race Car Driver",
+      "year": 1991,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "The Cure",
+      "title": "Just Like Heaven",
+      "year": 1987,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "HIM",
+      "title": "Killing Loneliness",
+      "year": 2005,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Dover",
+      "title": "King George",
+      "year": 2001,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Phoenix",
+      "title": "Lasso",
+      "year": 2009,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "The Raveonettes",
+      "title": "Last Dance",
+      "year": 2009,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "The Sounds",
+      "title": "Living in America",
+      "year": 2002,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Phish",
+      "title": "Llama",
+      "year": 1992,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "WAR",
+      "title": "Low Rider",
+      "year": 1975,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Juanes",
+      "title": "Me Enamora",
+      "year": 2007,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Faith No More",
+      "title": "Midlife Crisis",
+      "year": 1992,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Paramore",
+      "title": "Misery Business",
+      "year": 2007,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "INXS",
+      "title": "Need You Tonight",
+      "year": 1987,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Queens of the Stone Age",
+      "title": "No One Knows",
+      "year": 2002,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Ida Maria",
+      "title": "Oh My God",
+      "year": 2008,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "At the Drive-In",
+      "title": "One Armed Scissor",
+      "year": 2000,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "The Muffs",
+      "title": "Outer Space",
+      "year": 1997,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Maná",
+      "title": "Oye Mi Amor",
+      "year": 1992,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Stone Temple Pilots",
+      "title": "Plush",
+      "year": 1992,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Rilo Kiley",
+      "title": "Portions for Foxes",
+      "year": 2004,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Golden Earring",
+      "title": "Radar Love",
+      "year": 1973,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Dio",
+      "title": "Rainbow in the Dark",
+      "year": 1983,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Amy Winehouse",
+      "title": "Rehab",
+      "year": 2006,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "The B-52's",
+      "title": "Rock Lobster",
+      "year": 1979,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Yes",
+      "title": "Roundabout",
+      "year": 1971,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Elton John",
+      "title": "Saturday Night's Alright for Fighting",
+      "year": 1973,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Night Ranger",
+      "title": "Sister Christian",
+      "year": 1983,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Deep Purple",
+      "title": "Smoke on the Water",
+      "year": 1972,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Pretty Girls Make Graves",
+      "title": "Something Bigger, Something Brighter",
+      "year": 2003,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "David Bowie",
+      "title": "Space Oddity",
+      "year": 1969,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "The Smiths",
+      "title": "Stop Me If You Think You've Heard This One Before",
+      "year": 1987,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Marilyn Manson",
+      "title": "The Beautiful People",
+      "year": 1996,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Tegan and Sara",
+      "title": "The Con",
+      "year": 2007,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "The White Stripes",
+      "title": "The Hardest Button to Button",
+      "year": 2003,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Echo & the Bunnymen",
+      "title": "The Killing Moon",
+      "year": 1984,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Roxette",
+      "title": "The Look",
+      "year": 1988,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Huey Lewis and the News",
+      "title": "The Power of Love",
+      "year": 1985,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Swingin' Utters",
+      "title": "This Bastard's Life",
+      "year": 1998,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Hypernova",
+      "title": "Viva la Resistance",
+      "year": 2010,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Dire Straits",
+      "title": "Walk of Life",
+      "year": 1985,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Smash Mouth",
+      "title": "Walkin' on the Sun",
+      "year": 1997,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Warren Zevon",
+      "title": "Werewolves of London",
+      "year": 1978,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Devo",
+      "title": "Whip It",
+      "year": 1980,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "The Flaming Lips",
+      "title": "Yoshimi Battles the Pink Robots Pt. 1",
+      "year": 2002,
+      "section": null,
+      "bonus": false
+    }
+  ],
+  "dlc": []
+}

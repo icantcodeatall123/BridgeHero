@@ -1,0 +1,341 @@
+{
+  "id": "ghvh",
+  "name": "Guitar Hero: Van Halen",
+  "releaseYear": 2009,
+  "sources": [
+    "https://en.wikipedia.org/wiki/Guitar_Hero:_Van_Halen",
+    "https://guitarhero.fandom.com/wiki/Guitar_Hero:_Van_Halen/Setlist"
+  ],
+  "disc": [
+    {
+      "artist": "Van Halen",
+      "title": "Panama",
+      "year": 1984,
+      "section": "1. Van Halen Intro",
+      "bonus": false
+    },
+    {
+      "artist": "Van Halen",
+      "title": "Runnin' with the Devil",
+      "year": 1978,
+      "section": "1. Van Halen Intro",
+      "bonus": false
+    },
+    {
+      "artist": "Billy Idol",
+      "title": "White Wedding (Part 1)",
+      "year": 1982,
+      "section": "2. Los Angeles",
+      "bonus": false
+    },
+    {
+      "artist": "Blink-182",
+      "title": "First Date",
+      "year": 2001,
+      "section": "2. Los Angeles",
+      "bonus": false
+    },
+    {
+      "artist": "The Clash",
+      "title": "Safe European Home",
+      "year": 1978,
+      "section": "2. Los Angeles",
+      "bonus": false
+    },
+    {
+      "artist": "Fountains of Wayne",
+      "title": "Stacy's Mom",
+      "year": 2003,
+      "section": "2. Los Angeles",
+      "bonus": false
+    },
+    {
+      "artist": "Third Eye Blind",
+      "title": "Semi-Charmed Life",
+      "year": 1997,
+      "section": "2. Los Angeles",
+      "bonus": false
+    },
+    {
+      "artist": "Van Halen",
+      "title": "Dance the Night Away",
+      "year": 1979,
+      "section": "3. West Hollywood",
+      "bonus": false
+    },
+    {
+      "artist": "Van Halen",
+      "title": "Jamie's Cryin'",
+      "year": 1978,
+      "section": "3. West Hollywood",
+      "bonus": false
+    },
+    {
+      "artist": "Van Halen",
+      "title": "Ain't Talkin' 'Bout Love",
+      "year": 1978,
+      "section": "3. West Hollywood",
+      "bonus": false
+    },
+    {
+      "artist": "Van Halen",
+      "title": "Atomic Punk",
+      "year": 1978,
+      "section": "3. West Hollywood",
+      "bonus": false
+    },
+    {
+      "artist": "Van Halen",
+      "title": "Intruder/(Oh) Pretty Woman",
+      "year": 1982,
+      "section": "3. West Hollywood",
+      "bonus": false
+    },
+    {
+      "artist": "Foo Fighters",
+      "title": "Best of You",
+      "year": 2005,
+      "section": "4. Rome",
+      "bonus": false
+    },
+    {
+      "artist": "Jimmy Eat World",
+      "title": "Pain",
+      "year": 2004,
+      "section": "4. Rome",
+      "bonus": false
+    },
+    {
+      "artist": "Foreigner",
+      "title": "Double Vision",
+      "year": 1978,
+      "section": "4. Rome",
+      "bonus": false
+    },
+    {
+      "artist": "Lenny Kravitz",
+      "title": "Rock and Roll Is Dead",
+      "year": 1995,
+      "section": "4. Rome",
+      "bonus": false
+    },
+    {
+      "artist": "Weezer",
+      "title": "Dope Nose",
+      "year": 2002,
+      "section": "4. Rome",
+      "bonus": false
+    },
+    {
+      "artist": "Van Halen",
+      "title": "And the Cradle Will Rock...",
+      "year": 1980,
+      "section": "5. New York City",
+      "bonus": false
+    },
+    {
+      "artist": "Van Halen",
+      "title": "Everybody Wants Some!!",
+      "year": 1980,
+      "section": "5. New York City",
+      "bonus": false
+    },
+    {
+      "artist": "Van Halen",
+      "title": "Unchained",
+      "year": 1981,
+      "section": "5. New York City",
+      "bonus": false
+    },
+    {
+      "artist": "Van Halen",
+      "title": "You Really Got Me",
+      "year": 1978,
+      "section": "5. New York City",
+      "bonus": false
+    },
+    {
+      "artist": "Van Halen",
+      "title": "Jump",
+      "year": 1984,
+      "section": "5. New York City",
+      "bonus": false
+    },
+    {
+      "artist": "The Offspring",
+      "title": "Pretty Fly (for a White Guy)",
+      "year": 1998,
+      "section": "6. Berlin",
+      "bonus": false
+    },
+    {
+      "artist": "Queen",
+      "title": "I Want It All",
+      "year": 1989,
+      "section": "6. Berlin",
+      "bonus": false
+    },
+    {
+      "artist": "Deep Purple",
+      "title": "Space Truckin'",
+      "year": 1972,
+      "section": "6. Berlin",
+      "bonus": false
+    },
+    {
+      "artist": "Alter Bridge",
+      "title": "Come to Life",
+      "year": 2007,
+      "section": "6. Berlin",
+      "bonus": false
+    },
+    {
+      "artist": "Yellowcard",
+      "title": "The Takedown",
+      "year": 2007,
+      "section": "6. Berlin",
+      "bonus": false
+    },
+    {
+      "artist": "Van Halen",
+      "title": "Feel Your Love Tonight",
+      "year": 1978,
+      "section": "7. Dallas",
+      "bonus": false
+    },
+    {
+      "artist": "Van Halen",
+      "title": "Hear About It Later",
+      "year": 1981,
+      "section": "7. Dallas",
+      "bonus": false
+    },
+    {
+      "artist": "Van Halen",
+      "title": "Ice Cream Man",
+      "year": 1978,
+      "section": "7. Dallas",
+      "bonus": false
+    },
+    {
+      "artist": "Van Halen",
+      "title": "So This Is Love?",
+      "year": 1981,
+      "section": "7. Dallas",
+      "bonus": false
+    },
+    {
+      "artist": "Van Halen",
+      "title": "Beautiful Girls",
+      "year": 1979,
+      "section": "7. Dallas",
+      "bonus": false
+    },
+    {
+      "artist": "Judas Priest",
+      "title": "Painkiller",
+      "year": 1990,
+      "section": "8. London",
+      "bonus": false
+    },
+    {
+      "artist": "Killswitch Engage",
+      "title": "The End of Heartache",
+      "year": 2004,
+      "section": "8. London",
+      "bonus": false
+    },
+    {
+      "artist": "Queens of the Stone Age",
+      "title": "Sick, Sick, Sick",
+      "year": 2007,
+      "section": "8. London",
+      "bonus": false
+    },
+    {
+      "artist": "Tenacious D",
+      "title": "Master Exploder",
+      "year": 2006,
+      "section": "8. London",
+      "bonus": false
+    },
+    {
+      "artist": "Van Halen",
+      "title": "Mean Street",
+      "year": 1981,
+      "section": "9. New Netherlands",
+      "bonus": false
+    },
+    {
+      "artist": "Van Halen",
+      "title": "Little Guitars",
+      "year": 1982,
+      "section": "9. New Netherlands",
+      "bonus": false
+    },
+    {
+      "artist": "Van Halen",
+      "title": "Somebody Get Me a Doctor",
+      "year": 1979,
+      "section": "9. New Netherlands",
+      "bonus": false
+    },
+    {
+      "artist": "Van Halen",
+      "title": "Hang 'Em High",
+      "year": 1982,
+      "section": "9. New Netherlands",
+      "bonus": false
+    },
+    {
+      "artist": "Van Halen",
+      "title": "Loss of Control",
+      "year": 1980,
+      "section": "9. New Netherlands",
+      "bonus": false
+    },
+    {
+      "artist": "Van Halen",
+      "title": "Romeo Delight",
+      "year": 1980,
+      "section": "10. The Early Years",
+      "bonus": false
+    },
+    {
+      "artist": "Van Halen",
+      "title": "Hot for Teacher",
+      "year": 1984,
+      "section": "10. The Early Years",
+      "bonus": false
+    },
+    {
+      "artist": "Van Halen",
+      "title": "I'm the One",
+      "year": 1978,
+      "section": "10. The Early Years",
+      "bonus": false
+    },
+    {
+      "artist": "Van Halen",
+      "title": "Cathedral",
+      "year": 1982,
+      "section": "10. The Early Years",
+      "bonus": false
+    },
+    {
+      "artist": "Van Halen",
+      "title": "Spanish Fly",
+      "year": 1979,
+      "section": "10. The Early Years",
+      "bonus": false
+    },
+    {
+      "artist": "Van Halen",
+      "title": "Eruption",
+      "year": 1978,
+      "section": "10. The Early Years",
+      "bonus": false
+    }
+  ],
+  "dlc": []
+}

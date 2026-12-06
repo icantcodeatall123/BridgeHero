@@ -1,0 +1,601 @@
+{
+  "id": "rb2",
+  "name": "Rock Band 2",
+  "releaseYear": 2008,
+  "sources": [
+    "https://en.wikipedia.org/wiki/List_of_songs_in_Rock_Band_2",
+    "https://rockband.fandom.com/wiki/Rock_Band_2_Setlist",
+    "https://web.archive.org/web/20081206113748/http://www.rockband.com/forums/showthread.php?t=63006"
+  ],
+  "disc": [
+    {
+      "artist": "The Main Drag",
+      "title": "A Jagged Gorgeous Winter",
+      "year": 2007,
+      "section": null,
+      "bonus": true
+    },
+    {
+      "artist": "Motörhead",
+      "title": "Ace of Spades '08",
+      "year": 2008,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "The Grateful Dead",
+      "title": "Alabama Getaway",
+      "year": 1980,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "The Replacements",
+      "title": "Alex Chilton",
+      "year": 1987,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Pearl Jam",
+      "title": "Alive",
+      "year": 1991,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Avenged Sevenfold",
+      "title": "Almost Easy",
+      "year": 2007,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "The Guess Who",
+      "title": "American Woman",
+      "year": 1970,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Journey",
+      "title": "Any Way You Want It",
+      "year": 1980,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Jethro Tull",
+      "title": "Aqualung",
+      "year": 1971,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Joan Jett",
+      "title": "Bad Reputation",
+      "year": 1980,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Metallica",
+      "title": "Battery",
+      "year": 1986,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Steely Dan",
+      "title": "Bodhisattva",
+      "year": 1973,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Kansas",
+      "title": "Carry On Wayward Son",
+      "year": 1976,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "System of a Down",
+      "title": "Chop Suey",
+      "year": 2001,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Mastodon",
+      "title": "Colony of Birchmen",
+      "year": 2006,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "The Offspring",
+      "title": "Come Out and Play (Keep 'Em Separated)",
+      "year": 1994,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Speck",
+      "title": "Conventional Lover",
+      "year": 2007,
+      "section": null,
+      "bonus": true
+    },
+    {
+      "artist": "Squeeze",
+      "title": "Cool for Cats",
+      "year": 1979,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Lush",
+      "title": "De-Luxe",
+      "year": 1990,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Disturbed",
+      "title": "Down with the Sickness",
+      "year": 2000,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Nirvana",
+      "title": "Drain You",
+      "year": 1991,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Beck",
+      "title": "E-Pro",
+      "year": 2005,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Foo Fighters",
+      "title": "Everlong",
+      "year": 1997,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Survivor",
+      "title": "Eye of the Tiger",
+      "year": 1982,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Dinosaur Jr.",
+      "title": "Feel the Pain",
+      "year": 1994,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Modest Mouse",
+      "title": "Float On",
+      "year": 2004,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Anarchy Club",
+      "title": "Get Clean",
+      "year": 2008,
+      "section": null,
+      "bonus": true
+    },
+    {
+      "artist": "AFI",
+      "title": "Girl's Not Grey",
+      "year": 2003,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Rise Against",
+      "title": "Give It All",
+      "year": 2004,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Red Hot Chili Peppers",
+      "title": "Give It Away",
+      "year": 1991,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Fleetwood Mac",
+      "title": "Go Your Own Way",
+      "year": 1977,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Cheap Trick",
+      "title": "Hello There",
+      "year": 1977,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Duran Duran",
+      "title": "Hungry Like the Wolf",
+      "year": 1982,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Social Distortion",
+      "title": "I Was Wrong",
+      "year": 1996,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "The Muffs",
+      "title": "Kids in America",
+      "year": 1995,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Silversun Pickups",
+      "title": "Lazy Eye",
+      "year": 2006,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "AC/DC",
+      "title": "Let There Be Rock",
+      "year": 1977,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Bon Jovi",
+      "title": "Livin' on a Prayer",
+      "year": 1986,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Presidents of the United States of America",
+      "title": "Lump",
+      "year": 1995,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Alice in Chains",
+      "title": "Man in the Box",
+      "year": 1990,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Tenacious D",
+      "title": "Master Exploder",
+      "year": 2006,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Jane's Addiction",
+      "title": "Mountain Song",
+      "year": 1988,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Lit",
+      "title": "My Own Worst Enemy",
+      "year": 1999,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "The Donnas",
+      "title": "New Kid in School",
+      "year": 2007,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Bang Camaro",
+      "title": "Night Lies",
+      "year": 2008,
+      "section": null,
+      "bonus": true
+    },
+    {
+      "artist": "Panic! at the Disco",
+      "title": "Nine in the Afternoon",
+      "year": 2008,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Linkin Park",
+      "title": "One Step Closer",
+      "year": 2000,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Blondie",
+      "title": "One Way or Another",
+      "year": 1978,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Lacuna Coil",
+      "title": "Our Truth",
+      "year": 2006,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Judas Priest",
+      "title": "Painkiller",
+      "year": 1990,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Dream Theater",
+      "title": "Panic Attack",
+      "year": 2005,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Interpol",
+      "title": "PDA",
+      "year": 2002,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Megadeth",
+      "title": "Peace Sells",
+      "year": 1986,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "The Who",
+      "title": "Pinball Wizard",
+      "year": 1969,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "L7",
+      "title": "Pretend We're Dead",
+      "year": 1992,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Talking Heads",
+      "title": "Psycho Killer",
+      "year": 1977,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Elvis Costello",
+      "title": "Pump It Up",
+      "year": 1978,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "The Allman Brothers Band",
+      "title": "Ramblin' Man",
+      "year": 1973,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Bikini Kill",
+      "title": "Rebel Girl",
+      "year": 1993,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "That Handsome Devil",
+      "title": "Rob the Prez-O-Dent",
+      "year": 2008,
+      "section": null,
+      "bonus": true
+    },
+    {
+      "artist": "Steve Miller Band",
+      "title": "Rock'n Me",
+      "year": 1976,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Ratt",
+      "title": "Round and Round",
+      "year": 1984,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Guns N' Roses",
+      "title": "Shackler's Revenge",
+      "year": 2008,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Bad Company",
+      "title": "Shooting Star",
+      "year": 1975,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Breaking Wheel",
+      "title": "Shoulder to the Plow",
+      "year": 2008,
+      "section": null,
+      "bonus": true
+    },
+    {
+      "artist": "Beastie Boys",
+      "title": "So What'cha Want",
+      "year": 1992,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Testament",
+      "title": "Souls of Black",
+      "year": 1990,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Norman Greenbaum",
+      "title": "Spirit in the Sky",
+      "year": 1969,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Soundgarden",
+      "title": "Spoonman",
+      "year": 1994,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "The Sterns",
+      "title": "Supreme Girl",
+      "year": 2006,
+      "section": null,
+      "bonus": true
+    },
+    {
+      "artist": "Bob Dylan",
+      "title": "Tangled Up in Blue",
+      "year": 1975,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Sonic Youth",
+      "title": "Teen Age Riot",
+      "year": 1988,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Rage Against the Machine",
+      "title": "Testify",
+      "year": 1999,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Paramore",
+      "title": "That's What You Get",
+      "year": 2007,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Jimmy Eat World",
+      "title": "The Middle",
+      "year": 2001,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Rush",
+      "title": "The Trees (Vault Edition)",
+      "year": 1978,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "The Smashing Pumpkins",
+      "title": "Today",
+      "year": 1993,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Devo",
+      "title": "Uncontrollable Urge",
+      "year": 1978,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Abnormality",
+      "title": "Visions",
+      "year": 2007,
+      "section": null,
+      "bonus": true
+    },
+    {
+      "artist": "The Go-Go's",
+      "title": "We Got the Beat",
+      "year": 1981,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Libyans",
+      "title": "Welcome to the Neighborhood",
+      "year": 2008,
+      "section": null,
+      "bonus": true
+    },
+    {
+      "artist": "The Mighty Mighty Bosstones",
+      "title": "Where'd You Go?",
+      "year": 1991,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Billy Idol",
+      "title": "White Wedding (Part 1)",
+      "year": 1982,
+      "section": null,
+      "bonus": false
+    },
+    {
+      "artist": "Alanis Morissette",
+      "title": "You Oughta Know",
+      "year": 1995,
+      "section": null,
+      "bonus": false
+    }
+  ],
+  "dlc": []
+}

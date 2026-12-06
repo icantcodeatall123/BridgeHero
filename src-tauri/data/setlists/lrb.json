@@ -1,0 +1,328 @@
+{
+  "id": "lrb",
+  "name": "LEGO Rock Band",
+  "releaseYear": 2009,
+  "sources": [
+    "https://en.wikipedia.org/wiki/List_of_songs_in_Lego_Rock_Band",
+    "https://rockband.fandom.com/wiki/Lego_Rock_Band_Setlist",
+    "https://web.archive.org/web/20121016045534/http://www.rockband.com/press/legorockband_setlist"
+  ],
+  "disc": [
+    {
+      "artist": "David Bowie",
+      "title": "Let's Dance",
+      "year": 1983,
+      "section": "Tier 1: First Steps",
+      "bonus": false
+    },
+    {
+      "artist": "T. Rex",
+      "title": "Ride a White Swan",
+      "year": 1972,
+      "section": "Tier 1: First Steps",
+      "bonus": false
+    },
+    {
+      "artist": "Blur",
+      "title": "Song 2",
+      "year": 1997,
+      "section": "Tier 1: First Steps",
+      "bonus": false
+    },
+    {
+      "artist": "Boys Like Girls",
+      "title": "Thunder",
+      "year": 2006,
+      "section": "Tier 1: First Steps",
+      "bonus": false
+    },
+    {
+      "artist": "Queen",
+      "title": "We Are the Champions",
+      "year": 1977,
+      "section": "Tier 1: First Steps",
+      "bonus": false
+    },
+    {
+      "artist": "Queen",
+      "title": "We Will Rock You",
+      "year": 1977,
+      "section": "Tier 1: First Steps",
+      "bonus": false
+    },
+    {
+      "artist": "Elton John",
+      "title": "Crocodile Rock",
+      "year": 1973,
+      "section": "Tier 2: Making Headlines",
+      "bonus": false
+    },
+    {
+      "artist": "The Coral",
+      "title": "Dreaming of You",
+      "year": 2002,
+      "section": "Tier 2: Making Headlines",
+      "bonus": false
+    },
+    {
+      "artist": "Tom Petty",
+      "title": "Free Fallin'",
+      "year": 1989,
+      "section": "Tier 2: Making Headlines",
+      "bonus": false
+    },
+    {
+      "artist": "Good Charlotte",
+      "title": "Girls & Boys",
+      "year": 2002,
+      "section": "Tier 2: Making Headlines",
+      "bonus": false
+    },
+    {
+      "artist": "Bryan Adams",
+      "title": "Summer of '69",
+      "year": 1984,
+      "section": "Tier 2: Making Headlines",
+      "bonus": false
+    },
+    {
+      "artist": "The All-American Rejects",
+      "title": "Swing, Swing",
+      "year": 2003,
+      "section": "Tier 2: Making Headlines",
+      "bonus": false
+    },
+    {
+      "artist": "Counting Crows",
+      "title": "Accidentally in Love",
+      "year": 2004,
+      "section": "Tier 3: Rising Star",
+      "bonus": false
+    },
+    {
+      "artist": "We the Kings",
+      "title": "Check Yes Juliet",
+      "year": 2007,
+      "section": "Tier 3: Rising Star",
+      "bonus": false
+    },
+    {
+      "artist": "The Primitives",
+      "title": "Crash",
+      "year": 1988,
+      "section": "Tier 3: Rising Star",
+      "bonus": false
+    },
+    {
+      "artist": "Ray Parker Jr.",
+      "title": "Ghostbusters",
+      "year": 1984,
+      "section": "Tier 3: Rising Star",
+      "bonus": false
+    },
+    {
+      "artist": "Steve Harley & Cockney Rebel",
+      "title": "Make Me Smile (Come Up and See Me)",
+      "year": 1975,
+      "section": "Tier 3: Rising Star",
+      "bonus": false
+    },
+    {
+      "artist": "Lostprophets",
+      "title": "Rooftops (A Liberation Broadcast)",
+      "year": 2006,
+      "section": "Tier 3: Rising Star",
+      "bonus": false
+    },
+    {
+      "artist": "Bon Jovi",
+      "title": "You Give Love a Bad Name",
+      "year": 1986,
+      "section": "Tier 3: Rising Star",
+      "bonus": false
+    },
+    {
+      "artist": "Incubus",
+      "title": "Dig",
+      "year": 2006,
+      "section": "Tier 4: Rock Star",
+      "bonus": false
+    },
+    {
+      "artist": "Kaiser Chiefs",
+      "title": "Ruby",
+      "year": 2007,
+      "section": "Tier 4: Rock Star",
+      "bonus": false
+    },
+    {
+      "artist": "Pink",
+      "title": "So What",
+      "year": 2008,
+      "section": "Tier 4: Rock Star",
+      "bonus": false
+    },
+    {
+      "artist": "Iggy Pop",
+      "title": "The Passenger",
+      "year": 1977,
+      "section": "Tier 4: Rock Star",
+      "bonus": false
+    },
+    {
+      "artist": "Korn",
+      "title": "Word Up!",
+      "year": 2004,
+      "section": "Tier 4: Rock Star",
+      "bonus": false
+    },
+    {
+      "artist": "Supergrass",
+      "title": "Grace",
+      "year": 2002,
+      "section": "Tier 5: Super Star",
+      "bonus": false
+    },
+    {
+      "artist": "The Jackson 5",
+      "title": "I Want You Back",
+      "year": 1969,
+      "section": "Tier 5: Super Star",
+      "bonus": false
+    },
+    {
+      "artist": "Carl Douglas",
+      "title": "Kung Fu Fighting",
+      "year": 1974,
+      "section": "Tier 5: Super Star",
+      "bonus": false
+    },
+    {
+      "artist": "The Automatic",
+      "title": "Monster",
+      "year": 2006,
+      "section": "Tier 5: Super Star",
+      "bonus": false
+    },
+    {
+      "artist": "The Hives",
+      "title": "Tick Tick Boom",
+      "year": 2007,
+      "section": "Tier 5: Super Star",
+      "bonus": false
+    },
+    {
+      "artist": "The Zutons",
+      "title": "Valerie",
+      "year": 2006,
+      "section": "Tier 5: Super Star",
+      "bonus": false
+    },
+    {
+      "artist": "Katrina & the Waves",
+      "title": "Walking on Sunshine",
+      "year": 1985,
+      "section": "Tier 5: Super Star",
+      "bonus": false
+    },
+    {
+      "artist": "Vampire Weekend",
+      "title": "A-Punk",
+      "year": 2008,
+      "section": "Tier 6: Mega Star",
+      "bonus": false
+    },
+    {
+      "artist": "Foo Fighters",
+      "title": "Breakout",
+      "year": 2000,
+      "section": "Tier 6: Mega Star",
+      "bonus": false
+    },
+    {
+      "artist": "The Police",
+      "title": "Every Little Thing She Does Is Magic",
+      "year": 1981,
+      "section": "Tier 6: Mega Star",
+      "bonus": false
+    },
+    {
+      "artist": "Rascal Flatts",
+      "title": "Life Is a Highway",
+      "year": 2006,
+      "section": "Tier 6: Mega Star",
+      "bonus": false
+    },
+    {
+      "artist": "The Kooks",
+      "title": "Naïve",
+      "year": 2006,
+      "section": "Tier 6: Mega Star",
+      "bonus": false
+    },
+    {
+      "artist": "Razorlight",
+      "title": "Stumble and Fall",
+      "year": 2004,
+      "section": "Tier 6: Mega Star",
+      "bonus": false
+    },
+    {
+      "artist": "Europe",
+      "title": "The Final Countdown",
+      "year": 1986,
+      "section": "Tier 6: Mega Star",
+      "bonus": false
+    },
+    {
+      "artist": "Blink-182",
+      "title": "Aliens Exist",
+      "year": 1999,
+      "section": "Tier 7: Out of This World",
+      "bonus": false
+    },
+    {
+      "artist": "The Jimi Hendrix Experience",
+      "title": "Fire",
+      "year": 1967,
+      "section": "Tier 7: Out of This World",
+      "bonus": false
+    },
+    {
+      "artist": "Sum 41",
+      "title": "In Too Deep",
+      "year": 2001,
+      "section": "Tier 7: Out of This World",
+      "bonus": false
+    },
+    {
+      "artist": "Everlife",
+      "title": "Real Wild Child",
+      "year": 2007,
+      "section": "Tier 7: Out of This World",
+      "bonus": false
+    },
+    {
+      "artist": "Spinal Tap",
+      "title": "Short and Sweet",
+      "year": 2009,
+      "section": "Tier 7: Out of This World",
+      "bonus": false
+    },
+    {
+      "artist": "KT Tunstall",
+      "title": "Suddenly I See",
+      "year": 2004,
+      "section": "Tier 7: Out of This World",
+      "bonus": false
+    },
+    {
+      "artist": "Spin Doctors",
+      "title": "Two Princes",
+      "year": 1991,
+      "section": "Tier 7: Out of This World",
+      "bonus": false
+    }
+  ],
+  "dlc": []
+}

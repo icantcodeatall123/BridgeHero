@@ -1,6 +1,7 @@
 //! Bridge Hero: a Rust (Tauri 2) rebuild of Bridge, the Chorus Encore chart browser/downloader,
 //! plus a setlist mode that downloads whole Guitar Hero / Rock Band setlists.
 
+mod art;
 mod catalog;
 mod chartfs;
 mod commands;
@@ -188,6 +189,20 @@ pub fn run() {
 			catalog::commands::catalog_delete_chart,
 			catalog::commands::catalog_delete_charts,
 			catalog::commands::catalog_open_folder,
+			art::commands::art_search_album_art,
+			art::commands::art_download_image,
+			art::commands::art_generate_background,
+			art::commands::art_get_charts_missing_album_art,
+			art::commands::art_get_charts_missing_background,
+			art::commands::art_check_chart_assets,
+			art::commands::art_batch_fetch_album_art,
+			art::commands::art_batch_generate_backgrounds,
+			art::commands::art_delete_background,
+			art::commands::art_delete_album_art,
+			art::commands::art_get_album_art_data_url,
+			art::commands::art_get_background_data_url,
+			art::commands::art_batch_delete_backgrounds,
+			art::commands::art_batch_regenerate_backgrounds,
 			tools::tools_status,
 			tools::tools_install,
 		])

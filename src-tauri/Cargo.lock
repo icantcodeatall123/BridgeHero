@@ -359,6 +359,7 @@ name = "bridge-hero"
 version = "4.0.0"
 dependencies = [
  "anyhow",
+ "base64 0.22.1",
  "chrono",
  "fs4",
  "futures-util",

@@ -14,6 +14,7 @@ mod setlists;
 mod settings;
 mod tools;
 mod update;
+mod video;
 
 use std::collections::HashMap;
 use std::sync::atomic::AtomicBool;
@@ -190,6 +191,19 @@ pub fn run() {
 			catalog::commands::catalog_open_folder,
 			tools::tools_status,
 			tools::tools_install,
+			video::video_search_you_tube,
+			video::video_search,
+			video::video_get_info,
+			video::video_download,
+			video::video_download_from_url,
+			video::video_select_local_file,
+			video::video_import_local,
+			video::video_cancel_download,
+			video::video_check_tools,
+			video::video_get_charts_missing_video,
+			video::video_build_search_query,
+			video::video_batch_download,
+			video::video_delete_from_chart,
 		])
 		.run(tauri::generate_context!())
 		.expect("error while running Bridge Hero");

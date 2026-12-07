@@ -53,10 +53,10 @@ pub struct ScanResult {
 }
 
 #[derive(Debug, Clone)]
-struct Found {
-	path: PathBuf,
-	files: Vec<String>,
-	is_sng: bool,
+pub(crate) struct Found {
+	pub path: PathBuf,
+	pub files: Vec<String>,
+	pub is_sng: bool,
 }
 
 fn ext(name: &str) -> String {
@@ -68,7 +68,7 @@ fn appears_to_be_chart_folder(files: &[String]) -> bool {
 }
 
 /// Finds .sng files and chart folders (a folder with chart/audio files and no subfolders) under `root`.
-fn discover(root: &Path, cancel: &AtomicBool) -> Vec<Found> {
+pub(crate) fn discover(root: &Path, cancel: &AtomicBool) -> Vec<Found> {
 	let mut found = Vec::new();
 	let mut stack = vec![(root.to_path_buf(), 0usize)];
 	while let Some((dir, depth)) = stack.pop() {
@@ -130,7 +130,7 @@ fn should_load(name: &str) -> bool {
 	matches!(ext(name).as_str(), "chart" | "mid" | "ini") || matches!(name, "album.jpg" | "album.jpeg" | "album.png")
 }
 
-fn load_files(found: &Found) -> anyhow::Result<Vec<scan_chart::ChartFile>> {
+pub(crate) fn load_files(found: &Found) -> anyhow::Result<Vec<scan_chart::ChartFile>> {
 	if found.is_sng {
 		let mut reader = std::io::BufReader::new(std::fs::File::open(&found.path)?);
 		let header = sng::read_header(&mut reader)?;

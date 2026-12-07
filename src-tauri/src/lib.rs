@@ -9,6 +9,7 @@ mod db;
 mod download;
 mod encore;
 mod error;
+mod issues;
 mod lyrics;
 mod paths;
 mod sanitize;
@@ -207,6 +208,7 @@ pub fn run() {
 			art::commands::art_batch_regenerate_backgrounds,
 			tools::tools_status,
 			tools::tools_install,
+			issues::scan_issues,
 			video::video_search_you_tube,
 			video::video_search,
 			video::video_get_info,

@@ -14,6 +14,27 @@ import { SelectionService } from '../../../../core/services/selection.service.js
 	standalone: true,
 	imports: [FormsModule, DatePipe],
 	templateUrl: './result-table-row.component.html',
+	styles: `
+		/* Song title in the shared .song-title face, artist a step down, the rest muted: the song list's reading order. */
+		.cell-artist { color: color-mix(in oklab, var(--color-base-content) 84%, transparent); }
+
+		/* Several charts of one song: a small plate after the title. */
+		.count-chip {
+			flex-shrink: 0;
+			padding: 0.1rem 0.4rem 0.05rem;
+			border-radius: 0.25rem;
+			background: var(--plate-hi);
+			box-shadow: inset 0 0 0 1px var(--hairline), inset 0 1px 0 var(--trim-hi);
+			font-family: var(--font-menu);
+			font-size: 0.6875rem;
+			font-weight: 700;
+			line-height: 1.2;
+			text-transform: uppercase;
+			letter-spacing: 0.06em;
+			color: color-mix(in oklab, var(--color-base-content) 70%, transparent);
+			font-variant-numeric: tabular-nums;
+		}
+	`,
 })
 export class ResultTableRowComponent implements OnInit {
 	private selectionService = inject(SelectionService)

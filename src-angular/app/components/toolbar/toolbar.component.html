@@ -1,19 +1,7 @@
-<header class="titlebar flex items-stretch h-10 shrink-0 bg-base-200 border-b border-base-content/8 select-none" data-tauri-drag-region>
-	<a
-		routerLink="/browse"
-		class="flex items-center gap-1.5 pl-4 pr-5 text-base-content hover:text-primary transition-colors"
-		aria-label="Bridge Hero home">
-		<svg class="h-[18px] w-auto" viewBox="0 0 835 445" aria-hidden="true">
-			<g fill="none" stroke="currentColor" stroke-width="42" stroke-linecap="round" stroke-linejoin="round">
-				<path d="M5,5v180c0,41.4,33.6,75,75,75c41.4,0,75-33.6,75-75c0-41.4-33.6-75-75-75c-41.4,0-75,33.6-75,75" />
-				<path d="M185,260v-75c0-41.4,33.6-75,75-75" />
-				<path d="M290,110v150" />
-				<path d="M470,185c0-41.4-33.6-75-75-75c-41.4,0-75,33.6-75,75c0,41.4,33.6,75,75,75C436.4,260,470,226.4,470,185V5" />
-				<path d="M650,185c0,41.4-33.6,75-75,75c-41.4,0-75-33.6-75-75s33.6-75,75-75S650,143.6,650,185v180c0,41.4-33.6,75-75,75c-41.4,0-75-33.6-75-75" />
-				<path d="M680,185h150c0-41.4-33.6-75-75-75S680,143.6,680,185c0,41.4,33.6,75,75,75" />
-			</g>
-		</svg>
-		<span class="wordmark-hero font-marquee text-[1.2rem] leading-none tracking-[0.06em] translate-y-[1px]">HERO</span>
+<header class="titlebar flex items-stretch h-11 shrink-0 select-none" data-tauri-drag-region>
+	<a routerLink="/browse" class="brand" aria-label="Bridge Hero home">
+		<img src="assets/images/logo.svg" class="brand-mark" alt="" draggable="false" />
+		<span class="brand-word" aria-hidden="true">Bridge <span class="brand-hero">Hero</span></span>
 	</a>
 
 	<nav class="flex items-stretch" aria-label="Sections">
@@ -25,7 +13,7 @@
 				ariaCurrentWhenActive="page">
 				{{ tab.label }}
 				@if (tab.path === '/settings' && updateAvailable() === 'ready') {
-					<span class="ml-1.5 size-1.5 rounded-full bg-primary" aria-label="Update ready, installs when Bridge Hero restarts" title="Update ready: it installs when Bridge Hero restarts"></span>
+					<span class="ml-1.5 size-1.5 rounded-full bg-primary shadow-[0_0_6px_var(--color-primary)]" aria-label="Update ready, installs when Bridge Hero restarts" title="Update ready: it installs when Bridge Hero restarts"></span>
 				}
 				@if (tab.path === '/settings' && updateAvailable() === 'error') {
 					<i class="bi bi-exclamation-triangle-fill text-warning text-xs ml-1.5" aria-label="Update check failed"></i>
@@ -39,9 +27,9 @@
 	@if (activeDownloads() > 0) {
 		<a
 			routerLink="/browse"
-			class="flex items-center gap-2 px-3 text-xs font-semibold text-base-content/80 hover:text-base-content tabular"
+			class="downloads-chip menu-caps"
 			[attr.aria-label]="'Downloading ' + activeDownloads() + ' charts'">
-			<span class="bulb bulb-lit size-2"></span>
+			<span class="fret fret-green" aria-hidden="true"></span>
 			{{ finishedDownloads() }} / {{ totalDownloads() }}
 		</a>
 	}

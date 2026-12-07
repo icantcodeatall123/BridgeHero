@@ -1,14 +1,13 @@
-<div
-	class="dropdown-content mb-2 flex w-max max-w-[min(52rem,calc(100vw-2rem))] cursor-auto flex-col gap-2 rounded-box border border-base-content/10 bg-base-200 p-3 text-base-content shadow-xl">
-	<div class="flex items-center justify-between gap-6">
+<div class="dropdown-content menu-plate mb-2 flex w-max max-w-[min(52rem,calc(100vw-2rem))] cursor-auto flex-col gap-2.5 p-3 text-base-content">
+	<div class="flex items-center justify-between gap-6 pl-1">
 		<h3 class="section-title">{{ displayVersions().length > 1 ? 'Choose a version' : 'Chart details' }}</h3>
-		<button type="button" class="btn btn-ghost btn-sm" (click)="reportModal.showModal()">
+		<button type="button" class="btn btn-ghost btn-sm" aria-haspopup="dialog" (click)="reportModal.showModal()">
 			<i class="bi bi-flag" aria-hidden="true"></i>
 			Report an issue
 		</button>
 	</div>
 
-	<div class="max-h-72 overflow-auto rounded-field border border-base-content/8">
+	<div class="versions max-h-72 overflow-auto">
 		<table class="table data-table text-[13px] [&_td]:px-2 [&_td]:py-1.5 [&_th]:px-2 [&_th]:py-1.5">
 			<thead>
 				<tr>
@@ -96,19 +95,19 @@
 				</button>
 			</form>
 			@if (reportState() === 'sent') {
-				<h3 class="pr-10 text-base font-semibold">Report sent</h3>
+				<h3 class="dialog-title pr-10">Report sent</h3>
 				<p class="mt-2 text-sm">{{ reportMessage() }}</p>
 				<form method="dialog" class="modal-action mt-5">
 					<button class="btn">Close</button>
 				</form>
 			} @else if (reportState() === 'sending') {
-				<h3 class="pr-10 text-base font-semibold">Sending report</h3>
+				<h3 class="dialog-title pr-10">Sending report</h3>
 				<p class="mt-2 flex items-center gap-2 text-sm muted">
 					<span class="loading loading-spinner loading-xs" aria-hidden="true"></span>
 					Sending your report to Chorus Encore…
 				</p>
 			} @else {
-				<h3 class="pr-10 text-base font-semibold">Report an issue with this chart</h3>
+				<h3 class="dialog-title pr-10">Report an issue with this chart</h3>
 				<p class="mt-1 text-sm muted">Reports go to the Chorus Encore team, who review the chart.</p>
 				<form class="mt-4 flex flex-col gap-4" [formGroup]="reportForm">
 					<fieldset
@@ -157,7 +156,7 @@
 					}
 				</form>
 				@if (isFalseReportOption()) {
-					<div class="mt-4 flex gap-3 rounded-field border border-info/40 p-3 text-sm">
+					<div class="info-note mt-4 flex gap-3 p-3 text-sm">
 						<i class="bi bi-info-circle-fill text-info" aria-hidden="true"></i>
 						<div class="flex flex-col gap-2">
 							@if (reportOption.value === 'No notes / chart ends immediately') {
@@ -168,7 +167,7 @@
 								</p>
 							} @else if (reportOption.value === "Download doesn't work") {
 								<p>
-									Open Downloads in the status bar at the bottom of Browse to see the error message. For help getting it to work, ask in the
+									Open Downloads in the bar at the bottom of Browse to see the error message. For help getting it to work, ask in the
 									<button type="button" class="link" (click)="openUrl('https://discord.gg/cqaUXGm')">Chorus Encore Discord server</button>.
 								</p>
 							} @else if (reportOption.value === "Doesn't appear in Clone Hero") {

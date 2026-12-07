@@ -1,13 +1,17 @@
 /* Tailwind CSS 4 - CSS-first configuration */
 @import 'tailwindcss' source('./app');
 
-/* Self-hosted faces (the app runs offline in a webview): Barlow for the UI, League Gothic for marquee letters. */
+/* Self-hosted faces (the app runs offline in a webview): Barlow for reading, Barlow Condensed for menu capitals,
+   Metal Mania for screen titles and the wordmark. */
 @import '@fontsource/barlow/400.css';
 @import '@fontsource/barlow/500.css';
 @import '@fontsource/barlow/600.css';
 @import '@fontsource/barlow/700.css';
 @import '@fontsource/barlow/400-italic.css';
-@import '@fontsource/league-gothic/400.css';
+@import '@fontsource/barlow-condensed/600.css';
+@import '@fontsource/barlow-condensed/700.css';
+@import '@fontsource/barlow-condensed/800.css';
+@import '@fontsource/metal-mania/400.css';
 
 /* Additional source directories to scan */
 @source './app/**/*.ts';
@@ -16,7 +20,8 @@
 @theme {
 	--breakpoint-3xl: 1900px;
 	--font-sans: 'Barlow', 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif;
-	--font-marquee: 'League Gothic', 'Barlow Condensed', 'Arial Narrow', sans-serif;
+	--font-menu: 'Barlow Condensed', 'Barlow', 'Arial Narrow', sans-serif;
+	--font-display: 'Metal Mania', 'Barlow Condensed', serif;
 	--font-mono: 'Cascadia Mono', 'Consolas', ui-monospace, monospace;
 }
 
@@ -28,35 +33,36 @@
 	themes: dark, business, dim, night, sunset, synthwave, aqua, emerald, lemonade, nord, valentine, winter;
 }
 
-/* Marquee: the default Bridge Hero theme. Night street ground, bone letters, bulb amber for action and selection. */
+/* Headliner: the default Bridge Hero theme. A stage at night: plum-black ground, warm white letters,
+   flame orange for the one action, star-power cyan for progress, the five fret colours for state. */
 @plugin "daisyui/theme" {
-	name: "marquee";
+	name: "headliner";
 	default: true;
 	prefersdark: true;
 	color-scheme: dark;
-	--color-base-100: #17181f;
-	--color-base-200: #111218;
-	--color-base-300: #0b0c10;
-	--color-base-content: #ebe6da;
-	--color-primary: #ffb12b;
-	--color-primary-content: #1d1304;
-	--color-secondary: #d42a37;
-	--color-secondary-content: #fff4f1;
-	--color-accent: #3fb8a8;
-	--color-accent-content: #04140f;
-	--color-neutral: #2a2c36;
-	--color-neutral-content: #ebe6da;
-	--color-info: #6aa8ff;
-	--color-info-content: #06101f;
-	--color-success: #6fd08c;
-	--color-success-content: #05140a;
-	--color-warning: #ff8a3d;
-	--color-warning-content: #1d0b02;
-	--color-error: #ff5a5f;
-	--color-error-content: #1f0405;
-	--radius-selector: 0.25rem;
-	--radius-field: 0.25rem;
-	--radius-box: 0.375rem;
+	--color-base-100: #16121a;
+	--color-base-200: #100d13;
+	--color-base-300: #0a080c;
+	--color-base-content: #f3ede6;
+	--color-primary: #ff7a1f;
+	--color-primary-content: #1e0b01;
+	--color-secondary: #e8343f;
+	--color-secondary-content: #fff3f2;
+	--color-accent: #38c8ff;
+	--color-accent-content: #02121c;
+	--color-neutral: #2b2430;
+	--color-neutral-content: #f3ede6;
+	--color-info: #4a9bff;
+	--color-info-content: #020f1f;
+	--color-success: #2ccb64;
+	--color-success-content: #02150a;
+	--color-warning: #ffcf3a;
+	--color-warning-content: #1d1500;
+	--color-error: #ff4a4a;
+	--color-error-content: #1f0303;
+	--radius-selector: 0.375rem;
+	--radius-field: 0.375rem;
+	--radius-box: 0.625rem;
 	--size-selector: 0.25rem;
 	--size-field: 0.25rem;
 	--border: 1px;
@@ -64,34 +70,34 @@
 	--noise: 0;
 }
 
-/* Matinee: the same venue in daylight. */
+/* Soundcheck: the same stage with the house lights up. */
 @plugin "daisyui/theme" {
-	name: "matinee";
+	name: "soundcheck";
 	default: false;
 	color-scheme: light;
-	--color-base-100: #f4f4f1;
-	--color-base-200: #e9e9e4;
-	--color-base-300: #d9d9d2;
-	--color-base-content: #17181f;
-	--color-primary: #c07a00;
-	--color-primary-content: #1d1304;
-	--color-secondary: #c8202f;
-	--color-secondary-content: #fff4f1;
-	--color-accent: #138a7c;
-	--color-accent-content: #f2fffb;
-	--color-neutral: #2a2c36;
-	--color-neutral-content: #f4f4f1;
-	--color-info: #1f6fd1;
+	--color-base-100: #f5f1ec;
+	--color-base-200: #ebe5de;
+	--color-base-300: #ddd5cb;
+	--color-base-content: #1c161d;
+	--color-primary: #c5460b;
+	--color-primary-content: #fff7f1;
+	--color-secondary: #c41f2b;
+	--color-secondary-content: #fff4f4;
+	--color-accent: #0a7fb5;
+	--color-accent-content: #f1faff;
+	--color-neutral: #2b2430;
+	--color-neutral-content: #f5f1ec;
+	--color-info: #1f62c9;
 	--color-info-content: #f3f8ff;
-	--color-success: #1f8a45;
+	--color-success: #17853f;
 	--color-success-content: #f2fff6;
-	--color-warning: #c25a12;
-	--color-warning-content: #fff7f2;
-	--color-error: #c92a32;
+	--color-warning: #9a6a00;
+	--color-warning-content: #fffaf0;
+	--color-error: #c42a2a;
 	--color-error-content: #fff4f4;
-	--radius-selector: 0.25rem;
-	--radius-field: 0.25rem;
-	--radius-box: 0.375rem;
+	--radius-selector: 0.375rem;
+	--radius-field: 0.375rem;
+	--radius-box: 0.625rem;
 	--size-selector: 0.25rem;
 	--size-field: 0.25rem;
 	--border: 1px;
@@ -249,20 +255,51 @@ chart-preview-player:fullscreen canvas {
 	opacity: 0.8;
 }
 
-/* ───────────────────────── Bridge Hero design system ─────────────────────────
-   One reversed plate per screen (the marquee), state carried by bulb shape as well as colour,
-   everything else is standard controls on the theme's tokens so every daisyUI theme keeps working. */
+/* ───────────────────────── Bridge Hero design system: the stage ─────────────────────────
+   A rhythm-game front end at desk scale. Every screen opens with a stage header (a Metal Mania title under a
+   spotlight, a starburst count sticker, figures in menu capitals, and a star-power tube while work runs).
+   Actions read like the game's button prompts: menu capitals with a fret-coloured key. State is drawn as
+   note gems. Everything is themed through daisyUI tokens so the legacy and custom themes keep working;
+   only the five fret keys keep their fixed controller colours. */
+
+:root {
+	--fret-green: #2ccb64;
+	--fret-red: #ff4a4a;
+	--fret-yellow: #ffcf3a;
+	--fret-blue: #4a9bff;
+	--fret-orange: #ff8a1f;
+	--ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+	--ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+	/* Chrome trim: a lit top edge and a dark bottom edge, drawn from the theme so it works light or dark. */
+	--trim-hi: color-mix(in oklab, var(--color-base-content) 16%, transparent);
+	--trim-lo: color-mix(in oklab, black 40%, transparent);
+	--hairline: color-mix(in oklab, var(--color-base-content) 9%, transparent);
+	--plate: color-mix(in oklab, var(--color-base-content) 4.5%, var(--color-base-100));
+	--plate-hi: color-mix(in oklab, var(--color-base-content) 7%, var(--color-base-100));
+	--well: color-mix(in oklab, var(--color-base-300) 72%, var(--color-base-100));
+}
 
 html {
 	font-family: var(--font-sans);
-	font-feature-settings: 'tnum' 0;
 	-webkit-font-smoothing: antialiased;
 	text-rendering: optimizeLegibility;
 }
 
 body {
-	background: var(--color-base-100);
+	background: var(--color-base-300);
 	color: var(--color-base-content);
+}
+
+@layer components {
+/* The stage: the app ground, lit from above by a warm spot and a cooler fill from the side. */
+.stage {
+	background-color: var(--color-base-100);
+	background-image:
+		radial-gradient(70rem 26rem at 50% -14rem, color-mix(in oklab, var(--color-primary) 17%, transparent), transparent 72%),
+		radial-gradient(40rem 30rem at 100% 0%, color-mix(in oklab, var(--color-accent) 7%, transparent), transparent 70%),
+		radial-gradient(60rem 18rem at 50% calc(100% + 8rem), color-mix(in oklab, var(--color-secondary) 7%, transparent), transparent 70%);
+	background-repeat: no-repeat;
+}
 }
 
 /* Numbers in tables, counts and sizes line up. */
@@ -303,150 +340,17 @@ a:not(.btn) { text-underline-offset: 0.2em; }
 ::-webkit-scrollbar-thumb:hover { background-color: color-mix(in oklab, var(--color-base-content) 35%, transparent); }
 ::-webkit-scrollbar-corner { background: transparent; }
 
-/* Marquee: a backlit letterboard strip. Plate = the theme's text colour, letters = its ground colour,
-   so it reverses correctly in every theme. Letters come in three fixed heights only. */
-.marquee {
-	--marquee-plate: var(--color-base-content);
-	--marquee-ink: var(--color-base-100);
-	--marquee-red: var(--color-secondary);
-	--marquee-track: 0.5rem;
-	position: relative;
-	display: flex;
-	align-items: center;
-	gap: 1.5rem;
-	min-height: 3.25rem;
-	padding: 0.35rem 1rem;
-	border-radius: var(--radius-box);
-	background-color: var(--marquee-plate);
-	/* the slotted letter tracks */
-	background-image: repeating-linear-gradient(
-		to bottom,
-		transparent 0,
-		transparent calc(var(--marquee-track) - 1px),
-		color-mix(in oklab, var(--marquee-ink) 9%, transparent) calc(var(--marquee-track) - 1px),
-		color-mix(in oklab, var(--marquee-ink) 9%, transparent) var(--marquee-track)
-	);
-	color: var(--marquee-ink);
-	box-shadow: 0 1px 0 color-mix(in oklab, var(--marquee-ink) 30%, transparent) inset, 0 6px 18px -8px rgb(0 0 0 / 0.45);
-}
-/* Backlight: brightest at the middle of the panel, falling off towards the frame. */
-.marquee::before {
-	content: '';
-	position: absolute;
-	inset: 0;
-	border-radius: inherit;
-	pointer-events: none;
-	background: radial-gradient(120% 160% at 50% 45%, color-mix(in oklab, white 14%, transparent) 0%, transparent 55%, color-mix(in oklab, var(--marquee-ink) 9%, transparent) 100%);
-}
-.marquee > * { position: relative; }
-
-.marquee.marquee-compact {
-	min-height: 2.5rem;
-	padding-block: 0.25rem;
-}
-
-.marquee-letters {
-	font-family: var(--font-marquee);
-	font-weight: 400;
-	line-height: 1;
+/* ── Type voices ── */
+@layer components {
+/* Menu capitals: tabs, buttons, column heads, section titles, figure labels. */
+.menu-caps {
+	font-family: var(--font-menu);
+	font-weight: 700;
 	text-transform: uppercase;
-	letter-spacing: 0.045em;
-	white-space: nowrap;
-	overflow: hidden;
-	text-overflow: ellipsis;
-}
-.marquee-lg { font-size: 2.5rem; }
-.marquee-md { font-size: 1.5rem; }
-.marquee-sm { font-size: 1.0625rem; letter-spacing: 0.06em; }
-.marquee-red { color: var(--marquee-red); }
-
-.marquee-letter {
-	display: inline-block;
-	/* each letter sits in its slot on the track */
-	text-shadow: 0 1px 0 color-mix(in oklab, var(--marquee-ink) 22%, transparent);
-	animation: marquee-letter-in 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
-	animation-delay: calc(var(--i, 0) * 14ms);
-}
-@keyframes marquee-letter-in {
-	from { transform: translateY(-0.35em); opacity: 0; }
-	to { transform: none; opacity: 1; }
+	letter-spacing: 0.05em;
 }
 
-.marquee-meta {
-	display: flex;
-	align-items: baseline;
-	gap: 1.25rem;
-	margin-left: auto;
-	flex-shrink: 0;
-}
-.marquee-figure { display: flex; flex-direction: column; align-items: flex-end; line-height: 1; }
-.marquee-figure-label {
-	font-family: var(--font-sans);
-	font-size: 0.6875rem;
-	font-weight: 500;
-	letter-spacing: 0.01em;
-	opacity: 0.72;
-	margin-top: 0.2rem;
-}
-
-/* The bulb row under the plate: progress, or a chase while the total is unknown. */
-.marquee-bulbs {
-	display: flex;
-	justify-content: space-between;
-	gap: 2px;
-	height: 6px;
-	margin: 0.4rem 0.25rem 0;
-}
-.marquee-bulb {
-	flex: 0 0 6px;
-	height: 6px;
-	border-radius: 999px;
-	background: color-mix(in oklab, var(--color-base-content) 14%, transparent);
-	transition: background-color 180ms ease-out;
-}
-.marquee-bulb.lit { background: var(--color-primary); }
-.marquee-bulb.err { background: var(--color-error); }
-.marquee-bulbs.chase .marquee-bulb { animation: bulb-chase 900ms steps(1, end) infinite; animation-delay: var(--d, 0ms); }
-@keyframes bulb-chase {
-	0% { background: var(--color-primary); }
-	33.34% { background: color-mix(in oklab, var(--color-base-content) 14%, transparent); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-	.marquee-letter, .marquee-bulbs.chase .marquee-bulb { animation: none; }
-}
-
-/* Bulb state glyphs: shape carries the state, colour reinforces it. */
-.bulb {
-	display: inline-block;
-	flex-shrink: 0;
-	width: 0.75rem;
-	height: 0.75rem;
-	border-radius: 999px;
-	vertical-align: middle;
-}
-.bulb-lit { background: var(--color-primary); }
-/* Presence in dense columns (has art, has lyrics...): filled but neutral, so amber keeps meaning "found / done / active". */
-.bulb-on { background: color-mix(in oklab, var(--color-base-content) 58%, transparent); }
-/* Owned: a lit bulb inside its socket ring (shape differs from lit, not only colour). */
-.bulb-owned { background: radial-gradient(closest-side, var(--color-primary) 0 46%, transparent 52% 68%, var(--color-primary) 74% 100%); }
-.bulb-half { background: linear-gradient(90deg, var(--color-primary) 50%, transparent 50%); box-shadow: inset 0 0 0 1.5px var(--color-primary); }
-.bulb-hollow { box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--color-base-content) 55%, transparent); }
-.bulb-struck {
-	box-shadow: inset 0 0 0 1.5px var(--color-error);
-	background: linear-gradient(135deg, transparent calc(50% - 0.75px), var(--color-error) calc(50% - 0.75px), var(--color-error) calc(50% + 0.75px), transparent calc(50% + 0.75px));
-}
-
-/* Segmented controls: the chosen segment reads as chosen; empty ones step back. */
-.join > .btn.btn-active { background: var(--color-base-content); color: var(--color-base-100); border-color: transparent; }
-.join > .btn:disabled { background: transparent; border-color: transparent; opacity: 0.45; }
-
-/* Narrow windows: Browse drops its least-needed columns before it scrolls sideways. */
-@media (max-width: 1100px) {
-	.data-table .col-genre, .data-table .col-year { display: none; }
-}
-
-/* Page frame shared by every tab. */
+/* ── Page frame ── */
 .page {
 	display: flex;
 	flex-direction: column;
@@ -455,30 +359,458 @@ a:not(.btn) { text-underline-offset: 0.2em; }
 	flex: 1 1 auto;
 	padding: 0.75rem 1rem 0;
 }
-.panel {
-	background: var(--color-base-200);
-	border-radius: var(--radius-box);
-	border: 1px solid color-mix(in oklab, var(--color-base-content) 7%, transparent);
-}
-.section-title {
-	font-size: 0.8125rem;
-	font-weight: 600;
-	letter-spacing: 0.02em;
-	color: color-mix(in oklab, var(--color-base-content) 70%, transparent);
-}
-.muted { color: color-mix(in oklab, var(--color-base-content) 62%, transparent); }
 
-/* Dense data tables share one vocabulary. */
+/* Plates: the panels of the front end. A slightly lifted surface with a chrome top edge. */
+.panel {
+	background: linear-gradient(to bottom, var(--plate-hi), var(--plate) 3rem);
+	border-radius: var(--radius-box);
+	border: 1px solid var(--hairline);
+	box-shadow: inset 0 1px 0 var(--trim-hi), 0 12px 28px -18px rgb(0 0 0 / 0.7);
+}
+
+.section-title {
+	font-family: var(--font-menu);
+	font-size: 0.875rem;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+	color: color-mix(in oklab, var(--color-base-content) 72%, transparent);
+}
+.muted { color: color-mix(in oklab, var(--color-base-content) 64%, transparent); }
+
+/* ── Stage header: one per screen ── */
+.page-header {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: 0.55rem;
+}
+.page-header-row {
+	display: flex;
+	align-items: center;
+	gap: 1rem;
+	/* tall enough to hold the starburst sticker, so it never hangs over the rule below */
+	min-height: 4.5rem;
+}
+.display-title {
+	font-family: var(--font-display);
+	font-weight: 400;
+	font-size: 2.375rem;
+	line-height: 1;
+	letter-spacing: 0.01em;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	color: var(--color-base-content);
+	/* Raised lettering: a lit edge on top, a hard drop underneath. */
+	text-shadow: 0 2px 0 color-mix(in oklab, var(--color-base-300) 65%, black), 0 8px 18px color-mix(in oklab, var(--color-base-300) 80%, transparent);
+	padding-bottom: 0.1em;
+}
+.display-title.is-trouble { color: var(--color-error); }
+.display-title.is-sm { font-size: 1.625rem; }
+/* The title slams in when it changes, like a menu header landing. */
+.display-title-slam { display: inline-block; animation: title-slam 320ms var(--ease-out-expo) both; }
+@keyframes title-slam {
+	from { transform: scale(1.12) translateY(-0.08em); opacity: 0; filter: blur(3px); }
+	to { transform: none; opacity: 1; filter: none; }
+}
+
+/* The starburst sticker: the screen's headline count. */
+.starburst {
+	position: relative;
+	display: inline-grid;
+	place-items: center;
+	flex-shrink: 0;
+	width: 4.25rem;
+	height: 4.25rem;
+	transform: rotate(-8deg);
+	color: var(--color-primary-content);
+	text-align: center;
+	line-height: 1;
+	filter: drop-shadow(0 3px 0 rgb(0 0 0 / 0.35)) drop-shadow(0 8px 14px rgb(0 0 0 / 0.35));
+}
+.starburst > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.starburst-value {
+	position: relative;
+	font-family: var(--font-menu);
+	font-weight: 800;
+	font-size: 1.1875rem;
+	letter-spacing: 0.01em;
+	font-variant-numeric: tabular-nums;
+}
+.starburst-value.is-long { font-size: 0.9375rem; }
+.starburst-label {
+	position: relative;
+	display: block;
+	margin-top: 0.1rem;
+	font-family: var(--font-menu);
+	font-weight: 700;
+	font-size: 0.625rem;
+	text-transform: uppercase;
+	letter-spacing: 0.08em;
+}
+.starburst-pop { animation: starburst-pop 420ms var(--ease-out-quint) both; }
+@keyframes starburst-pop {
+	from { transform: rotate(-30deg) scale(0.4); opacity: 0; }
+	to { transform: rotate(-8deg) scale(1); opacity: 1; }
+}
+
+/* Header figures: a number in menu capitals over a small caption. */
+.page-header-figures {
+	display: flex;
+	align-items: center;
+	gap: 1.5rem;
+	margin-left: auto;
+	flex-shrink: 0;
+}
+.figure { display: flex; flex-direction: column; align-items: flex-end; line-height: 1; }
+.figure-value {
+	font-family: var(--font-menu);
+	font-weight: 700;
+	font-size: 1.5rem;
+	font-variant-numeric: tabular-nums;
+	letter-spacing: 0.01em;
+}
+.figure-value.is-trouble { color: var(--color-error); }
+.figure-label {
+	margin-top: 0.25rem;
+	font-family: var(--font-menu);
+	font-weight: 600;
+	font-size: 0.75rem;
+	text-transform: uppercase;
+	letter-spacing: 0.07em;
+	color: color-mix(in oklab, var(--color-base-content) 62%, transparent);
+}
+
+/* Under the title: a chrome rule lit from the title end, with a glint where the light hits it.
+   While work runs the star-power tube takes its place. */
+.page-header-rule {
+	position: relative;
+	height: 2px;
+	border-radius: 2px;
+	background: linear-gradient(90deg, var(--color-primary), color-mix(in oklab, var(--color-base-content) 30%, transparent) 28%, color-mix(in oklab, var(--color-base-content) 8%, transparent) 70%, transparent);
+	box-shadow: 0 1px 0 var(--trim-lo);
+}
+.page-header-rule::after {
+	content: '';
+	position: absolute;
+	left: 9rem;
+	top: -3px;
+	width: 4.5rem;
+	height: 8px;
+	border-radius: 999px;
+	background: radial-gradient(closest-side, color-mix(in oklab, white 85%, var(--color-primary)), transparent);
+	opacity: 0.75;
+}
+
+/* ── Star-power tube: progress, never segmented ── */
+.sp-tube {
+	position: relative;
+	height: 0.625rem;
+	border-radius: 999px;
+	overflow: hidden;
+	background: var(--well);
+	box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.6), 0 1px 0 var(--trim-hi);
+}
+.sp-fill, .sp-err {
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	border-radius: 999px;
+	transition: width 260ms var(--ease-out-expo), left 260ms var(--ease-out-expo);
+}
+.sp-fill {
+	left: 0;
+	/* glassy top highlight, and the leading edge glinting like a lit meter */
+	background:
+		linear-gradient(to bottom, color-mix(in oklab, white 55%, transparent) 0 30%, transparent 55%),
+		linear-gradient(to left, color-mix(in oklab, white 70%, var(--color-accent)), transparent 1.5rem),
+		var(--color-accent);
+	box-shadow: 0 0 10px color-mix(in oklab, var(--color-accent) 55%, transparent);
+}
+.sp-err { background: var(--color-error); }
+.sp-tube.is-busy .sp-fill { width: 32% !important; animation: sp-sweep 1.1s var(--ease-out-expo) infinite alternate; }
+@keyframes sp-sweep {
+	from { left: 0; }
+	to { left: 68%; }
+}
+.sp-tube.is-sm { height: 0.5rem; }
+
+/* ── Note gems: shape carries the state, colour reinforces it ── */
+.gem {
+	display: inline-block;
+	flex-shrink: 0;
+	width: 0.8125rem;
+	height: 0.8125rem;
+	border-radius: 999px;
+	vertical-align: middle;
+}
+/* hit: a lit note, its white cap catching the light */
+.gem-hit {
+	background:
+		radial-gradient(circle at 50% 40%, rgb(255 255 255 / 0.95) 0 20%, transparent 24%),
+		radial-gradient(circle at 50% 30%, color-mix(in oklab, white 30%, var(--color-success)), var(--color-success) 60%, color-mix(in oklab, black 25%, var(--color-success)));
+	box-shadow: 0 0 0 1px color-mix(in oklab, black 30%, var(--color-success));
+}
+/* on: plain presence in dense columns (has art, has lyrics): filled and neutral */
+.gem-on { background: color-mix(in oklab, var(--color-base-content) 55%, transparent); width: 0.625rem; height: 0.625rem; }
+/* owned: a star-power star */
+.gem-owned {
+	border-radius: 0;
+	width: 0.95rem;
+	height: 0.95rem;
+	background: var(--color-accent);
+	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1.5l3.1 6.9 7.4.7-5.6 5 1.6 7.4L12 17.8l-6.5 3.7 1.6-7.4-5.6-5 7.4-.7z'/%3E%3C/svg%3E") center / contain no-repeat;
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1.5l3.1 6.9 7.4.7-5.6 5 1.6 7.4L12 17.8l-6.5 3.7 1.6-7.4-5.6-5 7.4-.7z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+/* half: fallback or in progress */
+.gem-half {
+	background: linear-gradient(90deg, var(--color-warning) 50%, transparent 50%);
+	box-shadow: inset 0 0 0 1.5px var(--color-warning);
+}
+/* miss: an empty socket */
+.gem-miss { box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--color-base-content) 50%, transparent); }
+/* error: a red ring, struck through */
+.gem-error {
+	box-shadow: inset 0 0 0 1.5px var(--color-error);
+	background: linear-gradient(135deg, transparent calc(50% - 0.8px), var(--color-error) calc(50% - 0.8px), var(--color-error) calc(50% + 0.8px), transparent calc(50% + 0.8px));
+}
+
+/* ── Fret keys: the button-prompt colours ── */
+.fret {
+	--fret: var(--fret-green);
+	display: inline-block;
+	flex-shrink: 0;
+	width: 0.6875rem;
+	height: 0.9375rem;
+	border-radius: 0.375rem 0.375rem 0.25rem 0.25rem;
+	background:
+		linear-gradient(to bottom, rgb(255 255 255 / 0.55) 0 18%, transparent 46%),
+		linear-gradient(to bottom, color-mix(in oklab, white 18%, var(--fret)), color-mix(in oklab, black 22%, var(--fret)));
+	box-shadow: inset 0 0 0 1px color-mix(in oklab, black 35%, var(--fret)), 0 1px 0 rgb(0 0 0 / 0.35);
+}
+.fret-green { --fret: var(--fret-green); }
+.fret-red { --fret: var(--fret-red); }
+.fret-yellow { --fret: var(--fret-yellow); }
+.fret-blue { --fret: var(--fret-blue); }
+.fret-orange { --fret: var(--fret-orange); }
+
+
+	/* Sort strip: one sort control for every list ("Sort" label, a segmented field choice, a direction toggle). */
+	.sort-strip {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+		padding: 0.375rem 0.625rem;
+		background: color-mix(in oklab, var(--color-base-content) 3%, transparent);
+		border-block: 1px solid var(--hairline);
+	}
+	.sort-strip-label {
+		font-family: var(--font-menu);
+		font-weight: 700;
+		font-size: 0.75rem;
+		text-transform: uppercase;
+		letter-spacing: 0.07em;
+		color: color-mix(in oklab, var(--color-base-content) 62%, transparent);
+	}
+
+	/* Empty state: the same quiet "sleeve" everywhere a pane has nothing to show yet. */
+	.empty-state {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		text-align: center;
+		gap: 0.75rem;
+		max-width: 32rem;
+		margin: auto;
+		padding: 2rem 1.5rem;
+	}
+	.empty-tile {
+		display: grid;
+		place-items: center;
+		width: 5rem;
+		height: 5rem;
+		margin-bottom: 0.5rem;
+		border-radius: 0.75rem;
+		transform: rotate(-4deg);
+		background: var(--well);
+		box-shadow: inset 0 0 0 1px var(--hairline), inset 0 1px 0 var(--trim-hi), 0 14px 28px -16px rgb(0 0 0 / 0.7);
+		font-size: 2rem;
+		color: color-mix(in oklab, var(--color-base-content) 45%, transparent);
+	}
+	.empty-title {
+		font-family: var(--font-menu);
+		font-weight: 700;
+		font-size: 1.25rem;
+		text-transform: uppercase;
+		letter-spacing: 0.05em;
+		line-height: 1.1;
+		color: var(--color-base-content);
+	}
+	.empty-body {
+		max-width: 46ch;
+		font-size: 0.9375rem;
+		line-height: 1.55;
+		color: color-mix(in oklab, var(--color-base-content) 66%, transparent);
+	}
+
+	/* Prompt-bar status: a plain sentence on the left of the bar; counts inside it in <strong> stand out. */
+	.prompt-status {
+		min-width: 0;
+		font-size: 0.9375rem;
+		color: color-mix(in oklab, var(--color-base-content) 70%, transparent);
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+	.prompt-status strong {
+		font-family: var(--font-menu);
+		font-weight: 700;
+		font-size: 1rem;
+		letter-spacing: 0.02em;
+		color: var(--color-base-content);
+		font-variant-numeric: tabular-nums;
+	}
+
+	/* Song titles in lists read like the game's song menu: condensed and bold, in the song's own casing. */
+	.song-title {
+		font-family: var(--font-menu);
+		font-weight: 700;
+		font-size: 1.0625rem;
+		letter-spacing: 0.01em;
+		line-height: 1.15;
+		color: var(--color-base-content);
+	}
+	/* Short windows: the empty state tightens so its content opens without scrolling. */
+	@media (max-height: 760px) {
+		.empty-state { padding-block: 1rem; gap: 0.5rem; }
+		.empty-tile { width: 3.5rem; height: 3.5rem; font-size: 1.5rem; margin-bottom: 0.25rem; }
+	}
+} /* end @layer components */
+
+/* ── Buttons: menu capitals on metal plates ── */
+.btn {
+	font-family: var(--font-menu);
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.05em;
+	gap: 0.45rem;
+}
+.btn:not(.btn-primary, .btn-ghost, .btn-link, .btn-soft, .btn-outline, .btn-error, .btn-warning, .btn-success, .btn-info, .btn-secondary, .btn-accent, .btn-neutral, .btn-active) {
+	--btn-bg: var(--plate-hi);
+	--btn-border: var(--hairline);
+	background-image: linear-gradient(to bottom, color-mix(in oklab, var(--color-base-content) 5%, transparent), transparent);
+	box-shadow: inset 0 1px 0 var(--trim-hi), 0 1px 2px rgb(0 0 0 / 0.35);
+}
+.btn:not(.btn-primary, .btn-ghost, .btn-link, .btn-soft, .btn-outline, .btn-error, .btn-warning, .btn-success, .btn-info, .btn-secondary, .btn-accent, .btn-neutral, .btn-active):hover {
+	--btn-bg: color-mix(in oklab, var(--color-base-content) 11%, var(--color-base-100));
+}
+.btn-primary {
+	background-image: linear-gradient(to bottom, color-mix(in oklab, white 22%, transparent), transparent 55%);
+	box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.4), inset 0 -1px 0 rgb(0 0 0 / 0.25), 0 6px 16px -8px color-mix(in oklab, var(--color-primary) 80%, transparent);
+	text-shadow: 0 1px 0 rgb(255 255 255 / 0.2);
+}
+.btn-primary:hover { --btn-bg: color-mix(in oklab, white 10%, var(--color-primary)); }
+.btn-primary:disabled, .btn-primary[disabled] { background-image: none; box-shadow: none; text-shadow: none; }
+.btn .fret { margin-left: -0.1rem; }
+.btn:disabled .fret, .btn[disabled] .fret { filter: grayscale(1); opacity: 0.5; }
+.btn-xs, .btn-sm { letter-spacing: 0.06em; }
+
+/* Prompt bar: the screen's own actions, laid out like the game's button legend. */
+.prompt-bar {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	min-height: 3rem;
+	padding: 0.4rem 0.75rem;
+	border-radius: var(--radius-box);
+	background: linear-gradient(to bottom, color-mix(in oklab, var(--color-base-content) 6%, var(--color-base-200)), var(--color-base-200));
+	border: 1px solid var(--hairline);
+	box-shadow: inset 0 1px 0 var(--trim-hi), 0 -10px 24px -18px rgb(0 0 0 / 0.6);
+}
+
+/* Segmented controls: the chosen segment is lit like a highlighted menu item. */
+.join > .btn { box-shadow: none; }
+.join > .btn.btn-active {
+	--btn-bg: color-mix(in oklab, var(--color-primary) 22%, var(--color-base-100));
+	--btn-border: color-mix(in oklab, var(--color-primary) 55%, transparent);
+	color: var(--color-base-content);
+	background-image: linear-gradient(to bottom, color-mix(in oklab, var(--color-primary) 18%, transparent), transparent);
+	box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--color-primary) 55%, transparent);
+	position: relative;
+	z-index: 1;
+}
+.join > .btn:disabled { background: transparent; border-color: transparent; opacity: 0.45; }
+
+/* Inputs sit in wells. */
+.input, .select, .textarea {
+	background-color: var(--well);
+	border-color: var(--hairline);
+	box-shadow: inset 0 1px 3px rgb(0 0 0 / 0.35);
+}
+.input:focus-within, .select:focus-within, .textarea:focus, .input:focus, .select:focus {
+	border-color: color-mix(in oklab, var(--color-primary) 70%, transparent);
+	box-shadow: inset 0 1px 3px rgb(0 0 0 / 0.35), 0 0 0 3px color-mix(in oklab, var(--color-primary) 20%, transparent);
+	outline: none;
+}
+
+/* Checkboxes and toggles light in the action colour. */
+.checkbox:checked, .checkbox[aria-checked='true'] {
+	--input-color: var(--color-primary);
+}
+.toggle:checked { --input-color: var(--color-primary); }
+
+/* Dialogs are plates too. */
+.modal-box {
+	background: linear-gradient(to bottom, var(--plate-hi), var(--color-base-100) 6rem);
+	border: 1px solid var(--hairline);
+	box-shadow: inset 0 1px 0 var(--trim-hi), 0 24px 60px -20px rgb(0 0 0 / 0.8);
+}
+
+/* Narrow windows: Browse drops its least-needed columns before it scrolls sideways. */
+@media (max-width: 1100px) {
+	.data-table .col-genre, .data-table .col-year { display: none; }
+}
+
+/* ── Data tables: the song list ── */
 .data-table thead th {
 	position: sticky;
 	top: 0;
 	z-index: 1;
 	background: var(--color-base-200);
-	font-size: 0.75rem;
-	font-weight: 600;
-	letter-spacing: 0.02em;
-	color: color-mix(in oklab, var(--color-base-content) 65%, transparent);
+	font-family: var(--font-menu);
+	font-size: 0.8125rem;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+	color: color-mix(in oklab, var(--color-base-content) 62%, transparent);
+	box-shadow: inset 0 -1px 0 var(--hairline);
 }
-.data-table tbody tr { transition: background-color 120ms ease-out; }
-.data-table tbody tr:hover { background: color-mix(in oklab, var(--color-base-content) 5%, transparent); }
-.data-table tbody tr.is-selected { background: color-mix(in oklab, var(--color-primary) 12%, transparent); }
+.data-table { border-collapse: separate; border-spacing: 0 3px; }
+.data-table thead th { border-bottom: 0; }
+.data-table tbody tr { border: 0; transition: background-color 120ms ease-out; }
+.data-table tbody td {
+	background: color-mix(in oklab, var(--color-base-content) 3.5%, transparent);
+	border: 0;
+	transition: background-color 120ms ease-out;
+}
+.data-table tbody td:first-child { border-radius: 0.375rem 0 0 0.375rem; }
+.data-table tbody td:last-child { border-radius: 0 0.375rem 0.375rem 0; }
+.data-table tbody tr:hover > td { background: color-mix(in oklab, var(--color-primary) 9%, transparent); }
+/* The highlighted song: a lit orange plate that fades out across the row, with a bright top edge, like the game's song list. */
+.data-table tbody tr.is-selected {
+	background: linear-gradient(90deg, color-mix(in oklab, var(--color-primary) 34%, transparent), color-mix(in oklab, var(--color-primary) 12%, transparent) 50%, color-mix(in oklab, var(--color-primary) 5%, transparent));
+}
+.data-table tbody tr.is-selected > td,
+.data-table tbody tr.is-selected:hover > td {
+	background: transparent;
+	box-shadow: inset 0 1px 0 color-mix(in oklab, var(--color-primary) 55%, transparent);
+}
+.data-table tbody tr.is-selected:hover {
+	background: linear-gradient(90deg, color-mix(in oklab, var(--color-primary) 40%, transparent), color-mix(in oklab, var(--color-primary) 15%, transparent) 50%, color-mix(in oklab, var(--color-primary) 7%, transparent));
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.display-title-slam, .starburst-pop { animation: none; }
+	.sp-tube.is-busy .sp-fill { animation: none; left: 0; width: 100% !important; opacity: 0.45; }
+}

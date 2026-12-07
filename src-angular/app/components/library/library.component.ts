@@ -16,29 +16,126 @@ import { CatalogService } from '../../core/services/catalog.service'
 import { ArtStudioService } from '../../core/services/art-studio.service'
 import { SettingsService } from '../../core/services/settings.service'
 import { ChartSidebarPreviewComponent } from '../browse/chart-sidebar/chart-sidebar-preview/chart-sidebar-preview.component'
-import { MarqueeComponent } from '../shared/marquee/marquee.component'
+import { PageHeaderComponent } from '../shared/page-header/page-header.component'
 import { difficulties, instruments, shortInstrumentDisplay, difficultyDisplay } from '../../../../src-shared/UtilFunctions.js'
 import { environment } from '../../../environments/environment'
 
 @Component({
 	selector: 'app-library',
 	standalone: true,
-	imports: [FormsModule, ReactiveFormsModule, DecimalPipe, ChartSidebarPreviewComponent, MarqueeComponent],
+	imports: [FormsModule, ReactiveFormsModule, DecimalPipe, ChartSidebarPreviewComponent, PageHeaderComponent],
 	templateUrl: './library.component.html',
 	host: { class: 'flex min-h-0 flex-1 flex-col' },
 	styles: [`
-		.lib-table td { font-size: .8125rem; }
-		.inst {
-			display: inline-block; min-width: 1.125rem; padding: 0 .25rem; border-radius: var(--radius-selector);
-			background: color-mix(in oklab, var(--color-base-content) 10%, transparent);
-			font-size: .75rem; font-weight: 600; line-height: 1.125rem; text-align: center;
-		}
-		.tgl { border-color: color-mix(in oklab, var(--color-base-content) 16%, transparent); }
-		.tgl[aria-pressed='true'] {
-			background: color-mix(in oklab, var(--color-primary) 18%, transparent);
-			border-color: color-mix(in oklab, var(--color-primary) 65%, transparent);
-		}
 		.copyable { user-select: text; }
+
+		/* ── The song list ── */
+		.lib-table td { font-size: .8125rem; }
+		/* Sortable column heads keep the menu capitals of the header row; the sorted one is lit. */
+		.lib-sort-btn {
+			display: inline-flex; align-items: center; gap: .3rem; cursor: pointer;
+			text-transform: inherit; letter-spacing: inherit;
+			transition: color 150ms ease-out;
+		}
+		.lib-sort-btn:hover, .lib-sort-btn.is-sorted { color: var(--color-base-content); }
+		.lib-sort-btn .bi { font-size: .625rem; color: var(--color-primary); }
+
+		/* Instrument keycaps: tiny metal plates in menu capitals. */
+		.inst {
+			display: inline-grid; place-items: center; min-width: 1.125rem; height: 1.25rem; padding: 0 .25rem;
+			border-radius: .3rem;
+			background: linear-gradient(to bottom, var(--plate-hi), var(--plate));
+			box-shadow: inset 0 1px 0 var(--trim-hi), 0 0 0 1px var(--hairline), 0 1px 1px rgb(0 0 0 / .3);
+			font-family: var(--font-menu); font-size: .78125rem; font-weight: 700; letter-spacing: .03em; line-height: 1;
+			color: color-mix(in oklab, var(--color-base-content) 88%, transparent);
+		}
+		/* Guitar difficulties: charted letters lit, the rest dimmed. (Not .diff: daisyUI owns that name.) */
+		.lib-diff { font-family: var(--font-menu); font-size: .8125rem; font-weight: 700; letter-spacing: .14em; white-space: nowrap; }
+		.lib-diff-off { opacity: .22; }
+
+		/* Asset gems: hovering says what a click does (an empty socket lights to add, a lit note turns red before delete). */
+		.gem-btn .gem { transition: background-color 150ms ease-out, box-shadow 150ms ease-out, transform 150ms ease-out; }
+		.gem-btn:hover .gem-miss, .gem-btn:focus-visible .gem-miss {
+			box-shadow: inset 0 0 0 1.5px var(--color-primary);
+			transform: scale(1.15);
+		}
+		.gem-btn:hover .gem-hit, .gem-btn:focus-visible .gem-hit {
+			background: var(--color-error);
+			box-shadow: 0 0 0 1px color-mix(in oklab, black 30%, var(--color-error));
+		}
+
+		/* Row actions sit back until their row is hovered, focused or selected. */
+		.lib-row-actions { opacity: .45; transition: opacity 150ms ease-out; }
+		tr:hover .lib-row-actions, tr:focus-within .lib-row-actions, tr.is-selected .lib-row-actions { opacity: 1; }
+		.lib-trash:hover { color: var(--color-error); }
+
+		/* Placeholder rows (loading, no results) are not songs: no plate, no hover wash. */
+		.lib-empty-row > td, .lib-empty-row:hover > td { background: transparent; }
+		.lib-end {
+			font-family: var(--font-menu); font-weight: 600; text-transform: uppercase; letter-spacing: .08em;
+			color: color-mix(in oklab, var(--color-base-content) 40%, transparent);
+		}
+
+		/* ── Filters ── */
+		.lib-toggle[aria-expanded='true'] {
+			--btn-bg: color-mix(in oklab, var(--color-primary) 18%, var(--color-base-100));
+			--btn-border: color-mix(in oklab, var(--color-primary) 55%, transparent);
+			background-image: linear-gradient(to bottom, color-mix(in oklab, var(--color-primary) 16%, transparent), transparent);
+		}
+		.lib-pill {
+			display: inline-grid; place-items: center; min-width: 1.125rem; height: 1.125rem; padding: 0 .3rem;
+			border-radius: 999px;
+			background: var(--color-primary); color: var(--color-primary-content);
+			font-size: .6875rem; font-variant-numeric: tabular-nums; letter-spacing: 0;
+		}
+		.lib-strip-label {
+			display: inline-flex; align-items: center; gap: .45rem;
+			font-family: var(--font-menu); font-size: .8125rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em;
+			color: color-mix(in oklab, var(--color-base-content) 62%, transparent);
+		}
+		/* Quick-filter segments: label in menu capitals, the count beside it in lining figures. */
+		.lib-chip { gap: .5rem; }
+		.lib-count {
+			font-variant-numeric: tabular-nums; font-weight: 600; letter-spacing: .02em;
+			opacity: .6; transition: opacity 150ms ease-out;
+		}
+		.lib-chip:hover .lib-count, .lib-chip.btn-active .lib-count { opacity: .95; }
+		.lib-label {
+			font-family: var(--font-menu); font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .07em;
+			color: color-mix(in oklab, var(--color-base-content) 62%, transparent);
+		}
+
+		/* ── Prompt bar ── */
+		.prompt-bar.lib-armed { border-color: color-mix(in oklab, var(--color-primary) 38%, transparent); }
+		.lib-divider { align-self: stretch; width: 1px; margin: .3rem .25rem; background: var(--hairline); }
+		.lib-danger:hover { color: var(--color-error); --btn-border: color-mix(in oklab, var(--color-error) 45%, transparent); }
+
+		/* ── Notices and wells (empty states use the shared .empty-state) ── */
+		.lib-alert {
+			border-radius: var(--radius-box);
+			border: 1px solid color-mix(in oklab, var(--color-error) 40%, transparent);
+			background: color-mix(in oklab, var(--color-error) 10%, transparent);
+		}
+		.lib-well {
+			border-radius: var(--radius-box);
+			border: 1px solid var(--hairline);
+			background: var(--well);
+			box-shadow: inset 0 1px 3px rgb(0 0 0 / .35);
+		}
+		.lib-pop {
+			border-radius: var(--radius-box);
+			border: 1px solid var(--hairline);
+			background: var(--plate-hi);
+			box-shadow: inset 0 1px 0 var(--trim-hi), 0 14px 30px -12px rgb(0 0 0 / .7);
+		}
+		.lib-dialog-title {
+			font-family: var(--font-menu); font-size: 1.25rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; line-height: 1.15;
+		}
+
+		@media (prefers-reduced-motion: reduce) {
+			.gem-btn .gem, .lib-row-actions, .lib-sort-btn, .lib-count { transition: none; }
+			.gem-btn:hover .gem-miss, .gem-btn:focus-visible .gem-miss { transform: none; }
+		}
 	`],
 })
 export class LibraryComponent implements OnInit, OnDestroy, AfterViewInit {
@@ -198,8 +295,8 @@ export class LibraryComponent implements OnInit, OnDestroy, AfterViewInit {
 			progress.phase !== 'error'
 	})
 
-	/** The marquee bulb row: a chase while folders are discovered, the scanned share while scanning, none when idle. */
-	marqueeProgress = computed((): number | null | undefined => {
+	/** The header's star-power tube: a sweep while folders are discovered, the scanned share while scanning, none when idle. */
+	headerProgress = computed((): number | null | undefined => {
 		if (!this.isScanning()) return undefined
 		const progress = this.scanProgress()
 		if (progress?.phase === 'scanning' && progress.total > 0) return progress.current / progress.total

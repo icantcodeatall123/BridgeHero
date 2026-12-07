@@ -1,30 +1,34 @@
 <div class="page pb-3">
-	<app-marquee [title]="marqueeTitle()" size="lg" [progress]="marqueeProgress()" [progressLabel]="marqueeProgressLabel()">
-		<div class="marquee-meta">
-			@if (batchRunning()) {
-				<div class="marquee-figure">
-					<span class="marquee-letters marquee-md">{{ batchSettled().size | number }}/{{ batchTotal() | number }}</span>
-					<span class="marquee-figure-label">auto-download</span>
-				</div>
-			} @else if (checkedCharts().length > 0) {
-				<div class="marquee-figure">
-					<span class="marquee-letters marquee-md">{{ checkedCharts().length | number }}</span>
-					<span class="marquee-figure-label">selected</span>
-				</div>
-			}
-			@if (!loadingCharts() || chartsMissingVideo().length > 0) {
-				<div class="marquee-figure">
-					<span class="marquee-letters marquee-md">{{ chartsMissingVideo().length | number }}</span>
-					<span class="marquee-figure-label">without video</span>
-				</div>
-			}
-		</div>
-	</app-marquee>
+	<app-page-header
+		[title]="headerTitle()"
+		size="lg"
+		[badge]="headerBadge()"
+		[badgeLabel]="headerBadgeLabel()"
+		[progress]="headerProgress()"
+		[progressLabel]="headerProgressLabel()">
+		@if (batchRunning()) {
+			<div class="figure">
+				<span class="figure-value">{{ batchSettled().size | number }}/{{ batchTotal() | number }}</span>
+				<span class="figure-label">auto-download</span>
+			</div>
+		} @else if (checkedCharts().length > 0) {
+			<div class="figure">
+				<span class="figure-value">{{ checkedCharts().length | number }}</span>
+				<span class="figure-label">selected</span>
+			</div>
+		}
+		@if (selectedChart() && (!loadingCharts() || chartsMissingVideo().length > 0)) {
+			<div class="figure">
+				<span class="figure-value">{{ chartsMissingVideo().length | number }}</span>
+				<span class="figure-label">without video</span>
+			</div>
+		}
+	</app-page-header>
 
 	<div class="flex-1 min-h-0 flex gap-3">
-		<!-- Charts without a video -->
+		<!-- The song list: charts without a video -->
 		<section class="panel w-[clamp(18rem,32%,25rem)] shrink-0 flex flex-col min-h-0 overflow-hidden" aria-label="Charts without a video">
-			<div class="flex flex-col gap-2 p-2 border-b border-base-content/8">
+			<div class="flex flex-col gap-2 px-3 pt-3 pb-2.5">
 				<label class="input input-sm w-full">
 					<i class="bi bi-search text-xs opacity-60" aria-hidden="true"></i>
 					<input
@@ -34,121 +38,100 @@
 						[ngModel]="filterQuery()"
 						(ngModelChange)="onFilterQueryChange($event)" />
 				</label>
-				<div class="flex gap-2">
-					<select class="select select-sm flex-1 min-w-0" aria-label="Artist" [ngModel]="filterArtist()" (ngModelChange)="onFilterArtistChange($event)">
-						<option value="">All artists</option>
-						@for (artist of artistOptions(); track artist) {
-							<option [value]="artist">{{ artist }}</option>
-						}
-					</select>
-					<select class="select select-sm w-28" aria-label="Sort by" [ngModel]="sortField()" (ngModelChange)="onSortFieldChange($event)">
-						<option value="artist">By artist</option>
-						<option value="name">By song</option>
-					</select>
+				<select class="select select-sm w-full" aria-label="Artist" [ngModel]="filterArtist()" (ngModelChange)="onFilterArtistChange($event)">
+					<option value="">All artists</option>
+					@for (artist of artistOptions(); track artist) {
+						<option [value]="artist">{{ artist }}</option>
+					}
+				</select>
+			</div>
+
+			<!-- Sort strip, like the game's "sort: title a-z" -->
+			<div class="sort-strip">
+				<span class="sort-strip-label">Sort</span>
+				<div class="join" role="group" aria-label="Sort by">
 					<button
-						class="btn btn-sm btn-ghost btn-square"
-						(click)="toggleSortDirection()"
-						[title]="sortDirection() === 'asc' ? 'A to Z (click for Z to A)' : 'Z to A (click for A to Z)'"
-						[attr.aria-label]="sortDirection() === 'asc' ? 'Sorted A to Z, switch to Z to A' : 'Sorted Z to A, switch to A to Z'">
-						<i class="bi" [class.bi-sort-alpha-down]="sortDirection() === 'asc'" [class.bi-sort-alpha-up]="sortDirection() === 'desc'"></i>
+						type="button"
+						class="btn btn-xs join-item"
+						[class.btn-active]="sortField() === 'artist'"
+						[attr.aria-pressed]="sortField() === 'artist'"
+						(click)="onSortFieldChange('artist')">
+						Artist
+					</button>
+					<button
+						type="button"
+						class="btn btn-xs join-item"
+						[class.btn-active]="sortField() === 'name'"
+						[attr.aria-pressed]="sortField() === 'name'"
+						(click)="onSortFieldChange('name')">
+						Song
 					</button>
 				</div>
-			</div>
-
-			<!-- Batch toolbar -->
-			<div class="flex items-center gap-2 px-3 min-h-10 border-b border-base-content/8 text-sm">
-				@if (batchRunning()) {
-					<span class="bulb bulb-half" aria-hidden="true"></span>
-					<span class="tabular truncate flex-1" role="status">Auto-downloading {{ batchPosition() | number }} of {{ batchTotal() | number }}</span>
-					<button
-						class="btn btn-xs btn-ghost"
-						(click)="skipBatchItem()"
-						[disabled]="!downloadProgress()?.videoId"
-						title="Stop this video and move on to the next chart">
-						Skip this one
-					</button>
-				} @else if (checkedCharts().length > 0) {
-					<span class="tabular">{{ checkedCharts().length | number }} selected</span>
-					<button class="btn btn-xs btn-ghost" (click)="clearChecked()">Clear</button>
-					<span class="flex-1"></span>
-					<button
-						class="btn btn-sm btn-primary"
-						(click)="batchDownload()"
-						[disabled]="!!batchBlockedReason()"
-						[title]="batchBlockedReason() ?? 'Search YouTube for each selected chart and download the first result'">
-						<i class="bi bi-download" aria-hidden="true"></i>
-						Auto-download
-					</button>
-				} @else {
-					<span class="muted tabular truncate flex-1">
-						@if (filterQuery() || filterArtist()) {
-							{{ filteredCharts().length | number }} of {{ chartsMissingVideo().length | number }} shown
-						} @else {
-							Tick charts to fill many at once
-						}
+				<button
+					type="button"
+					class="btn btn-xs btn-ghost"
+					(click)="toggleSortDirection()"
+					[title]="sortDirection() === 'asc' ? 'A to Z (click for Z to A)' : 'Z to A (click for A to Z)'"
+					[attr.aria-label]="'Sort direction: ' + (sortDirection() === 'asc' ? 'A to Z' : 'Z to A')">
+					<i class="bi" [class.bi-sort-alpha-down]="sortDirection() === 'asc'" [class.bi-sort-alpha-up]="sortDirection() === 'desc'" aria-hidden="true"></i>
+					{{ sortDirection() === 'asc' ? 'A–Z' : 'Z–A' }}
+				</button>
+				@if (filterQuery() || filterArtist()) {
+					<span class="ml-auto min-w-0 text-xs muted tabular truncate">
+						{{ filteredCharts().length | number }} of {{ chartsMissingVideo().length | number }} shown
 					</span>
-					@if (filterQuery() || filterArtist()) {
-						<button class="btn btn-xs btn-ghost" (click)="clearFilters()">Clear filters</button>
-					}
-					<button class="btn btn-xs btn-ghost" (click)="loadChartsMissingVideo()" [disabled]="loadingCharts()" title="Reload the list from your library">
-						<i class="bi bi-arrow-clockwise" aria-hidden="true"></i>
-						Refresh
-					</button>
 				}
 			</div>
-			@if (checkedCharts().length > 0 && !batchRunning()) {
-				<p class="px-3 py-1.5 text-xs muted border-b border-base-content/8">
-					Auto-download takes the first YouTube result for each chart. Pick videos one at a time when it matters.
-				</p>
-			}
 
-			<!-- Batch report -->
+			<!-- Auto-download report -->
 			@if (!batchRunning() && (batchReport() || batchError())) {
-				<div class="px-3 py-2 border-b border-base-content/8 text-sm" role="status">
+				<div class="mx-3 my-2.5 flex flex-col gap-2" role="status">
 					@if (batchError()) {
-						<div class="flex items-start gap-2">
-							<span class="bulb bulb-struck mt-1" aria-hidden="true"></span>
+						<div class="notice is-trouble flex items-start gap-2">
+							<span class="gem gem-error mt-1" aria-hidden="true"></span>
 							<span class="flex-1 min-w-0 break-words">{{ batchError() }}</span>
-							<button class="btn btn-xs btn-ghost btn-square" (click)="dismissBatchReport()" aria-label="Dismiss"><i class="bi bi-x-lg"></i></button>
+							<button class="btn btn-xs btn-ghost btn-square -my-0.5 -mr-1.5" (click)="dismissBatchReport()" aria-label="Dismiss"><i class="bi bi-x-lg"></i></button>
 						</div>
 					}
 					@if (batchReport(); as report) {
-						<div class="flex items-center gap-2">
-							<span class="bulb" [class.bulb-lit]="report.failed === 0" [class.bulb-struck]="report.failed > 0" aria-hidden="true"></span>
-							<span class="tabular flex-1 min-w-0 truncate">
-								{{ report.success | number }} added
-								@if (report.skipped > 0) {
-									<span class="muted" title="Already had a video, or no longer in the library"> · {{ report.skipped | number }} skipped</span>
+						<div class="notice" [class.is-trouble]="report.failed > 0">
+							<div class="flex items-center gap-2">
+								<span class="gem" [class.gem-hit]="report.failed === 0" [class.gem-error]="report.failed > 0" aria-hidden="true"></span>
+								<span class="tabular flex-1 min-w-0 truncate">
+									<span class="font-semibold">{{ report.success | number }} added</span>
+									@if (report.skipped > 0) {
+										<span class="muted" title="Already had a video, or no longer in the library"> · {{ report.skipped | number }} skipped</span>
+									}
+									@if (report.failed > 0) {
+										· {{ report.failed | number }} failed
+									}
+								</span>
+								@if (report.errors.length > 0) {
+									<button class="btn btn-xs btn-ghost" (click)="showBatchDetails.set(!showBatchDetails())" [attr.aria-expanded]="showBatchDetails()">
+										{{ showBatchDetails() ? 'Hide' : 'Details' }}
+									</button>
 								}
-								@if (report.failed > 0) {
-									· {{ report.failed | number }} failed
-								}
-							</span>
-							@if (report.errors.length > 0) {
-								<button class="btn btn-xs btn-ghost" (click)="showBatchDetails.set(!showBatchDetails())" [attr.aria-expanded]="showBatchDetails()">
-									{{ showBatchDetails() ? 'Hide' : 'Details' }}
-								</button>
+								<button class="btn btn-xs btn-ghost btn-square -my-0.5 -mr-1.5" (click)="dismissBatchReport()" aria-label="Dismiss"><i class="bi bi-x-lg"></i></button>
+							</div>
+							@if (showBatchDetails()) {
+								<ul class="failure-list mt-2 max-h-40 overflow-y-auto text-xs">
+									@for (failure of report.errors; track failure.chartId) {
+										<li>
+											<div class="font-semibold truncate" [title]="failure.name">{{ failure.name }}</div>
+											<div class="muted break-words">{{ failure.error }}</div>
+										</li>
+									}
+								</ul>
 							}
-							<button class="btn btn-xs btn-ghost btn-square" (click)="dismissBatchReport()" aria-label="Dismiss"><i class="bi bi-x-lg"></i></button>
+							@if (report.failed > 0) {
+								<p class="text-xs muted mt-1.5">Failed charts stay ticked. Try again, or open one to pick its video yourself.</p>
+							}
 						</div>
-						@if (showBatchDetails()) {
-							<ul class="mt-2 max-h-40 overflow-y-auto flex flex-col gap-1.5 text-xs">
-								@for (failure of report.errors; track failure.chartId) {
-									<li>
-										<div class="font-medium truncate" [title]="failure.name">{{ failure.name }}</div>
-										<div class="muted break-words">{{ failure.error }}</div>
-									</li>
-								}
-							</ul>
-						}
-						@if (report.failed > 0) {
-							<p class="text-xs muted mt-1">Failed charts stay ticked. Try again, or open one to pick its video yourself.</p>
-						}
 					}
 				</div>
 			}
 
-			<div class="flex-1 min-h-0 overflow-y-auto">
+			<div class="flex-1 min-h-0 overflow-y-auto px-1.5">
 				<table class="table table-sm data-table">
 					<thead>
 						<tr>
@@ -161,9 +144,9 @@
 									[disabled]="filteredCharts().length === 0"
 									(change)="setVisibleChecked($any($event.target).checked)" />
 							</th>
-							<th class="w-6 px-1"><span class="sr-only">Status</span></th>
 							<th>Song</th>
-							<th class="w-14 text-right">Length</th>
+							<th class="w-14 text-right pr-1.5">Length</th>
+							<th class="w-8 pl-1.5 pr-3"><span class="sr-only">Status</span></th>
 						</tr>
 					</thead>
 					<tbody>
@@ -171,16 +154,17 @@
 							@for (i of skeletonRows; track i) {
 								<tr aria-hidden="true">
 									<td class="pr-0"></td>
-									<td class="px-1"><span class="bulb bulb-hollow opacity-40"></span></td>
 									<td>
 										<div class="sk" [style.width.%]="40 + ((i * 37) % 45)"></div>
 										<div class="sk mt-1.5 opacity-60" [style.width.%]="25 + ((i * 23) % 30)"></div>
 									</td>
-									<td><div class="sk ml-auto w-8"></div></td>
+									<td class="pr-1.5"><div class="sk ml-auto w-8"></div></td>
+									<td class="pl-1.5 pr-3"></td>
 								</tr>
 							}
 						} @else {
 							@for (chart of filteredCharts(); track chart.chartId; let i = $index) {
+								@let gem = gemClass(chart);
 								<tr class="chart-row cursor-pointer" [class.is-selected]="selectedChart()?.chartId === chart.chartId" (click)="selectChart(chart)">
 									<td class="pr-0">
 										<input
@@ -190,29 +174,39 @@
 											[attr.aria-label]="'Select ' + chart.chartName"
 											(click)="onCheck(chart, i, $event)" />
 									</td>
-									<td class="px-1">
-										<span class="bulb" [class]="bulbClass(chart)" role="img" [attr.aria-label]="bulbLabel(chart)" [title]="bulbLabel(chart)"></span>
-									</td>
 									<td class="max-w-0">
 										<button
 											type="button"
-											class="block w-full text-left truncate text-sm font-medium cursor-pointer"
+											class="song-title block w-full text-left truncate cursor-pointer"
 											[title]="chart.chartName"
 											[attr.aria-current]="selectedChart()?.chartId === chart.chartId ? 'true' : null">
 											{{ chart.chartName }}
 										</button>
-										<div class="truncate text-xs muted" [title]="chart.chartArtist">{{ chart.chartArtist }}</div>
+										<div class="truncate text-xs muted mt-0.5" [title]="chart.chartArtist">{{ chart.chartArtist }}</div>
 									</td>
-									<td class="text-right text-xs muted tabular">{{ chart.songLength ? formatDuration(chart.songLength / 1000) : '' }}</td>
+									<td class="text-right text-xs muted tabular pr-1.5">{{ chart.songLength ? formatDuration(chart.songLength / 1000) : '' }}</td>
+									<td class="pl-1.5 pr-3">
+										@if (gem) {
+											<span class="gem" [class]="gem" role="img" [attr.aria-label]="gemLabel(chart)" [title]="gemLabel(chart)"></span>
+										}
+									</td>
 								</tr>
 							} @empty {
-								<tr>
-									<td colspan="4" class="py-10 text-center text-sm muted">
+								<tr class="empty-row">
+									<td colspan="4">
 										@if (chartsMissingVideo().length === 0) {
-											No charts are missing a video.
+											<div class="empty-state py-10">
+												<p class="empty-body">No charts are missing a video.</p>
+											</div>
 										} @else {
-											No charts match this filter.
-											<button class="link" (click)="clearFilters()">Clear filters</button>
+											<div class="empty-state py-10">
+												<div class="empty-tile" aria-hidden="true"><i class="bi bi-funnel"></i></div>
+												<p class="empty-title">No charts match</p>
+												<p class="empty-body">
+													Nothing matches this filter.
+													<button type="button" class="link" (click)="clearFilters()">Clear filters</button>
+												</p>
+											</div>
 										}
 									</td>
 								</tr>
@@ -223,27 +217,30 @@
 			</div>
 		</section>
 
-		<!-- Work area -->
+		<!-- Detail pane: the selected chart's video -->
 		<section class="panel flex-1 min-w-0 min-h-0 flex flex-col overflow-hidden" aria-label="Video for the selected chart">
 			@if (selectedChart(); as chart) {
-				<div class="flex items-start gap-3 px-4 py-3 border-b border-base-content/8">
+				<header class="flex items-start gap-3 px-5 pt-4 pb-3">
 					<div class="min-w-0 flex-1">
-						<p class="text-sm truncate" [title]="chart.chartArtist + ' - ' + chart.chartName">
-							<span class="font-semibold">{{ chart.chartName }}</span>
-							<span class="muted"> by {{ chart.chartArtist }}</span>
+						<h2 class="song-title text-2xl leading-tight truncate" [title]="chart.chartArtist + ' - ' + chart.chartName">{{ chart.chartName }}</h2>
+						<p class="text-sm muted truncate mt-0.5">
+							{{ chart.chartArtist }}
 							@if (chart.songLength) {
-								<span class="muted tabular"> · {{ formatDuration(chart.songLength / 1000) }}</span>
+								<span class="tabular"> · {{ formatDuration(chart.songLength / 1000) }}</span>
 							}
 						</p>
-						<p class="text-xs muted truncate mt-0.5" [title]="chart.chartPath">{{ chart.chartPath }}</p>
+						<p class="text-xs muted mt-1.5 flex items-center gap-1.5 min-w-0" [title]="chart.chartPath">
+							<i class="bi bi-folder2 shrink-0" aria-hidden="true"></i>
+							<span class="truncate">{{ chart.chartPath }}</span>
+						</p>
 					</div>
-					<button class="btn btn-sm btn-ghost btn-square" (click)="goBackToList()" aria-label="Close this chart" title="Close">
+					<button class="btn btn-sm btn-ghost btn-square -mr-2" (click)="goBackToList()" aria-label="Close this chart" title="Close">
 						<i class="bi bi-x-lg"></i>
 					</button>
-				</div>
+				</header>
 
 				<!-- Source and query -->
-				<div class="flex flex-wrap items-center gap-2 px-4 pt-3">
+				<div class="flex flex-wrap items-center gap-2 px-5 pb-3 border-b border-base-content/8">
 					<div class="join" role="group" aria-label="Video source">
 						<button
 							class="btn btn-sm join-item"
@@ -305,14 +302,17 @@
 								[disabled]="isDownloading()" />
 						}
 						@case ('local') {
-							<button class="btn btn-sm" (click)="selectLocalFile()" [disabled]="isDownloading()">Choose video file</button>
+							<button class="btn btn-sm" (click)="selectLocalFile()" [disabled]="isDownloading()">
+								<span class="fret fret-yellow" aria-hidden="true"></span>
+								Choose video file
+							</button>
 						}
 					}
 				</div>
 
 				@if (missingTools().length > 0 && searchSource() !== 'local') {
-					<div role="alert" class="flex flex-wrap items-center gap-2 rounded-box bg-base-300 px-3 py-2 mx-4 mt-3 text-sm">
-						<span class="bulb bulb-hollow" aria-hidden="true"></span>
+					<div role="alert" class="notice flex flex-wrap items-center gap-2 mx-5 mt-3">
+						<span class="gem gem-miss" aria-hidden="true"></span>
 						<span class="flex-1 min-w-48">
 							@if (!toolsAvailable()!.ytDlp) {
 								{{ missingTools().join(' and ') }} {{ missingTools().length > 1 ? 'are' : 'is' }} not installed, so YouTube search and link
@@ -321,7 +321,10 @@
 								ffmpeg is not installed, so videos can't be converted or trimmed.
 							}
 						</span>
-						<a class="btn btn-xs" routerLink="/tools">Open Tools</a>
+						<a class="btn btn-xs" routerLink="/tools">
+							<span class="fret fret-blue" aria-hidden="true"></span>
+							Open Tools
+						</a>
 						<button class="btn btn-xs btn-ghost" (click)="refreshTools()" [disabled]="checkingTools()">
 							{{ checkingTools() ? 'Checking…' : 'Check again' }}
 						</button>
@@ -329,10 +332,10 @@
 				}
 
 				<!-- Results and source help -->
-				<div class="flex-1 min-h-0 overflow-y-auto px-4 py-3">
+				<div class="flex-1 min-h-0 overflow-y-auto px-3 py-3 flex flex-col">
 					@if (searchError()) {
-						<div role="alert" class="flex items-start gap-2 rounded-box bg-base-300 px-3 py-2 mb-3 text-sm">
-							<span class="bulb bulb-struck mt-1" aria-hidden="true"></span>
+						<div role="alert" class="notice is-trouble flex items-start gap-2 mx-2 mb-3">
+							<span class="gem gem-error mt-1" aria-hidden="true"></span>
 							<span class="flex-1 min-w-0 break-words select-text">
 								{{ searchError() }}
 								@if (searchSource() === 'youtube') {
@@ -340,7 +343,10 @@
 								}
 							</span>
 							@if (searchSource() === 'youtube') {
-								<button class="btn btn-xs" (click)="search()" [disabled]="isSearching()">Try again</button>
+								<button class="btn btn-xs" (click)="search()" [disabled]="isSearching()">
+									<span class="fret fret-orange" aria-hidden="true"></span>
+									Try again
+								</button>
 							}
 						</div>
 					}
@@ -350,7 +356,7 @@
 								<ul class="flex flex-col gap-1" aria-hidden="true">
 									@for (i of [1, 2, 3, 4, 5]; track i) {
 										<li class="flex gap-3 p-2">
-											<div class="thumb rounded-sm bg-base-300 shrink-0"></div>
+											<div class="thumb thumb-blank shrink-0"></div>
 											<div class="flex-1 pt-1">
 												<div class="sk" [style.width.%]="55 + ((i * 29) % 35)"></div>
 												<div class="sk mt-2 w-1/3 opacity-60"></div>
@@ -360,26 +366,30 @@
 									}
 								</ul>
 							} @else if (searchResults().length > 0) {
-								<ul class="flex flex-col gap-1" role="listbox" aria-label="YouTube results">
+								<ul class="flex flex-col gap-0.5" role="listbox" aria-label="YouTube results">
 									@for (video of searchResults(); track video.videoId) {
 										@let picked = selectedVideo()?.videoId === video.videoId;
 										<li
-											class="result-row flex items-center gap-3 p-2 rounded-box cursor-pointer"
+											class="result-row flex items-center gap-3 p-2 cursor-pointer"
 											role="option"
 											tabindex="0"
 											[attr.aria-selected]="picked"
 											(click)="selectVideo(video)"
 											(keydown.enter)="selectVideo(video)"
 											(keydown.space)="$event.preventDefault(); selectVideo(video)">
-											<img [src]="video.thumbnailUrl" alt="" loading="lazy" class="thumb object-cover rounded-sm bg-base-300 shrink-0" />
+											<div class="thumb relative shrink-0">
+												<img [src]="video.thumbnailUrl" alt="" loading="lazy" class="thumb-img" />
+												@if (video.duration) {
+													<span class="thumb-time tabular">{{ video.duration }}</span>
+												}
+											</div>
 											<div class="min-w-0 flex-1">
-												<div class="text-sm font-medium leading-snug line-clamp-2" [title]="video.title">{{ video.title }}</div>
+												<div class="text-sm font-semibold leading-snug line-clamp-2" [title]="video.title">{{ video.title }}</div>
 												<div class="text-xs muted truncate mt-0.5">{{ video.channel }}</div>
-												<div class="flex flex-wrap items-center gap-x-3 gap-y-0.5 text-xs mt-1 tabular">
-													<span class="muted">{{ video.duration }}</span>
+												<div class="flex flex-wrap items-center gap-x-3 gap-y-0.5 text-xs mt-1.5 tabular">
 													@if (lengthNote(video); as note) {
 														@if (note.match) {
-															<span class="inline-flex items-center gap-1.5"><span class="bulb bulb-lit size-2" aria-hidden="true"></span>{{ note.text }}</span>
+															<span class="inline-flex items-center gap-1.5 font-semibold"><span class="gem gem-hit gem-sm" aria-hidden="true"></span>{{ note.text }}</span>
 														} @else {
 															<span class="muted">{{ note.text }}</span>
 														}
@@ -400,26 +410,45 @@
 									}
 								</ul>
 							} @else if (hasSearched() && !searchError()) {
-								<p class="text-sm muted py-8 text-center">No videos found for "{{ searchQuery() }}". Try fewer words, or drop "official video".</p>
+								<div class="empty-state w-full">
+									<div class="empty-tile" aria-hidden="true"><i class="bi bi-search"></i></div>
+									<h3 class="empty-title">No videos found</h3>
+									<p class="empty-body">Nothing came back for "{{ searchQuery() }}". Try fewer words, or drop "official video".</p>
+								</div>
 							} @else if (!searchError()) {
-								<div class="py-8 text-sm muted text-center max-w-md mx-auto">
-									<p>Search with the suggested words, or edit them first.</p>
-									<p class="mt-1">Official videos usually line up best: each result shows how its length compares with the chart.</p>
+								<div class="empty-state w-full">
+									<div class="empty-tile" aria-hidden="true"><i class="bi bi-youtube"></i></div>
+									<h3 class="empty-title">Find the music video</h3>
+									<p class="empty-body">
+										Search with the suggested words, or edit them first. Official videos usually line up best: each result shows how its
+										length compares with the chart.
+									</p>
 								</div>
 							}
 						}
 						@case ('url') {
-							<div class="text-sm muted max-w-lg">
-								<p>Paste a link from YouTube, Vimeo, Dailymotion, Archive.org or any of the 1,000+ sites yt-dlp supports.</p>
-								<p class="mt-1">The video is saved into the chart folder as its background video.</p>
+							<div class="empty-state w-full">
+								<div class="empty-tile" aria-hidden="true"><i class="bi bi-link-45deg"></i></div>
+								<h3 class="empty-title">Download from a link</h3>
+								<p class="empty-body">
+									Paste a link from YouTube, Vimeo, Dailymotion, Archive.org or any of the 1,000+ sites yt-dlp supports. The video is saved
+									into the chart folder as its background video.
+								</p>
 							</div>
 						}
 						@case ('local') {
-							<div class="text-sm max-w-lg">
-								<p class="muted">Choose a video on your computer. It is copied into the chart folder (the original stays where it is) and replaces the chart's current video, if it has one.</p>
+							<div class="empty-state w-full">
+								<div class="empty-tile" aria-hidden="true"><i class="bi bi-folder2-open"></i></div>
+								<h3 class="empty-title">{{ selectedLocalFile() ? 'Ready to import' : 'Choose a video file' }}</h3>
+								<p class="empty-body">
+									Choose a video on your computer. It is copied into the chart folder (the original stays where it is) and replaces the chart's
+									current video, if it has one.
+								</p>
 								@if (selectedLocalFile()) {
-									<p class="mt-3 text-xs muted">Selected file</p>
-									<p class="break-all select-text">{{ selectedLocalFile() }}</p>
+									<div class="picked-file">
+										<span class="menu-caps text-xs muted">Selected file</span>
+										<span class="break-all select-text">{{ selectedLocalFile() }}</span>
+									</div>
 								}
 							</div>
 						}
@@ -427,43 +456,39 @@
 				</div>
 
 				<!-- Action bar -->
-				<div class="border-t border-base-content/8 px-4 py-3 flex flex-col gap-2">
+				<div class="detail-foot px-5 py-3 flex flex-col gap-2.5">
 					@if (downloadError()) {
-						<div role="alert" class="flex items-start gap-2 rounded-box bg-base-300 px-3 py-2 text-sm">
-							<span class="bulb bulb-struck mt-1" aria-hidden="true"></span>
+						<div role="alert" class="notice is-trouble flex items-start gap-2">
+							<span class="gem gem-error mt-1" aria-hidden="true"></span>
 							<div class="flex-1 min-w-0">
-								<div class="font-medium">The video could not be saved</div>
+								<div class="font-semibold">The video could not be saved</div>
 								<div class="text-xs muted whitespace-pre-wrap max-h-28 overflow-y-auto mt-0.5 select-text">{{ downloadError() }}</div>
 							</div>
-							<button class="btn btn-xs btn-ghost btn-square" (click)="downloadError.set(null)" aria-label="Dismiss error"><i class="bi bi-x-lg"></i></button>
+							<button class="btn btn-xs btn-ghost btn-square -my-0.5 -mr-1.5" (click)="downloadError.set(null)" aria-label="Dismiss error"><i class="bi bi-x-lg"></i></button>
 						</div>
 					}
 					@if (isDownloading() && downloadProgress() && !batchRunning()) {
-						<div class="flex items-center gap-3" role="status">
-							<div class="flex-1 min-w-0">
-								<div class="flex justify-between gap-3 text-sm">
-									<span class="truncate">{{ downloadProgress()!.message }}</span>
-									@if (downloadProgress()!.percent > 0) {
-										<span class="tabular muted">{{ downloadProgress()!.percent | number: '1.0-0' }}%</span>
-									}
-								</div>
-								<progress
-									class="progress progress-primary w-full mt-1"
-									max="100"
-									[attr.value]="downloadProgress()!.percent > 0 ? downloadProgress()!.percent : null"></progress>
-							</div>
+						<div class="flex items-center gap-3 min-h-10" role="status">
+							<span class="gem gem-half" aria-hidden="true"></span>
+							<span class="flex-1 min-w-0 truncate text-sm">{{ downloadProgress()!.message }}</span>
+							@if (downloadProgress()!.percent > 0) {
+								<span class="menu-caps text-xl tabular leading-none">{{ downloadProgress()!.percent | number: '1.0-0' }}%</span>
+							}
 							@if (searchSource() !== 'local') {
-								<button class="btn btn-sm" (click)="cancelDownload()">Cancel</button>
+								<button class="btn btn-sm" (click)="cancelDownload()">
+									<span class="fret fret-red" aria-hidden="true"></span>
+									Cancel
+								</button>
 							}
 						</div>
 					} @else {
 						@switch (searchSource()) {
 							@case ('youtube') {
-								<div class="flex flex-wrap items-end gap-x-4 gap-y-2">
+								<div class="flex flex-wrap items-end gap-x-5 gap-y-3">
 									<div class="min-w-0 flex-1 basis-48">
 										@if (selectedVideo(); as video) {
-											<div class="text-xs muted">Selected</div>
-											<div class="text-sm font-medium truncate" [title]="video.title">{{ video.title }}</div>
+											<div class="menu-caps text-xs muted">Selected</div>
+											<div class="text-sm font-semibold truncate mt-0.5" [title]="video.title">{{ video.title }}</div>
 										} @else {
 											<div class="text-sm muted">Pick a video from the results.</div>
 										}
@@ -473,7 +498,7 @@
 										[disabled]="toolsAvailable()?.ffmpeg === false"
 										[title]="toolsAvailable()?.ffmpeg === false ? 'Trimming needs ffmpeg. Install it from the Tools tab.' : 'Cut the video so it lines up with the song. Leave empty to keep the whole video.'">
 										<div class="flex flex-col gap-1">
-											<label for="video-trim-start" class="text-xs muted">Skip first</label>
+											<label for="video-trim-start" class="menu-caps text-xs muted">Skip first</label>
 											<label class="input input-sm w-24">
 												<input
 													id="video-trim-start"
@@ -488,7 +513,7 @@
 											</label>
 										</div>
 										<div class="flex flex-col gap-1">
-											<label for="video-trim-end" class="text-xs muted">Stop at</label>
+											<label for="video-trim-end" class="menu-caps text-xs muted">Stop at</label>
 											<label class="input input-sm w-24">
 												<input
 													id="video-trim-end"
@@ -545,91 +570,107 @@
 				</div>
 			} @else {
 				<!-- Nothing selected -->
-				<div class="flex-1 min-h-0 overflow-y-auto p-6 flex flex-col gap-5">
+				<div class="flex-1 min-h-0 overflow-y-auto p-6 flex flex-col gap-3">
 					@if (lastAdded(); as added) {
-						<div class="flex flex-wrap items-center gap-2 rounded-box bg-base-300 px-3 py-2 text-sm" role="status">
-							<span class="bulb bulb-lit" aria-hidden="true"></span>
-							<span class="flex-1 min-w-48">Video added to <span class="font-medium">{{ added.chartName }}</span>.</span>
+						<div class="notice is-good flex flex-wrap items-center gap-2" role="status">
+							<span class="gem gem-hit" aria-hidden="true"></span>
+							<span class="flex-1 min-w-48">Video added to <span class="font-semibold">{{ added.chartName }}</span>.</span>
 							@if (confirmRemove()) {
 								<span>Delete the video file from this chart?</span>
-								<button class="btn btn-xs btn-secondary" (click)="removeLastVideo()" [disabled]="removing()">
+								<button class="btn btn-xs" (click)="removeLastVideo()" [disabled]="removing()">
+									<span class="fret fret-red" aria-hidden="true"></span>
 									{{ removing() ? 'Removing…' : 'Delete video' }}
 								</button>
 								<button class="btn btn-xs btn-ghost" (click)="confirmRemove.set(false)" [disabled]="removing()">Keep it</button>
 							} @else {
 								<button class="btn btn-xs btn-ghost" (click)="confirmRemove.set(true)">Remove video</button>
-								<button class="btn btn-xs btn-ghost btn-square" (click)="lastAdded.set(null)" aria-label="Dismiss"><i class="bi bi-x-lg"></i></button>
+								<button class="btn btn-xs btn-ghost btn-square -my-0.5 -mr-1.5" (click)="lastAdded.set(null)" aria-label="Dismiss"><i class="bi bi-x-lg"></i></button>
 							}
 						</div>
 					}
 					@if (removeError()) {
-						<div role="alert" class="flex items-start gap-2 rounded-box bg-base-300 px-3 py-2 text-sm">
-							<span class="bulb bulb-struck mt-1" aria-hidden="true"></span>
+						<div role="alert" class="notice is-trouble flex items-start gap-2">
+							<span class="gem gem-error mt-1" aria-hidden="true"></span>
 							<span class="flex-1 min-w-0 break-words">{{ removeError() }}</span>
-							<button class="btn btn-xs btn-ghost btn-square" (click)="removeError.set(null)" aria-label="Dismiss error"><i class="bi bi-x-lg"></i></button>
+							<button class="btn btn-xs btn-ghost btn-square -my-0.5 -mr-1.5" (click)="removeError.set(null)" aria-label="Dismiss error"><i class="bi bi-x-lg"></i></button>
 						</div>
 					}
 
 					@if (missingTools().length > 0) {
-						<div class="max-w-lg">
-							<h2 class="text-base font-semibold">{{ missingTools().join(' and ') }} {{ missingTools().length > 1 ? 'are' : 'is' }} not installed</h2>
-							<p class="text-sm muted mt-1">
+						<div class="empty-state w-full">
+							<div class="empty-tile" aria-hidden="true"><i class="bi bi-tools"></i></div>
+							<h2 class="empty-title">{{ missingTools().join(' and ') }} {{ missingTools().length > 1 ? 'are' : 'is' }} not installed</h2>
+							<p class="empty-body">
 								Bridge Hero uses yt-dlp to search YouTube and download videos, and ffmpeg to convert and trim them. Install
 								{{ missingTools().length > 1 ? 'them' : 'it' }} with one click in the Tools tab, then check again.
 							</p>
-							<ul class="mt-3 flex flex-col gap-1.5 text-sm">
-								<li class="flex items-center gap-2">
-									<span class="bulb" [class.bulb-lit]="toolsAvailable()!.ytDlp" [class.bulb-hollow]="!toolsAvailable()!.ytDlp" aria-hidden="true"></span>
-									yt-dlp
-									<span class="muted">{{ toolsAvailable()!.ytDlp ? 'installed' : 'missing' }}</span>
+							<ul class="tool-list w-full mt-1 text-sm text-left">
+								<li>
+									<span class="gem" [class.gem-hit]="toolsAvailable()!.ytDlp" [class.gem-miss]="!toolsAvailable()!.ytDlp" aria-hidden="true"></span>
+									<span class="font-semibold">yt-dlp</span>
+									<span class="ml-auto menu-caps text-xs muted">{{ toolsAvailable()!.ytDlp ? 'installed' : 'missing' }}</span>
 								</li>
-								<li class="flex items-center gap-2">
-									<span class="bulb" [class.bulb-lit]="toolsAvailable()!.ffmpeg" [class.bulb-hollow]="!toolsAvailable()!.ffmpeg" aria-hidden="true"></span>
-									ffmpeg
-									<span class="muted">{{ toolsAvailable()!.ffmpeg ? 'installed' : 'missing' }}</span>
+								<li>
+									<span class="gem" [class.gem-hit]="toolsAvailable()!.ffmpeg" [class.gem-miss]="!toolsAvailable()!.ffmpeg" aria-hidden="true"></span>
+									<span class="font-semibold">ffmpeg</span>
+									<span class="ml-auto menu-caps text-xs muted">{{ toolsAvailable()!.ffmpeg ? 'installed' : 'missing' }}</span>
 								</li>
 							</ul>
-							<div class="flex gap-2 mt-4">
-								<a class="btn btn-sm btn-primary" routerLink="/tools">
+							<div class="flex flex-wrap justify-center gap-2 mt-1">
+								<a class="btn btn-primary" routerLink="/tools">
 									<i class="bi bi-tools" aria-hidden="true"></i>
 									Open Tools
 								</a>
-								<button class="btn btn-sm btn-ghost" (click)="refreshTools()" [disabled]="checkingTools()">
+								<button class="btn btn-ghost" (click)="refreshTools()" [disabled]="checkingTools()">
 									{{ checkingTools() ? 'Checking…' : 'Check again' }}
 								</button>
 							</div>
-							<p class="text-xs muted mt-4">
+							<p class="text-xs muted mt-1 max-w-[46ch]">
 								Importing a video file from your computer works without them: pick a chart, then choose File. Prefer to install by hand? See the
 								<button class="link" (click)="openYtDlpInstall()">yt-dlp guide</button> or
 								<button class="link" (click)="openFfmpegInstall()">ffmpeg downloads</button>.
 							</p>
 						</div>
 					} @else if (!loadingCharts() && chartsMissingVideo().length === 0) {
-						<div class="max-w-lg">
-							<h2 class="text-base font-semibold">Every chart has a video</h2>
-							<p class="text-sm muted mt-1">
+						<div class="empty-state w-full">
+							<div class="empty-tile" aria-hidden="true"><span class="gem gem-hit gem-lg"></span></div>
+							<h2 class="empty-title">Every chart has a video</h2>
+							<p class="empty-body">
 								No chart in your library is missing a background video. If you expected some here, rescan your library in the
 								<a class="link" routerLink="/library">Library tab</a>, then press Refresh.
 							</p>
 						</div>
 					} @else {
-						<div class="max-w-lg">
-							<h2 class="text-base font-semibold">Pick a chart to find its video</h2>
-							<p class="text-sm muted mt-1">
+						<div class="empty-state w-full">
+							<div class="empty-tile" aria-hidden="true"><i class="bi bi-camera-video"></i></div>
+							<h2 class="empty-title">Pick a chart to find its video</h2>
+							<p class="empty-body">
 								Bridge Hero finds the song's music video and saves it into the chart folder, where Clone Hero and YARG can play it as the
 								background.
 							</p>
-							<ul class="text-sm mt-3 flex flex-col gap-1.5 list-disc pl-5">
-								<li>YouTube: search, compare each result's length with the chart, and trim an intro so it lines up.</li>
-								<li>Link: paste a video link from any site yt-dlp supports.</li>
-								<li>File: copy a video from your computer into the chart.</li>
-								<li>Many at once: tick charts on the left and press Auto-download.</li>
-							</ul>
+							<dl class="ways w-full mt-1 text-sm text-left">
+								<div class="way">
+									<dt class="menu-caps"><i class="bi bi-youtube" aria-hidden="true"></i>YouTube</dt>
+									<dd>Search, compare each result's length with the chart, and trim an intro so it lines up.</dd>
+								</div>
+								<div class="way">
+									<dt class="menu-caps"><i class="bi bi-link-45deg" aria-hidden="true"></i>Link</dt>
+									<dd>Paste a video link from any site yt-dlp supports.</dd>
+								</div>
+								<div class="way">
+									<dt class="menu-caps"><i class="bi bi-folder2-open" aria-hidden="true"></i>File</dt>
+									<dd>Copy a video from your computer into the chart.</dd>
+								</div>
+								<div class="way">
+									<dt class="menu-caps"><i class="bi bi-collection" aria-hidden="true"></i>Many at once</dt>
+									<dd>Tick charts on the left and press Auto-download.</dd>
+								</div>
+							</dl>
 							@if (checkingTools()) {
-								<p class="text-xs muted mt-4">Checking yt-dlp and ffmpeg…</p>
+								<p class="text-xs muted mt-1">Checking yt-dlp and ffmpeg…</p>
 							} @else if (toolsAvailable()) {
-								<p class="text-xs muted mt-4 flex items-center gap-2">
-									<span class="bulb bulb-lit size-2" aria-hidden="true"></span>
+								<p class="text-xs muted mt-1 flex items-center justify-center gap-2">
+									<span class="gem gem-hit gem-sm" aria-hidden="true"></span>
 									yt-dlp and ffmpeg are ready.
 									<button class="link" (click)="refreshTools()">Check again</button>
 								</p>
@@ -639,5 +680,70 @@
 				</div>
 			}
 		</section>
+	</div>
+
+	<!-- Prompt bar: the list's batch actions, like the game's button legend -->
+	<div class="prompt-bar" role="group" aria-label="Batch actions">
+		<div class="min-w-0 flex-1 flex items-center">
+			@if (batchRunning()) {
+				<span class="prompt-status" [title]="downloadProgress()?.message ?? ''">
+					<span role="status">Auto-downloading <strong>{{ batchPosition() | number }}</strong> of <strong>{{ batchTotal() | number }}</strong></span>
+					@if (downloadProgress()?.message; as message) {
+						<span class="muted"> · {{ message }}</span>
+					}
+				</span>
+			} @else if (checkedCharts().length > 0) {
+				<span
+					class="prompt-status"
+					title="Auto-download takes the first YouTube result for each chart. Pick videos one at a time when it matters.">
+					<strong>{{ checkedCharts().length | number }}</strong> {{ checkedCharts().length === 1 ? 'chart' : 'charts' }} ticked: auto-download takes
+					the first YouTube result for each, so pick videos one at a time when it matters
+				</span>
+			} @else {
+				<span class="prompt-status">Tick charts to fill many at once</span>
+			}
+		</div>
+		<div class="flex items-center gap-2 shrink-0">
+			@if (batchRunning()) {
+				<button
+					class="btn btn-sm"
+					(click)="skipBatchItem()"
+					[disabled]="!downloadProgress()?.videoId"
+					title="Stop this video and move on to the next chart">
+					<span class="fret fret-red" aria-hidden="true"></span>
+					Skip this one
+				</button>
+			} @else {
+				@if (filterQuery() || filterArtist()) {
+					<button class="btn btn-sm" (click)="clearFilters()">
+						<span class="fret fret-yellow" aria-hidden="true"></span>
+						Clear filters
+					</button>
+				}
+				<button class="btn btn-sm" (click)="loadChartsMissingVideo()" [disabled]="loadingCharts()" title="Reload the list from your library">
+					<span class="fret fret-orange" aria-hidden="true"></span>
+					{{ loadingCharts() ? 'Refreshing…' : 'Refresh' }}
+				</button>
+				@if (checkedCharts().length > 0) {
+					<button class="btn btn-sm" (click)="clearChecked()">
+						<span class="fret fret-red" aria-hidden="true"></span>
+						Clear selection
+					</button>
+					<button
+						class="btn btn-sm"
+						[class.btn-primary]="batchIsPrimary()"
+						(click)="batchDownload()"
+						[disabled]="!!batchBlockedReason()"
+						[title]="batchBlockedReason() ?? 'Search YouTube for each selected chart and download the first result'">
+						@if (batchIsPrimary()) {
+							<i class="bi bi-download" aria-hidden="true"></i>
+						} @else {
+							<span class="fret fret-green" aria-hidden="true"></span>
+						}
+						Auto-download {{ checkedCharts().length | number }}
+					</button>
+				}
+			}
+		</div>
 	</div>
 </div>

@@ -1,33 +1,89 @@
-<app-marquee size="sm" [title]="title()" [progress]="progress()" [progressLabel]="progressLabel()">
-	<div class="marquee-meta">
-		<div class="flex items-center gap-4">
-			@if (selectedGroupIds().length > 0) {
-				<button type="button" class="btn btn-primary btn-sm" (click)="downloadSelected()">
-					<i class="bi bi-download" aria-hidden="true"></i>
-					Download {{ selectedGroupIds().length | number }} selected
-				</button>
+<div class="prompt-bar" role="region" aria-label="Results and downloads">
+	<!-- Left: the result count, like the song count on a setlist, and the sort it is in -->
+	<div class="flex shrink-0 items-center gap-3" aria-live="polite">
+		@if (found() === undefined) {
+			<span class="flex items-center gap-2">
+				@if (searchService.searchLoading()) {
+					<span class="loading loading-spinner loading-xs muted" aria-hidden="true"></span>
+				}
+				<span class="menu-caps text-sm muted">{{ searchService.searchLoading() ? 'Searching' : 'No results' }}</span>
+			</span>
+		} @else {
+			<span class="bar-figure">
+				<span class="figure-value">{{ found() | number }}</span>
+				<span class="figure-label">{{ found() === 1 ? 'chart' : 'charts' }}</span>
+			</span>
+		}
+		<span class="sort-line menu-caps hidden lg:inline">Sort: {{ sortText() }}</span>
+	</div>
+
+	<!-- Left, after the count: the hint while nothing is ticked or downloading (truncates in narrow windows) -->
+	@if (selectedGroupIds().length === 0 && downloadService.downloadCount() === 0 && (found() ?? 0) > 0) {
+		<span class="prompt-status">Tick charts in the list to download several at once</span>
+	}
+
+	<!-- Middle: the download figures and the star-power tube while a batch runs -->
+	@if (downloadService.downloadCount() > 0) {
+		<span class="bar-divider" aria-hidden="true"></span>
+		<div class="flex min-w-0 flex-1 items-center gap-4">
+			<span class="bar-figure shrink-0">
+				<span class="figure-value">{{ doneCount() | number }}<span class="figure-of">of</span>{{ batchCount() | number }}</span>
+				<span class="figure-label">downloaded</span>
+			</span>
+			@if (errorCount() > 0) {
+				<span class="bar-figure shrink-0">
+					<span class="figure-value is-trouble">{{ errorCount() | number }}</span>
+					<span class="figure-label">failed</span>
+				</span>
 			}
-			@if (downloadService.downloadCount() > 0) {
-				@if (downloadService.currentDownloadText()) {
-					<span class="hidden max-w-80 truncate text-xs font-medium opacity-75 xl:block">{{ downloadService.currentDownloadText() }}</span>
-				}
-				<div class="marquee-figure">
-					<span class="marquee-letters marquee-sm">{{ doneCount() | number }} of {{ batchCount() | number }}</span>
-					<span class="marquee-figure-label">downloaded</span>
-				</div>
-				@if (errorCount() > 0) {
-					<div class="marquee-figure">
-						<span class="marquee-letters marquee-sm marquee-red">{{ errorCount() | number }}</span>
-						<span class="marquee-figure-label">failed</span>
+			@if (progress() !== undefined) {
+				<div class="flex min-w-24 max-w-[28rem] flex-1 flex-col gap-1">
+					<div
+						class="sp-tube is-sm"
+						[class.is-busy]="progress() === null"
+						role="progressbar"
+						[attr.aria-label]="progressLabel()"
+						aria-valuemin="0"
+						aria-valuemax="100"
+						[attr.aria-valuenow]="progress() === null ? null : progressPercent()">
+						<span class="sp-fill" [style.width.%]="progressPercent()"></span>
 					</div>
-				}
-				<button type="button" class="btn btn-sm" (click)="downloadsModal.showModal()">Downloads</button>
+					@if (downloadService.currentDownloadText()) {
+						<span class="hidden truncate text-xs muted xl:block" [title]="downloadService.currentDownloadText()">{{ downloadService.currentDownloadText() }}</span>
+					}
+				</div>
 			}
 		</div>
-	</div>
-</app-marquee>
+	}
 
-<dialog #downloadsModal class="modal">
+	<!-- Right: the prompts -->
+	<div class="ml-auto flex shrink-0 items-center gap-2">
+		@if (downloadService.downloadCount() > 0) {
+			<button type="button" class="btn btn-sm" aria-haspopup="dialog" (click)="downloadsModal.showModal()">
+				<span class="fret fret-blue" aria-hidden="true"></span>
+				Downloads
+			</button>
+			@if (canClearCompleted()) {
+				<button type="button" class="btn btn-sm" (click)="clearCompleted()">
+					<span class="fret fret-red" aria-hidden="true"></span>
+					Clear completed
+				</button>
+			}
+		}
+		@if (selectedGroupIds().length > 0) {
+			<button
+				type="button"
+				class="btn btn-primary btn-sm"
+				[attr.aria-label]="'Download ' + selectedGroupIds().length + ' selected ' + (selectedGroupIds().length === 1 ? 'chart' : 'charts')"
+				(click)="downloadSelected()">
+				<i class="bi bi-download" aria-hidden="true"></i>
+				Download {{ selectedGroupIds().length | number }}
+			</button>
+		}
+	</div>
+</div>
+
+<dialog #downloadsModal class="modal" aria-label="Downloads">
 	<div class="modal-box flex max-h-[80vh] w-11/12 max-w-3xl flex-col p-0">
 		<app-downloads-modal />
 	</div>

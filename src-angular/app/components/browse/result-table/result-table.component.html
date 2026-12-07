@@ -1,7 +1,7 @@
-<div #resultTableDiv class="min-w-0 flex-1 overflow-auto rounded-box border border-base-content/8 bg-base-100" (scroll)="tableScrolled()">
+<div #resultTableDiv class="song-list min-w-0 flex-1 overflow-auto" (scroll)="tableScrolled()">
 	<table
 		id="resultTable"
-		class="table data-table [&_td]:px-3 [&_th]:px-3 [&_th]:py-2"
+		class="table data-table [&_td]:px-3 [&_th]:px-3 [&_th]:py-2.5"
 		[ngClass]="settingsService.isCompactTable ? '[&_td]:py-1' : '[&_td]:py-2'">
 		<thead>
 			<tr>
@@ -14,15 +14,15 @@
 							title="Select all loaded results"
 							[ngModel]="allSelected()"
 							(ngModelChange)="setAllSelected($event)" />
-						<!-- keeps the header in line with the "in your library" bulb of the rows -->
-						<span class="bulb" aria-hidden="true"></span>
+						<!-- keeps the header in line with the "in your library" gem of the rows -->
+						<span class="gem" aria-hidden="true"></span>
 					</div>
 				</th>
 				<th class="min-w-40" [attr.aria-sort]="ariaSort('name')">
-					<button type="button" class="inline-flex items-center gap-1 hover:text-base-content" (click)="onColClicked('name')">
+					<button type="button" class="sort-head" (click)="onColClicked('name')">
 						Name
 						@if (sortColumn() === 'name') {
-							<i class="bi bi-caret-{{ sortDirection() === 'asc' ? 'down' : 'up' }}-fill text-[0.625rem]" aria-hidden="true"></i>
+							<i class="bi bi-caret-{{ sortDirection() === 'asc' ? 'down' : 'up' }}-fill sort-caret" aria-hidden="true"></i>
 						}
 					</button>
 				</th>
@@ -30,10 +30,10 @@
 					@if (hasColumn(column.id)) {
 						<th [class]="'col-' + column.id" [attr.aria-sort]="ariaSort(column.sort)">
 							@if (column.sort) {
-								<button type="button" class="inline-flex items-center gap-1 whitespace-nowrap hover:text-base-content" (click)="sortBy(column.sort)">
+								<button type="button" class="sort-head whitespace-nowrap" (click)="sortBy(column.sort)">
 									{{ column.label }}
 									@if (sortColumn() === column.sort) {
-										<i class="bi bi-caret-{{ sortDirection() === 'asc' ? 'down' : 'up' }}-fill text-[0.625rem]" aria-hidden="true"></i>
+										<i class="bi bi-caret-{{ sortDirection() === 'asc' ? 'down' : 'up' }}-fill sort-caret" aria-hidden="true"></i>
 									}
 								</button>
 							} @else {
@@ -60,11 +60,22 @@
 	</table>
 
 	@if (songs().length === 0) {
-		@if (searchService.searchLoading() || searchService.songsResponse().found === undefined) {
+		@if (searchFailed()) {
+			<!-- Error: the search gave up after its retries -->
+			<div class="list-state" role="alert">
+				<span class="gem gem-error state-socket" aria-hidden="true"></span>
+				<p class="state-title">Couldn't load charts</p>
+				<p class="max-w-md text-sm muted">Bridge Hero couldn't reach Chorus Encore. Check your internet connection, then try again.</p>
+				<button type="button" class="btn btn-sm mt-2" (click)="retrySearch()">
+					<span class="fret fret-orange" aria-hidden="true"></span>
+					Try again
+				</button>
+			</div>
+		} @else if (searchService.searchLoading() || searchService.songsResponse().found === undefined) {
 			<!-- Loading: skeleton rows in the shape of the table -->
 			<div class="flex flex-col" aria-label="Loading results" role="status">
 				@for (row of skeletonRows; track row) {
-					<div class="flex h-9 items-center gap-6 border-b border-base-content/5 px-3">
+					<div class="skeleton-row">
 						<div class="skeleton size-5 shrink-0"></div>
 						<div class="skeleton h-3" [style.width.%]="22 + (row % 3) * 6"></div>
 						<div class="skeleton h-3" [style.width.%]="14 + (row % 2) * 5"></div>
@@ -73,13 +84,23 @@
 				}
 			</div>
 		} @else {
-			<div class="flex flex-col items-center gap-2 px-6 py-16 text-center">
-				<p class="text-base font-semibold">No charts match this search</p>
+			<!-- Empty: the search found nothing -->
+			<div class="list-state">
+				<span class="gem gem-miss state-socket" aria-hidden="true"></span>
+				<p class="state-title">No charts match this search</p>
 				<p class="max-w-md text-sm muted">
 					Check the spelling or try fewer words. Setting the instrument and difficulty to "Any" also widens the search. In advanced search,
 					clear the fields you don't need.
 				</p>
 			</div>
 		}
+	}
+
+	@if (loadingMore()) {
+		<!-- The next page is on its way -->
+		<div class="loading-more" role="status">
+			<div class="sp-tube is-sm is-busy w-32" aria-hidden="true"><span class="sp-fill"></span></div>
+			<span class="menu-caps text-xs muted">Loading more charts</span>
+		</div>
 	}
 </div>

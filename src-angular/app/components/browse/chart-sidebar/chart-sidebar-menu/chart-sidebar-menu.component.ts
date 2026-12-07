@@ -13,6 +13,33 @@ import { driveLink } from 'src-shared/UtilFunctions'
 	standalone: true,
 	imports: [ReactiveFormsModule, DatePipe],
 	templateUrl: './chart-sidebar-menu.component.html',
+	styles: `
+		/* The menu opens as its own plate over the list. */
+		.menu-plate {
+			border-radius: var(--radius-box);
+			border: 1px solid var(--hairline);
+			background: linear-gradient(to bottom, color-mix(in oklab, var(--color-base-content) 6%, var(--color-base-200)), var(--color-base-200) 3rem);
+			box-shadow: inset 0 1px 0 var(--trim-hi), 0 18px 44px -12px rgb(0 0 0 / 0.75);
+		}
+		.versions {
+			border-radius: var(--radius-field);
+			background: var(--well);
+			box-shadow: inset 0 0 0 1px var(--hairline);
+		}
+		.dialog-title {
+			font-family: var(--font-menu);
+			font-weight: 700;
+			font-size: 1.25rem;
+			line-height: 1.15;
+			text-transform: uppercase;
+			letter-spacing: 0.04em;
+		}
+		.info-note {
+			border-radius: var(--radius-field);
+			background: color-mix(in oklab, var(--color-info) 8%, transparent);
+			box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--color-info) 35%, transparent);
+		}
+	`,
 })
 export class ChartSidebarMenuComponent implements OnInit {
 	private http = inject(HttpClient)

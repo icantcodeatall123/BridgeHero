@@ -14,6 +14,7 @@ import { setlistNames } from 'src-shared/setlist-names'
 import { difficulties, difficultyDisplay, driveLink, hasIssues, instruments, msToRoughTime, removeStyleTags, shortInstrumentDisplay } from 'src-shared/UtilFunctions'
 
 import { RemoveStyleTagsPipe } from '../../../core/pipes/remove-style-tags.pipe'
+import { SelectionService } from '../../../core/services/selection.service'
 import { ChartSidebarInstrumentComponent } from './chart-sidebar-instrument/chart-sidebar-instrument.component'
 import { ChartSidebarMenuComponent } from './chart-sidebar-menu/chart-sidebar-menu.component'
 import { ChartSidebarPreviewComponent } from './chart-sidebar-preview/chart-sidebar-preview.component'
@@ -31,12 +32,147 @@ import { ChartSidebarPreviewComponent } from './chart-sidebar-preview/chart-side
 		ChartSidebarPreviewComponent,
 	],
 	templateUrl: './chart-sidebar.component.html',
+	styles: `
+		/* The album art sits at the top of the plate; its foot fades into the plate under the title. */
+		.detail-art::after {
+			content: '';
+			position: absolute;
+			inset-inline: 0;
+			bottom: 0;
+			height: 2.75rem;
+			background: linear-gradient(to top, var(--plate), transparent);
+			pointer-events: none;
+		}
+		.no-art {
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			justify-content: center;
+			gap: 0.4rem;
+			height: 7rem;
+			background: var(--well);
+			box-shadow: inset 0 -1px 0 var(--hairline);
+			color: color-mix(in oklab, var(--color-base-content) 45%, transparent);
+		}
+		.source-icon { filter: drop-shadow(0 2px 6px rgb(0 0 0 / 0.6)); }
+
+		/* The highlighted song's name: the condensed menu face, bold, in the song's own casing. */
+		.detail-title {
+			font-family: var(--font-menu);
+			font-weight: 700;
+			font-size: 1.75rem;
+			line-height: 1.05;
+			letter-spacing: 0.005em;
+			overflow-wrap: anywhere;
+			text-wrap: balance;
+		}
+		.detail-artist {
+			font-size: 1rem;
+			font-weight: 500;
+			color: color-mix(in oklab, var(--color-base-content) 88%, transparent);
+			overflow-wrap: anywhere;
+		}
+		.owned-tag {
+			display: inline-flex;
+			align-self: flex-start;
+			align-items: center;
+			gap: 0.4rem;
+			margin-top: 0.5rem;
+			padding: 0.2rem 0.6rem 0.2rem 0.45rem;
+			border-radius: 999px;
+			background: color-mix(in oklab, var(--color-accent) 12%, transparent);
+			box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--color-accent) 35%, transparent);
+			font-family: var(--font-menu);
+			font-size: 0.75rem;
+			font-weight: 700;
+			text-transform: uppercase;
+			letter-spacing: 0.06em;
+			color: var(--color-accent);
+		}
+
+		.facts {
+			display: grid;
+			grid-template-columns: auto minmax(0, 1fr);
+			align-items: baseline;
+			column-gap: 1rem;
+			row-gap: 0.35rem;
+			font-size: 0.8125rem;
+		}
+		.facts dt {
+			font-family: var(--font-menu);
+			font-size: 0.6875rem;
+			font-weight: 700;
+			text-transform: uppercase;
+			letter-spacing: 0.07em;
+			color: color-mix(in oklab, var(--color-base-content) 55%, transparent);
+		}
+
+		.issues {
+			border-radius: var(--radius-field);
+			background: color-mix(in oklab, var(--color-warning) 7%, transparent);
+			box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--color-warning) 30%, transparent);
+		}
+		.issues-body { box-shadow: inset 0 1px 0 color-mix(in oklab, var(--color-warning) 22%, transparent); }
+
+		/* Note stats: three figures in a well, like the game's info box. */
+		.stat-well {
+			display: grid;
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			border-radius: var(--radius-field);
+			background: var(--well);
+			box-shadow: inset 0 1px 3px rgb(0 0 0 / 0.35), 0 1px 0 var(--trim-hi);
+		}
+		.stat { display: flex; flex-direction: column-reverse; gap: 0.2rem; padding: 0.55rem 0.7rem 0.5rem; min-width: 0; }
+		.stat + .stat { box-shadow: inset 1px 0 0 var(--hairline); }
+		.stat-value {
+			font-family: var(--font-menu);
+			font-weight: 700;
+			font-size: 1.25rem;
+			line-height: 1;
+			font-variant-numeric: tabular-nums;
+			white-space: nowrap;
+			overflow: hidden;
+			text-overflow: ellipsis;
+		}
+		.stat-label {
+			font-family: var(--font-menu);
+			font-size: 0.625rem;
+			font-weight: 700;
+			text-transform: uppercase;
+			letter-spacing: 0.07em;
+			white-space: nowrap;
+			overflow: hidden;
+			text-overflow: ellipsis;
+			color: color-mix(in oklab, var(--color-base-content) 55%, transparent);
+		}
+
+		.detail-actions {
+			display: flex;
+			flex-shrink: 0;
+			gap: 0.5rem;
+			padding: 0.75rem;
+			border-bottom-left-radius: var(--radius-box);
+			border-bottom-right-radius: var(--radius-box);
+			background: color-mix(in oklab, black 12%, var(--plate));
+			box-shadow: inset 0 1px 0 var(--hairline), inset 0 2px 0 var(--trim-lo);
+		}
+
+		.dialog-title {
+			font-family: var(--font-menu);
+			font-weight: 700;
+			font-size: 1.25rem;
+			line-height: 1.15;
+			text-transform: uppercase;
+			letter-spacing: 0.04em;
+		}
+	`,
 })
 export class ChartSidebarComponent implements OnInit {
 	private renderer = inject(Renderer2)
 	private catalogService = inject(CatalogService)
 	private searchService = inject(SearchService)
 	private downloadService = inject(DownloadService)
+	private selectionService = inject(SelectionService)
 	settingsService = inject(SettingsService)
 
 	@HostBinding('class.contents') contents = true
@@ -64,6 +200,10 @@ export class ChartSidebarComponent implements OnInit {
 	difficultyDropdown: FormControl<Difficulty>
 
 	// Computed properties
+
+	/** Charts are ticked in the list, so the batch download in the prompt bar is the primary action instead of this one. */
+	batchSelected = computed(() => Object.values(this.selectionService.selections()).some(Boolean))
+
 	albumArtMd5 = computed(() => {
 		const chartsList = this.charts()
 		return _.flatMap(chartsList ?? []).find(c => !!c.albumArtMd5)?.albumArtMd5 || null

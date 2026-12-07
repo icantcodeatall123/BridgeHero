@@ -1,4 +1,5 @@
 <div class="page">
+	<!-- Browse has no stage header: the search owns the top of the screen -->
 	<app-search-bar />
 	<div class="flex min-h-0 flex-1 gap-3">
 		<app-result-table #resultTable (rowClicked)="chartSidebar.onRowClicked($event)" />
@@ -6,5 +7,6 @@
 			<app-chart-sidebar #chartSidebar />
 		</aside>
 	</div>
+	<!-- The prompt bar: result count, download progress and the page's batch actions -->
 	<app-status-bar class="mb-3" />
 </div>

@@ -1,166 +1,61 @@
-<div class="page">
-	<app-marquee
-		[title]="marqueeTitle()"
-		size="lg"
+<div class="page pb-3!">
+	<app-page-header
+		title="Art"
+		[badge]="headerBadge()"
+		[badgeLabel]="headerBadgeLabel()"
 		[progress]="batchProgress()"
 		[progressLabel]="batchStatus() || 'Batch progress'">
-		<div class="marquee-meta">
-			<div class="marquee-figure">
-				<span class="marquee-letters marquee-md">{{ missingArtFigure() }}</span>
-				<span class="marquee-figure-label">missing art</span>
-			</div>
-			<div class="marquee-figure">
-				<span class="marquee-letters marquee-md">{{ missingBackgroundFigure() }}</span>
-				<span class="marquee-figure-label">missing backgrounds</span>
-			</div>
+		<div class="figure">
+			<span class="figure-value">{{ missingArtFigure() }}</span>
+			<span class="figure-label">missing art</span>
 		</div>
-	</app-marquee>
-
-	<!-- Toolbar: asset tabs on the left, batch actions for the ticked charts on the right -->
-	<div class="flex flex-wrap items-center gap-x-4 gap-y-2">
-		<div role="tablist" aria-label="Asset" class="tabs tabs-border">
-			<button
-				type="button"
-				role="tab"
-				class="tab [&:not(.tab-active)]:text-base-content/70"
-				[class.tab-active]="isArtMode()"
-				[attr.aria-selected]="isArtMode()"
-				(click)="setAsset('art')">
-				Album art
-			</button>
-			<button
-				type="button"
-				role="tab"
-				class="tab [&:not(.tab-active)]:text-base-content/70"
-				[class.tab-active]="!isArtMode()"
-				[attr.aria-selected]="!isArtMode()"
-				(click)="setAsset('background')">
-				Backgrounds
-			</button>
+		<div class="figure">
+			<span class="figure-value">{{ missingBackgroundFigure() }}</span>
+			<span class="figure-label">missing backgrounds</span>
 		</div>
+	</app-page-header>
 
-		<div class="ml-auto flex flex-wrap items-center justify-end gap-2">
-			@if (!isArtMode()) {
-				<label class="mr-2 flex items-center gap-2 text-sm" title="Blur strength for generated backgrounds: 0 is sharp, 50 is heavy">
-					<span>Blur</span>
-					<input
-						type="range"
-						min="0"
-						max="50"
-						class="range range-xs w-28"
-						aria-label="Background blur"
-						[ngModel]="blurAmount()"
-						(ngModelChange)="onBlurAmountChange($event)" />
-					<span class="tabular w-6 text-right">{{ blurAmount() }}</span>
-				</label>
-			}
-			<span class="muted text-sm tabular" aria-live="polite">{{ batchRunning() ? batchStatus() : tickedLabel() }}</span>
-			@switch (viewMode()) {
-				@case ('backgrounds') {
-					<button
-						type="button"
-						class="btn btn-sm btn-ghost"
-						(click)="runBatch('delete')"
-						[disabled]="batchBlocked()"
-						title="Delete the background image from each selected chart">
-						<i class="bi bi-trash text-secondary" aria-hidden="true"></i>
-						Delete
-					</button>
-					<button
-						type="button"
-						class="btn btn-sm btn-ghost"
-						(click)="runBatch('regenerate')"
-						[disabled]="batchBlocked()"
-						title="Replace each selected chart's background with a new blur at the strength set here. Charts without album art are skipped.">
-						<i class="bi bi-arrow-repeat" aria-hidden="true"></i>
-						Regenerate
-					</button>
-					<button
-						type="button"
-						class="btn btn-sm btn-primary"
-						(click)="runBatch('generate')"
-						[disabled]="batchBlocked()"
-						title="Blurred album art at the default strength, or a gradient for charts without art">
-						<i class="bi bi-magic" aria-hidden="true"></i>
-						Generate backgrounds
-					</button>
-				}
-				@case ('browseBackgrounds') {
-					<button
-						type="button"
-						class="btn btn-sm btn-primary"
-						(click)="runBatch('regenerate')"
-						[disabled]="batchBlocked()"
-						title="Replace each selected chart's background with a new blur at the strength set here">
-						<i class="bi bi-arrow-repeat" aria-hidden="true"></i>
-						Regenerate backgrounds
-					</button>
-				}
-				@default {
-					<button
-						type="button"
-						class="btn btn-sm btn-primary"
-						(click)="runBatch('fetchArt')"
-						[disabled]="batchBlocked()"
-						title="Download the first iTunes match into each selected chart. Charts that already have art are skipped.">
-						<i class="bi bi-download" aria-hidden="true"></i>
-						Fetch album art
-					</button>
-				}
-			}
-			<span class="mx-1 h-5 w-px bg-base-content/15" aria-hidden="true"></span>
-			<button type="button" class="btn btn-sm btn-ghost" (click)="reload()" [disabled]="loadingCharts()" title="Reload the chart lists from your library">
-				<i class="bi bi-arrow-clockwise motion-reduce:animate-none" [class.animate-spin]="loadingCharts()" aria-hidden="true"></i>
-				Reload
-			</button>
-		</div>
-	</div>
-
-	@if (batchResults(); as result) {
-		<div class="flex flex-wrap items-center gap-x-5 gap-y-1 text-sm" role="status">
-			<span class="font-medium">Batch finished</span>
-			<span class="inline-flex items-center gap-1.5">
-				<span class="bulb bulb-lit" aria-hidden="true"></span>
-				<span class="tabular">{{ result.success }}</span> done
-			</span>
-			@if (result.failed) {
-				<span class="inline-flex items-center gap-1.5">
-					<span class="bulb bulb-struck" aria-hidden="true"></span>
-					<span class="tabular">{{ result.failed }}</span> failed
-					<span class="muted">({{ failedHint() }})</span>
-				</span>
-			}
-			@if (result.skipped) {
-				<span class="inline-flex items-center gap-1.5">
-					<span class="bulb bulb-hollow" aria-hidden="true"></span>
-					<span class="tabular">{{ result.skipped }}</span> skipped
-					<span class="muted">({{ skippedHint() }})</span>
-				</span>
-			}
-			<button type="button" class="btn btn-ghost btn-xs" (click)="clearBatchResults()">Dismiss</button>
-		</div>
-	}
-
-	<div class="mb-3 flex min-h-0 flex-1 gap-3">
-		<!-- Chart list -->
+	<div class="flex min-h-0 flex-1 gap-3">
+		<!-- Chart list: which asset, which charts, filters, then the song list -->
 		<aside class="panel flex min-h-0 w-[21rem] shrink-0 flex-col overflow-hidden xl:w-[24rem]" aria-label="Charts">
-			<div class="flex flex-col gap-2 border-b border-base-content/10 p-3">
-				<div role="tablist" aria-label="Which charts" class="tabs tabs-box tabs-xs w-full bg-base-300">
+			<div role="tablist" aria-label="Asset" class="asset-tabs">
+				<button
+					type="button"
+					role="tab"
+					class="asset-tab"
+					[class.is-active]="isArtMode()"
+					[attr.aria-selected]="isArtMode()"
+					(click)="setAsset('art')">
+					Album art
+				</button>
+				<button
+					type="button"
+					role="tab"
+					class="asset-tab"
+					[class.is-active]="!isArtMode()"
+					[attr.aria-selected]="!isArtMode()"
+					(click)="setAsset('background')">
+					Backgrounds
+				</button>
+			</div>
+
+			<div class="flex flex-col gap-2 p-3">
+				<div role="tablist" aria-label="Which charts" class="join w-full">
 					<button
 						type="button"
 						role="tab"
-						class="tab flex-1 gap-1.5 [&:not(.tab-active)]:text-base-content/70"
-						[class.tab-active]="!showAll()"
+						class="btn btn-sm join-item flex-1"
+						[class.btn-active]="!showAll()"
 						[attr.aria-selected]="!showAll()"
 						(click)="setScope(false)">
 						Missing
-						<span class="tabular">{{ isArtMode() ? missingArtFigure() : missingBackgroundFigure() }}</span>
+						<span class="tabular opacity-70">{{ isArtMode() ? missingArtFigure() : missingBackgroundFigure() }}</span>
 					</button>
 					<button
 						type="button"
 						role="tab"
-						class="tab flex-1 [&:not(.tab-active)]:text-base-content/70"
-						[class.tab-active]="showAll()"
+						class="btn btn-sm join-item flex-1"
+						[class.btn-active]="showAll()"
 						[attr.aria-selected]="showAll()"
 						(click)="setScope(true)">
 						All charts
@@ -198,43 +93,79 @@
 				</select>
 			</div>
 
+			<div class="sort-strip px-3">
+				<span class="sort-strip-label">Sort</span>
+				<div class="join" role="group" aria-label="Sort by">
+					<button
+						type="button"
+						class="btn btn-xs join-item"
+						[class.btn-active]="sortField() === 'artist'"
+						[attr.aria-pressed]="sortField() === 'artist'"
+						(click)="setSortField('artist')">
+						Artist
+					</button>
+					<button
+						type="button"
+						class="btn btn-xs join-item"
+						[class.btn-active]="sortField() === 'name'"
+						[attr.aria-pressed]="sortField() === 'name'"
+						(click)="setSortField('name')">
+						Song
+					</button>
+				</div>
+				<button
+					type="button"
+					class="btn btn-xs btn-ghost"
+					(click)="flipSortDirection()"
+					[title]="sortDirection() === 'asc' ? 'A to Z (click for Z to A)' : 'Z to A (click for A to Z)'"
+					[attr.aria-label]="'Sort direction: ' + (sortDirection() === 'asc' ? 'A to Z' : 'Z to A')">
+					<i class="bi" [class.bi-sort-alpha-down]="sortDirection() === 'asc'" [class.bi-sort-alpha-up]="sortDirection() === 'desc'" aria-hidden="true"></i>
+					{{ sortDirection() === 'asc' ? 'A–Z' : 'Z–A' }}
+				</button>
+			</div>
+
 			<div class="min-h-0 flex-1 overflow-y-auto">
 				@if (!loadedOnce() || (loadingCharts() && scopeTotal() === 0)) {
-					<div class="flex flex-col gap-2 p-3" aria-hidden="true">
+					<div class="flex flex-col py-1" aria-hidden="true">
 						@for (row of skeletonRows; track row) {
-							<div class="skeleton h-5 rounded-[var(--radius-field)]"></div>
+							<div class="flex items-center gap-3 px-3 py-2">
+								<div class="skeleton size-3.5 shrink-0 rounded-sm"></div>
+								<div class="flex min-w-0 flex-1 flex-col gap-1.5">
+									<div class="skeleton h-3 w-3/5 rounded-sm"></div>
+									<div class="skeleton h-2.5 w-2/5 rounded-sm"></div>
+								</div>
+							</div>
 						}
 					</div>
 					<span class="sr-only" role="status">Loading charts</span>
 				} @else if (scopeTotal() === 0) {
-					<div class="flex flex-col gap-2 p-4 text-sm">
+					<div class="flex flex-col gap-2 p-5 text-sm">
 						@if (libraryEmpty()) {
-							<p class="font-medium">No charts in your library yet</p>
+							<p class="font-semibold">No charts in your library yet</p>
 							<p class="muted">Add a library folder in Settings, then scan it in the Library tab. Charts show up here once they are in the catalog.</p>
 						} @else if (showAll()) {
-							<p class="font-medium">No library charts loaded</p>
+							<p class="font-semibold">No library charts loaded</p>
 							<p class="muted">The Library tab's filters may be hiding every chart. Clear them there, then press Reload.</p>
 						} @else {
-							<p class="flex items-center gap-2 font-medium">
-								<span class="bulb bulb-lit" aria-hidden="true"></span>
+							<p class="flex items-center gap-2 font-semibold">
+								<span class="gem gem-hit" aria-hidden="true"></span>
 								{{ isArtMode() ? 'Every chart has album art' : 'Every chart has a background' }}
 							</p>
 							<p class="muted">Switch to All charts to replace art or regenerate backgrounds.</p>
 						}
 					</div>
 				} @else if (currentCharts().length === 0) {
-					<div class="flex flex-col items-start gap-2 p-4 text-sm">
-						<p class="font-medium">No charts match these filters</p>
+					<div class="flex flex-col items-start gap-3 p-5 text-sm">
+						<p class="font-semibold">No charts match these filters</p>
 						<button type="button" class="btn btn-sm" (click)="resetFilters()">Clear filters</button>
 					</div>
 				} @else {
-					<table class="table data-table w-full table-fixed text-[0.8125rem] [&_td]:px-2 [&_td]:py-1 [&_th]:px-2 [&_th]:py-1.5">
+					<table class="table data-table chart-list w-full table-fixed">
 						<colgroup>
-							<col class="w-9" />
-							<col class="w-8" />
-							<col class="w-8" />
+							<col class="w-10" />
 							<col />
-							<col class="w-[38%]" />
+							<col class="w-9" />
+							<col class="w-10" />
 						</colgroup>
 						<thead>
 							<tr>
@@ -247,24 +178,9 @@
 										(change)="toggleTickAll()"
 										[attr.aria-label]="'Select all ' + currentCharts().length + ' charts'" />
 								</th>
+								<th [attr.aria-sort]="ariaSort(sortField())">Song / Artist</th>
 								<th class="px-0! text-center" title="Album art">Art</th>
-								<th class="px-0! text-center" title="Background">BG</th>
-								<th [attr.aria-sort]="ariaSort('name')">
-									<button type="button" class="inline-flex items-center gap-1 hover:text-base-content" (click)="sortBy('name')">
-										Song
-										@if (sortField() === 'name') {
-											<i class="bi text-[10px]" [class.bi-caret-up-fill]="sortDirection() === 'asc'" [class.bi-caret-down-fill]="sortDirection() === 'desc'" aria-hidden="true"></i>
-										}
-									</button>
-								</th>
-								<th [attr.aria-sort]="ariaSort('artist')">
-									<button type="button" class="inline-flex items-center gap-1 hover:text-base-content" (click)="sortBy('artist')">
-										Artist
-										@if (sortField() === 'artist') {
-											<i class="bi text-[10px]" [class.bi-caret-up-fill]="sortDirection() === 'asc'" [class.bi-caret-down-fill]="sortDirection() === 'desc'" aria-hidden="true"></i>
-										}
-									</button>
-								</th>
+								<th class="px-0! pr-2! text-center" title="Background">BG</th>
 							</tr>
 						</thead>
 						<tbody>
@@ -286,27 +202,29 @@
 												[attr.aria-label]="'Select ' + chart.chartName" />
 										</label>
 									</td>
+									<td class="min-w-0">
+										<div class="song-title truncate" [title]="chart.chartName">{{ chart.chartName }}</div>
+										<div class="song-artist muted truncate" [title]="chart.chartAlbum ? chart.chartArtist + ' · ' + chart.chartAlbum : chart.chartArtist">
+											{{ chart.chartArtist }}
+										</div>
+									</td>
 									<td class="px-0! text-center">
 										<span
-											class="bulb"
-											[class.bulb-on]="chart.hasAlbumArt"
-											[class.bulb-hollow]="!chart.hasAlbumArt"
+											class="gem"
+											[class.gem-hit]="chart.hasAlbumArt"
+											[class.gem-miss]="!chart.hasAlbumArt"
 											role="img"
 											[attr.aria-label]="chart.hasAlbumArt ? 'Has album art' : 'No album art'"
 											[title]="chart.hasAlbumArt ? 'Has album art' : 'No album art'"></span>
 									</td>
-									<td class="px-0! text-center">
+									<td class="px-0! pr-2! text-center">
 										<span
-											class="bulb"
-											[class.bulb-on]="chart.hasBackground"
-											[class.bulb-hollow]="!chart.hasBackground"
+											class="gem"
+											[class.gem-hit]="chart.hasBackground"
+											[class.gem-miss]="!chart.hasBackground"
 											role="img"
 											[attr.aria-label]="chart.hasBackground ? 'Has a background' : 'No background'"
 											[title]="chart.hasBackground ? 'Has a background' : 'No background'"></span>
-									</td>
-									<td class="truncate font-medium" [title]="chart.chartName">{{ chart.chartName }}</td>
-									<td class="muted truncate" [title]="chart.chartAlbum ? chart.chartArtist + ' · ' + chart.chartAlbum : chart.chartArtist">
-										{{ chart.chartArtist }}
 									</td>
 								</tr>
 							}
@@ -322,134 +240,172 @@
 				}
 			</div>
 
-			<div class="flex items-center gap-2 border-t border-base-content/10 px-3 py-2 text-xs muted tabular">
-				<span>{{ currentCharts().length.toLocaleString() }} of {{ scopeTotal().toLocaleString() }} charts</span>
+			<div class="list-foot flex flex-wrap items-center gap-x-2 gap-y-1 px-3 py-1.5 text-xs">
+				<span class="muted tabular">{{ currentCharts().length.toLocaleString() }} of {{ scopeTotal().toLocaleString() }} charts</span>
+				<span class="flex-1"></span>
 				@if (showAll() && catalogService.hasMore()) {
-					<span class="flex-1"></span>
 					<button
 						type="button"
-						class="link"
+						class="link link-hover"
 						(click)="loadMoreLibrary()"
 						[disabled]="catalogService.isLoadingMore()"
 						title="All charts lists the page of the library loaded in the Library tab, with its filters">
 						Load more from library
 					</button>
 				}
+				<button
+					type="button"
+					class="btn btn-ghost btn-xs"
+					(click)="reload()"
+					[disabled]="loadingCharts()"
+					title="Reload the chart lists from your library">
+					<i class="bi bi-arrow-clockwise motion-reduce:animate-none" [class.animate-spin]="loadingCharts()" aria-hidden="true"></i>
+					Reload
+				</button>
 			</div>
 		</aside>
 
-		<!-- Selected chart: current art and background, then the album art search -->
-		<section class="min-h-0 min-w-0 flex-1 overflow-y-auto px-1" aria-label="Selected chart">
+		<!-- Selected chart: the album art up front, its background beside it, then the album art search -->
+		<section class="panel detail flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden" aria-label="Selected chart">
 			@if (selectedChart(); as chart) {
-				<div class="flex flex-col gap-4">
-					<header class="flex items-start gap-3">
-						<div class="min-w-0 flex-1">
-							<p class="truncate text-base font-semibold">
-								{{ chart.chartArtist || 'Unknown artist' }}
-								@if (chart.chartAlbum) {
-									<span class="muted font-normal">· {{ chart.chartAlbum }}</span>
+				<div class="min-h-0 flex-1 overflow-y-auto">
+					<header class="spot">
+						@if (chart.hasAlbumArt && albumArtCache().get(chart.chartPath); as wash) {
+							<img class="spot-wash" [src]="wash" alt="" aria-hidden="true" />
+						}
+
+						<div class="flex min-w-0 flex-col gap-2">
+							<div class="art-well spot-art aspect-square">
+								@if (!chart.hasAlbumArt) {
+									<div class="art-empty">
+										<i class="bi bi-vinyl text-4xl" aria-hidden="true"></i>
+										<span>No album art yet</span>
+									</div>
+								} @else if (albumArtCache().get(chart.chartPath); as url) {
+									<img [src]="url" class="size-full object-cover" alt="Current album art" (load)="noteImageSize('art:' + chart.chartPath, $event)" />
+									@if (imageSizes()['art:' + chart.chartPath]; as size) {
+										<span class="size-chip tabular">{{ size }}</span>
+									}
+								} @else if (albumArtCache().has(chart.chartPath)) {
+									<div class="art-empty">
+										<span class="gem gem-error" aria-hidden="true"></span>
+										<span>Couldn't read this chart's album art</span>
+									</div>
+								} @else {
+									<div class="skeleton absolute inset-0 rounded-none"></div><span class="sr-only">Loading album art</span>
 								}
-							</p>
-							<p class="muted truncate text-xs" [title]="chart.chartPath">{{ chart.chartPath }}</p>
-						</div>
-						<button type="button" class="btn btn-sm btn-ghost" (click)="goBack()">
-							<i class="bi bi-x-lg" aria-hidden="true"></i>
-							Close
-						</button>
-					</header>
-
-					<div class="grid max-w-[46rem] grid-cols-[minmax(0,9fr)_minmax(0,16fr)] gap-x-4 gap-y-2">
-						<div class="flex min-h-6 min-w-0 items-center gap-2 text-sm">
-							<span class="bulb" [class.bulb-on]="chart.hasAlbumArt" [class.bulb-hollow]="!chart.hasAlbumArt" aria-hidden="true"></span>
-							<span class="font-medium">Album art</span>
-							@if (chart.hasAlbumArt && imageSizes()['art:' + chart.chartPath]; as size) {
-								<span class="muted truncate text-xs tabular">{{ size }}</span>
-							}
-						</div>
-						<div class="flex min-h-6 min-w-0 items-center gap-2 text-sm">
-							<span class="bulb" [class.bulb-on]="chart.hasBackground" [class.bulb-hollow]="!chart.hasBackground" aria-hidden="true"></span>
-							<span class="font-medium">Background</span>
-							@if (chart.hasBackground && imageSizes()['bg:' + chart.chartPath]; as size) {
-								<span class="muted truncate text-xs tabular">{{ size }}</span>
-							}
-						</div>
-
-						<div class="well aspect-square">
-							@if (!chart.hasAlbumArt) {
-								<div class="muted absolute inset-0 grid place-items-center p-3 text-center text-sm">No album art yet</div>
-							} @else if (albumArtCache().get(chart.chartPath); as url) {
-								<img [src]="url" class="size-full object-cover" alt="Current album art" (load)="noteImageSize('art:' + chart.chartPath, $event)" />
-							} @else if (albumArtCache().has(chart.chartPath)) {
-								<div class="muted absolute inset-0 grid place-items-center p-3 text-center text-sm">Couldn't read this chart's album art</div>
-							} @else {
-								<div class="skeleton absolute inset-0 rounded-none"></div><span class="sr-only">Loading album art</span>
-							}
-						</div>
-						<div class="well aspect-video">
-							@if (!chart.hasBackground) {
-								<div class="muted absolute inset-0 grid place-items-center p-3 text-center text-sm">No background yet</div>
-							} @else if (backgroundCache().get(chart.chartPath); as url) {
-								<img [src]="url" class="size-full object-cover" alt="Current background" (load)="noteImageSize('bg:' + chart.chartPath, $event)" />
-							} @else if (backgroundCache().has(chart.chartPath)) {
-								<div class="muted absolute inset-0 grid place-items-center p-3 text-center text-sm">Couldn't read this chart's background</div>
-							} @else {
-								<div class="skeleton absolute inset-0 rounded-none"></div><span class="sr-only">Loading background</span>
-							}
-						</div>
-
-						<div class="flex flex-wrap items-start gap-2">
-							@if (chart.hasAlbumArt) {
-								<button type="button" class="btn btn-sm btn-ghost" (click)="deleteArt()" [disabled]="isProcessing()" title="Delete this chart's album art">
-									<i class="bi bi-trash text-secondary" aria-hidden="true"></i>
-									Delete art
-								</button>
-							}
-						</div>
-						<div class="flex flex-col gap-2">
-							<div class="flex flex-wrap items-center gap-x-4 gap-y-2">
-								@if (isArtMode()) {
-									<label class="flex items-center gap-2 text-sm" title="Blur strength: 0 is sharp, 50 is heavy">
-										<span class="muted">Blur</span>
-										<input
-											type="range"
-											min="0"
-											max="50"
-											class="range range-xs w-24"
-											aria-label="Background blur"
-											[ngModel]="blurAmount()"
-											(ngModelChange)="onBlurAmountChange($event)" />
-										<span class="tabular w-5 text-right">{{ blurAmount() }}</span>
-									</label>
+							</div>
+							<div class="asset-caption">
+								<span class="gem" [class.gem-hit]="chart.hasAlbumArt" [class.gem-miss]="!chart.hasAlbumArt" aria-hidden="true"></span>
+								<span class="asset-label">Album art</span>
+								@if (chart.hasAlbumArt) {
+									<button
+										type="button"
+										class="btn btn-ghost btn-xs ml-auto"
+										(click)="deleteArt()"
+										[disabled]="isProcessing()"
+										title="Delete this chart's album art">
+										<i class="bi bi-trash" aria-hidden="true"></i>
+										Delete art
+									</button>
 								}
-								<button
-									type="button"
-									class="btn btn-sm"
-									[class.btn-primary]="!isArtMode()"
-									(click)="generateSelectedBackground()"
-									[disabled]="isProcessing()">
-									<i class="bi bi-magic" aria-hidden="true"></i>
-									{{ singleJob() === 'background' ? 'Generating…' : chart.hasBackground ? 'Regenerate background' : 'Generate background' }}
+							</div>
+						</div>
+
+						<div class="flex min-w-0 flex-col gap-5">
+							<div class="flex items-start gap-3">
+								<div class="min-w-0 flex-1">
+									<h2 class="spot-title line-clamp-2" [title]="chart.chartName">{{ chart.chartName || 'Untitled chart' }}</h2>
+									<p class="mt-1 truncate text-base font-medium">
+										{{ chart.chartArtist || 'Unknown artist' }}
+										@if (chart.chartAlbum) {
+											<span class="muted font-normal">· {{ chart.chartAlbum }}</span>
+										}
+									</p>
+									<p class="muted mt-1 truncate text-xs" [title]="chart.chartPath">{{ chart.chartPath }}</p>
+								</div>
+								<button type="button" class="btn btn-sm btn-ghost shrink-0" (click)="goBack()">
+									<i class="bi bi-x-lg" aria-hidden="true"></i>
+									Close
 								</button>
 							</div>
-							@if (!chart.hasAlbumArt) {
-								<p class="muted text-xs">Without album art the background is a plain gradient. Save a cover first for a blurred one.</p>
-							}
-						</div>
-					</div>
 
-					<div class="min-h-5 text-sm" aria-live="polite">
+							<div class="mt-auto flex flex-wrap items-end gap-x-5 gap-y-3">
+								<div class="flex w-56 max-w-full flex-col gap-2">
+									<div class="art-well aspect-video">
+										@if (!chart.hasBackground) {
+											<div class="art-empty">
+												<i class="bi bi-image text-2xl" aria-hidden="true"></i>
+												<span>No background yet</span>
+											</div>
+										} @else if (backgroundCache().get(chart.chartPath); as url) {
+											<img [src]="url" class="size-full object-cover" alt="Current background" (load)="noteImageSize('bg:' + chart.chartPath, $event)" />
+											@if (imageSizes()['bg:' + chart.chartPath]; as size) {
+												<span class="size-chip tabular">{{ size }}</span>
+											}
+										} @else if (backgroundCache().has(chart.chartPath)) {
+											<div class="art-empty">
+												<span class="gem gem-error" aria-hidden="true"></span>
+												<span>Couldn't read this chart's background</span>
+											</div>
+										} @else {
+											<div class="skeleton absolute inset-0 rounded-none"></div><span class="sr-only">Loading background</span>
+										}
+									</div>
+									<div class="asset-caption">
+										<span class="gem" [class.gem-hit]="chart.hasBackground" [class.gem-miss]="!chart.hasBackground" aria-hidden="true"></span>
+										<span class="asset-label">Background</span>
+									</div>
+								</div>
+
+								<div class="flex min-w-[12rem] flex-1 flex-col items-start gap-2.5 pb-0.5">
+									@if (isArtMode()) {
+										<label class="flex items-center gap-2 text-sm" title="Blur strength: 0 is sharp, 50 is heavy">
+											<span class="asset-label">Blur</span>
+											<input
+												type="range"
+												min="0"
+												max="50"
+												class="range range-xs w-28"
+												aria-label="Background blur"
+												[ngModel]="blurAmount()"
+												(ngModelChange)="onBlurAmountChange($event)" />
+											<span class="tabular w-5 text-right">{{ blurAmount() }}</span>
+										</label>
+									}
+									<button
+										type="button"
+										class="btn btn-sm"
+										[class.btn-primary]="detailLit() && !isArtMode()"
+										(click)="generateSelectedBackground()"
+										[disabled]="isProcessing()">
+										<i class="bi bi-magic" aria-hidden="true"></i>
+										{{ singleJob() === 'background' ? 'Generating…' : chart.hasBackground ? 'Regenerate background' : 'Generate background' }}
+									</button>
+									@if (!chart.hasAlbumArt) {
+										<p class="muted max-w-xs text-xs">Without album art the background is a plain gradient. Save a cover first for a blurred one.</p>
+									}
+								</div>
+							</div>
+						</div>
+					</header>
+
+					<div class="min-h-6 px-5 text-sm" aria-live="polite">
 						@if (selectedError(); as error) {
 							<p class="flex items-start gap-2 text-error">
-								<i class="bi bi-exclamation-circle mt-0.5" aria-hidden="true"></i>
+								<span class="gem gem-error mt-1" aria-hidden="true"></span>
 								<span>That didn't work: {{ error }}. Try again, or pick another image.</span>
 							</p>
 						} @else if (singleJob()) {
-							<p class="muted">{{ downloadProgress()?.message }}</p>
+							<div class="flex items-center gap-3">
+								<div class="sp-tube is-sm is-busy w-32 shrink-0" role="progressbar" aria-label="Working on this chart"><span class="sp-fill"></span></div>
+								<p class="muted truncate">{{ downloadProgress()?.message }}</p>
+							</div>
 						}
 					</div>
 
-					<section class="flex flex-col gap-3" aria-label="Find album art">
-						<div class="sticky top-0 z-10 flex flex-wrap items-center gap-2 bg-base-100 py-2">
+					<section class="flex flex-col" aria-label="Find album art">
+						<div class="find-bar sticky top-0 z-10 flex flex-wrap items-center gap-2 px-5 py-2.5">
 							<h2 class="section-title mr-2">Find album art</h2>
 							<div class="join min-w-[14rem] max-w-md flex-1">
 								<input
@@ -463,7 +419,7 @@
 								<button
 									type="button"
 									class="btn btn-sm join-item"
-									[class.btn-primary]="isArtMode() && !albumArtResults().length"
+									[class.btn-primary]="detailLit() && isArtMode() && !albumArtResults().length"
 									(click)="searchAlbumArt()"
 									[disabled]="isSearchingArt()">
 									<i class="bi bi-search" aria-hidden="true"></i>
@@ -474,7 +430,7 @@
 								<button
 									type="button"
 									class="btn btn-sm ml-auto"
-									[class.btn-primary]="isArtMode()"
+									[class.btn-primary]="detailLit() && isArtMode()"
 									(click)="useChosenArt()"
 									[disabled]="!chosenArt() || isProcessing()"
 									[title]="chosenArt() ? 'Save the chosen image into this chart' : 'Click an image to choose it first'">
@@ -484,80 +440,226 @@
 							}
 						</div>
 
-						@if (isSearchingArt()) {
-							<div class="grid grid-cols-[repeat(auto-fill,minmax(10.5rem,1fr))] gap-3" aria-hidden="true">
-								@for (tile of skeletonTiles; track tile) {
-									<div class="skeleton aspect-square rounded-[var(--radius-field)]"></div>
-								}
-							</div>
-							<span class="sr-only" role="status">Searching iTunes</span>
-						} @else if (albumArtResults().length) {
-							<div class="grid grid-cols-[repeat(auto-fill,minmax(10.5rem,1fr))] gap-3">
-								@for (result of albumArtResults(); track $index) {
-									<button
-										type="button"
-										class="art-tile"
-										[class.is-chosen]="chosenArt() === result"
-										[attr.aria-pressed]="chosenArt() === result"
-										[attr.aria-label]="resultLabel(result)"
-										(click)="chosenArt.set(result)"
-										(dblclick)="chosenArt.set(result); useChosenArt()">
-										<img
-											[src]="result.url"
-											class="block aspect-square w-full object-cover"
-											alt=""
-											loading="lazy"
-											decoding="async"
-											(load)="noteImageSize(result.url, $event)" />
-										<span class="art-cap tabular">{{ resultLabel(result) }}</span>
-										@if (chosenArt() === result) {
-											<span class="bulb bulb-lit art-pick" aria-hidden="true"></span>
-										}
-									</button>
-								}
-							</div>
-							<p class="muted text-xs">
-								Click an image to choose it, then Use this art; double-click saves it straight away.
-								@if (chart.hasAlbumArt) {
-									It replaces the current album art.
-								}
-							</p>
-						} @else if (searchError()) {
-							<p class="flex items-start gap-2 text-sm">
-								<span class="bulb bulb-struck mt-1" aria-hidden="true"></span>
-								{{ searchError() }}
-							</p>
-						} @else {
-							<p class="muted text-sm">Search iTunes for this chart's cover. Pick one of the results to save it into the chart.</p>
-						}
+						<div class="flex flex-col gap-3 px-5 pt-2 pb-5">
+							@if (isSearchingArt()) {
+								<div class="art-grid" aria-hidden="true">
+									@for (tile of skeletonTiles; track tile) {
+										<div class="skeleton aspect-square rounded-[var(--radius-field)]"></div>
+									}
+								</div>
+								<span class="sr-only" role="status">Searching iTunes</span>
+							} @else if (albumArtResults().length) {
+								<div class="art-grid">
+									@for (result of albumArtResults(); track $index) {
+										<button
+											type="button"
+											class="art-tile"
+											[class.is-chosen]="chosenArt() === result"
+											[attr.aria-pressed]="chosenArt() === result"
+											[attr.aria-label]="resultLabel(result)"
+											(click)="chosenArt.set(result)"
+											(dblclick)="chosenArt.set(result); useChosenArt()">
+											<img
+												[src]="result.url"
+												class="block aspect-square w-full object-cover"
+												alt=""
+												loading="lazy"
+												decoding="async"
+												(load)="noteImageSize(result.url, $event)" />
+											<span class="art-cap tabular">{{ resultLabel(result) }}</span>
+											@if (chosenArt() === result) {
+												<span class="gem gem-hit art-pick" aria-hidden="true"></span>
+											}
+										</button>
+									}
+								</div>
+								<p class="muted text-xs">
+									Click an image to choose it, then Use this art; double-click saves it straight away.
+									@if (chart.hasAlbumArt) {
+										It replaces the current album art.
+									}
+								</p>
+							} @else if (searchError()) {
+								<p class="flex items-start gap-2 text-sm">
+									<span class="gem gem-error mt-1" aria-hidden="true"></span>
+									{{ searchError() }}
+								</p>
+							} @else {
+								<p class="muted text-sm">Search iTunes for this chart's cover. Pick one of the results to save it into the chart.</p>
+							}
+						</div>
 					</section>
 				</div>
 			} @else {
-				<div class="mx-auto flex h-full max-w-md flex-col justify-center gap-2 px-4 text-sm">
-					@switch (viewMode()) {
-						@case ('albumArt') {
-							<h2 class="text-base font-semibold">Pick a chart to find its cover</h2>
-							<p class="muted">The charts on the left have no album art. Open one to search iTunes and save the cover you choose into the chart.</p>
-							<p class="muted">To fill many at once, tick them (the header box ticks them all) and press Fetch album art: each chart gets its first iTunes match.</p>
+				<div class="flex min-h-0 flex-1 overflow-y-auto">
+					<div class="empty-state">
+						<div class="empty-tile" aria-hidden="true">
+							<i class="bi" [class.bi-vinyl]="isArtMode()" [class.bi-image]="!isArtMode()"></i>
+						</div>
+						@switch (viewMode()) {
+							@case ('albumArt') {
+								<h2 class="empty-title">Pick a chart to find its cover</h2>
+								<p class="empty-body">The charts on the left have no album art. Open one to search iTunes and save the cover you choose into the chart.</p>
+								<p class="muted max-w-[46ch] text-sm">To fill many at once, tick them (the header box ticks them all) and press Fetch album art: each chart gets its first iTunes match.</p>
+							}
+							@case ('backgrounds') {
+								<h2 class="empty-title">Pick a chart to make its background</h2>
+								<p class="empty-body">A background is a blurred copy of the chart's album art, or a gradient when it has none. Open a chart to preview and generate one.</p>
+								<p class="muted max-w-[46ch] text-sm">Tick several and press Generate backgrounds to make them all in one go.</p>
+							}
+							@case ('browseAll') {
+								<h2 class="empty-title">Pick a chart to see its art</h2>
+								<p class="empty-body">Open any chart to compare its album art and background, search iTunes for a better cover, or delete the art.</p>
+								<p class="muted max-w-[46ch] text-sm">This list is the library page loaded in the Library tab, so its filters apply.</p>
+							}
+							@case ('browseBackgrounds') {
+								<h2 class="empty-title">Pick a chart to see its background</h2>
+								<p class="empty-body">Open any chart to preview its background and regenerate it at the blur strength set below.</p>
+								<p class="muted max-w-[46ch] text-sm">Tick several and press Regenerate backgrounds to redo them in one go. Charts without album art keep their background.</p>
+							}
 						}
-						@case ('backgrounds') {
-							<h2 class="text-base font-semibold">Pick a chart to make its background</h2>
-							<p class="muted">A background is a blurred copy of the chart's album art, or a gradient when it has none. Open a chart to preview and generate one.</p>
-							<p class="muted">Tick several and press Generate backgrounds to make them all in one go.</p>
-						}
-						@case ('browseAll') {
-							<h2 class="text-base font-semibold">Pick a chart to see its art</h2>
-							<p class="muted">Open any chart to compare its album art and background, search iTunes for a better cover, or delete the art.</p>
-							<p class="muted">This list is the library page loaded in the Library tab, so its filters apply.</p>
-						}
-						@case ('browseBackgrounds') {
-							<h2 class="text-base font-semibold">Pick a chart to see its background</h2>
-							<p class="muted">Open any chart to preview its background and regenerate it at the blur strength set above.</p>
-							<p class="muted">Tick several and press Regenerate backgrounds to redo them in one go. Charts without album art keep their background.</p>
-						}
-					}
+					</div>
 				</div>
 			}
 		</section>
+	</div>
+
+	@if (batchResults(); as result) {
+		<div class="flex flex-wrap items-center gap-x-5 gap-y-1 px-1 text-sm" role="status">
+			<span class="asset-label">Batch finished</span>
+			<span class="inline-flex items-center gap-1.5">
+				<span class="gem gem-hit" aria-hidden="true"></span>
+				<span class="tabular font-semibold">{{ result.success }}</span> done
+			</span>
+			@if (result.failed) {
+				<span class="inline-flex items-center gap-1.5">
+					<span class="gem gem-error" aria-hidden="true"></span>
+					<span class="tabular font-semibold">{{ result.failed }}</span> failed
+					<span class="muted">({{ failedHint() }})</span>
+				</span>
+			}
+			@if (result.skipped) {
+				<span class="inline-flex items-center gap-1.5">
+					<span class="gem gem-miss" aria-hidden="true"></span>
+					<span class="tabular font-semibold">{{ result.skipped }}</span> skipped
+					<span class="muted">({{ skippedHint() }})</span>
+				</span>
+			}
+			<button type="button" class="btn btn-ghost btn-xs ml-auto" (click)="clearBatchResults()">Dismiss</button>
+		</div>
+	}
+
+	<!-- Prompt bar: what is ticked on the left, the batch prompts on the right -->
+	<div class="prompt-bar flex-wrap" role="group" aria-label="Batch actions">
+		<span class="prompt-status" aria-live="polite">
+			@if (batchRunning()) {
+				<span class="gem gem-half mr-1.5" aria-hidden="true"></span>
+				@if (batchPosition(); as position) {
+					Working on <strong>{{ position.toLocaleString() }}</strong> of <strong>{{ batchTotal().toLocaleString() }}</strong>
+				} @else {
+					Working on <strong>{{ batchTotal().toLocaleString() }}</strong> {{ batchTotal() === 1 ? 'chart' : 'charts' }}
+				}
+			} @else if (tickedCount()) {
+				<strong>{{ tickedCount().toLocaleString() }}</strong> {{ tickedCount() === 1 ? 'chart' : 'charts' }} ticked
+			} @else {
+				Tick charts for batch actions
+			}
+		</span>
+		<span class="flex-1"></span>
+		@if (!isArtMode()) {
+			<label class="flex items-center gap-2 text-sm" title="Blur strength for generated backgrounds: 0 is sharp, 50 is heavy">
+				<span class="asset-label">Blur</span>
+				<input
+					type="range"
+					min="0"
+					max="50"
+					class="range range-xs w-28"
+					aria-label="Background blur"
+					[ngModel]="blurAmount()"
+					(ngModelChange)="onBlurAmountChange($event)" />
+				<span class="tabular w-6 text-right">{{ blurAmount() }}</span>
+			</label>
+			<span class="prompt-sep" aria-hidden="true"></span>
+		}
+		<button
+			type="button"
+			class="btn btn-sm"
+			(click)="toggleTickAll()"
+			[disabled]="currentCharts().length === 0 || batchRunning()"
+			[title]="allTicked() ? 'Untick every chart in the list' : 'Tick every chart in the list, including rows not shown yet'">
+			<span class="fret fret-yellow"></span>
+			{{ allTicked() ? 'Select none' : 'Select all' }}
+		</button>
+		@switch (viewMode()) {
+			@case ('backgrounds') {
+				<button
+					type="button"
+					class="btn btn-sm"
+					(click)="runBatch('delete')"
+					[disabled]="batchBlocked()"
+					title="Delete the background image from each selected chart">
+					<span class="fret fret-red"></span>
+					Delete
+				</button>
+				<button
+					type="button"
+					class="btn btn-sm"
+					(click)="runBatch('regenerate')"
+					[disabled]="batchBlocked()"
+					title="Replace each selected chart's background with a new blur at the strength set here. Charts without album art are skipped.">
+					<span class="fret fret-orange"></span>
+					Regenerate
+				</button>
+				<button
+					type="button"
+					class="btn btn-sm"
+					[class.btn-primary]="batchLit()"
+					(click)="runBatch('generate')"
+					[disabled]="batchBlocked()"
+					title="Blurred album art at the default strength, or a gradient for charts without art">
+					@if (!batchLit()) {
+						<span class="fret fret-green"></span>
+					}
+					Generate backgrounds
+					@if (tickedCount()) {
+						<span class="tabular">{{ tickedCount().toLocaleString() }}</span>
+					}
+				</button>
+			}
+			@case ('browseBackgrounds') {
+				<button
+					type="button"
+					class="btn btn-sm"
+					[class.btn-primary]="batchLit()"
+					(click)="runBatch('regenerate')"
+					[disabled]="batchBlocked()"
+					title="Replace each selected chart's background with a new blur at the strength set here">
+					@if (!batchLit()) {
+						<span class="fret fret-orange"></span>
+					}
+					Regenerate backgrounds
+					@if (tickedCount()) {
+						<span class="tabular">{{ tickedCount().toLocaleString() }}</span>
+					}
+				</button>
+			}
+			@default {
+				<button
+					type="button"
+					class="btn btn-sm"
+					[class.btn-primary]="batchLit()"
+					(click)="runBatch('fetchArt')"
+					[disabled]="batchBlocked()"
+					title="Download the first iTunes match into each selected chart. Charts that already have art are skipped.">
+					@if (!batchLit()) {
+						<span class="fret fret-green"></span>
+					}
+					Fetch album art
+					@if (tickedCount()) {
+						<span class="tabular">{{ tickedCount().toLocaleString() }}</span>
+					}
+				</button>
+			}
+		}
 	</div>
 </div>

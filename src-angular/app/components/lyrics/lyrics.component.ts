@@ -9,7 +9,7 @@ import { RouterLink } from '@angular/router'
 import { ChartLyricsMatch, LyricsSearchResult, LyricsDownloadProgress } from '../../../../src-shared/interfaces/lyrics.interface.js'
 import { LyricsService } from '../../core/services/lyrics.service'
 import { CatalogService } from '../../core/services/catalog.service'
-import { MarqueeComponent } from '../shared/marquee/marquee.component'
+import { PageHeaderComponent } from '../shared/page-header/page-header.component'
 
 interface LyricLine {
 	time: number  // ms
@@ -19,24 +19,127 @@ interface LyricLine {
 @Component({
 	selector: 'app-lyrics',
 	standalone: true,
-	imports: [FormsModule, DecimalPipe, RouterLink, MarqueeComponent],
+	imports: [FormsModule, DecimalPipe, RouterLink, PageHeaderComponent],
 	templateUrl: './lyrics.component.html',
 	styles: `
 		:host { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; }
-		.chart-row { content-visibility: auto; contain-intrinsic-size: auto 42px; }
-		.result-row { transition: background-color 150ms ease-out, box-shadow 150ms ease-out; }
+
+		.hair-b { border-bottom: 1px solid var(--hairline); }
+		.hair-t { border-top: 1px solid var(--hairline); }
+
+		.chart-row { content-visibility: auto; contain-intrinsic-size: auto 46px; }
+		/* The open chart's band points into the work area, like the game's highlighted song. */
+		.chart-row.is-selected > td:last-child { position: relative; }
+		.chart-row.is-selected > td:last-child::after {
+			content: '';
+			position: absolute;
+			right: 0;
+			top: 50%;
+			width: 6px;
+			height: 12px;
+			translate: 0 -50%;
+			background: var(--color-primary);
+			clip-path: polygon(0 0, 100% 50%, 0 100%);
+		}
+
+		/* Chart heading in the work area: menu letters, the song's own case. */
+		.detail-title {
+			font-family: var(--font-menu);
+			font-weight: 700;
+			font-size: 1.5rem;
+			line-height: 1.1;
+			letter-spacing: 0.01em;
+		}
+
+		/* Notices: a recessed plate with a state gem. */
+		.notice {
+			display: flex;
+			gap: 0.625rem;
+			padding: 0.5rem 0.75rem;
+			border-radius: var(--radius-box);
+			background: var(--well);
+			border: 1px solid var(--hairline);
+			box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.3);
+			font-size: 0.875rem;
+		}
+		.notice.is-trouble { border-color: color-mix(in oklab, var(--color-error) 45%, transparent); }
+
+		/* LRCLIB results: no outlines; the chosen one is a lit band pointing at the preview. */
+		.result-row { position: relative; border-radius: calc(var(--radius-box) - 2px); transition: background-color 150ms ease-out; }
 		.result-row:hover { background: color-mix(in oklab, var(--color-base-content) 5%, transparent); }
 		.result-row[aria-selected='true'] {
-			background: color-mix(in oklab, var(--color-primary) 12%, transparent);
-			box-shadow: inset 0 0 0 1.5px var(--color-primary);
+			background: linear-gradient(90deg, color-mix(in oklab, var(--color-primary) 26%, transparent), color-mix(in oklab, var(--color-primary) 9%, transparent) 60%, color-mix(in oklab, var(--color-primary) 4%, transparent));
 		}
-		.sk { height: 0.75rem; border-radius: 3px; background: color-mix(in oklab, var(--color-base-content) 8%, transparent); }
-		.line { transition: background-color 150ms ease-out, color 150ms ease-out; }
+		.result-row[aria-selected='true']::after {
+			content: '';
+			position: absolute;
+			right: 0.5rem;
+			top: 50%;
+			width: 7px;
+			height: 12px;
+			translate: 0 -50%;
+			background: var(--color-primary);
+			clip-path: polygon(0 0, 100% 50%, 0 100%);
+		}
+
+		/* The preview lane: a recessed track where the lines scroll past like a vocal highway. */
+		.lane {
+			background: var(--well);
+			border: 1px solid var(--hairline);
+			border-radius: var(--radius-box);
+			box-shadow: inset 0 1px 3px rgb(0 0 0 / 0.35), 0 1px 0 var(--trim-hi);
+		}
+		.clock {
+			font-family: var(--font-menu);
+			font-weight: 700;
+			font-size: 1.25rem;
+			line-height: 1;
+			letter-spacing: 0.02em;
+			font-variant-numeric: tabular-nums;
+			transition: color 150ms ease-out;
+		}
+		.clock.is-live { color: var(--color-primary); }
+
+		.line {
+			border-radius: calc(var(--radius-box) - 4px);
+			color: color-mix(in oklab, var(--color-base-content) 88%, transparent);
+			transition: background-color 150ms ease-out, color 150ms ease-out;
+		}
+		.line:not(:disabled) { cursor: pointer; }
 		.line:not(:disabled):hover { background: color-mix(in oklab, var(--color-base-content) 6%, transparent); }
-		.line.is-past { color: color-mix(in oklab, var(--color-base-content) 55%, transparent); }
-		.line.is-current, .line.is-current:hover { background: var(--color-primary); color: var(--color-primary-content); font-weight: 600; }
-		.line.is-current .line-time { color: inherit; }
-		@media (prefers-reduced-motion: reduce) { .result-row, .line { transition: none; } }
+		.line-time {
+			border-radius: 999px;
+			text-align: center;
+			color: color-mix(in oklab, var(--color-base-content) 55%, transparent);
+			transition: background-color 150ms ease-out, color 150ms ease-out;
+		}
+		.line.is-past { color: color-mix(in oklab, var(--color-base-content) 45%, transparent); }
+		/* The line being sung: lit in the action colour, like the vocal highway's current phrase. */
+		.line.is-current, .line.is-current:hover {
+			background: linear-gradient(90deg, color-mix(in oklab, var(--color-primary) 30%, transparent), color-mix(in oklab, var(--color-primary) 10%, transparent) 60%, transparent);
+			color: color-mix(in oklab, var(--color-primary) 78%, var(--color-base-content));
+			font-weight: 700;
+		}
+		.line.is-current .line-time { background: var(--color-primary); color: var(--color-primary-content); }
+
+		/* How-to steps on the idle work area. */
+		.step-n {
+			display: inline-grid;
+			place-items: center;
+			flex-shrink: 0;
+			width: 1.5rem;
+			height: 1.5rem;
+			border-radius: 0.375rem;
+			background: var(--well);
+			box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.4), 0 1px 0 var(--trim-hi);
+			font-family: var(--font-menu);
+			font-weight: 700;
+			font-size: 0.8125rem;
+		}
+
+		.sk { height: 0.75rem; border-radius: 3px; background: color-mix(in oklab, var(--color-base-content) 8%, transparent); }
+
+		@media (prefers-reduced-motion: reduce) { .result-row, .line, .line-time, .clock { transition: none; } }
 	`,
 })
 export class LyricsComponent implements OnInit, OnDestroy {
@@ -130,9 +233,23 @@ export class LyricsComponent implements OnInit, OnDestroy {
 		return visible.length > 0 && visible.every(c => ids.has(c.chartId))
 	})
 
-	readonly marqueeTitle = computed(() => this.selectedChart()?.chartName || 'Missing lyrics')
+	/** The header sticker: how many charts still need lyrics (hidden until the first load lands). */
+	readonly headerBadge = computed(() => {
+		const count = this.chartsMissingLyrics().length
+		return count === 0 && (this.isLoading() || this.error()) ? undefined : count
+	})
 
-	readonly marqueeProgress = computed<number | null | undefined>(() => {
+	/** Share of the finished auto-add charts that failed, drawn red in the header tube. */
+	readonly headerErrorShare = computed(() => {
+		if (!this.batchRunning()) return 0
+		const settled = this.batchSettled().size
+		return settled ? this.failedIds().size / settled : 0
+	})
+
+	/** One lit action per screen: the open chart's "Add lyrics" wins; otherwise the batch auto-add is the primary. */
+	readonly batchIsPrimary = computed(() => !this.selectedChart())
+
+	readonly headerProgress = computed<number | null | undefined>(() => {
 		const progress = this.progress()
 		if (this.batchRunning()) {
 			const total = this.batchTotal()
@@ -802,21 +919,27 @@ export class LyricsComponent implements OnInit, OnDestroy {
 		this.lastCheckedIndex = null
 	}
 
-	bulbClass(chart: ChartLyricsMatch): string {
+	/**
+	 * The row's state gem: in progress, failed, or done during an auto-add run. Every row in this list starts out
+	 * missing lyrics, so that plain state shows no gem.
+	 */
+	gemClass(chart: ChartLyricsMatch): 'gem-half' | 'gem-error' | 'gem-hit' | null {
 		const progress = this.progress()
-		if (progress?.chartId === chart.chartId && progress.phase !== 'complete' && progress.phase !== 'error') return 'bulb-half'
-		if (this.failedIds().has(chart.chartId)) return 'bulb-struck'
-		return 'bulb-hollow'
+		if (progress?.chartId === chart.chartId && progress.phase !== 'complete' && progress.phase !== 'error') return 'gem-half'
+		if (this.failedIds().has(chart.chartId)) return 'gem-error'
+		// Done charts stay listed until the run ends and the list reloads.
+		if (this.batchRunning() && this.batchSettled().has(chart.chartId)) return 'gem-hit'
+		return null
 	}
 
-	bulbLabel(chart: ChartLyricsMatch): string {
-		switch (this.bulbClass(chart)) {
-			case 'bulb-half':
+	gemLabel(gem: 'gem-half' | 'gem-error' | 'gem-hit'): string {
+		switch (gem) {
+			case 'gem-half':
 				return 'Adding lyrics'
-			case 'bulb-struck':
+			case 'gem-error':
 				return 'Adding lyrics failed'
-			default:
-				return 'No lyrics'
+			case 'gem-hit':
+				return 'Lyrics added'
 		}
 	}
 

@@ -18,6 +18,68 @@ type SortColumn = 'name' | 'artist' | 'album' | 'genre' | 'year' | 'charter' | '
 	standalone: true,
 	imports: [FormsModule, NgClass, ResultTableRowComponent],
 	templateUrl: './result-table.component.html',
+	styles: `
+		/* The song list: a dark plate under the stage light; the highlighted song is the lit band (tr.is-selected). */
+		.song-list {
+			position: relative;
+			border-radius: var(--radius-box);
+			border: 1px solid var(--hairline);
+			background: color-mix(in oklab, var(--color-base-200) 78%, transparent);
+			box-shadow: inset 0 1px 0 var(--trim-hi), 0 12px 28px -18px rgb(0 0 0 / 0.7);
+		}
+
+		.sort-head {
+			display: inline-flex;
+			align-items: center;
+			gap: 0.3rem;
+			text-transform: inherit;
+			letter-spacing: inherit;
+			transition: color 120ms ease-out;
+		}
+		.sort-head:hover { color: var(--color-base-content); }
+		/* The sorted column reads as lit, like the game's "Sort:" line. */
+		th[aria-sort] { color: var(--color-base-content); }
+		.sort-caret { font-size: 0.625rem; color: var(--color-primary); }
+
+		.skeleton-row {
+			display: flex;
+			align-items: center;
+			gap: 1.5rem;
+			height: 2.5rem;
+			padding-inline: 0.75rem;
+			box-shadow: inset 0 -1px 0 color-mix(in oklab, var(--color-base-content) 5%, transparent);
+		}
+
+		/* Empty and error states: an empty note socket (or a struck one) over a menu-capitals line. */
+		.list-state {
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			gap: 0.5rem;
+			padding: 4.5rem 1.5rem;
+			text-align: center;
+		}
+		.state-socket { width: 1.75rem; height: 1.75rem; margin-bottom: 0.5rem; }
+		.state-title {
+			font-family: var(--font-menu);
+			font-weight: 700;
+			font-size: 1.125rem;
+			text-transform: uppercase;
+			letter-spacing: 0.05em;
+		}
+
+		.loading-more {
+			position: sticky;
+			bottom: 0;
+			left: 0;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			gap: 0.75rem;
+			padding: 0.9rem 0.6rem 0.6rem;
+			background: linear-gradient(to top, var(--color-base-200) 68%, transparent);
+		}
+	`,
 })
 export class ResultTableComponent implements AfterViewChecked {
 	searchService = inject(SearchService)
@@ -63,7 +125,22 @@ export class ResultTableComponent implements AfterViewChecked {
 	/** Placeholder rows shown while the first page of results loads. */
 	readonly skeletonRows = Array.from({ length: 14 }, (_, index) => index)
 
+	/** Set once a search has run, so the moment before the first search isn't taken for a failure. */
+	private searchStarted = signal(false)
+
+	/** The first search gave up (after its retries) without any results to show. */
+	searchFailed = computed(() =>
+		this.searchStarted() && !this.searchService.searchLoading() && this.searchService.songsResponse().found === undefined
+	)
+
+	/** The next page of results is loading under the ones already shown. */
+	loadingMore = computed(() => this.searchService.searchLoading() && this.searchService.currentPage() > 1 && this.songs().length > 0)
+
 	constructor() {
+		effect(() => {
+			if (this.searchService.searchLoading()) { this.searchStarted.set(true) }
+		})
+
 		// Handle new search
 		effect(() => {
 			const event = this.searchService.searchEvent()
@@ -217,6 +294,11 @@ export class ResultTableComponent implements AfterViewChecked {
 	ariaSort(column: SortColumn | null) {
 		if (column === null || this.sortColumn() !== column) { return null }
 		return this.sortDirection() === 'asc' ? 'ascending' : 'descending'
+	}
+
+	/** Runs the last search again (after it failed). */
+	retrySearch() {
+		this.searchService.reloadSearch()
 	}
 
 	setAllSelected(value: boolean) {

@@ -3,93 +3,95 @@
 @let scanning = isScanning();
 @let selectedCount = selectedIds().size;
 
-<div class="page">
-	<app-marquee [title]="scanning ? 'SCANNING' : 'LIBRARY'" size="lg" [progress]="marqueeProgress()" progressLabel="Library scan progress">
+<div class="page pb-3">
+	<app-page-header
+		[title]="scanning ? 'Scanning' : 'Library'"
+		size="lg"
+		[badge]="s && s.totalCharts > 0 ? s.totalCharts : undefined"
+		badgeLabel="charts"
+		[progress]="headerProgress()"
+		progressLabel="Library scan progress">
 		@if (s && s.totalCharts > 0) {
-			<div class="marquee-meta">
-				<div class="marquee-figure">
-					<span class="marquee-letters marquee-md">{{ s.totalCharts | number }}</span>
-					<span class="marquee-figure-label">charts</span>
-				</div>
-				<div class="marquee-figure">
-					<span class="marquee-letters marquee-md">{{ s.withVideo | number }}</span>
-					<span class="marquee-figure-label">with video</span>
-				</div>
-				<div class="marquee-figure">
-					<span class="marquee-letters marquee-md">{{ s.withAlbumArt | number }}</span>
-					<span class="marquee-figure-label">with album art</span>
-				</div>
-				<div class="marquee-figure">
-					<span class="marquee-letters marquee-md">{{ s.withLyrics | number }}</span>
-					<span class="marquee-figure-label">with lyrics</span>
-				</div>
+			<div class="figure">
+				<span class="figure-value">{{ s.withVideo | number }}</span>
+				<span class="figure-label">with video</span>
+			</div>
+			<div class="figure">
+				<span class="figure-value">{{ s.withAlbumArt | number }}</span>
+				<span class="figure-label">with album art</span>
+			</div>
+			<div class="figure">
+				<span class="figure-value">{{ s.withLyrics | number }}</span>
+				<span class="figure-label">with lyrics</span>
 			</div>
 		}
-	</app-marquee>
+	</app-page-header>
 
 	@if (folderCount === 0) {
 		<!-- Empty: no library folders -->
-		<div class="flex flex-1 flex-col items-center justify-center gap-3 pb-16 text-center">
-			<p class="max-w-md text-base">The Library lists every chart in your library folders and what each one is missing.</p>
-			<p class="muted text-sm">No library folder is set yet.</p>
-			<button type="button" class="btn btn-primary btn-sm mt-1" (click)="goToSettings()"><i class="bi bi-gear"></i> Add a folder in Settings</button>
+		<div class="empty-state">
+			<span class="empty-tile" aria-hidden="true"><i class="bi bi-folder2"></i></span>
+			<h2 class="empty-title">No library folder yet</h2>
+			<p class="empty-body">The Library lists every chart in your library folders and what each one is missing.</p>
+			<button type="button" class="btn btn-primary btn-sm mt-2" (click)="goToSettings()"><i class="bi bi-gear"></i> Add a folder in Settings</button>
 		</div>
 	} @else if (s?.totalCharts === 0 && !scanning) {
 		<!-- Empty: nothing scanned yet, or the last scan found nothing -->
-		<div class="flex flex-1 flex-col items-center justify-center gap-3 pb-16 text-center">
-			<p class="max-w-md text-base">The Library lists every chart in your library folders and what each one is missing.</p>
+		<div class="empty-state">
+			<span class="empty-tile" aria-hidden="true"><i class="bi bi-music-note-list"></i></span>
+			<h2 class="empty-title">No charts yet</h2>
+			<p class="empty-body">The Library lists every chart in your library folders and what each one is missing.</p>
 			@if (lastScanFailed() || lastScanCancelled()) {
-				<p class="max-w-md text-sm" [class.muted]="!lastScanFailed()" [class.text-error]="lastScanFailed()">{{ scanSummary() }}</p>
+				<p class="flex items-start gap-2 text-left text-sm" [class.muted]="!lastScanFailed()" [class.text-error]="lastScanFailed()">
+					@if (lastScanFailed()) {
+						<span class="gem gem-error mt-1"></span>
+					}
+					<span>{{ scanSummary() }}</span>
+				</p>
 			} @else if (lastScanResult()) {
-				<p class="muted max-w-md text-sm">
+				<p class="muted text-sm">
 					The last scan found no charts. Check that your library folders hold chart folders (a song.ini with notes.chart or notes.mid) or .sng files.
 				</p>
 			}
 			@if (scanErrorCount() > 0) {
-				<p class="muted copyable max-w-xl whitespace-pre-line text-xs">{{ scanErrorsTitle() }}</p>
+				<p class="muted copyable lib-well w-full px-3 py-2 text-left whitespace-pre-line text-xs">{{ scanErrorsTitle() }}</p>
 			}
-			<div class="mt-1 flex items-center gap-2">
-				<button type="button" class="btn btn-primary btn-sm" (click)="scanLibrary()"><i class="bi bi-arrow-clockwise"></i> Scan library</button>
-				<button type="button" class="btn btn-ghost btn-sm" (click)="goToSettings()" title="Library folders are set in Settings">
-					<i class="bi bi-folder2"></i> {{ folderCount }} library {{ folderCount === 1 ? 'folder' : 'folders' }}
+			<div class="mt-2 flex items-center gap-2">
+				<button type="button" class="btn btn-sm" (click)="goToSettings()" title="Library folders are set in Settings">
+					<span class="fret fret-blue"></span>{{ folderCount }} library {{ folderCount === 1 ? 'folder' : 'folders' }}
 				</button>
+				<button type="button" class="btn btn-primary btn-sm" (click)="scanLibrary()"><i class="bi bi-arrow-clockwise"></i> Scan library</button>
 			</div>
 		</div>
 	} @else {
 		<div class="flex flex-col gap-2">
-			<!-- Scan row -->
-			<div class="flex min-h-8 items-center gap-2">
-				<button
-					type="button"
-					class="btn btn-primary btn-sm shrink-0"
-					(click)="scanLibrary()"
-					[disabled]="scanning"
-					[title]="scanning ? 'A scan is already running' : 'Find new, changed and removed charts in your library folders'">
-					<i class="bi bi-arrow-clockwise"></i> Scan library
-				</button>
-				@if (scanning) {
-					<button type="button" class="btn btn-sm shrink-0" (click)="cancelScan()" [disabled]="isCancellingScan()">
-						{{ isCancellingScan() ? 'Cancelling…' : 'Cancel scan' }}
+			<!-- Scan status: a caption for the header's tube while scanning, the last scan's outcome after it -->
+			@if (scanning) {
+				<div class="flex min-h-7 items-center gap-3 text-sm">
+					<span class="muted tabular min-w-0 truncate">{{ scanProgress()?.message }}</span>
+					<button type="button" class="btn btn-xs shrink-0" (click)="cancelScan()" [disabled]="isCancellingScan()">
+						<span class="fret fret-red"></span>{{ isCancellingScan() ? 'Cancelling…' : 'Cancel scan' }}
 					</button>
-					<span class="muted tabular min-w-0 truncate text-sm">{{ scanProgress()?.message }}</span>
-				} @else if (scanSummary(); as summary) {
-					<span class="min-w-0 truncate text-sm" [class.muted]="!lastScanFailed()" [class.text-error]="lastScanFailed()" [title]="summary">
-						{{ summary }}
+				</div>
+			} @else if (scanSummary(); as summary) {
+				<div class="flex min-h-7 items-center gap-4 text-sm">
+					<span class="flex min-w-0 items-center gap-2" [class.muted]="!lastScanFailed()" [class.text-error]="lastScanFailed()" [title]="summary">
+						@if (lastScanFailed()) {
+							<span class="gem gem-error"></span>
+						}
+						<span class="truncate">{{ summary }}</span>
 					</span>
 					@if (scanErrorCount() > 0) {
-						<span class="flex shrink-0 items-center gap-1 text-sm" [title]="scanErrorsTitle()">
-							<i class="bi bi-exclamation-triangle text-warning"></i>
-							{{ scanErrorCount() | number }} could not be read
+						<span class="flex shrink-0 items-center gap-1.5" [title]="scanErrorsTitle()">
+							<span class="gem gem-error"></span>
+							<span class="tabular">{{ scanErrorCount() | number }} could not be read</span>
 						</span>
 					}
-				}
-				<button type="button" class="btn btn-ghost btn-sm ml-auto shrink-0" (click)="goToSettings()" title="Library folders are set in Settings">
-					<i class="bi bi-folder2"></i> {{ folderCount }} library {{ folderCount === 1 ? 'folder' : 'folders' }}
-				</button>
-			</div>
+				</div>
+			}
 
-			<!-- Search and filter row -->
 			@if (s?.totalCharts !== 0) {
+				<!-- Search and filters -->
 				<div class="flex flex-wrap items-center gap-2">
 					<label class="input input-sm w-44">
 						<i class="bi bi-search muted"></i>
@@ -119,64 +121,73 @@
 					</select>
 					<button
 						type="button"
-						class="btn btn-ghost btn-sm tgl"
-						[class.btn-active]="showFiltersExpanded()"
+						class="btn btn-sm lib-toggle"
 						[attr.aria-expanded]="showFiltersExpanded()"
 						aria-controls="library-more-filters"
 						(click)="toggleFilters()">
-						<i class="bi bi-funnel"></i> More filters
+						<span class="fret fret-yellow"></span>More filters
 						@if (extraFilterCount() > 0) {
-							<span class="tabular font-semibold">{{ extraFilterCount() }}</span>
+							<span class="lib-pill">{{ extraFilterCount() }}</span>
 						}
 					</button>
+					@if (hasActiveFilters() || showDuplicatesOnly()) {
+						<button type="button" class="btn btn-ghost btn-sm ms-auto" (click)="clearFilters()"><i class="bi bi-x-lg"></i> Clear filters</button>
+					}
+				</div>
 
-					<div class="ms-auto flex flex-wrap items-center gap-1">
-						<div class="flex items-center gap-1" role="group" aria-label="Show only charts that are missing something">
-							<span class="muted me-1 text-sm">Missing</span>
+				<!-- Quick filters: what a chart is missing, and duplicates (the column heads are the sort control) -->
+				<div class="flex flex-wrap items-center gap-x-4 gap-y-2">
+					<div class="flex items-center gap-2.5" role="group" aria-label="Show only charts that are missing something">
+						<span class="lib-strip-label"><span class="gem gem-miss" aria-hidden="true"></span>Missing</span>
+						<div class="join">
 							<button
 								type="button"
-								class="btn btn-ghost btn-sm tgl gap-1.5"
+								class="btn btn-sm join-item lib-chip"
+								[class.btn-active]="filter().hasVideo === false"
 								[attr.aria-pressed]="filter().hasVideo === false"
 								title="Show only charts without a video"
 								(click)="filterByAsset('video', filter().hasVideo === false ? undefined : false)">
-								Video <span class="tabular opacity-70">{{ missingVideoCount() | number }}</span>
+								Video <span class="lib-count">{{ missingVideoCount() | number }}</span>
 							</button>
 							<button
 								type="button"
-								class="btn btn-ghost btn-sm tgl gap-1.5"
+								class="btn btn-sm join-item lib-chip"
+								[class.btn-active]="filter().hasBackground === false"
 								[attr.aria-pressed]="filter().hasBackground === false"
 								title="Show only charts without a background image"
 								(click)="filterByAsset('background', filter().hasBackground === false ? undefined : false)">
-								Background <span class="tabular opacity-70">{{ missingBackgroundCount() | number }}</span>
+								Background <span class="lib-count">{{ missingBackgroundCount() | number }}</span>
 							</button>
 							<button
 								type="button"
-								class="btn btn-ghost btn-sm tgl gap-1.5"
+								class="btn btn-sm join-item lib-chip"
+								[class.btn-active]="filter().hasAlbumArt === false"
 								[attr.aria-pressed]="filter().hasAlbumArt === false"
 								title="Show only charts without album art"
 								(click)="filterByAsset('albumArt', filter().hasAlbumArt === false ? undefined : false)">
-								Art <span class="tabular opacity-70">{{ missingAlbumArtCount() | number }}</span>
+								Art <span class="lib-count">{{ missingAlbumArtCount() | number }}</span>
 							</button>
 							<button
 								type="button"
-								class="btn btn-ghost btn-sm tgl gap-1.5"
+								class="btn btn-sm join-item lib-chip"
+								[class.btn-active]="filter().hasLyrics === false"
 								[attr.aria-pressed]="filter().hasLyrics === false"
 								title="Show only charts without lyrics"
 								(click)="filterByAsset('lyrics', filter().hasLyrics === false ? undefined : false)">
-								Lyrics <span class="tabular opacity-70">{{ missingLyricsCount() | number }}</span>
+								Lyrics <span class="lib-count">{{ missingLyricsCount() | number }}</span>
 							</button>
 						</div>
+					</div>
+					<div class="join">
 						<button
 							type="button"
-							class="btn btn-ghost btn-sm tgl ms-1 gap-1.5"
+							class="btn btn-sm join-item lib-chip"
+							[class.btn-active]="showDuplicatesOnly()"
 							[attr.aria-pressed]="showDuplicatesOnly()"
 							title="Show only songs that appear more than once (same artist and song) among the loaded charts"
 							(click)="toggleDuplicatesFilter()">
-							Duplicates <span class="tabular opacity-70">{{ duplicateCount() | number }}</span>
+							Duplicates <span class="lib-count">{{ duplicateCount() | number }}</span>
 						</button>
-						@if (hasActiveFilters() || showDuplicatesOnly()) {
-							<button type="button" class="btn btn-ghost btn-sm" (click)="clearFilters()"><i class="bi bi-x-circle"></i> Clear filters</button>
-						}
 					</div>
 				</div>
 			}
@@ -184,9 +195,9 @@
 
 		<!-- More filters -->
 		@if (showFiltersExpanded() && s?.totalCharts !== 0) {
-			<div id="library-more-filters" class="panel grid grid-cols-6 gap-3 px-3 py-2.5">
-				<label class="flex min-w-0 flex-col gap-1">
-					<span class="muted text-xs">Genre</span>
+			<div id="library-more-filters" class="panel grid grid-cols-6 gap-3 px-3 pt-2.5 pb-3">
+				<label class="flex min-w-0 flex-col gap-1.5">
+					<span class="lib-label">Genre</span>
 					<select class="select select-sm w-full" [value]="filter().genre || ''" (change)="filterByGenre($any($event.target).value)">
 						<option value="">Any genre</option>
 						@for (genre of genreOptions(); track genre) {
@@ -194,8 +205,8 @@
 						}
 					</select>
 				</label>
-				<label class="flex min-w-0 flex-col gap-1">
-					<span class="muted text-xs">Has guitar</span>
+				<label class="flex min-w-0 flex-col gap-1.5">
+					<span class="lib-label">Has guitar</span>
 					<select
 						class="select select-sm w-full"
 						[value]="filter().hasGuitar === undefined ? '' : filter().hasGuitar!.toString()"
@@ -205,8 +216,8 @@
 						<option value="false">No</option>
 					</select>
 				</label>
-				<label class="flex min-w-0 flex-col gap-1">
-					<span class="muted text-xs">Guitar difficulty</span>
+				<label class="flex min-w-0 flex-col gap-1.5">
+					<span class="lib-label">Guitar difficulty</span>
 					<select class="select select-sm w-full" [value]="filter().guitarDiff || ''" (change)="filterByDifficulty('guitar', $any($event.target).value)">
 						<option value="">Any</option>
 						<option value="e">Easy</option>
@@ -215,8 +226,8 @@
 						<option value="x">Expert</option>
 					</select>
 				</label>
-				<label class="flex min-w-0 flex-col gap-1">
-					<span class="muted text-xs">Has bass</span>
+				<label class="flex min-w-0 flex-col gap-1.5">
+					<span class="lib-label">Has bass</span>
 					<select
 						class="select select-sm w-full"
 						[value]="filter().hasBass === undefined ? '' : filter().hasBass!.toString()"
@@ -226,8 +237,8 @@
 						<option value="false">No</option>
 					</select>
 				</label>
-				<label class="flex min-w-0 flex-col gap-1">
-					<span class="muted text-xs">Has drums</span>
+				<label class="flex min-w-0 flex-col gap-1.5">
+					<span class="lib-label">Has drums</span>
 					<select
 						class="select select-sm w-full"
 						[value]="filter().hasDrums === undefined ? '' : filter().hasDrums!.toString()"
@@ -237,8 +248,8 @@
 						<option value="false">No</option>
 					</select>
 				</label>
-				<label class="flex min-w-0 flex-col gap-1">
-					<span class="muted text-xs">Has keys</span>
+				<label class="flex min-w-0 flex-col gap-1.5">
+					<span class="lib-label">Has keys</span>
 					<select
 						class="select select-sm w-full"
 						[value]="filter().hasKeys === undefined ? '' : filter().hasKeys!.toString()"
@@ -253,15 +264,15 @@
 
 		<!-- Errors from deleting charts or assets -->
 		@if (deleteError() && !showDeleteConfirm()) {
-			<div role="alert" class="flex items-start gap-2 rounded-box border border-error/40 bg-error/10 px-3 py-2 text-sm">
-				<i class="bi bi-exclamation-triangle mt-0.5 text-error"></i>
+			<div role="alert" class="lib-alert flex items-start gap-3 px-3 py-2 text-sm">
+				<span class="gem gem-error mt-1"></span>
 				<p class="copyable max-h-40 min-w-0 flex-1 overflow-auto whitespace-pre-wrap">{{ deleteError() }}</p>
 				<button type="button" class="btn btn-ghost btn-xs btn-square" (click)="dismissError()" aria-label="Dismiss"><i class="bi bi-x-lg"></i></button>
 			</div>
 		}
 
-		<!-- Chart table -->
-		<div class="mb-3 flex min-h-0 flex-1 flex-col overflow-hidden rounded-box border border-base-content/10">
+		<!-- The song list -->
+		<div class="panel flex min-h-0 flex-1 flex-col overflow-hidden">
 			<div class="min-h-0 flex-1 overflow-auto">
 				<table class="table table-xs table-fixed data-table lib-table w-full">
 					<thead>
@@ -275,37 +286,37 @@
 									[indeterminate]="selectedCount > 0 && !allSelected()"
 									(change)="selectAll()" />
 							</th>
-							<th class="min-w-36" [attr.aria-sort]="ariaSort('artist')">
-								<button type="button" class="inline-flex cursor-pointer items-center gap-1 hover:text-base-content" (click)="sortBy('artist')">
-									Artist
-									@if (filter().sortBy === 'artist') {
-										<i class="bi text-xs" [class.bi-caret-up-fill]="filter().sortDirection === 'asc'" [class.bi-caret-down-fill]="filter().sortDirection !== 'asc'"></i>
+							<th class="min-w-40" [attr.aria-sort]="ariaSort('name')">
+								<button type="button" class="lib-sort-btn" [class.is-sorted]="filter().sortBy === 'name'" (click)="sortBy('name')">
+									Song
+									@if (filter().sortBy === 'name') {
+										<i class="bi" [class.bi-caret-up-fill]="filter().sortDirection === 'asc'" [class.bi-caret-down-fill]="filter().sortDirection !== 'asc'"></i>
 									}
 								</button>
 							</th>
-							<th class="min-w-40" [attr.aria-sort]="ariaSort('name')">
-								<button type="button" class="inline-flex cursor-pointer items-center gap-1 hover:text-base-content" (click)="sortBy('name')">
-									Song
-									@if (filter().sortBy === 'name') {
-										<i class="bi text-xs" [class.bi-caret-up-fill]="filter().sortDirection === 'asc'" [class.bi-caret-down-fill]="filter().sortDirection !== 'asc'"></i>
+							<th class="min-w-36" [attr.aria-sort]="ariaSort('artist')">
+								<button type="button" class="lib-sort-btn" [class.is-sorted]="filter().sortBy === 'artist'" (click)="sortBy('artist')">
+									Artist
+									@if (filter().sortBy === 'artist') {
+										<i class="bi" [class.bi-caret-up-fill]="filter().sortDirection === 'asc'" [class.bi-caret-down-fill]="filter().sortDirection !== 'asc'"></i>
 									}
 								</button>
 							</th>
 							<th class="w-32" [attr.aria-sort]="ariaSort('charter')">
-								<button type="button" class="inline-flex cursor-pointer items-center gap-1 hover:text-base-content" (click)="sortBy('charter')">
+								<button type="button" class="lib-sort-btn" [class.is-sorted]="filter().sortBy === 'charter'" (click)="sortBy('charter')">
 									Charter
 									@if (filter().sortBy === 'charter') {
-										<i class="bi text-xs" [class.bi-caret-up-fill]="filter().sortDirection === 'asc'" [class.bi-caret-down-fill]="filter().sortDirection !== 'asc'"></i>
+										<i class="bi" [class.bi-caret-up-fill]="filter().sortDirection === 'asc'" [class.bi-caret-down-fill]="filter().sortDirection !== 'asc'"></i>
 									}
 								</button>
 							</th>
-							<th class="w-30">Instruments</th>
+							<th class="w-36">Instruments</th>
 							<th class="w-18 text-center max-[1150px]:hidden" title="Guitar difficulties">Guitar</th>
 							<th class="w-16 max-[1150px]:hidden" [attr.aria-sort]="ariaSort('chartType')">
-								<button type="button" class="inline-flex cursor-pointer items-center gap-1 hover:text-base-content" (click)="sortBy('chartType')" title="Chart file type">
+								<button type="button" class="lib-sort-btn" [class.is-sorted]="filter().sortBy === 'chartType'" (click)="sortBy('chartType')" title="Chart file type">
 									Type
 									@if (filter().sortBy === 'chartType') {
-										<i class="bi text-xs" [class.bi-caret-up-fill]="filter().sortDirection === 'asc'" [class.bi-caret-down-fill]="filter().sortDirection !== 'asc'"></i>
+										<i class="bi" [class.bi-caret-up-fill]="filter().sortDirection === 'asc'" [class.bi-caret-down-fill]="filter().sortDirection !== 'asc'"></i>
 									}
 								</button>
 							</th>
@@ -327,9 +338,9 @@
 										[checked]="isSelected(chart)"
 										(change)="toggleSelection(chart)" />
 								</td>
-								<td class="truncate" [title]="chart.artist">{{ chart.artist }}</td>
-								<td class="truncate font-medium" [title]="chart.name">{{ chart.name }}</td>
-								<td class="truncate" [title]="stripHtmlTags(chart.charter)">
+								<td class="truncate" [title]="chart.name"><span class="song-title">{{ chart.name }}</span></td>
+								<td class="muted truncate" [title]="chart.artist">{{ chart.artist }}</td>
+								<td class="muted truncate" [title]="stripHtmlTags(chart.charter)">
 									<span [innerHTML]="renderCharterName(chart.charter)"></span>
 								</td>
 								<td>
@@ -356,9 +367,9 @@
 								</td>
 								<td class="text-center max-[1150px]:hidden" [title]="diffTitle(chart.guitarDiffs)">
 									@if (chart.guitarDiffs) {
-										<span class="font-mono text-xs">
+										<span class="lib-diff">
 											@for (d of diffSlots; track d.key) {
-												<span [class.opacity-30]="!hasDiff(chart.guitarDiffs, d.key)">{{ d.label }}</span>
+												<span [class.lib-diff-off]="!hasDiff(chart.guitarDiffs, d.key)">{{ d.label }}</span>
 											}
 										</span>
 									} @else {
@@ -367,44 +378,43 @@
 								</td>
 								<td class="muted max-[1150px]:hidden">{{ chart.chartType ? '.' + chart.chartType : '–' }}</td>
 
-								<!-- Assets: a lit bulb has it (click to delete), a hollow bulb is missing (click to add it in its tab) -->
+								<!-- Assets: a filled gem has it (click to delete), an empty socket is missing (click to add it in its tab) -->
 								<td class="text-center">
 									@if (chart.hasVideo) {
-										<button type="button" class="btn btn-ghost btn-xs btn-square" (click)="deleteVideo(chart)" title="Has a video. Click to delete it.">
-											<span class="bulb bulb-on"></span><span class="sr-only">Has a video. Delete it</span>
+										<button type="button" class="btn btn-ghost btn-xs btn-square gem-btn" (click)="deleteVideo(chart)" title="Has a video. Click to delete it.">
+											<span class="gem gem-hit"></span><span class="sr-only">Has a video. Delete it</span>
 										</button>
 									} @else {
-										<button type="button" class="btn btn-ghost btn-xs btn-square" (click)="goToVideo(chart)" title="No video. Click to find one in the Video tab.">
-											<span class="bulb bulb-hollow"></span><span class="sr-only">No video. Find one</span>
+										<button type="button" class="btn btn-ghost btn-xs btn-square gem-btn" (click)="goToVideo(chart)" title="No video. Click to find one in the Video tab.">
+											<span class="gem gem-miss"></span><span class="sr-only">No video. Find one</span>
 										</button>
 									}
 								</td>
 								<td class="text-center">
 									@if (chart.hasBackground) {
-										<button type="button" class="btn btn-ghost btn-xs btn-square" (click)="deleteBackground(chart)" title="Has a background. Click to delete it.">
-											<span class="bulb bulb-on"></span><span class="sr-only">Has a background. Delete it</span>
+										<button type="button" class="btn btn-ghost btn-xs btn-square gem-btn" (click)="deleteBackground(chart)" title="Has a background. Click to delete it.">
+											<span class="gem gem-hit"></span><span class="sr-only">Has a background. Delete it</span>
 										</button>
 									} @else {
 										<button
 											type="button"
-											class="btn btn-ghost btn-xs btn-square"
+											class="btn btn-ghost btn-xs btn-square gem-btn"
 											(click)="goToArt(chart, 'background')"
 											title="No background. Click to add one in the Art tab.">
-											<span class="bulb bulb-hollow"></span><span class="sr-only">No background. Add one</span>
+											<span class="gem gem-miss"></span><span class="sr-only">No background. Add one</span>
 										</button>
 									}
 								</td>
 								<td class="text-center">
 									@if (chart.hasAlbumArt) {
 										<div class="group relative inline-block">
-											<button type="button" class="btn btn-ghost btn-xs btn-square" (click)="deleteAlbumArt(chart)">
-												<span class="bulb bulb-on"></span><span class="sr-only">Has album art. Delete it</span>
+											<button type="button" class="btn btn-ghost btn-xs btn-square gem-btn" (click)="deleteAlbumArt(chart)">
+												<span class="gem gem-hit"></span><span class="sr-only">Has album art. Delete it</span>
 											</button>
 											<!-- Preview drops below the cell; only built while the row is hovered so art loads on demand -->
 											@if (hoveredChartId() === chart.id) {
 												@let artUrl = getAlbumArtUrl(chart);
-												<div
-													class="pointer-events-none absolute top-full left-1/2 z-20 mt-1 hidden w-36 -translate-x-1/2 rounded-box border border-base-content/10 bg-base-300 p-1 text-left shadow-lg group-hover:block">
+												<div class="lib-pop pointer-events-none absolute top-full left-1/2 z-20 mt-1 hidden w-36 -translate-x-1/2 p-1 text-left group-hover:block">
 													@if (artUrl) {
 														<img [src]="artUrl" alt="" class="size-34 rounded-field object-cover" />
 													} @else if (albumArtCache().has(chart.path)) {
@@ -417,25 +427,25 @@
 											}
 										</div>
 									} @else {
-										<button type="button" class="btn btn-ghost btn-xs btn-square" (click)="goToArt(chart, 'album')" title="No album art. Click to add it in the Art tab.">
-											<span class="bulb bulb-hollow"></span><span class="sr-only">No album art. Add it</span>
+										<button type="button" class="btn btn-ghost btn-xs btn-square gem-btn" (click)="goToArt(chart, 'album')" title="No album art. Click to add it in the Art tab.">
+											<span class="gem gem-miss"></span><span class="sr-only">No album art. Add it</span>
 										</button>
 									}
 								</td>
 								<td class="text-center">
 									@if (chart.hasLyrics) {
-										<button type="button" class="btn btn-ghost btn-xs btn-square" (click)="deleteLyrics(chart)" title="Has lyrics. Click to delete them.">
-											<span class="bulb bulb-on"></span><span class="sr-only">Has lyrics. Delete them</span>
+										<button type="button" class="btn btn-ghost btn-xs btn-square gem-btn" (click)="deleteLyrics(chart)" title="Has lyrics. Click to delete them.">
+											<span class="gem gem-hit"></span><span class="sr-only">Has lyrics. Delete them</span>
 										</button>
 									} @else {
-										<button type="button" class="btn btn-ghost btn-xs btn-square" (click)="goToLyrics(chart)" title="No lyrics. Click to find them in the Lyrics tab.">
-											<span class="bulb bulb-hollow"></span><span class="sr-only">No lyrics. Find them</span>
+										<button type="button" class="btn btn-ghost btn-xs btn-square gem-btn" (click)="goToLyrics(chart)" title="No lyrics. Click to find them in the Lyrics tab.">
+											<span class="gem gem-miss"></span><span class="sr-only">No lyrics. Find them</span>
 										</button>
 									}
 								</td>
 
 								<td>
-									<div class="flex justify-end">
+									<div class="lib-row-actions flex justify-end">
 										<button type="button" class="btn btn-ghost btn-xs btn-square" (click)="openFolder(chart)" title="Open folder" aria-label="Open folder">
 											<i class="bi bi-folder2-open"></i>
 										</button>
@@ -452,7 +462,7 @@
 										</button>
 										<button
 											type="button"
-											class="btn btn-ghost btn-xs btn-square hover:text-secondary"
+											class="btn btn-ghost btn-xs btn-square lib-trash"
 											(click)="confirmDeleteChart(chart)"
 											title="Move to Recycle Bin"
 											aria-label="Move to Recycle Bin">
@@ -463,24 +473,29 @@
 							</tr>
 						} @empty {
 							@if (scanning && charts().length === 0) {
-								<tr>
-									<td colspan="12" class="muted py-10 text-center">Charts appear here when the scan finishes.</td>
+								<tr class="lib-empty-row">
+									<td colspan="12" class="py-14 text-center">
+										<span class="muted inline-flex items-center gap-2"><span class="gem gem-half" aria-hidden="true"></span>Charts appear here when the scan finishes.</span>
+									</td>
 								</tr>
 							} @else if (isLoading() || !s) {
-								@for (row of [1, 2, 3, 4, 5, 6, 7, 8]; track row) {
-									<tr>
-										<td colspan="12"><div class="skeleton h-4 w-full"></div></td>
-									</tr>
-								}
+								<tr class="lib-empty-row">
+									<td colspan="12" class="py-14">
+										<div class="mx-auto flex w-56 flex-col items-center gap-3">
+											<div class="sp-tube is-busy is-sm w-full" role="progressbar" aria-label="Loading charts"><span class="sp-fill"></span></div>
+											<span class="muted text-sm">Loading charts…</span>
+										</div>
+									</td>
+								</tr>
 							} @else if (showDuplicatesOnly() && charts().length > 0) {
-								<tr>
-									<td colspan="12" class="muted py-10 text-center">No duplicates among the {{ charts().length | number }} loaded charts.</td>
+								<tr class="lib-empty-row">
+									<td colspan="12" class="muted py-14 text-center">No duplicates among the {{ charts().length | number }} loaded charts.</td>
 								</tr>
 							} @else {
-								<tr>
-									<td colspan="12" class="py-10 text-center">
+								<tr class="lib-empty-row">
+									<td colspan="12" class="py-14 text-center">
 										<span class="muted">No charts match these filters</span>
-										<button type="button" class="btn btn-ghost btn-xs ms-2" (click)="clearFilters()">Clear filters</button>
+										<button type="button" class="btn btn-ghost btn-xs ms-2" (click)="clearFilters()"><i class="bi bi-x-lg"></i> Clear filters</button>
 									</td>
 								</tr>
 							}
@@ -489,38 +504,60 @@
 				</table>
 
 				<!-- Infinite scroll sentinel -->
-				<div #scrollSentinel class="muted flex justify-center py-2 text-xs">
+				<div #scrollSentinel class="flex min-h-10 items-center justify-center py-2 text-xs">
 					@if (isLoadingMore()) {
-						<span>Loading more charts…</span>
+						<span class="muted flex items-center gap-2">
+							<span class="sp-tube is-busy is-sm w-16" aria-hidden="true"><span class="sp-fill"></span></span>
+							Loading more charts…
+						</span>
 					} @else if (hasMore()) {
 						<button type="button" class="btn btn-ghost btn-xs" (click)="loadMore()">
-							Load more ({{ totalFilteredCount() - charts().length | number }} left)
+							Load more <span class="tabular opacity-70">{{ totalFilteredCount() - charts().length | number }} left</span>
 						</button>
 					} @else if (charts().length > 0) {
-						<span>End of list</span>
+						<span class="lib-end">End of list</span>
 					}
 				</div>
 			</div>
+		</div>
 
-			<!-- Status and bulk actions -->
-			<div
-				class="flex h-9 shrink-0 items-center gap-2 border-t border-base-content/10 px-3 text-sm"
-				[class]="selectedCount > 0 ? 'bg-primary/10' : 'bg-base-200'">
+		<!-- Prompt bar: the selection or load count on the left, the page's actions on the right -->
+		<div class="prompt-bar shrink-0" [class.lib-armed]="selectedCount > 0">
+			<div class="flex min-w-0 flex-1 items-center">
 				@if (selectedCount > 0) {
-					<span class="tabular font-medium">{{ selectedCount | number }} selected</span>
-					<button type="button" class="btn btn-xs" (click)="deleteSelectedCharts()"><i class="bi bi-trash"></i> Move to Recycle Bin…</button>
-					<button type="button" class="btn btn-ghost btn-xs" (click)="clearSelection()">Clear selection</button>
+					<span class="prompt-status"><strong>{{ selectedCount | number }}</strong> {{ selectedCount === 1 ? 'chart' : 'charts' }} selected</span>
 				} @else if (s) {
-					<span class="muted tabular truncate">
+					<span class="prompt-status">
 						@if (showDuplicatesOnly()) {
-							{{ displayedCharts().length | number }} duplicates among {{ charts().length | number }} loaded charts
+							<strong>{{ displayedCharts().length | number }}</strong> duplicates among <strong>{{ charts().length | number }}</strong> loaded charts
 						} @else if (totalFilteredCount() !== s.totalCharts) {
-							{{ charts().length | number }} of {{ totalFilteredCount() | number }} matching charts loaded ({{ s.totalCharts | number }} in library)
+							<strong>{{ charts().length | number }}</strong> of <strong>{{ totalFilteredCount() | number }}</strong> matching charts loaded
+							(<strong>{{ s.totalCharts | number }}</strong> in library)
 						} @else {
-							{{ charts().length | number }} of {{ s.totalCharts | number }} charts loaded
+							<strong>{{ charts().length | number }}</strong> of <strong>{{ s.totalCharts | number }}</strong> charts loaded
 						}
 					</span>
 				}
+			</div>
+			<div class="flex shrink-0 items-center gap-2">
+				@if (selectedCount > 0) {
+					<button type="button" class="btn btn-sm" (click)="clearSelection()"><span class="fret fret-red"></span>Clear selection</button>
+					<button type="button" class="btn btn-sm lib-danger" (click)="deleteSelectedCharts()">
+						<span class="fret fret-red"></span>Move {{ selectedCount | number }} to Recycle Bin…
+					</button>
+					<span class="lib-divider" aria-hidden="true"></span>
+				}
+				<button type="button" class="btn btn-sm" (click)="goToSettings()" title="Library folders are set in Settings">
+					<span class="fret fret-blue"></span>{{ folderCount }} library {{ folderCount === 1 ? 'folder' : 'folders' }}
+				</button>
+				<button
+					type="button"
+					class="btn btn-primary btn-sm"
+					(click)="scanLibrary()"
+					[disabled]="scanning"
+					[title]="scanning ? 'A scan is already running' : 'Find new, changed and removed charts in your library folders'">
+					<i class="bi bi-arrow-clockwise"></i> Scan library
+				</button>
 			</div>
 		</div>
 	}
@@ -530,33 +567,33 @@
 		<div class="modal-box max-w-lg p-0">
 			@if (editingChart(); as chart) {
 				<form class="flex flex-col" (ngSubmit)="saveChart()">
-					<div class="border-b border-base-content/10 px-5 pt-4 pb-3">
-						<h3 id="lib-edit-title" class="text-base font-semibold">Edit chart details</h3>
-						<p class="muted copyable mt-0.5 truncate font-mono text-xs" [title]="chart.path">{{ chart.path }}</p>
+					<div class="border-b border-(--hairline) px-5 pt-4 pb-3">
+						<h3 id="lib-edit-title" class="lib-dialog-title">Edit chart details</h3>
+						<p class="muted copyable mt-1 truncate font-mono text-xs" [title]="chart.path">{{ chart.path }}</p>
 					</div>
 					<div class="grid grid-cols-2 gap-x-3 gap-y-3 px-5 py-4">
-						<label class="col-span-2 flex flex-col gap-1">
-							<span class="text-sm font-medium">Song name</span>
+						<label class="col-span-2 flex flex-col gap-1.5">
+							<span class="lib-label">Song name</span>
 							<input type="text" class="input input-sm w-full" name="name" [ngModel]="chart.name" (ngModelChange)="updateEditingChart('name', $event)" />
 						</label>
-						<label class="col-span-2 flex flex-col gap-1">
-							<span class="text-sm font-medium">Artist</span>
+						<label class="col-span-2 flex flex-col gap-1.5">
+							<span class="lib-label">Artist</span>
 							<input type="text" class="input input-sm w-full" name="artist" [ngModel]="chart.artist" (ngModelChange)="updateEditingChart('artist', $event)" />
 						</label>
-						<label class="col-span-2 flex flex-col gap-1">
-							<span class="text-sm font-medium">Album</span>
+						<label class="col-span-2 flex flex-col gap-1.5">
+							<span class="lib-label">Album</span>
 							<input type="text" class="input input-sm w-full" name="album" [ngModel]="chart.album" (ngModelChange)="updateEditingChart('album', $event)" />
 						</label>
-						<label class="flex flex-col gap-1">
-							<span class="text-sm font-medium">Genre</span>
+						<label class="flex flex-col gap-1.5">
+							<span class="lib-label">Genre</span>
 							<input type="text" class="input input-sm w-full" name="genre" [ngModel]="chart.genre" (ngModelChange)="updateEditingChart('genre', $event)" />
 						</label>
-						<label class="flex flex-col gap-1">
-							<span class="text-sm font-medium">Year</span>
+						<label class="flex flex-col gap-1.5">
+							<span class="lib-label">Year</span>
 							<input type="number" class="input input-sm w-full" name="year" [ngModel]="chart.year" (ngModelChange)="updateEditingChart('year', $event)" />
 						</label>
-						<label class="col-span-2 flex flex-col gap-1">
-							<span class="text-sm font-medium">Charter</span>
+						<label class="col-span-2 flex flex-col gap-1.5">
+							<span class="lib-label">Charter</span>
 							<input type="text" class="input input-sm w-full" name="charter" [ngModel]="chart.charter" (ngModelChange)="updateEditingChart('charter', $event)" />
 						</label>
 					</div>
@@ -573,16 +610,16 @@
 	<!-- Move one chart to the Recycle Bin -->
 	<div class="modal" [class.modal-open]="showDeleteConfirm()" role="dialog" aria-modal="true" aria-labelledby="lib-delete-title" (keydown.escape)="cancelDelete()">
 		<div class="modal-box max-w-md">
-			<h3 id="lib-delete-title" class="text-base font-semibold">Move this chart to the Recycle Bin?</h3>
+			<h3 id="lib-delete-title" class="lib-dialog-title">Move this chart to the Recycle Bin?</h3>
 			@if (deleteError() && showDeleteConfirm()) {
-				<div role="alert" class="mt-3 flex items-start gap-2 rounded-box border border-error/40 bg-error/10 px-3 py-2 text-sm">
-					<i class="bi bi-exclamation-triangle mt-0.5 text-error"></i>
+				<div role="alert" class="lib-alert mt-3 flex items-start gap-3 px-3 py-2 text-sm">
+					<span class="gem gem-error mt-1"></span>
 					<p class="copyable min-w-0 whitespace-pre-wrap">{{ deleteError() }}</p>
 				</div>
 			}
 			@if (chartToDelete(); as chart) {
-				<div class="mt-3 rounded-box bg-base-200 px-3 py-2">
-					<div class="font-medium">{{ chart.name }}</div>
+				<div class="lib-well mt-3 px-3 py-2">
+					<div class="song-title">{{ chart.name }}</div>
 					<div class="muted text-sm">{{ chart.artist }}</div>
 					<div class="muted copyable mt-1 truncate font-mono text-xs" [title]="chart.path">{{ chart.path }}</div>
 				</div>
@@ -590,7 +627,7 @@
 			}
 			<div class="modal-action mt-5">
 				<button type="button" class="btn btn-sm" (click)="cancelDelete()">Cancel</button>
-				<button type="button" class="btn btn-secondary btn-sm" (click)="executeDelete()"><i class="bi bi-trash"></i> Move to Recycle Bin</button>
+				<button type="button" class="btn btn-sm lib-danger" (click)="executeDelete()"><span class="fret fret-red"></span>Move to Recycle Bin</button>
 			</div>
 		</div>
 		<div class="modal-backdrop" (click)="cancelDelete()"></div>
@@ -605,13 +642,13 @@
 		aria-labelledby="lib-bulk-delete-title"
 		(keydown.escape)="cancelBulkDelete()">
 		<div class="modal-box max-w-md">
-			<h3 id="lib-bulk-delete-title" class="text-base font-semibold">
+			<h3 id="lib-bulk-delete-title" class="lib-dialog-title">
 				Move {{ selectedCount | number }} {{ selectedCount === 1 ? 'chart' : 'charts' }} to the Recycle Bin?
 			</h3>
 			<p class="muted mt-3 text-sm">The selected charts move to the Recycle Bin. You can restore them from there.</p>
 			<div class="modal-action mt-5">
 				<button type="button" class="btn btn-sm" (click)="cancelBulkDelete()">Cancel</button>
-				<button type="button" class="btn btn-secondary btn-sm" (click)="executeBulkDelete()"><i class="bi bi-trash"></i> Move to Recycle Bin</button>
+				<button type="button" class="btn btn-sm lib-danger" (click)="executeBulkDelete()"><span class="fret fret-red"></span>Move to Recycle Bin</button>
 			</div>
 		</div>
 		<div class="modal-backdrop" (click)="cancelBulkDelete()"></div>
@@ -626,18 +663,18 @@
 		aria-labelledby="lib-asset-delete-title"
 		(keydown.escape)="cancelAssetDelete()">
 		<div class="modal-box max-w-md">
-			<h3 id="lib-asset-delete-title" class="text-base font-semibold">Delete {{ assetDeleteType()?.toLowerCase() }}?</h3>
+			<h3 id="lib-asset-delete-title" class="lib-dialog-title">Delete {{ assetDeleteType()?.toLowerCase() }}?</h3>
 			@if (assetDeleteChart(); as chart) {
-				<div class="mt-3 rounded-box bg-base-200 px-3 py-2">
-					<div class="font-medium">{{ chart.name }}</div>
+				<div class="lib-well mt-3 px-3 py-2">
+					<div class="song-title">{{ chart.name }}</div>
 					<div class="muted text-sm">{{ chart.artist }}</div>
 				</div>
 			}
 			<p class="muted mt-3 text-sm">{{ assetDeleteNote() }}</p>
 			<div class="modal-action mt-5">
 				<button type="button" class="btn btn-sm" (click)="cancelAssetDelete()">Cancel</button>
-				<button type="button" class="btn btn-secondary btn-sm" (click)="executeAssetDelete()">
-					<i class="bi bi-trash"></i> Delete {{ assetDeleteType()?.toLowerCase() }}
+				<button type="button" class="btn btn-sm lib-danger" (click)="executeAssetDelete()">
+					<span class="fret fret-red"></span>Delete {{ assetDeleteType()?.toLowerCase() }}
 				</button>
 			</div>
 		</div>
@@ -648,11 +685,12 @@
 	<dialog #previewModal class="modal" aria-labelledby="lib-preview-title" (close)="closeChartPreview()">
 		<div class="modal-box flex h-[50vh] max-h-full w-[80vw] max-w-full flex-col gap-3 overflow-hidden">
 			<div class="flex shrink-0 items-center gap-2">
-				<h3 id="lib-preview-title" class="min-w-0 flex-1 truncate text-base font-semibold">
+				<h3 id="lib-preview-title" class="flex min-w-0 flex-1 items-baseline gap-2 text-base">
 					@if (previewChartData(); as preview) {
-						{{ preview.name }} <span class="muted font-normal">{{ preview.artist }}</span>
+						<span class="song-title truncate">{{ preview.name }}</span>
+						<span class="muted truncate">{{ preview.artist }}</span>
 					} @else {
-						Chart preview
+						<span class="lib-dialog-title">Chart preview</span>
 					}
 				</h3>
 				@if (previewChartData()) {
@@ -677,14 +715,15 @@
 			</div>
 
 			@if (previewLoading()) {
-				<div class="flex min-h-0 flex-1 flex-col gap-2">
-					<div class="skeleton min-h-0 flex-1"></div>
+				<div class="flex min-h-0 flex-1 flex-col items-center justify-center gap-3">
+					<div class="sp-tube is-busy is-sm w-56" role="progressbar" aria-label="Looking this chart up on Chorus Encore"><span class="sp-fill"></span></div>
 					<p class="muted text-sm">Looking this chart up on Chorus Encore…</p>
 				</div>
 			} @else if (previewError()) {
-				<div class="flex flex-1 flex-col items-center justify-center gap-2 p-4 text-center">
-					<i class="bi bi-exclamation-triangle text-2xl text-warning"></i>
-					<p class="max-w-md">{{ previewError() }}</p>
+				<div class="empty-state" role="alert">
+					<span class="empty-tile" aria-hidden="true"><i class="bi bi-exclamation-lg text-warning"></i></span>
+					<p class="empty-title">No preview for this chart</p>
+					<p class="empty-body">{{ previewError() }}</p>
 				</div>
 			} @else if (previewChartData()) {
 				<app-chart-sidebar-preview

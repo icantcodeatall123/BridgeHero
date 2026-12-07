@@ -15,7 +15,7 @@ import {
 	VideoDownloadProgress,
 	ChartVideoMatch,
 } from '../../../../src-shared/interfaces/video-sync.interface.js'
-import { MarqueeComponent } from '../shared/marquee/marquee.component'
+import { PageHeaderComponent } from '../shared/page-header/page-header.component'
 
 interface VideoBatchReport {
 	success: number
@@ -27,19 +27,138 @@ interface VideoBatchReport {
 @Component({
 	selector: 'app-video-sync',
 	standalone: true,
-	imports: [FormsModule, DecimalPipe, RouterLink, MarqueeComponent],
+	imports: [FormsModule, DecimalPipe, RouterLink, PageHeaderComponent],
 	templateUrl: './video-sync.component.html',
 	styles: `
 		:host { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; }
-		.chart-row { content-visibility: auto; contain-intrinsic-size: auto 42px; }
-		.result-row { transition: background-color 150ms ease-out, box-shadow 150ms ease-out; }
-		.result-row:hover { background: color-mix(in oklab, var(--color-base-content) 5%, transparent); }
-		.result-row[aria-selected='true'] {
-			background: color-mix(in oklab, var(--color-primary) 12%, transparent);
-			box-shadow: inset 0 0 0 1.5px var(--color-primary);
+
+		/* Song list rows; the open chart gets a pointer into the detail pane, like the game's highlighted song. */
+		.chart-row { content-visibility: auto; contain-intrinsic-size: auto 54px; }
+		.chart-row > td:last-child { position: relative; }
+		.chart-row.is-selected > td:last-child::after {
+			content: '';
+			position: absolute;
+			right: 0;
+			top: 50%;
+			width: 0.4375rem;
+			height: 0.875rem;
+			transform: translateY(-50%);
+			background: var(--color-primary);
+			clip-path: polygon(0 0, 100% 50%, 0 100%);
 		}
+
+		/* The list's empty message is not a song, so it does not sit on a plate. */
+		.data-table tbody tr.empty-row > td,
+		.data-table tbody tr.empty-row:hover > td { background: transparent; }
+
+		/* Notices: quiet wells for status, success and trouble. No side stripes. */
+		.notice {
+			padding: 0.5rem 0.75rem;
+			border-radius: var(--radius-field);
+			background: var(--well);
+			border: 1px solid var(--hairline);
+			font-size: 0.875rem;
+			box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.25);
+		}
+		.notice.is-good { border-color: color-mix(in oklab, var(--color-success) 30%, var(--hairline)); }
+		.notice.is-trouble {
+			border-color: color-mix(in oklab, var(--color-error) 40%, var(--hairline));
+			background: color-mix(in oklab, var(--color-error) 6%, var(--well));
+		}
+		.failure-list { display: flex; flex-direction: column; }
+		.failure-list > li { padding-block: 0.375rem; }
+		.failure-list > li + li { border-top: 1px solid var(--hairline); }
+
+		/* YouTube results: no outlines; the picked one is the lit band. */
+		.result-row { border-radius: var(--radius-field); transition: background-color 150ms ease-out; }
+		.result-row:hover { background: color-mix(in oklab, var(--color-base-content) 4.5%, transparent); }
+		.result-row[aria-selected='true'] {
+			background: linear-gradient(90deg, color-mix(in oklab, var(--color-primary) 26%, transparent), color-mix(in oklab, var(--color-primary) 9%, transparent) 55%, color-mix(in oklab, var(--color-primary) 4%, transparent));
+		}
+		.result-row[aria-selected='true']:hover {
+			background: linear-gradient(90deg, color-mix(in oklab, var(--color-primary) 32%, transparent), color-mix(in oklab, var(--color-primary) 12%, transparent) 55%, color-mix(in oklab, var(--color-primary) 6%, transparent));
+		}
+		.thumb { position: relative; width: 8rem; aspect-ratio: 16 / 9; border-radius: 0.25rem; overflow: hidden; }
+		.thumb-img {
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+			background: var(--well);
+		}
+		.thumb::after {
+			content: '';
+			position: absolute;
+			inset: 0;
+			border-radius: inherit;
+			box-shadow: inset 0 0 0 1px var(--hairline);
+			pointer-events: none;
+		}
+		.thumb-blank { background: var(--well); box-shadow: inset 0 0 0 1px var(--hairline); }
+		.thumb-time {
+			position: absolute;
+			right: 0.25rem;
+			bottom: 0.25rem;
+			padding: 0.05rem 0.3rem;
+			border-radius: 0.2rem;
+			background: color-mix(in oklab, var(--color-base-300) 82%, transparent);
+			color: var(--color-base-content);
+			font-family: var(--font-menu);
+			font-weight: 700;
+			font-size: 0.6875rem;
+			letter-spacing: 0.03em;
+			line-height: 1.3;
+		}
+
+		/* Skeleton bars for loading rows. */
 		.sk { height: 0.75rem; border-radius: 3px; background: color-mix(in oklab, var(--color-base-content) 8%, transparent); }
-		.thumb { width: 8rem; aspect-ratio: 16 / 9; }
+
+		/* The file picked for import, inside the empty state. */
+		.picked-file {
+			display: flex;
+			flex-direction: column;
+			align-self: stretch;
+			gap: 0.2rem;
+			margin-top: 0.25rem;
+			padding: 0.5rem 0.75rem;
+			border-radius: var(--radius-field);
+			background: var(--well);
+			border: 1px solid var(--hairline);
+			text-align: left;
+			color: var(--color-base-content);
+		}
+
+		/* The detail pane's action bar sits on a slightly sunk ledge. */
+		.detail-foot {
+			border-top: 1px solid var(--hairline);
+			background: color-mix(in oklab, var(--well) 55%, transparent);
+			box-shadow: inset 0 1px 0 var(--trim-lo);
+		}
+
+		/* Tool status list and the "ways to add a video" list in the empty pane. */
+		.tool-list {
+			border-radius: var(--radius-field);
+			background: var(--well);
+			border: 1px solid var(--hairline);
+		}
+		.tool-list > li { display: flex; align-items: center; gap: 0.625rem; padding: 0.5rem 0.75rem; }
+		.tool-list > li + li { border-top: 1px solid var(--hairline); }
+		.way {
+			display: grid;
+			grid-template-columns: 9rem 1fr;
+			gap: 1rem;
+			align-items: baseline;
+			padding-block: 0.625rem;
+			border-top: 1px solid var(--hairline);
+		}
+		.way:last-child { border-bottom: 1px solid var(--hairline); }
+		.way > dt { display: flex; align-items: center; gap: 0.5rem; font-size: 0.875rem; }
+		.way > dt > i { font-size: 1rem; opacity: 0.7; }
+		.way > dd { color: color-mix(in oklab, var(--color-base-content) 72%, transparent); }
+
+		/* Gem sizes (the shared .gem sets its own size, so utilities cannot change it). */
+		.gem.gem-sm { width: 0.5rem; height: 0.5rem; }
+		.gem.gem-lg { width: 1.75rem; height: 1.75rem; }
+
 		@media (prefers-reduced-motion: reduce) { .result-row { transition: none; } }
 	`,
 })
@@ -133,9 +252,31 @@ export class VideoSyncComponent implements OnInit, OnDestroy {
 		return missing
 	})
 
-	readonly marqueeTitle = computed(() => this.selectedChart()?.chartName || 'Missing video')
+	readonly headerTitle = computed(() => this.selectedChart()?.chartName || 'Missing Video')
 
-	readonly marqueeProgress = computed<number | null | undefined>(() => {
+	/**
+	 * The starburst count: the YouTube results for the open chart once a search has run, otherwise the charts
+	 * without a video (hidden while the first load runs).
+	 */
+	readonly headerBadge = computed<number | undefined>(() => {
+		if (this.selectedChart()) {
+			const searched = this.searchSource() === 'youtube' && this.hasSearched() && !this.isSearching() && !this.searchError()
+			return searched ? this.searchResults().length : undefined
+		}
+		if (this.loadingCharts() && this.chartsMissingVideo().length === 0) return undefined
+		return this.chartsMissingVideo().length
+	})
+
+	readonly headerBadgeLabel = computed(() => {
+		const one = this.headerBadge() === 1
+		if (this.selectedChart()) return one ? 'video' : 'videos'
+		return one ? 'chart' : 'charts'
+	})
+
+	/** Auto-download is the screen's one lit action only while no chart is open and the tools are in place. */
+	readonly batchIsPrimary = computed(() => !this.selectedChart() && this.missingTools().length === 0)
+
+	readonly headerProgress = computed<number | null | undefined>(() => {
 		const progress = this.downloadProgress()
 		const active = !!progress && (progress.phase === 'downloading' || progress.phase === 'converting')
 		if (this.batchRunning()) {
@@ -145,13 +286,13 @@ export class VideoSyncComponent implements OnInit, OnDestroy {
 			return Math.min(1, (this.batchSettled().size + partial) / total)
 		}
 		if (this.isDownloading() && progress) {
-			// A local import reports 0% until it is done: chase instead of an empty bulb row.
+			// A local import reports 0% until it is done: sweep the tube instead of showing it empty.
 			return progress.phase === 'converting' && !progress.percent ? null : Math.min(1, progress.percent / 100)
 		}
 		return undefined
 	})
 
-	readonly marqueeProgressLabel = computed(() => (this.batchRunning() ? 'Auto-download progress' : 'Video download progress'))
+	readonly headerProgressLabel = computed(() => (this.batchRunning() ? 'Auto-download progress' : 'Video download progress'))
 
 	/** The 1-based chart the batch is working on. */
 	readonly batchPosition = computed(() => Math.min(this.batchSettled().size + 1, this.batchTotal()))
@@ -557,21 +698,30 @@ export class VideoSyncComponent implements OnInit, OnDestroy {
 		this.lastCheckedIndex = null
 	}
 
-	bulbClass(chart: ChartVideoMatch): string {
+	/**
+	 * The row's status gem, or '' for none. Every row here is missing a video, so the plain "missing" state shows
+	 * nothing; only a download in progress, a video just added and a failed auto-download get a gem.
+	 */
+	gemClass(chart: ChartVideoMatch): '' | 'gem-half' | 'gem-hit' | 'gem-error' {
 		const progress = this.downloadProgress()
-		if (progress?.chartId === chart.chartId && (progress.phase === 'downloading' || progress.phase === 'converting')) return 'bulb-half'
-		if (this.failedIds().has(chart.chartId)) return 'bulb-struck'
-		return 'bulb-hollow'
+		if (progress?.chartId === chart.chartId) {
+			if (progress.phase === 'downloading' || progress.phase === 'converting') return 'gem-half'
+			if (progress.phase === 'complete') return 'gem-hit'
+		}
+		if (this.failedIds().has(chart.chartId)) return 'gem-error'
+		return ''
 	}
 
-	bulbLabel(chart: ChartVideoMatch): string {
-		switch (this.bulbClass(chart)) {
-			case 'bulb-half':
+	gemLabel(chart: ChartVideoMatch): string {
+		switch (this.gemClass(chart)) {
+			case 'gem-half':
 				return 'Downloading'
-			case 'bulb-struck':
+			case 'gem-hit':
+				return 'Video added'
+			case 'gem-error':
 				return 'Auto-download failed'
 			default:
-				return 'No video'
+				return ''
 		}
 	}
 

@@ -42,7 +42,9 @@ The desktop counterpart of Chorus Encore, rebuilt in Rust. Setlist mode is the t
 
 ## Brand Commitments
 
-- Name: "Bridge Hero" (confirmed). Keep the existing Bridge wordmark (`src-angular/assets/images/logo.svg`, a single-stroke lowercase "bridge") and app icons (`src-tauri/icons/`).
+- Name: "Bridge Hero" (confirmed).
+- Logo (confirmed 2026-12-07): just a guitar pick, flame orange with a chrome rim and a soft sheen, no artwork inside (`src-angular/assets/images/logo.svg`, source for the app icons in `src-tauri/icons/icon.svg`). The wordmark sets "Bridge Hero" in Metal Mania with "Hero" in flame orange.
+- Look (pinned 2026-12-07): a Guitar Hero-style rhythm-game front end, stylish rather than costume, original rather than copied (no franchise logos, mascots, fonts or artwork), and never the lined or segmented bar-chart aesthetic.
 - Heritage: a fork of Geomitron's Bridge, the desktop version of Chorus Encore; credit stays visible in About.
 - License GPL-3.0.
 

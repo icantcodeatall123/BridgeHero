@@ -1,278 +1,538 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-07T02:43:11.733Z",
+  "generatedAt": "2026-12-07T20:33:53.766Z",
   "title": "Design System: Bridge Hero",
   "extensions": {
     "colorMeta": {
-      "night-street-ink": {
+      "headliner-stage": {
         "role": "neutral",
-        "displayName": "Night Street Ink",
-        "canonical": "oklch(21.1% 0.014 278.7)",
+        "displayName": "Headliner Stage (base-100)",
+        "canonical": "oklch(19.1% 0.017 307.5)",
         "tonalRamp": [
-          "#0a0b11",
-          "#23242c",
-          "#404149",
-          "#5f6169",
-          "#80828b",
-          "#a3a4ae",
-          "#c7c8d2",
-          "#eceef8"
+          "#0d0911",
+          "#29242d",
+          "#47434c",
+          "#69646e",
+          "#8c8791",
+          "#b1abb7",
+          "#d4ceda",
+          "#f1ecf8"
         ]
       },
-      "night-street-panel": {
+      "headliner-wing": {
         "role": "neutral",
-        "displayName": "Night Street Panel",
-        "canonical": "oklch(18.4% 0.012 277.7)",
+        "displayName": "Headliner Wing (base-200)",
+        "canonical": "oklch(16.6% 0.013 307.6)",
         "tonalRamp": [
-          "#0a0b10",
-          "#23252b",
-          "#404149",
-          "#5f6168",
-          "#80828a",
-          "#a3a4ad",
-          "#c7c9d1",
-          "#eceef7"
+          "#0d0a10",
+          "#28252c",
+          "#47434b",
+          "#68646c",
+          "#8b8790",
+          "#b0acb5",
+          "#d3cfd8",
+          "#f1ecf6"
         ]
       },
-      "night-street-well": {
+      "headliner-pit": {
         "role": "neutral",
-        "displayName": "Night Street Well",
-        "canonical": "oklch(15.5% 0.009 274.3)",
+        "displayName": "Headliner Pit (base-300)",
+        "canonical": "oklch(13.9% 0.010 308.4)",
         "tonalRamp": [
-          "#0a0b0f",
-          "#242529",
-          "#404247",
-          "#5f6166",
-          "#808288",
-          "#a3a5ab",
-          "#c7c9cf",
-          "#eceef4"
+          "#0c0a0e",
+          "#28252a",
+          "#464449",
+          "#68656a",
+          "#8b888e",
+          "#afacb3",
+          "#d3cfd6",
+          "#f0edf3"
         ]
       },
-      "bone": {
+      "headliner-warm-white": {
         "role": "neutral",
-        "displayName": "Bone",
-        "canonical": "oklch(92.6% 0.017 88.0)",
+        "displayName": "Headliner Warm White (base-content)",
+        "canonical": "oklch(94.9% 0.011 71.9)",
         "tonalRamp": [
-          "#0e0b04",
-          "#28251c",
-          "#464238",
-          "#656157",
-          "#868277",
-          "#a9a599",
-          "#cec9bd",
-          "#f3eee2"
+          "#0e0a06",
+          "#2a2620",
+          "#49443e",
+          "#6a655f",
+          "#8e8882",
+          "#b3ada6",
+          "#d6d0c9",
+          "#f3ede6"
         ]
       },
-      "bulb-amber": {
+      "headliner-flame": {
         "role": "primary",
-        "displayName": "Bulb Amber",
-        "canonical": "oklch(81.5% 0.162 74.7)",
+        "displayName": "Headliner Flame (primary)",
+        "canonical": "oklch(72.4% 0.186 48.4)",
         "tonalRamp": [
-          "#140800",
-          "#352000",
-          "#5a3b01",
-          "#835702",
-          "#ae7503",
-          "#dc9505",
-          "#ffbb53",
-          "#ffebd2"
+          "#1e0100",
+          "#421800",
+          "#6f3002",
+          "#a0490b",
+          "#d86100",
+          "#fc8c4b",
+          "#fec2a3",
+          "#ffeadf"
         ]
       },
-      "bulb-amber-ink": {
+      "headliner-flame-ink": {
         "role": "primary",
-        "displayName": "Bulb Amber Ink",
-        "canonical": "oklch(19.6% 0.032 77.5)",
+        "displayName": "Headliner Flame Ink (primary-content)",
+        "canonical": "oklch(17.6% 0.041 54.4)",
         "tonalRamp": [
-          "#120900",
-          "#2e2313",
-          "#4c402f",
-          "#6c5f4d",
-          "#8d806d",
-          "#b0a38f",
-          "#d5c7b2",
-          "#fbecd7"
+          "#180600",
+          "#362113",
+          "#563f30",
+          "#796050",
+          "#9d8372",
+          "#c3a896",
+          "#e7cbb9",
+          "#ffeadd"
         ]
       },
-      "marquee-red": {
+      "headliner-encore-red": {
         "role": "secondary",
-        "displayName": "Marquee Red",
-        "canonical": "oklch(56.7% 0.204 23.3)",
+        "displayName": "Headliner Encore Red (secondary)",
+        "canonical": "oklch(61.1% 0.214 23.6)",
         "tonalRamp": [
-          "#210001",
-          "#4d0008",
-          "#800015",
-          "#b70323",
-          "#e33b43",
-          "#fe7270",
-          "#ffb2ad",
-          "#fee9e7"
-        ]
-      },
-      "warning-orange": {
-        "role": "status",
-        "displayName": "Warning Orange",
-        "canonical": "oklch(75.0% 0.167 50.5)",
-        "tonalRamp": [
-          "#1a0400",
-          "#3f1800",
-          "#6a2f01",
-          "#984601",
-          "#ca5f02",
-          "#f58132",
-          "#ffb68d",
-          "#feeadf"
-        ]
-      },
-      "error-red": {
-        "role": "status",
-        "displayName": "Error Red",
-        "canonical": "oklch(68.9% 0.200 22.4)",
-        "tonalRamp": [
-          "#200001",
-          "#4d0009",
-          "#800018",
-          "#b70126",
-          "#e13d47",
-          "#ff7272",
-          "#ffb2ae",
+          "#220000",
+          "#4f0008",
+          "#840617",
+          "#bd1328",
+          "#ef3c45",
+          "#fb8782",
+          "#fdbfba",
           "#ffe9e7"
         ]
       },
-      "matinee-paper": {
+      "headliner-star-power": {
+        "role": "tertiary",
+        "displayName": "Headliner Star Power (accent)",
+        "canonical": "oklch(78.2% 0.140 229.1)",
+        "tonalRamp": [
+          "#000e17",
+          "#002b3c",
+          "#004c66",
+          "#017094",
+          "#1a96c2",
+          "#27bef4",
+          "#95dcfe",
+          "#dcf3fe"
+        ]
+      },
+      "headliner-star-power-ink": {
+        "role": "tertiary",
+        "displayName": "Headliner Star Power Ink (accent-content)",
+        "canonical": "oklch(17.3% 0.032 235.5)",
+        "tonalRamp": [
+          "#000d17",
+          "#162934",
+          "#344854",
+          "#556976",
+          "#778d9a",
+          "#9bb2c0",
+          "#bed5e3",
+          "#def2ff"
+        ]
+      },
+      "headliner-amp-plum": {
         "role": "neutral",
-        "displayName": "Matinee Paper",
-        "canonical": "oklch(96.6% 0.004 106.5)",
+        "displayName": "Headliner Amp Plum (neutral)",
+        "canonical": "oklch(27.3% 0.024 311.0)",
         "tonalRamp": [
-          "#0b0b09",
-          "#252523",
-          "#424240",
-          "#61615f",
-          "#828280",
-          "#a5a5a2",
-          "#c9c9c6",
-          "#efefec"
+          "#0e0813",
+          "#2a232f",
+          "#49424f",
+          "#6a6270",
+          "#8e8594",
+          "#b3aab9",
+          "#d6cddd",
+          "#f4eafb"
         ]
       },
-      "matinee-panel": {
-        "role": "neutral",
-        "displayName": "Matinee Panel",
-        "canonical": "oklch(93.3% 0.007 106.5)",
-        "tonalRamp": [
-          "#0b0b08",
-          "#252522",
-          "#42423e",
-          "#61615d",
-          "#83837e",
-          "#a5a5a1",
-          "#c9c9c5",
-          "#efefea"
-        ]
-      },
-      "matinee-well": {
-        "role": "neutral",
-        "displayName": "Matinee Well",
-        "canonical": "oklch(88.3% 0.009 106.6)",
-        "tonalRamp": [
-          "#0c0b07",
-          "#252520",
-          "#42423d",
-          "#62625c",
-          "#83837c",
-          "#a5a59f",
-          "#cacac3",
-          "#efefe8"
-        ]
-      },
-      "matinee-ink": {
-        "role": "neutral",
-        "displayName": "Matinee Ink",
-        "canonical": "oklch(21.1% 0.014 278.7)",
-        "tonalRamp": [
-          "#0a0b11",
-          "#23242c",
-          "#404149",
-          "#5f6169",
-          "#80828b",
-          "#a3a4ae",
-          "#c7c8d2",
-          "#eceef8"
-        ]
-      },
-      "matinee-amber": {
-        "role": "primary",
-        "displayName": "Matinee Amber",
-        "canonical": "oklch(63.8% 0.138 69.9)",
-        "tonalRamp": [
-          "#150800",
-          "#371f00",
-          "#5d3900",
-          "#875501",
-          "#b37205",
-          "#dc9432",
-          "#feba66",
-          "#ffebd5"
-        ]
-      },
-      "matinee-red": {
-        "role": "secondary",
-        "displayName": "Matinee Red",
-        "canonical": "oklch(53.8% 0.200 23.6)",
-        "tonalRamp": [
-          "#210001",
-          "#4d0008",
-          "#800014",
-          "#b70322",
-          "#e13d43",
-          "#fe726f",
-          "#ffb2ad",
-          "#fee9e7"
-        ]
-      },
-      "matinee-error": {
+      "headliner-info": {
         "role": "status",
-        "displayName": "Matinee Error",
-        "canonical": "oklch(54.7% 0.194 24.3)",
+        "displayName": "Headliner Info",
+        "canonical": "oklch(68.6% 0.168 255.2)",
+        "tonalRamp": [
+          "#000828",
+          "#002552",
+          "#004388",
+          "#0364c3",
+          "#3789eb",
+          "#73b1ff",
+          "#b4d4fd",
+          "#e5f0fe"
+        ]
+      },
+      "headliner-success": {
+        "role": "status",
+        "displayName": "Headliner Success (hit gem)",
+        "canonical": "oklch(74.1% 0.192 149.7)",
+        "tonalRamp": [
+          "#001101",
+          "#003010",
+          "#025423",
+          "#0b7b37",
+          "#23a34f",
+          "#31ce67",
+          "#60f389",
+          "#c7ffd1"
+        ]
+      },
+      "headliner-warning": {
+        "role": "status",
+        "displayName": "Headliner Warning (half gem, gold stars)",
+        "canonical": "oklch(87.3% 0.163 89.8)",
+        "tonalRamp": [
+          "#120a00",
+          "#312500",
+          "#554205",
+          "#7c6310",
+          "#a78409",
+          "#d3a814",
+          "#fbcb34",
+          "#feedc1"
+        ]
+      },
+      "headliner-error": {
+        "role": "status",
+        "displayName": "Headliner Error",
+        "canonical": "oklch(67.0% 0.218 25.3)",
+        "tonalRamp": [
+          "#220000",
+          "#500005",
+          "#850312",
+          "#be1021",
+          "#f03a3e",
+          "#fc877f",
+          "#febfb9",
+          "#ffe9e6"
+        ]
+      },
+      "soundcheck-stage": {
+        "role": "neutral",
+        "displayName": "Soundcheck Stage (base-100)",
+        "canonical": "oklch(96.0% 0.008 73.7)",
+        "tonalRamp": [
+          "#0d0b08",
+          "#292622",
+          "#484440",
+          "#696561",
+          "#8c8884",
+          "#b1ada9",
+          "#d4d0cb",
+          "#f2eee9"
+        ]
+      },
+      "soundcheck-wing": {
+        "role": "neutral",
+        "displayName": "Soundcheck Wing (base-200)",
+        "canonical": "oklch(92.5% 0.011 71.9)",
+        "tonalRamp": [
+          "#0e0a06",
+          "#2a2620",
+          "#49443e",
+          "#6a655f",
+          "#8e8882",
+          "#b3ada6",
+          "#d6d0c9",
+          "#f3ede6"
+        ]
+      },
+      "soundcheck-pit": {
+        "role": "neutral",
+        "displayName": "Soundcheck Pit (base-300)",
+        "canonical": "oklch(87.7% 0.016 73.7)",
+        "tonalRamp": [
+          "#0f0a05",
+          "#2b251e",
+          "#4a443c",
+          "#6c655c",
+          "#8f887f",
+          "#b4ada3",
+          "#d8d0c6",
+          "#f5ede3"
+        ]
+      },
+      "soundcheck-ink": {
+        "role": "neutral",
+        "displayName": "Soundcheck Ink (base-content)",
+        "canonical": "oklch(21.1% 0.016 321.5)",
+        "tonalRamp": [
+          "#0e090f",
+          "#2a242b",
+          "#49424a",
+          "#6b636c",
+          "#8e868f",
+          "#b3abb4",
+          "#d6ced8",
+          "#f4ebf5"
+        ]
+      },
+      "soundcheck-flame": {
+        "role": "primary",
+        "displayName": "Soundcheck Flame (primary)",
+        "canonical": "oklch(56.4% 0.173 39.9)",
+        "tonalRamp": [
+          "#200000",
+          "#481100",
+          "#782500",
+          "#ad3b03",
+          "#dc5b2a",
+          "#fb8b64",
+          "#fdc1ac",
+          "#ffe9e2"
+        ]
+      },
+      "soundcheck-flame-ink": {
+        "role": "primary",
+        "displayName": "Soundcheck Flame Ink (primary-content)",
+        "canonical": "oklch(98.1% 0.012 59.6)",
+        "tonalRamp": [
+          "#0f0a07",
+          "#2b2521",
+          "#4a443f",
+          "#6b655f",
+          "#8f8882",
+          "#b4aca7",
+          "#d7cfc9",
+          "#f5ede7"
+        ]
+      },
+      "soundcheck-encore-red": {
+        "role": "secondary",
+        "displayName": "Soundcheck Encore Red (secondary)",
+        "canonical": "oklch(52.9% 0.197 24.4)",
+        "tonalRamp": [
+          "#220000",
+          "#4f0007",
+          "#840615",
+          "#bd1425",
+          "#e84849",
+          "#fb8781",
+          "#fdbfba",
+          "#ffe9e6"
+        ]
+      },
+      "soundcheck-star-power": {
+        "role": "tertiary",
+        "displayName": "Soundcheck Star Power (accent)",
+        "canonical": "oklch(56.6% 0.122 237.6)",
+        "tonalRamp": [
+          "#000d1c",
+          "#002a41",
+          "#0b4a6b",
+          "#006e9e",
+          "#2d93ca",
+          "#59b9f2",
+          "#a3d9fc",
+          "#def2ff"
+        ]
+      },
+      "soundcheck-info": {
+        "role": "status",
+        "displayName": "Soundcheck Info",
+        "canonical": "oklch(51.6% 0.174 259.4)",
+        "tonalRamp": [
+          "#00003a",
+          "#00215d",
+          "#063f92",
+          "#1d60c7",
+          "#4386f0",
+          "#7eaffc",
+          "#b8d3fc",
+          "#e5efff"
+        ]
+      },
+      "soundcheck-success": {
+        "role": "status",
+        "displayName": "Soundcheck Success",
+        "canonical": "oklch(54.2% 0.141 149.8)",
+        "tonalRamp": [
+          "#001101",
+          "#023011",
+          "#0b5325",
+          "#007b36",
+          "#3ca059",
+          "#64c77c",
+          "#89eb9f",
+          "#cafed3"
+        ]
+      },
+      "soundcheck-warning": {
+        "role": "status",
+        "displayName": "Soundcheck Warning",
+        "canonical": "oklch(56.0% 0.117 77.5)",
+        "tonalRamp": [
+          "#160800",
+          "#362200",
+          "#5c3f07",
+          "#885d00",
+          "#b07f27",
+          "#d7a451",
+          "#fcc775",
+          "#ffeccf"
+        ]
+      },
+      "soundcheck-error": {
+        "role": "status",
+        "displayName": "Soundcheck Error",
+        "canonical": "oklch(53.7% 0.190 26.5)",
         "tonalRamp": [
           "#210000",
-          "#4d0007",
-          "#810012",
-          "#b60c22",
-          "#df4144",
-          "#ff736e",
-          "#ffb3ac",
-          "#ffe9e7"
+          "#4e0305",
+          "#820f13",
+          "#bb1e22",
+          "#e54d46",
+          "#fe867b",
+          "#fcc0b9",
+          "#fee9e6"
+        ]
+      },
+      "fret-green": {
+        "role": "fixed",
+        "displayName": "Fret Green (fixed)",
+        "canonical": "oklch(74.1% 0.192 149.7)",
+        "tonalRamp": [
+          "#001101",
+          "#003010",
+          "#025423",
+          "#0b7b37",
+          "#23a34f",
+          "#31ce67",
+          "#60f389",
+          "#c7ffd1"
+        ]
+      },
+      "fret-red": {
+        "role": "fixed",
+        "displayName": "Fret Red (fixed)",
+        "canonical": "oklch(67.0% 0.218 25.3)",
+        "tonalRamp": [
+          "#220000",
+          "#500005",
+          "#850312",
+          "#be1021",
+          "#f03a3e",
+          "#fc877f",
+          "#febfb9",
+          "#ffe9e6"
+        ]
+      },
+      "fret-yellow": {
+        "role": "fixed",
+        "displayName": "Fret Yellow (fixed)",
+        "canonical": "oklch(87.3% 0.163 89.8)",
+        "tonalRamp": [
+          "#120a00",
+          "#312500",
+          "#554205",
+          "#7c6310",
+          "#a78409",
+          "#d3a814",
+          "#fbcb34",
+          "#feedc1"
+        ]
+      },
+      "fret-blue": {
+        "role": "fixed",
+        "displayName": "Fret Blue (fixed)",
+        "canonical": "oklch(68.6% 0.168 255.2)",
+        "tonalRamp": [
+          "#000828",
+          "#002552",
+          "#004388",
+          "#0364c3",
+          "#3789eb",
+          "#73b1ff",
+          "#b4d4fd",
+          "#e5f0fe"
+        ]
+      },
+      "fret-orange": {
+        "role": "fixed",
+        "displayName": "Fret Orange (fixed)",
+        "canonical": "oklch(74.8% 0.176 55.4)",
+        "tonalRamp": [
+          "#1b0400",
+          "#3f1b00",
+          "#6b3400",
+          "#9b4f00",
+          "#cb6c15",
+          "#fa8e37",
+          "#fcc39d",
+          "#feeadd"
+        ]
+      },
+      "window-close-red": {
+        "role": "fixed",
+        "displayName": "Window Close Red (fixed, platform)",
+        "canonical": "oklch(53.6% 0.191 30.1)",
+        "tonalRamp": [
+          "#210000",
+          "#4e0301",
+          "#821006",
+          "#bb1f11",
+          "#e64e3b",
+          "#fe8674",
+          "#fcc0b6",
+          "#fee9e5"
         ]
       }
     },
     "typographyMeta": {
-      "marquee-lg": {
-        "displayName": "Marquee Large",
-        "purpose": "The screen headline on the marquee plate. Uppercase."
+      "display": {
+        "displayName": "Display (Metal Mania)",
+        "purpose": "Stage-header screen titles only; slams in on change."
       },
-      "marquee-md": {
-        "displayName": "Marquee Medium",
-        "purpose": "Right-side figures on the plate."
+      "display-sm": {
+        "displayName": "Display Small",
+        "purpose": "Compact stage header."
       },
-      "marquee-sm": {
-        "displayName": "Marquee Small",
-        "purpose": "The compact Browse status strip."
+      "wordmark": {
+        "displayName": "Wordmark",
+        "purpose": "Title-bar \"Bridge Hero\", Hero in flame."
       },
-      "title": {
-        "displayName": "Title",
-        "purpose": "Section titles and title-bar tabs, at 70% (titles) or 62% (inactive tabs) of the text colour."
+      "figure": {
+        "displayName": "Figure",
+        "purpose": "Stage-header figures, tabular."
       },
-      "body": {
-        "displayName": "Body",
-        "purpose": "Table cells, descriptions, counts. Secondary lines at 0.75rem muted."
+      "sticker": {
+        "displayName": "Sticker",
+        "purpose": "Starburst headline count."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Empty-state titles in menu capitals."
+      },
+      "song-title": {
+        "displayName": "Song Title",
+        "purpose": "Song and game names in their own casing."
+      },
+      "tab": {
+        "displayName": "Tab / Button",
+        "purpose": "Title-bar tabs and button labels in menu capitals."
+      },
+      "section-title": {
+        "displayName": "Section Title",
+        "purpose": "Group headings inside a screen."
+      },
+      "column-head": {
+        "displayName": "Column Head",
+        "purpose": "Sticky table heads."
       },
       "label": {
         "displayName": "Label",
-        "purpose": "Sticky data-table headers at 65% of the text colour."
+        "purpose": "Figure captions and small menu labels."
       },
-      "figure-label": {
-        "displayName": "Figure Label",
-        "purpose": "Lowercase caption under each marquee figure."
+      "body": {
+        "displayName": "Body",
+        "purpose": "Sentences, prompt-bar status, empty-state copy (max 46ch)."
       },
       "mono": {
         "displayName": "Mono",
@@ -281,219 +541,286 @@
     },
     "shadows": [
       {
-        "name": "marquee-lift",
-        "value": "0 1px 0 color-mix(in oklab, var(--marquee-ink) 30%, transparent) inset, 0 6px 18px -8px rgb(0 0 0 / 0.45)",
-        "purpose": "The marquee plate only; the single lifted object on a screen."
+        "name": "plate",
+        "value": "inset 0 1px 0 var(--trim-hi), 0 12px 28px -18px rgb(0 0 0 / 0.7)",
+        "purpose": "Panels and game cards: chrome top edge, soft fall-off."
       },
       {
-        "name": "selection-ring",
-        "value": "inset 0 0 0 1.5px var(--color-primary)",
-        "purpose": "A picked game tile; inset ring, not elevation."
+        "name": "dialog",
+        "value": "inset 0 1px 0 var(--trim-hi), 0 24px 60px -20px rgb(0 0 0 / 0.8)",
+        "purpose": "Modal boxes."
+      },
+      {
+        "name": "prompt-bar",
+        "value": "inset 0 1px 0 var(--trim-hi), 0 -10px 24px -18px rgb(0 0 0 / 0.6)",
+        "purpose": "Bottom bars cast upward."
+      },
+      {
+        "name": "plate-button",
+        "value": "inset 0 1px 0 var(--trim-hi), 0 1px 2px rgb(0 0 0 / 0.35)",
+        "purpose": "Default buttons."
+      },
+      {
+        "name": "primary-button",
+        "value": "inset 0 1px 0 rgb(255 255 255 / 0.4), inset 0 -1px 0 rgb(0 0 0 / 0.25), 0 6px 16px -8px color-mix(in oklab, var(--color-primary) 80%, transparent)",
+        "purpose": "The one flame action: glass edges and a coloured glow."
+      },
+      {
+        "name": "well",
+        "value": "inset 0 1px 3px rgb(0 0 0 / 0.35)",
+        "purpose": "Inputs and selects."
+      },
+      {
+        "name": "well-focus",
+        "value": "inset 0 1px 3px rgb(0 0 0 / 0.35), 0 0 0 3px color-mix(in oklab, var(--color-primary) 20%, transparent)",
+        "purpose": "Focused field ring."
+      },
+      {
+        "name": "tube",
+        "value": "inset 0 1px 2px rgb(0 0 0 / 0.6), 0 1px 0 var(--trim-hi)",
+        "purpose": "Star-power tube well."
+      },
+      {
+        "name": "tube-glow",
+        "value": "0 0 10px color-mix(in oklab, var(--color-accent) 55%, transparent)",
+        "purpose": "Star-power fill glow."
+      },
+      {
+        "name": "raised-lettering",
+        "value": "text-shadow: 0 2px 0 color-mix(in oklab, var(--color-base-300) 65%, black), 0 8px 18px color-mix(in oklab, var(--color-base-300) 80%, transparent)",
+        "purpose": "Display titles only."
+      },
+      {
+        "name": "sticker-drop",
+        "value": "filter: drop-shadow(0 3px 0 rgb(0 0 0 / 0.35)) drop-shadow(0 8px 14px rgb(0 0 0 / 0.35))",
+        "purpose": "Starburst sticker only."
+      },
+      {
+        "name": "trim-hi",
+        "value": "color-mix(in oklab, var(--color-base-content) 16%, transparent)",
+        "purpose": "Chrome top edge colour."
+      },
+      {
+        "name": "hairline",
+        "value": "color-mix(in oklab, var(--color-base-content) 9%, transparent)",
+        "purpose": "Borders and structural dividers."
       }
     ],
     "motion": [
       {
         "name": "ease-out-expo",
         "value": "cubic-bezier(0.16, 1, 0.3, 1)",
-        "purpose": "Marquee letter drop and the tab underline."
+        "purpose": "Title slam, tab underline, tube fill and sweep."
       },
       {
-        "name": "marquee-letter-in",
-        "value": "220ms, 14ms stagger per letter",
-        "purpose": "Letters drop into their slots when the plate title changes."
+        "name": "ease-out-quint",
+        "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "Starburst pop, pick tilt on hover."
       },
       {
-        "name": "bulb-chase",
-        "value": "900ms steps(1, end) infinite",
-        "purpose": "Bulb row chase while the total is unknown."
+        "name": "title-slam",
+        "value": "320ms ease-out-expo; from scale(1.12) translateY(-0.08em) blur(3px) opacity 0",
+        "purpose": "Display title lands whenever it changes."
       },
       {
-        "name": "bulb-fill",
-        "value": "180ms ease-out",
-        "purpose": "Bulbs lighting as progress advances."
+        "name": "starburst-pop",
+        "value": "420ms ease-out-quint; from rotate(-30deg) scale(0.4) opacity 0 to rotate(-8deg)",
+        "purpose": "Sticker pops whenever the count changes."
+      },
+      {
+        "name": "tube-fill",
+        "value": "width/left 260ms ease-out-expo",
+        "purpose": "Progress advances."
+      },
+      {
+        "name": "tube-sweep",
+        "value": "1.1s ease-out-expo infinite alternate, 32% fill from 0 to 68%",
+        "purpose": "Unknown totals."
       },
       {
         "name": "tab-underline",
-        "value": "180ms",
-        "purpose": "Active tab underline scaling in."
+        "value": "transform 220ms ease-out-expo; pool opacity 200ms ease-out",
+        "purpose": "Active tab lights."
       },
       {
-        "name": "state-fade",
-        "value": "120ms to 150ms ease-out",
-        "purpose": "Hover washes, row hover, tile selection, dropdown fade and scale (150ms)."
+        "name": "hover",
+        "value": "120 to 150ms ease-out",
+        "purpose": "Row, button, card and tab colour changes."
+      },
+      {
+        "name": "dropdown",
+        "value": "opacity and scale(0.95) 150ms ease-out",
+        "purpose": "Dropdown open and close."
       },
       {
         "name": "reduced-motion",
         "value": "prefers-reduced-motion: reduce",
-        "purpose": "Letter drops and bulb chases stop."
+        "purpose": "Slam and pop stop; the sweep becomes a still full fill at 45% opacity."
       }
     ],
     "breakpoints": [
       {
-        "name": "narrow-columns",
-        "value": "1100px",
-        "purpose": "Browse drops genre and year columns."
+        "name": "min-window",
+        "value": "940px"
       },
       {
-        "name": "min-window",
-        "value": "940px",
-        "purpose": "Minimum window; Setlists review replaces the game picker."
+        "name": "browse-drop-columns",
+        "value": "max-width: 1100px"
+      },
+      {
+        "name": "short-window",
+        "value": "max-height: 760px"
       },
       {
         "name": "3xl",
         "value": "1900px"
       }
-    ],
-    "themes": {
-      "houseThemes": [
-        "marquee (default, dark)",
-        "matinee (light)"
-      ],
-      "legacyThemes": [
-        "dark",
-        "business",
-        "dim",
-        "night",
-        "sunset",
-        "synthwave",
-        "aqua",
-        "emerald",
-        "lemonade",
-        "nord",
-        "valentine",
-        "winter",
-        "aren",
-        "froogs"
-      ],
-      "customThemeJson": true,
-      "rule": "Components follow every theme through daisyUI tokens; the marquee plate is base-content and its letters base-100."
-    }
+    ]
   },
   "components": [
-    {
-      "name": "Marquee Plate",
-      "kind": "custom",
-      "refersTo": "marquee-plate",
-      "description": "The one backlit letterboard per screen: headline left at Marquee Large, figures right, bulb row beneath for progress.",
-      "html": "<div class=\"ds-marquee-wrap\"><div class=\"ds-marquee\"><h1 class=\"ds-marquee-letters ds-marquee-lg\">Guitar Hero III</h1><div class=\"ds-marquee-meta\"><div class=\"ds-marquee-figure\"><span class=\"ds-marquee-letters ds-marquee-md\">86</span><span class=\"ds-marquee-figure-label\">charts found</span></div><div class=\"ds-marquee-figure\"><span class=\"ds-marquee-letters ds-marquee-md ds-marquee-red\">5</span><span class=\"ds-marquee-figure-label\">missing</span></div></div></div><div class=\"ds-bulbs\" role=\"progressbar\" aria-label=\"Progress\" aria-valuenow=\"60\" aria-valuemin=\"0\" aria-valuemax=\"100\"><span class=\"ds-bulb lit\"></span><span class=\"ds-bulb lit\"></span><span class=\"ds-bulb lit\"></span><span class=\"ds-bulb lit\"></span><span class=\"ds-bulb lit\"></span><span class=\"ds-bulb lit\"></span><span class=\"ds-bulb lit\"></span><span class=\"ds-bulb lit\"></span><span class=\"ds-bulb lit\"></span><span class=\"ds-bulb lit\"></span><span class=\"ds-bulb lit\"></span><span class=\"ds-bulb lit\"></span><span class=\"ds-bulb lit\"></span><span class=\"ds-bulb lit\"></span><span class=\"ds-bulb lit\"></span><span class=\"ds-bulb err\"></span><span class=\"ds-bulb err\"></span><span class=\"ds-bulb\"></span><span class=\"ds-bulb\"></span><span class=\"ds-bulb\"></span><span class=\"ds-bulb\"></span><span class=\"ds-bulb\"></span><span class=\"ds-bulb\"></span><span class=\"ds-bulb\"></span><span class=\"ds-bulb\"></span><span class=\"ds-bulb\"></span><span class=\"ds-bulb\"></span><span class=\"ds-bulb\"></span></div></div>",
-      "css": ".ds-marquee-wrap { font-family: 'Barlow', 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif; } .ds-marquee { --plate: var(--color-base-content, #ebe6da); --ink: var(--color-base-100, #17181f); position: relative; display: flex; align-items: center; gap: 1.5rem; min-height: 3.25rem; padding: 0.35rem 1rem; border-radius: 0.375rem; background-color: var(--plate); background-image: repeating-linear-gradient(to bottom, transparent 0, transparent calc(0.5rem - 1px), color-mix(in oklab, var(--ink) 9%, transparent) calc(0.5rem - 1px), color-mix(in oklab, var(--ink) 9%, transparent) 0.5rem); color: var(--ink); box-shadow: 0 1px 0 color-mix(in oklab, var(--ink) 30%, transparent) inset, 0 6px 18px -8px rgb(0 0 0 / 0.45); } .ds-marquee::before { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: radial-gradient(120% 160% at 50% 45%, color-mix(in oklab, white 14%, transparent) 0%, transparent 55%, color-mix(in oklab, var(--ink) 9%, transparent) 100%); } .ds-marquee > * { position: relative; margin: 0; } .ds-marquee-letters { font-family: 'League Gothic', 'Barlow Condensed', 'Arial Narrow', sans-serif; font-weight: 400; line-height: 1; text-transform: uppercase; letter-spacing: 0.045em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .ds-marquee-lg { font-size: 2.5rem; } .ds-marquee-md { font-size: 1.5rem; } .ds-marquee-red { color: var(--color-secondary, #d42a37); } .ds-marquee-meta { display: flex; align-items: baseline; gap: 1.25rem; margin-left: auto; flex-shrink: 0; } .ds-marquee-figure { display: flex; flex-direction: column; align-items: flex-end; line-height: 1; } .ds-marquee-figure-label { font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.04em; opacity: 0.7; margin-top: 0.2rem; } .ds-bulbs { display: flex; justify-content: space-between; gap: 2px; height: 6px; margin: 0.4rem 0.25rem 0; } .ds-bulb { flex: 0 0 6px; height: 6px; border-radius: 999px; background: color-mix(in oklab, var(--color-base-content, #ebe6da) 14%, transparent); transition: background-color 180ms ease-out; } .ds-bulb.lit { background: var(--color-primary, #ffb12b); } .ds-bulb.err { background: var(--color-error, #ff5a5f); }"
-    },
     {
       "name": "Primary Button",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "The screen's one commit action: amber, verb plus count, leading icon.",
-      "html": "<button class=\"ds-btn-primary\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 16 16\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M.5 9.9a.5.5 0 0 1 .5.5v2.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2.5a.5.5 0 0 1 1 0v2.5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v-2.5a.5.5 0 0 1 .5-.5z\"/><path d=\"M7.646 11.854a.5.5 0 0 0 .708 0l3-3a.5.5 0 0 0-.708-.708L8.5 10.293V1.5a.5.5 0 0 0-1 0v8.793L5.354 8.146a.5.5 0 1 0-.708.708l3 3z\"/></svg> Download 82 charts</button>",
-      "css": ".ds-btn-primary { font-family: 'Barlow', 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif; display: inline-flex; align-items: center; gap: 0.5rem; height: 2.5rem; padding: 0 1rem; font-size: 0.875rem; font-weight: 600; background: var(--color-primary, #ffb12b); color: var(--color-primary-content, #1d1304); border: 1px solid var(--color-primary, #ffb12b); border-radius: 0.25rem; cursor: pointer; transition: background-color 150ms ease-out; } .ds-btn-primary:hover { background: color-mix(in oklab, var(--color-primary, #ffb12b) 88%, black); } .ds-btn-primary:focus-visible { outline: 2px solid var(--color-primary, #ffb12b); outline-offset: 2px; } .ds-btn-primary:active { transform: translateY(1px); } .ds-btn-primary:disabled { background: color-mix(in oklab, var(--color-base-content, #ebe6da) 10%, transparent); color: color-mix(in oklab, var(--color-base-content, #ebe6da) 40%, transparent); border-color: transparent; cursor: not-allowed; }"
+      "description": "The one flame-orange action of a prompt bar: glassy, glowing, an icon or nothing in front.",
+      "html": "<div class=\"ds-host-pb\"><button class=\"ds-btn-primary\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 16 16\" fill=\"currentColor\"><path d=\"M8 1a.75.75 0 0 1 .75.75v7.19l2.22-2.22a.75.75 0 1 1 1.06 1.06l-3.5 3.5a.75.75 0 0 1-1.06 0l-3.5-3.5a.75.75 0 1 1 1.06-1.06l2.22 2.22V1.75A.75.75 0 0 1 8 1zM2.75 13.5h10.5a.75.75 0 0 1 0 1.5H2.75a.75.75 0 0 1 0-1.5z\"/></svg>Download</button></div>",
+      "css": ".ds-host-pb{--color-base-100:#16121a;--color-base-200:#100d13;--color-base-300:#0a080c;--color-base-content:#f3ede6;--color-primary:#ff7a1f;--color-primary-content:#1e0b01;--color-accent:#38c8ff;--color-success:#2ccb64;--color-warning:#ffcf3a;--color-error:#ff4a4a;--hairline:color-mix(in oklab,var(--color-base-content) 9%,transparent);--trim-hi:color-mix(in oklab,var(--color-base-content) 16%,transparent);--plate:color-mix(in oklab,var(--color-base-content) 4.5%,var(--color-base-100));--plate-hi:color-mix(in oklab,var(--color-base-content) 7%,var(--color-base-100));--well:color-mix(in oklab,var(--color-base-300) 72%,var(--color-base-100));}.ds-host-pb{padding:16px;background:var(--color-base-100);}.ds-btn-primary{font-family:'Barlow Condensed','Barlow','Arial Narrow',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:14px;display:inline-flex;align-items:center;gap:.45rem;height:32px;padding:0 12px;border-radius:6px;cursor:pointer;transition:background-color 120ms ease-out,box-shadow 120ms ease-out;border:1px solid var(--color-primary);background:linear-gradient(to bottom,color-mix(in oklab,white 22%,transparent),transparent 55%),var(--color-primary);color:var(--color-primary-content);box-shadow:inset 0 1px 0 rgb(255 255 255/.4),inset 0 -1px 0 rgb(0 0 0/.25),0 6px 16px -8px color-mix(in oklab,var(--color-primary) 80%,transparent);text-shadow:0 1px 0 rgb(255 255 255/.2);}.ds-btn-primary:hover{background-color:color-mix(in oklab,white 10%,var(--color-primary));background:linear-gradient(to bottom,color-mix(in oklab,white 22%,transparent),transparent 55%),color-mix(in oklab,white 10%,var(--color-primary));}.ds-btn-primary:focus-visible{outline:2px solid var(--color-primary);outline-offset:2px;}"
     },
     {
-      "name": "Ghost Button",
+      "name": "Plate Button with Fret Key",
       "kind": "button",
-      "refersTo": "button-ghost",
-      "description": "Secondary actions in toolbars and rows: no fill until hover.",
-      "html": "<button class=\"ds-btn-ghost\">Clear</button>",
-      "css": ".ds-btn-ghost { font-family: 'Barlow', 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif; display: inline-flex; align-items: center; gap: 0.375rem; height: 2rem; padding: 0 0.75rem; font-size: 0.875rem; font-weight: 600; background: transparent; color: var(--color-base-content, #ebe6da); border: 1px solid transparent; border-radius: 0.25rem; cursor: pointer; transition: background-color 120ms ease-out; } .ds-btn-ghost:hover { background: color-mix(in oklab, var(--color-base-content, #ebe6da) 9%, transparent); } .ds-btn-ghost:focus-visible { outline: 2px solid var(--color-primary, #ffb12b); outline-offset: 2px; }"
+      "refersTo": "button-plate",
+      "description": "Every other action: menu capitals on a metal plate, led by a fret key whose colour is the action grammar.",
+      "html": "<div class=\"ds-host-pl\"><button class=\"ds-btn-plate\"><span class=\"ds-fret\" style=\"--fret:#ff4a4a\"></span>Cancel</button><button class=\"ds-btn-plate\"><span class=\"ds-fret\" style=\"--fret:#ffcf3a\"></span>Show all</button><button class=\"ds-btn-plate\"><span class=\"ds-fret\" style=\"--fret:#4a9bff\"></span>1 library folder</button><button class=\"ds-btn-plate\"><span class=\"ds-fret\" style=\"--fret:#ff8a1f\"></span>Retry</button><button class=\"ds-btn-plate\"><span class=\"ds-fret\" style=\"--fret:#2ccb64\"></span>Add folder</button></div>",
+      "css": ".ds-host-pl{--color-base-100:#16121a;--color-base-200:#100d13;--color-base-300:#0a080c;--color-base-content:#f3ede6;--color-primary:#ff7a1f;--color-primary-content:#1e0b01;--color-accent:#38c8ff;--color-success:#2ccb64;--color-warning:#ffcf3a;--color-error:#ff4a4a;--hairline:color-mix(in oklab,var(--color-base-content) 9%,transparent);--trim-hi:color-mix(in oklab,var(--color-base-content) 16%,transparent);--plate:color-mix(in oklab,var(--color-base-content) 4.5%,var(--color-base-100));--plate-hi:color-mix(in oklab,var(--color-base-content) 7%,var(--color-base-100));--well:color-mix(in oklab,var(--color-base-300) 72%,var(--color-base-100));}.ds-host-pl{display:flex;flex-wrap:wrap;gap:8px;padding:16px;background:var(--color-base-100);}.ds-fret{display:inline-block;width:11px;height:15px;border-radius:6px 6px 4px 4px;background:linear-gradient(to bottom,rgb(255 255 255/.55) 0 18%,transparent 46%),linear-gradient(to bottom,color-mix(in oklab,white 18%,var(--fret)),color-mix(in oklab,black 22%,var(--fret)));box-shadow:inset 0 0 0 1px color-mix(in oklab,black 35%,var(--fret)),0 1px 0 rgb(0 0 0/.35);}.ds-btn-plate{font-family:'Barlow Condensed','Barlow','Arial Narrow',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:14px;display:inline-flex;align-items:center;gap:.45rem;height:32px;padding:0 12px;border-radius:6px;cursor:pointer;transition:background-color 120ms ease-out,box-shadow 120ms ease-out;color:var(--color-base-content);border:1px solid var(--hairline);background:linear-gradient(to bottom,color-mix(in oklab,var(--color-base-content) 5%,transparent),transparent),var(--plate-hi);box-shadow:inset 0 1px 0 var(--trim-hi),0 1px 2px rgb(0 0 0/.35);}.ds-btn-plate:hover{background-color:color-mix(in oklab,var(--color-base-content) 11%,var(--color-base-100));background:linear-gradient(to bottom,color-mix(in oklab,var(--color-base-content) 5%,transparent),transparent),color-mix(in oklab,var(--color-base-content) 11%,var(--color-base-100));}.ds-btn-plate .ds-fret{margin-left:-1.6px;}.ds-btn-plate:focus-visible{outline:2px solid var(--color-primary);outline-offset:2px;}"
     },
     {
-      "name": "Segmented Status Filter",
-      "kind": "chip",
-      "refersTo": "segment-active",
-      "description": "A join of small buttons; the chosen segment reverses like the marquee, empty segments step back. Each carries its bulb glyph and a tabular count.",
-      "html": "<div class=\"ds-join\" role=\"group\" aria-label=\"Show\"><button class=\"ds-seg is-active\" aria-pressed=\"true\">All <span class=\"ds-count\">141</span></button><button class=\"ds-seg\" aria-pressed=\"false\"><span class=\"ds-glyph ds-lit\"></span>Official <span class=\"ds-count\">84</span></button><button class=\"ds-seg\" aria-pressed=\"false\"><span class=\"ds-glyph ds-half\"></span>Fallback <span class=\"ds-count\">2</span></button><button class=\"ds-seg\" aria-pressed=\"false\" disabled><span class=\"ds-glyph ds-struck\"></span>Errors <span class=\"ds-count\">0</span></button></div>",
-      "css": ".ds-join { display: inline-flex; font-family: 'Barlow', 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif; } .ds-seg { display: inline-flex; align-items: center; gap: 0.375rem; height: 2rem; padding: 0 0.75rem; font: inherit; font-size: 0.875rem; font-weight: 600; background: var(--color-base-200, #111218); color: var(--color-base-content, #ebe6da); border: 1px solid color-mix(in oklab, var(--color-base-content, #ebe6da) 8%, transparent); margin-left: -1px; cursor: pointer; } .ds-seg:first-child { border-radius: 0.25rem 0 0 0.25rem; margin-left: 0; } .ds-seg:last-child { border-radius: 0 0.25rem 0.25rem 0; } .ds-seg:hover { background: color-mix(in oklab, var(--color-base-content, #ebe6da) 9%, var(--color-base-200, #111218)); } .ds-seg:focus-visible { outline: 2px solid var(--color-primary, #ffb12b); outline-offset: 2px; position: relative; z-index: 1; } .ds-seg.is-active { background: var(--color-base-content, #ebe6da); color: var(--color-base-100, #17181f); border-color: transparent; } .ds-seg:disabled { background: transparent; border-color: transparent; opacity: 0.45; cursor: default; } .ds-count { opacity: 0.6; font-variant-numeric: tabular-nums; } .ds-glyph { width: 0.625rem; height: 0.625rem; border-radius: 999px; display: inline-block; } .ds-lit { background: var(--color-primary, #ffb12b); } .ds-half { background: linear-gradient(90deg, var(--color-primary, #ffb12b) 50%, transparent 50%); box-shadow: inset 0 0 0 1.5px var(--color-primary, #ffb12b); } .ds-struck { box-shadow: inset 0 0 0 1.5px var(--color-error, #ff5a5f); background: linear-gradient(135deg, transparent calc(50% - 0.75px), var(--color-error, #ff5a5f) calc(50% - 0.75px), var(--color-error, #ff5a5f) calc(50% + 0.75px), transparent calc(50% + 0.75px)); }"
-    },
-    {
-      "name": "Search Field",
+      "name": "Input Well",
       "kind": "input",
-      "refersTo": "input-field",
-      "description": "Small daisyUI input with a leading search icon; the wrapper draws the amber focus ring.",
-      "html": "<label class=\"ds-input\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 16 16\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.868-3.834zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z\"/></svg><input type=\"search\" placeholder=\"Filter songs\" /></label>",
-      "css": ".ds-input { font-family: 'Barlow', 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif; display: inline-flex; align-items: center; gap: 0.5rem; width: 13rem; height: 2rem; padding: 0 0.75rem; background: var(--color-base-100, #17181f); color: var(--color-base-content, #ebe6da); border: 1px solid color-mix(in oklab, var(--color-base-content, #ebe6da) 20%, transparent); border-radius: 0.25rem; } .ds-input svg { opacity: 0.6; flex-shrink: 0; } .ds-input input { flex: 1; min-width: 0; background: transparent; border: 0; color: inherit; font: inherit; font-size: 0.875rem; caret-color: var(--color-primary, #ffb12b); } .ds-input input::placeholder { color: color-mix(in oklab, var(--color-base-content, #ebe6da) 55%, transparent); } .ds-input input:focus-visible { outline: none; } .ds-input:focus-within { outline: 2px solid var(--color-primary, #ffb12b); outline-offset: 2px; }"
+      "refersTo": "input-well",
+      "description": "Fields sink into wells; focus lights the rim and a soft flame ring.",
+      "html": "<div class=\"ds-host-in\"><label class=\"ds-input\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 16 16\" fill=\"currentColor\" opacity=\".6\"><path d=\"M11.74 10.34a6.5 6.5 0 1 0-1.4 1.4l3.85 3.85a1 1 0 0 0 1.42-1.42l-3.87-3.83zM6.5 11a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9z\"/></svg><input placeholder=\"Search library\" /></label></div>",
+      "css": ".ds-host-in{--color-base-100:#16121a;--color-base-200:#100d13;--color-base-300:#0a080c;--color-base-content:#f3ede6;--color-primary:#ff7a1f;--color-primary-content:#1e0b01;--color-accent:#38c8ff;--color-success:#2ccb64;--color-warning:#ffcf3a;--color-error:#ff4a4a;--hairline:color-mix(in oklab,var(--color-base-content) 9%,transparent);--trim-hi:color-mix(in oklab,var(--color-base-content) 16%,transparent);--plate:color-mix(in oklab,var(--color-base-content) 4.5%,var(--color-base-100));--plate-hi:color-mix(in oklab,var(--color-base-content) 7%,var(--color-base-100));--well:color-mix(in oklab,var(--color-base-300) 72%,var(--color-base-100));}.ds-host-in{padding:16px;background:var(--color-base-100);}.ds-input{display:flex;align-items:center;gap:8px;width:260px;height:40px;padding:0 12px;border-radius:6px;border:1px solid var(--hairline);background:var(--well);box-shadow:inset 0 1px 3px rgb(0 0 0/.35);color:var(--color-base-content);transition:border-color 120ms ease-out,box-shadow 120ms ease-out;}.ds-input input{flex:1;min-width:0;border:0;background:transparent;color:inherit;font:400 15px 'Barlow',system-ui,sans-serif;outline:none;caret-color:var(--color-primary);}.ds-input:focus-within{border-color:color-mix(in oklab,var(--color-primary) 70%,transparent);box-shadow:inset 0 1px 3px rgb(0 0 0/.35),0 0 0 3px color-mix(in oklab,var(--color-primary) 20%,transparent);}"
     },
     {
       "name": "Title Bar Tabs",
       "kind": "nav",
       "refersTo": "tab-link",
-      "description": "40px draggable title bar: wordmark, tabs with an amber underline that scales in, window buttons.",
-      "html": "<header class=\"ds-titlebar\"><span class=\"ds-wordmark\">bridge <b>HERO</b></span><nav class=\"ds-tabs\" aria-label=\"Sections\"><a href=\"#\" class=\"ds-tab\">Browse</a><a href=\"#\" class=\"ds-tab is-active\" aria-current=\"page\">Setlists</a><a href=\"#\" class=\"ds-tab\">Library</a><a href=\"#\" class=\"ds-tab\">Settings</a></nav></header>",
-      "css": ".ds-titlebar { font-family: 'Barlow', 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif; display: flex; align-items: stretch; height: 40px; background: var(--color-base-200, #111218); border-bottom: 1px solid color-mix(in oklab, var(--color-base-content, #ebe6da) 8%, transparent); color: var(--color-base-content, #ebe6da); } .ds-wordmark { display: flex; align-items: center; gap: 0.375rem; padding: 0 1.25rem 0 1rem; font-size: 0.95rem; } .ds-wordmark b { font-family: 'League Gothic', 'Barlow Condensed', 'Arial Narrow', sans-serif; font-weight: 400; font-size: 1.2rem; letter-spacing: 0.06em; color: color-mix(in oklab, var(--color-primary, #ffb12b) 78%, var(--color-base-content, #ebe6da)); } .ds-tabs { display: flex; align-items: stretch; } .ds-tab { position: relative; display: flex; align-items: center; padding: 0 0.85rem; font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.01em; text-decoration: none; color: color-mix(in oklab, var(--color-base-content, #ebe6da) 62%, transparent); transition: color 150ms ease-out; } .ds-tab:hover, .ds-tab.is-active { color: var(--color-base-content, #ebe6da); } .ds-tab:focus-visible { outline: 2px solid var(--color-primary, #ffb12b); outline-offset: 2px; } .ds-tab::after { content: ''; position: absolute; left: 0.85rem; right: 0.85rem; bottom: 0; height: 2px; border-radius: 2px 2px 0 0; background: var(--color-primary, #ffb12b); transform: scaleX(0); transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-tab.is-active::after { transform: scaleX(1); }"
+      "description": "Menu-capital tabs; the active one stands under a spot with a flame underline and a pool of light.",
+      "html": "<nav class=\"ds-titlebar\"><span class=\"ds-brand\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 1024 1024\"><path d=\"M512 980C452 980 104 596 104 332C104 132 296 44 512 44C728 44 920 132 920 332C920 596 572 980 512 980Z\" fill=\"#ff7a1f\" stroke=\"#ffb46a\" stroke-width=\"30\"/></svg><span class=\"ds-word\">Bridge <span class=\"ds-hero\">Hero</span></span></span><a class=\"ds-tab\">Browse</a><a class=\"ds-tab is-active\">Setlists</a><a class=\"ds-tab\">Library</a><a class=\"ds-tab\">Settings</a></nav>",
+      "css": ".ds-titlebar{--color-base-100:#16121a;--color-base-200:#100d13;--color-base-300:#0a080c;--color-base-content:#f3ede6;--color-primary:#ff7a1f;--color-primary-content:#1e0b01;--color-accent:#38c8ff;--color-success:#2ccb64;--color-warning:#ffcf3a;--color-error:#ff4a4a;--hairline:color-mix(in oklab,var(--color-base-content) 9%,transparent);--trim-hi:color-mix(in oklab,var(--color-base-content) 16%,transparent);--plate:color-mix(in oklab,var(--color-base-content) 4.5%,var(--color-base-100));--plate-hi:color-mix(in oklab,var(--color-base-content) 7%,var(--color-base-100));--well:color-mix(in oklab,var(--color-base-300) 72%,var(--color-base-100));}.ds-titlebar{display:flex;align-items:stretch;height:44px;background:linear-gradient(to bottom,color-mix(in oklab,var(--color-base-content) 5%,var(--color-base-200)),var(--color-base-300));box-shadow:inset 0 -1px 0 var(--hairline);}.ds-brand{display:flex;align-items:center;gap:8px;padding:0 20px 0 14px;color:var(--color-base-content);}.ds-word{font-family:'Metal Mania','Barlow Condensed',serif;font-size:21px;line-height:1;}.ds-hero{color:color-mix(in oklab,var(--color-primary) 85%,var(--color-base-content));}.ds-tab{position:relative;display:flex;align-items:center;padding:0 12.8px;font:700 15px 'Barlow Condensed','Arial Narrow',sans-serif;text-transform:uppercase;letter-spacing:.06em;color:color-mix(in oklab,var(--color-base-content) 58%,transparent);cursor:pointer;transition:color 150ms ease-out;}.ds-tab:hover{color:color-mix(in oklab,var(--color-base-content) 88%,transparent);}.ds-tab::before{content:'';position:absolute;inset:0;background:radial-gradient(60% 90% at 50% 100%,color-mix(in oklab,var(--color-primary) 22%,transparent),transparent 75%);opacity:0;transition:opacity 200ms ease-out;}.ds-tab::after{content:'';position:absolute;left:8px;right:8px;bottom:0;height:3px;border-radius:3px 3px 0 0;background:linear-gradient(90deg,transparent,var(--color-primary) 22%,color-mix(in oklab,white 25%,var(--color-primary)) 50%,var(--color-primary) 78%,transparent);transform:scaleX(0);transition:transform 220ms cubic-bezier(.16,1,.3,1);}.ds-tab.is-active{color:var(--color-base-content);text-shadow:0 0 14px color-mix(in oklab,var(--color-primary) 45%,transparent);}.ds-tab.is-active::before{opacity:1;}.ds-tab.is-active::after{transform:scaleX(1);}.ds-tab:focus-visible{outline:2px solid var(--color-primary);outline-offset:2px;}"
     },
     {
-      "name": "Game Tile",
-      "kind": "card",
-      "refersTo": "panel",
-      "description": "Flat panel card in the Setlists grid; picking it lights the bulb and adds an inset amber ring over an amber wash.",
-      "html": "<button class=\"ds-tile\" aria-pressed=\"true\"><span class=\"ds-tile-body\"><span class=\"ds-tile-name\">Guitar Hero III: Legends of Rock</span><span class=\"ds-tile-meta\">2007 · Neversoft</span><span class=\"ds-tile-count\">73 songs <span class=\"ds-tile-meta\">+ 68 DLC</span></span></span><span class=\"ds-tile-bulb\"></span><span class=\"ds-track\"><span class=\"ds-fill\" style=\"width:40%\"></span></span></button>",
-      "css": ".ds-tile { font-family: 'Barlow', 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif; display: grid; grid-template-columns: 1fr auto; gap: 0.5rem 0.75rem; align-items: center; width: 19rem; padding: 0.625rem; text-align: left; background: var(--color-base-200, #111218); color: var(--color-base-content, #ebe6da); border: 1px solid color-mix(in oklab, var(--color-base-content, #ebe6da) 7%, transparent); border-radius: 0.375rem; cursor: pointer; transition: background-color 150ms ease-out, box-shadow 150ms ease-out; } .ds-tile:hover { background: color-mix(in oklab, var(--color-base-content, #ebe6da) 4%, var(--color-base-200, #111218)); } .ds-tile:focus-visible { outline: 2px solid var(--color-primary, #ffb12b); outline-offset: 2px; } .ds-tile[aria-pressed='true'] { background: color-mix(in oklab, var(--color-primary, #ffb12b) 9%, var(--color-base-200, #111218)); box-shadow: inset 0 0 0 1.5px var(--color-primary, #ffb12b); } .ds-tile-body { display: flex; flex-direction: column; gap: 0.125rem; min-width: 0; } .ds-tile-name { font-weight: 600; font-size: 0.875rem; } .ds-tile-meta { font-size: 0.75rem; color: color-mix(in oklab, var(--color-base-content, #ebe6da) 62%, transparent); } .ds-tile-count { font-size: 0.75rem; font-variant-numeric: tabular-nums; margin-top: 0.25rem; } .ds-tile-bulb { width: 0.75rem; height: 0.75rem; border-radius: 999px; box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--color-base-content, #ebe6da) 55%, transparent); } .ds-tile[aria-pressed='true'] .ds-tile-bulb { background: var(--color-primary, #ffb12b); box-shadow: none; } .ds-track { grid-column: 1 / -1; height: 5px; border-radius: 2px; background: color-mix(in oklab, var(--color-base-content, #ebe6da) 12%, transparent); overflow: hidden; } .ds-fill { display: block; height: 100%; background: var(--color-primary, #ffb12b); }"
-    },
-    {
-      "name": "Bulb State Glyphs",
+      "name": "Stage Header",
       "kind": "custom",
-      "refersTo": "bulb-glyphs",
-      "description": "Shape carries the state, colour reinforces it: lit, owned, half, hollow, struck.",
-      "html": "<div class=\"ds-glyphs\"><span class=\"ds-g ds-g-lit\" role=\"img\" aria-label=\"Official chart\"></span><span class=\"ds-g ds-g-owned\" role=\"img\" aria-label=\"In your library\"></span><span class=\"ds-g ds-g-half\" role=\"img\" aria-label=\"Fallback chart\"></span><span class=\"ds-g ds-g-hollow\" role=\"img\" aria-label=\"Missing\"></span><span class=\"ds-g ds-g-struck\" role=\"img\" aria-label=\"Lookup failed\"></span></div>",
-      "css": ".ds-glyphs { display: flex; gap: 1rem; align-items: center; } .ds-g { display: inline-block; width: 0.75rem; height: 0.75rem; border-radius: 999px; } .ds-g-lit { background: var(--color-primary, #ffb12b); } .ds-g-owned { background: radial-gradient(closest-side, var(--color-primary, #ffb12b) 0 46%, transparent 52% 68%, var(--color-primary, #ffb12b) 74% 100%); } .ds-g-half { background: linear-gradient(90deg, var(--color-primary, #ffb12b) 50%, transparent 50%); box-shadow: inset 0 0 0 1.5px var(--color-primary, #ffb12b); } .ds-g-hollow { box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--color-base-content, #ebe6da) 55%, transparent); } .ds-g-struck { box-shadow: inset 0 0 0 1.5px var(--color-error, #ff5a5f); background: linear-gradient(135deg, transparent calc(50% - 0.75px), var(--color-error, #ff5a5f) calc(50% - 0.75px), var(--color-error, #ff5a5f) calc(50% + 0.75px), transparent calc(50% + 0.75px)); }"
+      "refersTo": "starburst",
+      "description": "The headline of every screen: Metal Mania title, starburst count sticker, figures, and the chrome rule with its glint.",
+      "html": "<div class=\"ds-stage\"><div class=\"ds-row\"><h1 class=\"ds-title\">Library</h1><span class=\"ds-burst\"><svg viewBox=\"0 0 100 100\"><polygon points=\"50,1 57.8,10.8 67.9,6.8 72.2,16.7 84.6,15.4 83.3,27.8 93.2,32.1 89.2,42.2 99,50 89.2,57.8 93.2,67.9 83.3,72.2 84.6,84.6 72.2,83.3 67.9,93.2 57.8,89.2 50,99 42.2,89.2 32.1,93.2 27.8,83.3 15.4,84.6 16.7,72.2 6.8,67.9 10.8,57.8 1,50 10.8,42.2 6.8,32.1 16.7,27.8 15.4,15.4 27.8,16.7 32.1,6.8 42.2,10.8\" style=\"fill:var(--color-primary);stroke:color-mix(in oklab,black 28%,var(--color-primary));stroke-width:2;stroke-linejoin:round\"/><circle cx=\"50\" cy=\"50\" r=\"34\" style=\"fill:none;stroke:rgb(255 255 255/.28);stroke-width:1.5\"/></svg><span><span class=\"ds-bv\">4,816</span><span class=\"ds-bl\">charts</span></span></span><div class=\"ds-figs\"><div class=\"ds-fig\"><span class=\"ds-fv\">4,809</span><span class=\"ds-fl\">with album art</span></div><div class=\"ds-fig\"><span class=\"ds-fv\">81</span><span class=\"ds-fl\">with video</span></div></div></div><div class=\"ds-rule\"></div></div>",
+      "css": ".ds-stage{--color-base-100:#16121a;--color-base-200:#100d13;--color-base-300:#0a080c;--color-base-content:#f3ede6;--color-primary:#ff7a1f;--color-primary-content:#1e0b01;--color-accent:#38c8ff;--color-success:#2ccb64;--color-warning:#ffcf3a;--color-error:#ff4a4a;--hairline:color-mix(in oklab,var(--color-base-content) 9%,transparent);--trim-hi:color-mix(in oklab,var(--color-base-content) 16%,transparent);--plate:color-mix(in oklab,var(--color-base-content) 4.5%,var(--color-base-100));--plate-hi:color-mix(in oklab,var(--color-base-content) 7%,var(--color-base-100));--well:color-mix(in oklab,var(--color-base-300) 72%,var(--color-base-100));}.ds-stage{display:flex;flex-direction:column;gap:9px;padding:16px;background:var(--color-base-100);color:var(--color-base-content);}.ds-row{display:flex;align-items:center;gap:16px;min-height:72px;}.ds-title{margin:0;font:400 38px/1 'Metal Mania','Barlow Condensed',serif;letter-spacing:.01em;text-shadow:0 2px 0 color-mix(in oklab,var(--color-base-300) 65%,black),0 8px 18px color-mix(in oklab,var(--color-base-300) 80%,transparent);animation:ds-slam 320ms cubic-bezier(.16,1,.3,1) both;}@keyframes ds-slam{from{transform:scale(1.12) translateY(-.08em);opacity:0;filter:blur(3px)}to{transform:none;opacity:1;filter:none}}.ds-burst{position:relative;display:inline-grid;place-items:center;width:68px;height:68px;transform:rotate(-8deg);color:var(--color-primary-content);text-align:center;line-height:1;filter:drop-shadow(0 3px 0 rgb(0 0 0/.35)) drop-shadow(0 8px 14px rgb(0 0 0/.35));animation:ds-pop 420ms cubic-bezier(.22,1,.36,1) both;}@keyframes ds-pop{from{transform:rotate(-30deg) scale(.4);opacity:0}to{transform:rotate(-8deg) scale(1);opacity:1}}.ds-burst>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;}.ds-bv{position:relative;font:800 19px 'Barlow Condensed',sans-serif;font-variant-numeric:tabular-nums;}.ds-bl{position:relative;display:block;margin-top:1.6px;font:700 10px 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.08em;}.ds-figs{display:flex;gap:24px;margin-left:auto;}.ds-fig{display:flex;flex-direction:column;align-items:flex-end;line-height:1;}.ds-fv{font:700 24px 'Barlow Condensed',sans-serif;font-variant-numeric:tabular-nums;}.ds-fl{margin-top:4px;font:600 12px 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.07em;color:color-mix(in oklab,var(--color-base-content) 62%,transparent);}.ds-rule{position:relative;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--color-primary),color-mix(in oklab,var(--color-base-content) 30%,transparent) 28%,color-mix(in oklab,var(--color-base-content) 8%,transparent) 70%,transparent);}.ds-rule::after{content:'';position:absolute;left:144px;top:-3px;width:72px;height:8px;border-radius:999px;background:radial-gradient(closest-side,color-mix(in oklab,white 85%,var(--color-primary)),transparent);opacity:.75;}@media (prefers-reduced-motion:reduce){.ds-title,.ds-burst{animation:none;}}"
+    },
+    {
+      "name": "Star-Power Tube",
+      "kind": "custom",
+      "refersTo": "star-power-tube",
+      "description": "Progress, never segmented: a glassy cyan fill in a sunk pill, with a red segment for failures.",
+      "html": "<div class=\"ds-host-sp\"><div class=\"ds-tube\" role=\"progressbar\" aria-valuenow=\"62\"><span class=\"ds-fill\" style=\"width:54%\"></span><span class=\"ds-err\" style=\"left:54%;width:8%\"></span></div></div>",
+      "css": ".ds-host-sp{--color-base-100:#16121a;--color-base-200:#100d13;--color-base-300:#0a080c;--color-base-content:#f3ede6;--color-primary:#ff7a1f;--color-primary-content:#1e0b01;--color-accent:#38c8ff;--color-success:#2ccb64;--color-warning:#ffcf3a;--color-error:#ff4a4a;--hairline:color-mix(in oklab,var(--color-base-content) 9%,transparent);--trim-hi:color-mix(in oklab,var(--color-base-content) 16%,transparent);--plate:color-mix(in oklab,var(--color-base-content) 4.5%,var(--color-base-100));--plate-hi:color-mix(in oklab,var(--color-base-content) 7%,var(--color-base-100));--well:color-mix(in oklab,var(--color-base-300) 72%,var(--color-base-100));}.ds-host-sp{padding:24px 16px;background:var(--color-base-100);}.ds-tube{position:relative;height:10px;border-radius:999px;overflow:hidden;background:var(--well);box-shadow:inset 0 1px 2px rgb(0 0 0/.6),0 1px 0 var(--trim-hi);}.ds-fill,.ds-err{position:absolute;top:0;bottom:0;border-radius:999px;transition:width 260ms cubic-bezier(.16,1,.3,1),left 260ms cubic-bezier(.16,1,.3,1);}.ds-fill{left:0;background:linear-gradient(to bottom,color-mix(in oklab,white 55%,transparent) 0 30%,transparent 55%),linear-gradient(to left,color-mix(in oklab,white 70%,var(--color-accent)),transparent 24px),var(--color-accent);box-shadow:0 0 10px color-mix(in oklab,var(--color-accent) 55%,transparent);}.ds-err{background:var(--color-error);}.ds-tube:hover .ds-fill{width:70% !important;}"
+    },
+    {
+      "name": "Note Gems",
+      "kind": "chip",
+      "refersTo": "data-row",
+      "description": "State marks: hit, on, owned star, half, miss, error. Shape carries the state, colour reinforces it.",
+      "html": "<div class=\"ds-host-gem\"><span class=\"ds-gem ds-hit\" title=\"hit\"></span><span class=\"ds-gem ds-on\" title=\"on\"></span><span class=\"ds-gem ds-owned\" title=\"owned\"></span><span class=\"ds-gem ds-half\" title=\"half\"></span><span class=\"ds-gem ds-miss\" title=\"miss\"></span><span class=\"ds-gem ds-error\" title=\"error\"></span></div>",
+      "css": ".ds-host-gem{--color-base-100:#16121a;--color-base-200:#100d13;--color-base-300:#0a080c;--color-base-content:#f3ede6;--color-primary:#ff7a1f;--color-primary-content:#1e0b01;--color-accent:#38c8ff;--color-success:#2ccb64;--color-warning:#ffcf3a;--color-error:#ff4a4a;--hairline:color-mix(in oklab,var(--color-base-content) 9%,transparent);--trim-hi:color-mix(in oklab,var(--color-base-content) 16%,transparent);--plate:color-mix(in oklab,var(--color-base-content) 4.5%,var(--color-base-100));--plate-hi:color-mix(in oklab,var(--color-base-content) 7%,var(--color-base-100));--well:color-mix(in oklab,var(--color-base-300) 72%,var(--color-base-100));}.ds-host-gem{display:flex;align-items:center;gap:14px;padding:16px;background:var(--color-base-100);}.ds-gem{display:inline-block;width:13px;height:13px;border-radius:999px;}.ds-hit{background:radial-gradient(circle at 50% 40%,rgb(255 255 255/.95) 0 20%,transparent 24%),radial-gradient(circle at 50% 30%,color-mix(in oklab,white 30%,var(--color-success)),var(--color-success) 60%,color-mix(in oklab,black 25%,var(--color-success)));box-shadow:0 0 0 1px color-mix(in oklab,black 30%,var(--color-success));}.ds-on{width:10px;height:10px;background:color-mix(in oklab,var(--color-base-content) 55%,transparent);}.ds-owned{border-radius:0;width:15px;height:15px;background:var(--color-accent);-webkit-mask:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1.5l3.1 6.9 7.4.7-5.6 5 1.6 7.4L12 17.8l-6.5 3.7 1.6-7.4-5.6-5 7.4-.7z'/%3E%3C/svg%3E\") center/contain no-repeat;mask:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1.5l3.1 6.9 7.4.7-5.6 5 1.6 7.4L12 17.8l-6.5 3.7 1.6-7.4-5.6-5 7.4-.7z'/%3E%3C/svg%3E\") center/contain no-repeat;}.ds-half{background:linear-gradient(90deg,var(--color-warning) 50%,transparent 50%);box-shadow:inset 0 0 0 1.5px var(--color-warning);}.ds-miss{box-shadow:inset 0 0 0 1.5px color-mix(in oklab,var(--color-base-content) 50%,transparent);}.ds-error{box-shadow:inset 0 0 0 1.5px var(--color-error);background:linear-gradient(135deg,transparent calc(50% - .8px),var(--color-error) calc(50% - .8px),var(--color-error) calc(50% + .8px),transparent calc(50% + .8px));}"
+    },
+    {
+      "name": "Song List Rows",
+      "kind": "card",
+      "refersTo": "data-row",
+      "description": "Plate rows 3px apart; hover tints flame; the selected song is a lit orange plate fading right.",
+      "html": "<table class=\"ds-table\"><thead><tr><th>Name</th><th>Artist</th><th>Year</th></tr></thead><tbody><tr><td class=\"ds-song\">A Story of Redemption</td><td>Darkest Hour</td><td>2026</td></tr><tr class=\"is-selected\"><td class=\"ds-song\">Supernova</td><td>Dreamwake</td><td>2025</td></tr><tr><td class=\"ds-song\">Everyday Horrors</td><td>Darkest Hour</td><td>2026</td></tr></tbody></table>",
+      "css": ".ds-table{--color-base-100:#16121a;--color-base-200:#100d13;--color-base-300:#0a080c;--color-base-content:#f3ede6;--color-primary:#ff7a1f;--color-primary-content:#1e0b01;--color-accent:#38c8ff;--color-success:#2ccb64;--color-warning:#ffcf3a;--color-error:#ff4a4a;--hairline:color-mix(in oklab,var(--color-base-content) 9%,transparent);--trim-hi:color-mix(in oklab,var(--color-base-content) 16%,transparent);--plate:color-mix(in oklab,var(--color-base-content) 4.5%,var(--color-base-100));--plate-hi:color-mix(in oklab,var(--color-base-content) 7%,var(--color-base-100));--well:color-mix(in oklab,var(--color-base-300) 72%,var(--color-base-100));}.ds-table{width:100%;border-collapse:separate;border-spacing:0 3px;padding:8px;background:var(--color-base-100);color:var(--color-base-content);font:400 15px 'Barlow',system-ui,sans-serif;font-variant-numeric:tabular-nums;}.ds-table th{text-align:left;padding:8px 12px;background:var(--color-base-200);font:700 13px 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.06em;color:color-mix(in oklab,var(--color-base-content) 62%,transparent);box-shadow:inset 0 -1px 0 var(--hairline);}.ds-table td{padding:9px 12px;background:color-mix(in oklab,var(--color-base-content) 3.5%,transparent);transition:background-color 120ms ease-out;}.ds-table td:first-child{border-radius:6px 0 0 6px;}.ds-table td:last-child{border-radius:0 6px 6px 0;}.ds-song{font:700 17px/1.15 'Barlow Condensed',sans-serif;letter-spacing:.01em;}.ds-table tbody tr:hover>td{background:color-mix(in oklab,var(--color-primary) 9%,transparent);}.ds-table tr.is-selected{background:linear-gradient(90deg,color-mix(in oklab,var(--color-primary) 34%,transparent),color-mix(in oklab,var(--color-primary) 12%,transparent) 50%,color-mix(in oklab,var(--color-primary) 5%,transparent));}.ds-table tr.is-selected>td,.ds-table tr.is-selected:hover>td{background:transparent;box-shadow:inset 0 1px 0 color-mix(in oklab,var(--color-primary) 55%,transparent);}"
+    },
+    {
+      "name": "Prompt Bar",
+      "kind": "custom",
+      "refersTo": "prompt-bar",
+      "description": "The screen's button legend: a status sentence left, plate buttons with fret keys and one primary right.",
+      "html": "<div class=\"ds-host-bar\"><div class=\"ds-bar\"><span class=\"ds-status\"><strong>100</strong> of <strong>4,816</strong> charts loaded</span><span style=\"flex:1\"></span><button class=\"ds-b\"><span class=\"ds-fret\" style=\"--fret:#4a9bff\"></span>1 library folder</button><button class=\"ds-b ds-p\">Scan library</button></div></div>",
+      "css": ".ds-host-bar{--color-base-100:#16121a;--color-base-200:#100d13;--color-base-300:#0a080c;--color-base-content:#f3ede6;--color-primary:#ff7a1f;--color-primary-content:#1e0b01;--color-accent:#38c8ff;--color-success:#2ccb64;--color-warning:#ffcf3a;--color-error:#ff4a4a;--hairline:color-mix(in oklab,var(--color-base-content) 9%,transparent);--trim-hi:color-mix(in oklab,var(--color-base-content) 16%,transparent);--plate:color-mix(in oklab,var(--color-base-content) 4.5%,var(--color-base-100));--plate-hi:color-mix(in oklab,var(--color-base-content) 7%,var(--color-base-100));--well:color-mix(in oklab,var(--color-base-300) 72%,var(--color-base-100));}.ds-host-bar{padding:16px;background:var(--color-base-100);}.ds-fret{display:inline-block;width:11px;height:15px;border-radius:6px 6px 4px 4px;background:linear-gradient(to bottom,rgb(255 255 255/.55) 0 18%,transparent 46%),linear-gradient(to bottom,color-mix(in oklab,white 18%,var(--fret)),color-mix(in oklab,black 22%,var(--fret)));box-shadow:inset 0 0 0 1px color-mix(in oklab,black 35%,var(--fret)),0 1px 0 rgb(0 0 0/.35);}.ds-bar{display:flex;align-items:center;gap:12px;min-height:48px;padding:6px 12px;border-radius:10px;background:linear-gradient(to bottom,color-mix(in oklab,var(--color-base-content) 6%,var(--color-base-200)),var(--color-base-200));border:1px solid var(--hairline);box-shadow:inset 0 1px 0 var(--trim-hi),0 -10px 24px -18px rgb(0 0 0/.6);}.ds-status{font:400 15px 'Barlow',system-ui,sans-serif;color:color-mix(in oklab,var(--color-base-content) 70%,transparent);}.ds-status strong{font:700 16px 'Barlow Condensed',sans-serif;color:var(--color-base-content);font-variant-numeric:tabular-nums;}.ds-b{font-family:'Barlow Condensed','Barlow','Arial Narrow',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:14px;display:inline-flex;align-items:center;gap:.45rem;height:32px;padding:0 12px;border-radius:6px;cursor:pointer;transition:background-color 120ms ease-out,box-shadow 120ms ease-out;color:var(--color-base-content);border:1px solid var(--hairline);background:var(--plate-hi);box-shadow:inset 0 1px 0 var(--trim-hi),0 1px 2px rgb(0 0 0/.35);}.ds-b:hover{background:color-mix(in oklab,var(--color-base-content) 11%,var(--color-base-100));}.ds-p{border-color:var(--color-primary);background:linear-gradient(to bottom,color-mix(in oklab,white 22%,transparent),transparent 55%),var(--color-primary);color:var(--color-primary-content);box-shadow:inset 0 1px 0 rgb(255 255 255/.4),inset 0 -1px 0 rgb(0 0 0/.25),0 6px 16px -8px color-mix(in oklab,var(--color-primary) 80%,transparent);}.ds-p:hover{background:linear-gradient(to bottom,color-mix(in oklab,white 22%,transparent),transparent 55%),color-mix(in oklab,white 10%,var(--color-primary));}.ds-b:focus-visible{outline:2px solid var(--color-primary);outline-offset:2px;}"
     }
   ],
   "narrative": {
-    "northStar": "The Venue Marquee",
-    "overview": "Every screen of Bridge Hero is a night street outside a concert venue. The ground is blue-black ink in three close steps; text is bone. Above the content of each tab hangs one backlit letterboard plate, the marquee, carrying that screen's single headline: what is showing, how much of it there is, and how far along the work is. Slotted black condensed capitals sit on thin letter-track ribs, and a row of bulbs under the plate counts progress. Everything below the plate is ordinary, familiar desktop controls on the theme's tokens: dense tables, segmented filters, small buttons, one amber primary action.\n\nThe system is dense and operational. Players come to search, queue in bulk and tidy a library, so the surface stays quiet and tabular, and the marquee is the only theatrical element. Bulb amber is the one action and selection colour. State is carried by bulb shape as well as colour, so a missing song reads as missing in any theme and to anyone who cannot separate amber from red.\n\nThe marquee is built from theme tokens, never from fixed colours: plate = the theme's text colour, letters = its ground colour. In the dark default it is a bone plate with ink letters; in the light theme it reverses to an ink plate with paper letters. The app also ships Bridge's legacy daisyUI themes (dark, business, dim, night, sunset, synthwave, aqua, emerald, lemonade, nord, valentine, winter, aren, froogs) and accepts user custom theme JSON. Every component must follow those themes through tokens; the hex values in the frontmatter describe the two house themes, Marquee (default, dark) and Matinee (light), not constants to paste into components.",
+    "northStar": "The Headliner's Song Menu",
+    "overview": "Bridge Hero is dressed as the front end of a rhythm game, scaled for a desk monitor in a dim room. Every screen opens like the game's song menu: a Metal Mania title lands under a warm stage spot, a rotated starburst sticker announces the screen's headline count, figures sit on the right in condensed menu capitals, and a chrome rule with a glint runs underneath, turning into a glowing star-power tube while work runs. Actions read like the game's button legend: menu-capital labels, each with a small fret key in the controller's fixed colours. State is drawn as note gems, never as words alone.\n\nThe material is a stage at night: a plum-black ground lit from above by a flame-orange spot and from the side by a cool star-power fill, with plates (panels, rows, bars) lifted off it by a lit chrome top edge and a soft fall-off shadow. Flame orange is the one action and the lit selection; star-power cyan is progress and ownership. Density is that of a working tool: long song lists in plate rows, filter wells, a bottom prompt bar per screen.\n\nEverything is drawn from daisyUI theme roles (`--color-*`) through `color-mix`, so the house themes Headliner (default, dark) and Soundcheck (light, the same stage with the house lights up), the twelve built-in daisyUI themes and imported custom theme JSON all keep working. Only the five fret colours and the platform close-button red are fixed. The look is Guitar Hero-like but original: no franchise logos, fonts, mascots or artwork, and never the ruled or segmented bar-chart aesthetic.",
     "keyCharacteristics": [
-      "One reversed marquee plate per screen, at the top of every tab except Browse, where it is the compact status strip at the bottom.",
-      "Marquee letters in League Gothic at three locked sizes; all other UI text in Barlow with tabular numerals.",
-      "Bulb amber is the action and selection colour; red letters on the plate signal trouble.",
-      "State is shape and colour together: lit, owned, half, hollow, struck.",
-      "Flat tonal panels with 1px hairlines; the plate is the only lifted object.",
-      "Everything themed through daisyUI tokens so every legacy and custom theme keeps working."
+      "A stage header on every screen except Browse (title, starburst count, figures, chrome rule or star-power tube).",
+      "Three voices: Metal Mania for screen titles and the wordmark only, Barlow Condensed menu capitals for everything that labels or commands, Barlow for reading.",
+      "Plates with chrome top edges on a spot-lit ground; inputs sunk into wells.",
+      "Fret keys as the action grammar; note gems as the state grammar.",
+      "One flame-orange primary per prompt bar; the selected row is a lit orange plate fading right.",
+      "Theme-role colour everywhere; fixed colour only for fret keys and the window close button."
     ],
     "rules": [
       {
-        "name": "The Token Reversal Rule",
-        "body": "The marquee plate is `base-content` and its letters are `base-100`, always through tokens, so it reverses correctly in every built-in, legacy and custom theme. Never give the plate a fixed colour.",
+        "name": "The Theme Role Rule",
+        "body": "Every colour except the frets and the close-button red is a `var(--color-*)` role or a `color-mix` of roles. A hex in a component is a bug, because custom theme JSON must restyle the whole app.",
         "section": "colors"
       },
       {
-        "name": "The One Bulb Colour Rule",
-        "body": "Amber (the theme's primary) is the only colour for action, selection and progress. A screen has one filled primary button for its main action; everything else is default, ghost or segmented.",
+        "name": "The One Flame Rule",
+        "body": "A prompt bar carries at most one flame-orange primary button; everything else is a plate button with a fret key. Orange elsewhere means \"selected\" or \"here\", never a second action.",
         "section": "colors"
       },
       {
-        "name": "The Red Letters Rule",
-        "body": "Red belongs to trouble: red letters on the plate, error text, struck bulbs. Never decorate with it.",
+        "name": "The Star Power Rule",
+        "body": "Cyan means work done or owned: the tube fill and the owned star. It is not a link colour or a decoration.",
         "section": "colors"
       },
       {
-        "name": "The Three Heights Rule",
-        "body": "Marquee letters come in exactly three fixed sizes (lg, md, sm). Never fluid, never a fourth size, never League Gothic off the plate except the wordmark and icon initials.",
+        "name": "The House Lights Rule",
+        "body": "On light themes flame orange is pulled toward the ink before it carries small text (the wordmark's \"Hero\" is 85% primary, 15% base-content). Primary at full strength is for fills, rings and large marks.",
+        "section": "colors"
+      },
+      {
+        "name": "The Three Voices Rule",
+        "body": "Metal Mania is for the screen title and the wordmark, nothing else. Anything that labels or commands is a Barlow Condensed menu capital. Anything you read as a sentence is Barlow.",
         "section": "typography"
       },
       {
-        "name": "The Counting Rule",
-        "body": "Numbers in tables, badges, counts, sizes and progress use tabular numerals so columns line up.",
+        "name": "The Own Casing Rule",
+        "body": "Names of songs, artists and games keep their own casing in the condensed bold song voice; only UI labels go to capitals.",
         "section": "typography"
       },
       {
-        "name": "The One Lit Object Rule",
-        "body": "Only the marquee casts a shadow and carries a backlight. Panels, cards and tables stay flat; selection is shown with an inset amber ring and wash, not elevation.",
+        "name": "The Chrome Edge Rule",
+        "body": "Every raised surface gets a 1px lit top edge from the theme ink; that edge, not a border colour, is what says \"plate\".",
+        "section": "elevation"
+      },
+      {
+        "name": "The Lit Things Glow Rule",
+        "body": "Coloured glow is reserved for what is active or running. Resting plates cast only neutral shadow.",
         "section": "elevation"
       }
     ],
     "dos": [
-      "Do style every component through daisyUI theme tokens (`base-100/200/300`, `base-content`, `primary`, `secondary`, `error`, `warning`) and `color-mix` of them, so the legacy themes and custom theme JSON keep working.",
-      "Do give every tab one marquee plate with its headline and figures, at the top (Browse: the compact strip at the bottom).",
-      "Do use only the three marquee sizes: 2.5rem, 1.5rem, 1.0625rem.",
-      "Do pair every state colour with a bulb shape (lit, owned, half, hollow, struck).",
-      "Do keep one amber primary button per screen, labelled with a verb and a count.",
-      "Do use tabular numerals for every count, size and column of numbers.",
-      "Do respect `prefers-reduced-motion` for letter drops and bulb chases."
+      "Do open every screen except Browse with the stage header: Metal Mania title, an optional starburst count, figures right, the chrome rule that becomes the star-power tube.",
+      "Do colour everything through daisyUI roles and `color-mix`, and check the result in Headliner, Soundcheck and at least one legacy theme.",
+      "Do lead every plate button with a fret key in its grammar colour (green go, red back or delete, yellow filter or select, blue folders, orange redo).",
+      "Do keep one flame-orange primary per prompt bar, carrying an icon or nothing rather than a fret.",
+      "Do draw state as note gems and progress as the star-power tube.",
+      "Do keep song, artist and game names in their own casing in the condensed bold song voice.",
+      "Do honour reduced motion: the title slam and sticker pop stop, the tube sweep becomes a still fill."
     ],
     "donts": [
-      "Don't put a second plate, or any other reversed or backlit strip, on a screen.",
-      "Don't give the marquee fixed colours; plate = `base-content`, letters = `base-100`.",
-      "Don't set League Gothic at fluid or in-between sizes, or use it for body, buttons or labels.",
-      "Don't signal state with colour alone, and don't use red for anything but trouble.",
-      "Don't add shadows or elevation to panels, cards or tables; selection is an inset amber ring.",
-      "Don't hard-code hex colours in components (the platform close-button red is the only exception)."
+      "Don't use ruled, segmented, dotted or stepped bars for progress or quantities; use the tube, gems, stars or exact numbers.",
+      "Don't use Metal Mania for anything but screen titles and the wordmark.",
+      "Don't put a hex colour in a component; only the five frets and the close-button hover are fixed.",
+      "Don't use flame orange for a second action, a link or decoration; it means the one action or the lit selection.",
+      "Don't add franchise logos, fonts, mascots or artwork, or anything inside the pick.",
+      "Don't give resting plates hard offset shadows or coloured glows; the hard 2px drop belongs to display lettering only.",
+      "Don't put small text in full-strength primary on a light theme."
     ]
   }
 }

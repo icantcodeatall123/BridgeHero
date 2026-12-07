@@ -10,43 +10,43 @@
 			(ngModelChange)="setSelected($event)" />
 		@if (isInLibrary()) {
 			<span class="tooltip tooltip-right flex" data-tip="In your library">
-				<span class="bulb bulb-owned" role="img" aria-label="In your library"></span>
+				<span class="gem gem-owned" role="img" aria-label="In your library"></span>
 			</span>
 		} @else {
-			<span class="bulb" aria-hidden="true"></span>
+			<span class="gem" aria-hidden="true"></span>
 		}
 	</div>
 </td>
 <!-- One line per row: long values truncate and show in full on hover. -->
-<td class="font-medium max-w-0 w-[34%]">
-	<div class="flex items-center gap-1.5 min-w-0">
+<td class="max-w-0 w-[34%]">
+	<div class="flex min-w-0 items-center gap-2">
+		<span class="song-title truncate" [title]="song()[0].name">{{ song()[0].name }}</span>
 		@if (song().length > 1) {
-			<span class="badge badge-sm badge-ghost shrink-0 px-1.5" [title]="song().length + ' charts of this song'">{{ song().length }}</span>
+			<span class="count-chip" [title]="song().length + ' charts of this song'">{{ song().length }} charts</span>
 		}
-		<span class="truncate" [title]="song()[0].name">{{ song()[0].name }}</span>
 	</div>
 </td>
 @if (hasColumn('artist')) {
-	<td class="max-w-0 w-[22%]"><div class="truncate" [title]="song()[0].artist">{{ song()[0].artist }}</div></td>
+	<td class="cell-artist max-w-0 w-[22%]"><div class="truncate" [title]="song()[0].artist">{{ song()[0].artist }}</div></td>
 }
 @if (hasColumn('album')) {
-	<td class="max-w-0 w-[24%]"><div class="truncate" [title]="song()[0].album || 'Various'">{{ song()[0].album || 'Various' }}</div></td>
+	<td class="muted max-w-0 w-[24%]"><div class="truncate" [title]="song()[0].album || 'Various'">{{ song()[0].album || 'Various' }}</div></td>
 }
 @if (hasColumn('genre')) {
-	<td class="col-genre max-w-0 w-[14%]"><div class="truncate" [title]="song()[0].genre || 'Various'">{{ song()[0].genre || 'Various' }}</div></td>
+	<td class="col-genre muted max-w-0 w-[14%]"><div class="truncate" [title]="song()[0].genre || 'Various'">{{ song()[0].genre || 'Various' }}</div></td>
 }
 @if (hasColumn('year')) {
-	<td class="col-year whitespace-nowrap tabular">{{ song()[0].year || 'Various' }}</td>
+	<td class="col-year muted whitespace-nowrap tabular">{{ song()[0].year || 'Various' }}</td>
 }
 @if (hasColumn('charter')) {
-	<td class="max-w-0 w-[16%]"><div class="truncate" [title]="song()[0].charter || 'Various'">{{ song()[0].charter || 'Various' }}</div></td>
+	<td class="muted max-w-0 w-[16%]"><div class="truncate" [title]="song()[0].charter || 'Various'">{{ song()[0].charter || 'Various' }}</div></td>
 }
 @if (hasColumn('length')) {
-	<td class="whitespace-nowrap">{{ songLength() }}</td>
+	<td class="muted whitespace-nowrap tabular">{{ songLength() }}</td>
 }
 @if (hasColumn('difficulty')) {
-	<td class="whitespace-nowrap">{{ songDifficulty() }}</td>
+	<td class="muted whitespace-nowrap tabular">{{ songDifficulty() }}</td>
 }
 @if (hasColumn('uploaded')) {
-	<td class="whitespace-nowrap">{{ uploaded() | date: 'yyyy-MM-dd' }}</td>
+	<td class="muted whitespace-nowrap tabular">{{ uploaded() | date: 'yyyy-MM-dd' }}</td>
 }

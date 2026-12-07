@@ -1,9 +1,10 @@
+import { DecimalPipe } from '@angular/common'
 import { Component, computed, inject, signal } from '@angular/core'
 
 import { SettingsService } from 'src-angular/app/core/services/settings.service'
 import { ToolInfo, ToolsStatus } from 'src-shared/interfaces/setlists.interface'
 
-import { MarqueeComponent } from '../shared/marquee/marquee.component'
+import { PageHeaderComponent } from '../shared/page-header/page-header.component'
 
 type ToolId = 'yt-dlp' | 'ffmpeg'
 
@@ -17,30 +18,100 @@ interface ToolRow {
 @Component({
 	selector: 'app-tools',
 	standalone: true,
-	imports: [MarqueeComponent],
+	imports: [PageHeaderComponent, DecimalPipe],
 	templateUrl: './tools.component.html',
 	host: { class: 'flex flex-col flex-1 min-h-0' },
 	styles: `
+		/* Scanner left and video tools right on a wide window, stacked below that. */
+		.tools-grid {
+			display: grid;
+			gap: 1.25rem 1rem;
+			align-items: start;
+		}
+		@media (min-width: 80rem) {
+			.tools-grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+		}
+
+		.help { font-size: 0.8125rem; line-height: 1.4; }
+		/* A plate's own title reads a step louder than the group label above it, like a lit menu entry. */
+		.panel-title {
+			font-size: 1rem;
+			letter-spacing: 0.05em;
+			color: var(--color-base-content);
+		}
+
+		/* Folder rows: label and hint on the left, the path well and its buttons on the right. */
 		.field {
 			display: grid;
 			grid-template-columns: minmax(0, 14rem) minmax(0, 1fr);
-			gap: 0.25rem 1.5rem;
+			align-items: center;
+			gap: 0.25rem 1.25rem;
 			padding: 0.75rem 0;
 		}
-		.field + .field, .tool-row + .tool-row {
-			border-top: 1px solid color-mix(in oklab, var(--color-base-content) 7%, transparent);
-		}
-		.help { font-size: 0.8125rem; line-height: 1.35; }
+		.field + .field { border-top: 1px solid var(--hairline); }
+		.field-label { font-size: 0.875rem; font-weight: 600; }
+
+		/* A chosen folder sits in a recessed well, a slot in the plate. */
 		.path {
 			display: flex;
 			align-items: center;
+			gap: 0.5rem;
 			min-width: 0;
 			height: 2rem;
-			padding: 0 0.75rem;
+			padding: 0 0.75rem 0 0.625rem;
 			border-radius: var(--radius-field);
-			background: var(--color-base-300);
+			border: 1px solid var(--hairline);
+			background: var(--well);
+			box-shadow: inset 0 1px 3px rgb(0 0 0 / 0.35);
 			font-family: var(--font-mono);
 			font-size: 0.8125rem;
+		}
+		.path-icon {
+			flex-shrink: 0;
+			font-size: 0.875rem;
+			color: color-mix(in oklab, var(--color-base-content) 45%, transparent);
+		}
+		.path.is-empty {
+			font-family: var(--font-sans);
+			color: color-mix(in oklab, var(--color-base-content) 50%, transparent);
+		}
+
+		/* Each plate's own button legend: where it stands on the left, its action on the right, on a recessed strip. */
+		.panel-foot {
+			display: flex;
+			align-items: center;
+			gap: 0.75rem;
+			min-height: 3.25rem;
+			padding: 0.5rem 0.625rem 0.5rem 1rem;
+			border-top: 1px solid var(--hairline);
+			border-radius: 0 0 calc(var(--radius-box) - 1px) calc(var(--radius-box) - 1px);
+			background: color-mix(in oklab, var(--well) 45%, transparent);
+			box-shadow: inset 0 1px 0 color-mix(in oklab, black 18%, transparent);
+		}
+		.status-line {
+			display: flex;
+			align-items: center;
+			gap: 0.625rem;
+			min-width: 0;
+		}
+		.status-text { font-size: 0.8125rem; letter-spacing: 0.06em; }
+
+		.group-head {
+			display: flex;
+			align-items: flex-end;
+			justify-content: space-between;
+			gap: 1rem;
+			padding: 0.125rem 0.25rem 0;
+		}
+
+		.tool-path {
+			margin-top: 0.5rem;
+			font-family: var(--font-mono);
+			font-size: 0.75rem;
+			white-space: nowrap;
+			overflow: hidden;
+			text-overflow: ellipsis;
+			color: color-mix(in oklab, var(--color-base-content) 55%, transparent);
 		}
 	`,
 })
@@ -83,8 +154,17 @@ export class ToolsComponent {
 		return status ? this.toolRows.filter(row => status[row.key].installed).length : null
 	})
 
-	/** The marquee's bulb row: the issue scan while it runs, else a tool install, else nothing. */
-	marqueeProgress = computed<number | null | undefined>(() => {
+	/** The last finished scan's counts, read from the scanner's "N issues found in M charts." result line. */
+	scanResult = computed(() => {
+		if (this.scanning() || !this.scanFinished() || this.scanErrorText()) {
+			return null
+		}
+		const counts = /([\d,]+)\s+issues?\s+found\s+in\s+([\d,]+)\s+charts?/i.exec(this.scanMessage())
+		return counts ? { issues: Number(counts[1].replace(/,/g, '')), charts: Number(counts[2].replace(/,/g, '')) } : null
+	})
+
+	/** The header's star-power tube: the issue scan while it runs, else a tool install, else nothing. */
+	headerProgress = computed<number | null | undefined>(() => {
 		if (this.scanning()) {
 			return this.scanProgress()
 		}
@@ -94,7 +174,7 @@ export class ToolsComponent {
 		}
 		return undefined
 	})
-	marqueeProgressLabel = computed(() => this.scanning() ? 'Scanning charts for issues' : `Installing ${this.installing() ?? ''}`)
+	headerProgressLabel = computed(() => this.scanning() ? 'Scanning charts for issues' : `Installing ${this.installing() ?? ''}`)
 
 	constructor() {
 		window.electron.on.updateIssueScan(({ status, message }) => {

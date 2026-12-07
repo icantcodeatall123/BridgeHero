@@ -7,19 +7,66 @@ import { removeStyleTags } from '../../../../../src-shared/UtilFunctions.js'
 import { DownloadService } from '../../../core/services/download.service'
 import { SearchService } from '../../../core/services/search.service'
 import { SelectionService } from '../../../core/services/selection.service'
-import { MarqueeComponent } from '../../shared/marquee/marquee.component'
 import { DownloadsModalComponent } from './downloads-modal/downloads-modal.component'
 
+/** How the sort line names each sortable column. */
+const sortNames: Record<string, string> = {
+	name: 'name',
+	artist: 'artist',
+	album: 'album',
+	genre: 'genre',
+	year: 'year',
+	charter: 'charter',
+	length: 'length',
+	modifiedTime: 'uploaded',
+}
+
+/** The words for ascending and descending order of the columns that aren't sorted alphabetically. */
+const sortOrders: Record<string, [string, string]> = {
+	year: ['oldest first', 'newest first'],
+	length: ['shortest first', 'longest first'],
+	modifiedTime: ['oldest first', 'newest first'],
+}
+
 /**
- * The bottom strip of Browse: the marquee with the result count, the download figures and the overall download progress.
+ * The prompt bar of Browse: the result count and its sort on the left, the download figures with the star-power
+ * tube while a batch runs, and the page's batch prompts on the right (downloads list, download the ticked charts).
  */
 @Component({
 	selector: 'app-status-bar',
 	standalone: true,
-	imports: [DecimalPipe, MarqueeComponent, DownloadsModalComponent],
+	imports: [DecimalPipe, DownloadsModalComponent],
 	templateUrl: './status-bar.component.html',
 	styles: `
 		:host { display: block; flex-shrink: 0; }
+
+		/* A figure on one line: the number in menu capitals with its caption beside it, like the game's "93 SONGS". */
+		.bar-figure { display: inline-flex; align-items: baseline; gap: 0.4rem; line-height: 1; white-space: nowrap; }
+		.bar-figure .figure-value { font-size: 1.375rem; }
+		.bar-figure .figure-label { margin-top: 0; }
+		.figure-of {
+			margin-inline: 0.3em;
+			font-size: 0.75em;
+			font-weight: 600;
+			text-transform: uppercase;
+			letter-spacing: 0.06em;
+			color: color-mix(in oklab, var(--color-base-content) 62%, transparent);
+		}
+
+		.sort-line {
+			font-size: 0.75rem;
+			font-weight: 600;
+			letter-spacing: 0.07em;
+			color: color-mix(in oklab, var(--color-base-content) 55%, transparent);
+		}
+
+		.bar-divider {
+			align-self: stretch;
+			width: 1px;
+			margin-block: 0.2rem;
+			background: var(--hairline);
+			box-shadow: 1px 0 0 var(--trim-lo);
+		}
 	`,
 })
 export class StatusBarComponent {
@@ -34,12 +81,15 @@ export class StatusBarComponent {
 		return _.keys(_.pickBy(selections)).map(k => Number(k))
 	})
 
-	/** The result count in words, e.g. "97,230 charts" (the marquee shows it in capitals). */
-	title = computed(() => {
-		const found = this.searchService.songsResponse().found
-		if (found === undefined) { return 'Searching' }
-		if (found === 0) { return 'No results' }
-		return `${found.toLocaleString()} ${found === 1 ? 'chart' : 'charts'}`
+	/** How many charts the search found, `undefined` until the first results arrive. */
+	found = computed(() => this.searchService.songsResponse().found)
+
+	/** The sort line under the count, e.g. "name, A to Z" (the results come by relevance until a column is sorted). */
+	sortText = computed(() => {
+		const column = this.searchService.sortColumn()
+		if (column === null) { return 'relevance' }
+		const [ascending, descending] = sortOrders[column] ?? ['A to Z', 'Z to A']
+		return `${sortNames[column]}, ${this.searchService.sortDirection() === 'asc' ? ascending : descending}`
 	})
 
 	/** The current batch of downloads (finished downloads from an earlier batch are "stale"). */
@@ -48,14 +98,19 @@ export class StatusBarComponent {
 	doneCount = computed(() => this.batch().filter(d => d.type === 'done').length)
 	errorCount = computed(() => this.downloadService.downloads().filter(d => d.type === 'error').length)
 
-	/** Overall download progress (0..1), `null` while unknown, `undefined` (no bulb row) when nothing is downloading. */
+	/** Overall download progress (0..1), `null` while unknown, `undefined` (no tube) when nothing is downloading. */
 	progress = computed(() => {
 		if (!this.batch().some(d => d.type === 'good')) { return undefined }
 		const percent = this.downloadService.totalDownloadingPercent()
 		return percent === null ? null : percent / 100
 	})
 
+	progressPercent = computed(() => Math.round(Math.min(1, Math.max(0, this.progress() ?? 0)) * 100))
+
 	progressLabel = computed(() => `Downloads: ${this.doneCount()} of ${this.batchCount()} done`)
+
+	/** Finished downloads can be cleared from the bar once nothing is running. */
+	canClearCompleted = computed(() => this.downloadService.completedCount() > 0 && this.progress() === undefined)
 
 	constructor() {
 		// Watch for download count changes to close modal when empty

@@ -13,6 +13,60 @@ import { difficulties, difficultyDisplay, drumsReviewedDisplay, drumTypeDisplay,
 	imports: [ReactiveFormsModule, FormsModule],
 	templateUrl: './search-bar.component.html',
 	host: { class: 'block relative z-20' },
+	styles: `
+		/* Browse has no stage header, so the search well is the headline: tall, with big type and a lit glass. */
+		.search-well {
+			height: 3.25rem;
+			padding-inline: 1rem 0.75rem;
+			gap: 0.75rem;
+			font-size: 1.125rem;
+			background-image: linear-gradient(to bottom, rgb(0 0 0 / 0.18), transparent 60%);
+			box-shadow: inset 0 2px 5px rgb(0 0 0 / 0.4), 0 1px 0 var(--trim-hi);
+		}
+		.search-well:focus-within {
+			box-shadow: inset 0 2px 5px rgb(0 0 0 / 0.4), 0 0 0 3px color-mix(in oklab, var(--color-primary) 22%, transparent);
+		}
+		.search-well input::placeholder { color: color-mix(in oklab, var(--color-base-content) 46%, transparent); }
+		/* Narrow windows (down to the 940px minimum): smaller type and a tighter well so the placeholder fits whole. */
+		@media (max-width: 1100px) {
+			.search-well { font-size: 1rem; padding-inline: 0.75rem 0.5rem; gap: 0.5rem; }
+		}
+		.search-icon {
+			font-size: 1.125rem;
+			color: color-mix(in oklab, var(--color-base-content) 55%, transparent);
+			transition: color 150ms ease-out;
+		}
+		.search-well:focus-within .search-icon { color: var(--color-primary); }
+
+		.filter-select { height: 3.25rem; font-size: 0.9375rem; }
+		label.filter-select { gap: 0.6rem; }
+
+		.advanced-toggle { height: 3.25rem; padding-inline: 1rem; }
+		/* Open: lit like a chosen menu item. */
+		.advanced-toggle.is-open {
+			--btn-bg: color-mix(in oklab, var(--color-primary) 18%, var(--color-base-100));
+			--btn-border: color-mix(in oklab, var(--color-primary) 55%, transparent);
+			background-image: linear-gradient(to bottom, color-mix(in oklab, var(--color-primary) 16%, transparent), transparent);
+			box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--color-primary) 45%, transparent), inset 0 1px 0 var(--trim-hi);
+		}
+
+		.advanced-sheet { padding: 1.25rem 1.25rem 1rem; }
+		.col-head { font-size: 0.75rem; justify-self: center; }
+		.field-label { font-size: 0.875rem; color: color-mix(in oklab, var(--color-base-content) 82%, transparent); }
+		.field-label.has-tip {
+			text-decoration: underline dotted;
+			text-decoration-color: color-mix(in oklab, var(--color-base-content) 40%, transparent);
+			text-underline-offset: 4px;
+		}
+		.sheet-foot {
+			display: flex;
+			align-items: flex-end;
+			gap: 1rem;
+			margin-top: 1.25rem;
+			padding-top: 0.875rem;
+			box-shadow: inset 0 1px 0 var(--hairline);
+		}
+	`,
 })
 export class SearchBarComponent implements OnInit, AfterViewInit {
 	private searchService = inject(SearchService)

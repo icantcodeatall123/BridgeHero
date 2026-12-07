@@ -1,29 +1,29 @@
 <div class="flex flex-wrap items-center gap-2">
-	<!-- Search: the primary control of the screen -->
-	<label class="input min-w-64 flex-[2_1_16rem] text-base">
-		<i class="bi bi-search text-base-content/60" aria-hidden="true"></i>
+	<!-- Search: the headline control of the screen -->
+	<label class="input search-well min-w-64 flex-[2_1_16rem]">
+		<i class="bi bi-search search-icon" aria-hidden="true"></i>
 		<input
 			#searchInput
 			type="text"
 			class="grow"
 			aria-label="Search Chorus Encore"
-			[placeholder]="showAdvanced() ? 'Advanced search is open: use the fields below' : 'Search songs, artists, albums and charters'"
+			[placeholder]="showAdvanced() ? 'Advanced search is open' : 'Search songs, artists, albums, charters'"
 			[ngModel]="searchValue()"
 			(ngModelChange)="onSearchInput($event)"
 			[disabled]="showAdvanced()" />
 		@if (searchLoading()) {
-			<span class="loading loading-spinner loading-xs text-base-content/60" role="status" aria-label="Searching"></span>
+			<span class="loading loading-spinner loading-sm text-primary" role="status" aria-label="Searching"></span>
 		} @else if (searchValue() && !showAdvanced()) {
-			<button type="button" class="btn btn-ghost btn-xs btn-square -mr-1" aria-label="Clear search" title="Clear search" (click)="clearSearch()">
+			<button type="button" class="btn btn-ghost btn-sm btn-square -mr-1.5" aria-label="Clear search" title="Clear search" (click)="clearSearch()">
 				<i class="bi bi-x-lg" aria-hidden="true"></i>
 			</button>
 		}
 	</label>
 
 	<!-- Instrument -->
-	<label class="select w-56">
+	<label class="select filter-select w-56">
 		@if (instrument()) {
-			<img class="size-5 shrink-0" src="https://static.enchor.us/instrument-{{ instrument() }}.png" alt="" />
+			<img class="size-6 shrink-0" src="https://static.enchor.us/instrument-{{ instrument() }}.png" alt="" />
 		}
 		<select #instrumentSelect aria-label="Instrument" (change)="setInstrument(instrumentSelect.value)">
 			<option value="" [selected]="instrument() === null">{{ sentenceCase(instrumentDisplay(null)) }}</option>
@@ -34,7 +34,7 @@
 	</label>
 
 	<!-- Difficulty -->
-	<select #difficultySelect class="select w-40" aria-label="Difficulty" (change)="setDifficulty(difficultySelect.value)">
+	<select #difficultySelect class="select filter-select w-40" aria-label="Difficulty" (change)="setDifficulty(difficultySelect.value)">
 		<option value="" [selected]="difficulty() === null">{{ sentenceCase(difficultyDisplay(null)) }}</option>
 		@for (option of difficulties; track option) {
 			<option [value]="option" [selected]="difficulty() === option">{{ difficultyDisplay(option) }}</option>
@@ -43,7 +43,7 @@
 
 	@if (instrument() === 'drums') {
 		<!-- Drum type -->
-		<select #drumTypeSelect class="select w-40" aria-label="Drum type" (change)="setDrumType(drumTypeSelect.value)">
+		<select #drumTypeSelect class="select filter-select w-40" aria-label="Drum type" (change)="setDrumType(drumTypeSelect.value)">
 			<option value="" [selected]="drumType() === null">{{ sentenceCase(drumTypeDisplay(null)) }}</option>
 			@for (option of drumTypes; track option) {
 				<option [value]="option" [selected]="drumType() === option">{{ sentenceCase(drumTypeDisplay(option)) }}</option>
@@ -52,7 +52,7 @@
 		<!-- Drums reviewed -->
 		<select
 			#drumsReviewedSelect
-			class="select w-40"
+			class="select filter-select w-40"
 			aria-label="Drum chart quality"
 			title="Quality reviewed: only drum charts that passed a quality review."
 			(change)="setDrumsReviewed(drumsReviewedSelect.value === 'true')">
@@ -64,12 +64,12 @@
 	<!-- Advanced search toggle -->
 	<button
 		type="button"
-		class="btn gap-2 border-base-content/20"
-		[class.btn-active]="showAdvanced()"
+		class="btn advanced-toggle"
+		[class.is-open]="showAdvanced()"
 		aria-controls="advancedSearchPanel"
 		[attr.aria-expanded]="showAdvanced()"
 		(click)="setShowAdvanced(!showAdvanced())">
-		<i class="bi bi-sliders" aria-hidden="true"></i>
+		<span class="fret fret-yellow" aria-hidden="true"></span>
 		Advanced search
 		<i
 			class="bi bi-chevron-down text-xs transition-transform duration-200 ease-out motion-reduce:transition-none"
@@ -86,8 +86,8 @@
 	[attr.inert]="showAdvanced() ? null : ''"
 	[attr.aria-hidden]="!showAdvanced()">
 	<div class="min-h-0 overflow-hidden">
-		<form class="panel mt-3 p-4" [formGroup]="advancedSearchForm" aria-label="Advanced search">
-			<div class="flex flex-wrap gap-x-10 gap-y-6">
+		<form class="panel advanced-sheet mt-3" [formGroup]="advancedSearchForm" aria-label="Advanced search">
+			<div class="flex flex-wrap gap-x-12 gap-y-6">
 				<!-- Text fields -->
 				<div class="grid grid-cols-[minmax(9rem,13rem)_auto_auto] content-start items-center gap-x-4 gap-y-1.5">
 					<span
@@ -95,8 +95,8 @@
 						data-tip='Search for text in these chart properties. Put a minus sign before a word to leave out results with that word (e.g. "Dragon -Dragonforce").'>
 						Search by <i class="bi bi-question-circle text-xs" aria-hidden="true"></i>
 					</span>
-					<span class="section-title tooltip tooltip-bottom cursor-help" data-tip="Only results that match exactly (not case sensitive).">Exact</span>
-					<span class="section-title tooltip tooltip-bottom cursor-help" data-tip="Leave out results that match this.">Exclude</span>
+					<span class="section-title col-head tooltip tooltip-bottom cursor-help" data-tip="Only results that match exactly (not case sensitive).">Exact</span>
+					<span class="section-title col-head tooltip tooltip-bottom cursor-help" data-tip="Leave out results that match this.">Exclude</span>
 					@for (field of textFields; track field.key) {
 						<ng-container [formGroupName]="field.key">
 							<input type="text" class="input input-sm w-full" [placeholder]="field.label" [attr.aria-label]="field.label" formControlName="value" />
@@ -111,18 +111,18 @@
 					<span class="section-title col-span-2 mb-0.5">Ranges</span>
 					@for (range of ranges; track range.min) {
 						@if (range.tip) {
-							<span class="tooltip tooltip-right cursor-help text-sm underline decoration-dotted underline-offset-4 [text-wrap:balance]" [attr.data-tip]="range.tip">
+							<span class="field-label has-tip tooltip tooltip-right cursor-help [text-wrap:balance]" [attr.data-tip]="range.tip">
 								{{ range.label }}
 							</span>
 						} @else {
-							<span class="text-sm">{{ range.label }}</span>
+							<span class="field-label">{{ range.label }}</span>
 						}
 						<div class="join">
 							<input type="number" placeholder="Min" class="input input-sm join-item w-20" [attr.aria-label]="'Minimum ' + range.label.toLowerCase()" [formControlName]="range.min" />
 							<input type="number" placeholder="Max" class="input input-sm join-item w-20" [attr.aria-label]="'Maximum ' + range.label.toLowerCase()" [formControlName]="range.max" />
 						</div>
 					}
-					<span class="tooltip tooltip-right cursor-help text-sm underline decoration-dotted underline-offset-4" data-tip="The last time this chart was changed in Google Drive.">
+					<span class="field-label has-tip tooltip tooltip-right cursor-help" data-tip="The last time this chart was changed in Google Drive.">
 						Modified after
 					</span>
 					<input
@@ -135,13 +135,13 @@
 						(blur)="startValidation.set(true)"
 						[class.input-error]="advancedSearchForm.invalid && startValidation()" />
 					<span
-						class="tooltip tooltip-right cursor-help text-sm underline decoration-dotted underline-offset-4 [text-wrap:balance]"
+						class="field-label has-tip tooltip tooltip-right cursor-help [text-wrap:balance]"
 						data-tip="The MD5 hash of the chart folder or .sng file. Separate several values with commas.">
 						Hash
 					</span>
 					<input type="text" class="input input-sm w-40" aria-label="Hash" formControlName="hash" [class.input-error]="rejectedFields().has('hash')" />
 					<span
-						class="tooltip tooltip-right cursor-help text-sm underline decoration-dotted underline-offset-4 [text-wrap:balance]"
+						class="field-label has-tip tooltip tooltip-right cursor-help [text-wrap:balance]"
 						data-tip="The hash of only what affects scoring on one track; leaderboards use it to tell charts apart. Separate several values with commas.">
 						Track hash
 					</span>
@@ -203,7 +203,7 @@
 				</div>
 			</div>
 
-			<div class="mt-6 flex items-end justify-end gap-4">
+			<div class="sheet-foot">
 				@if ((advancedSearchForm.invalid && startValidation()) || advancedSearchErrors().length) {
 					<div class="flex min-w-0 flex-col gap-1 text-sm text-error" role="alert">
 						@if (advancedSearchForm.invalid && startValidation()) {
@@ -214,8 +214,9 @@
 						}
 					</div>
 				}
-				<button class="btn btn-primary shrink-0" [disabled]="advancedSearchForm.invalid && startValidation()" (click)="searchAdvanced()">
-					<i class="bi bi-search" aria-hidden="true"></i>
+				<!-- A submit button (no type), so Enter in any field searches too -->
+				<button class="btn ml-auto shrink-0" [disabled]="advancedSearchForm.invalid && startValidation()" (click)="searchAdvanced()">
+					<span class="fret fret-green" aria-hidden="true"></span>
 					Search
 				</button>
 			</div>

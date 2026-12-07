@@ -1,12 +1,19 @@
-<div class="flex min-w-0 items-center gap-2" [title]="label() + ': intensity ' + diff()">
-	<img class="size-8 shrink-0" src="https://static.enchor.us/instrument-{{ instrument() }}.png" alt="" />
-	<div class="min-w-0 leading-tight">
-		<div class="truncate text-[13px] font-medium">{{ label() }}</div>
-		<div class="text-xs tabular muted">
-			Diff {{ diff() }}
-			@if (instrument() !== 'vocals') {
-				<span class="ml-1">{{ emhxString() }}</span>
-			}
-		</div>
+<div class="inst-chip" [title]="label() + ': intensity ' + diff()">
+	<img class="inst-icon" src="https://static.enchor.us/instrument-{{ instrument() }}.png" alt="" />
+	<div class="min-w-0 flex-1 leading-tight">
+		<div class="truncate text-[13px] font-semibold">{{ label() }}</div>
+		@if (instrument() !== 'vocals') {
+			<div class="diff-letters" aria-hidden="true">
+				@for (flag of difficultyFlags(); track flag.letter) {
+					<span [class.is-on]="flag.charted">{{ flag.letter }}</span>
+				}
+			</div>
+			<span class="sr-only">Charted on {{ chartedText() }}</span>
+		}
+	</div>
+	<div class="inst-diff">
+		<span class="sr-only">Intensity</span>
+		<span class="inst-diff-value">{{ diff() }}</span>
+		<span class="inst-diff-label" aria-hidden="true">Diff</span>
 	</div>
 </div>

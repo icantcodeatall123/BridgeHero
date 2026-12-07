@@ -6,7 +6,7 @@ import { Component, OnInit, inject, signal, computed, effect, linkedSignal, untr
 import { FormsModule } from '@angular/forms'
 import { ArtStudioService } from '../../core/services/art-studio.service'
 import { CatalogService } from '../../core/services/catalog.service'
-import { MarqueeComponent } from '../shared/marquee/marquee.component'
+import { PageHeaderComponent } from '../shared/page-header/page-header.component'
 import {
 	AlbumArtResult,
 	ArtDownloadProgress,
@@ -30,17 +30,76 @@ const SOURCE_LABELS: Record<AlbumArtResult['source'], string> = {
 @Component({
 	selector: 'app-art-studio',
 	standalone: true,
-	imports: [FormsModule, MarqueeComponent],
+	imports: [FormsModule, PageHeaderComponent],
 	templateUrl: './art-studio.component.html',
 	host: { class: 'flex flex-col flex-1 min-h-0' },
 	styles: `
-		.well { position: relative; overflow: hidden; background: var(--color-base-300); border-radius: var(--radius-field); }
-		.well::after, .art-tile::after {
+		/* Asset switch on top of the list plate: menu capitals, the chosen one sits on a lit bar. */
+		.asset-tabs { display: flex; box-shadow: inset 0 -1px 0 var(--hairline); }
+		.asset-tab {
+			position: relative; flex: 1 1 0; padding: 0.7rem 0.5rem 0.6rem;
+			font-family: var(--font-menu); font-size: 0.9375rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+			color: color-mix(in oklab, var(--color-base-content) 55%, transparent);
+			transition: color 150ms ease-out;
+		}
+		.asset-tab:hover { color: color-mix(in oklab, var(--color-base-content) 88%, transparent); }
+		.asset-tab.is-active { color: var(--color-base-content); }
+		.asset-tab::after {
+			content: ''; position: absolute; left: 1.25rem; right: 1.25rem; bottom: 0; height: 3px; border-radius: 3px 3px 0 0;
+			background: linear-gradient(90deg, transparent, var(--color-primary) 20%, var(--color-primary) 80%, transparent);
+			transform: scaleX(0); transition: transform 200ms var(--ease-out-expo);
+		}
+		.asset-tab.is-active::after { transform: scaleX(1); }
+
+		/* The song list: title (shared .song-title) over artist, and the lit band points into the detail plate. */
+		.chart-list td { padding: 0.375rem 0.5rem; }
+		.chart-list th { padding: 0.4rem 0.5rem; }
+		.song-artist { font-size: 0.8125rem; line-height: 1.3; }
+		.chart-list tbody tr.is-selected > td:last-child { position: relative; }
+		.chart-list tbody tr.is-selected > td:last-child::after {
+			content: ''; position: absolute; right: 0; top: 50%; translate: 0 -50%;
+			border-block: 6px solid transparent; border-left: 6px solid var(--color-primary);
+		}
+		.list-foot { box-shadow: inset 0 1px 0 var(--hairline); }
+
+		/* Detail plate: the album art is the hero, lit by a wash of its own colours. */
+		.spot {
+			position: relative; isolation: isolate; overflow: hidden;
+			display: grid; grid-template-columns: clamp(9rem, 26%, 17rem) minmax(0, 1fr); gap: 1.25rem 1.5rem;
+			padding: 1.25rem 1.25rem 0.75rem;
+		}
+		.spot-wash {
+			position: absolute; top: -15%; left: -10%; width: 120%; height: 130%; max-width: none; z-index: -1; object-fit: cover;
+			filter: blur(56px) saturate(1.6); opacity: 0.45; pointer-events: none;
+			-webkit-mask-image: linear-gradient(to bottom, black 35%, transparent 92%); mask-image: linear-gradient(to bottom, black 35%, transparent 92%);
+		}
+		.spot-title { font-size: 1.625rem; font-weight: 700; line-height: 1.15; letter-spacing: -0.005em; text-shadow: 0 1px 0 color-mix(in oklab, var(--color-base-100) 45%, transparent); }
+		.spot-art { box-shadow: 0 1px 0 var(--trim-hi), 0 18px 36px -14px rgb(0 0 0 / 0.75); }
+		.art-well { position: relative; overflow: hidden; background: var(--well); border-radius: var(--radius-field); }
+		.art-well::after, .art-tile::after {
 			content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
 			box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--color-base-content) 12%, transparent);
 			transition: box-shadow 150ms ease-out;
 		}
-		.art-tile { position: relative; display: block; overflow: hidden; background: var(--color-base-300); border-radius: var(--radius-field); }
+		.art-empty {
+			position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.5rem;
+			padding: 0.75rem; text-align: center; font-size: 0.8125rem;
+			color: color-mix(in oklab, var(--color-base-content) 50%, transparent);
+		}
+		.size-chip {
+			position: absolute; right: 0.4rem; bottom: 0.4rem; padding: 0.05rem 0.4rem; border-radius: 999px;
+			font-size: 0.6875rem; line-height: 1.4; color: var(--color-base-content);
+			background: color-mix(in oklab, var(--color-base-300) 80%, transparent);
+		}
+		.asset-caption { display: flex; align-items: center; gap: 0.4rem; min-height: 1.5rem; flex-wrap: wrap; }
+		.asset-label {
+			font-family: var(--font-menu); font-size: 0.8125rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+			color: color-mix(in oklab, var(--color-base-content) 72%, transparent);
+		}
+		.find-bar { background: var(--plate); box-shadow: 0 1px 0 var(--hairline); }
+		.art-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); gap: 0.75rem; }
+		.art-tile { position: relative; display: block; overflow: hidden; background: var(--well); border-radius: var(--radius-field); transition: transform 150ms ease-out; }
+		.art-tile:hover { transform: translateY(-2px); }
 		.art-tile:hover::after { box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--color-base-content) 45%, transparent); }
 		.art-tile.is-chosen::after { box-shadow: inset 0 0 0 3px var(--color-primary); }
 		.art-cap {
@@ -49,7 +108,14 @@ const SOURCE_LABELS: Record<AlbumArtResult['source'], string> = {
 		}
 		.art-tile:hover .art-cap, .art-tile:focus-visible .art-cap, .art-tile.is-chosen .art-cap { opacity: 1; }
 		.art-pick { position: absolute; top: 8px; right: 8px; width: 1rem; height: 1rem; box-shadow: 0 0 0 2px var(--color-base-100); }
-		@media (prefers-reduced-motion: reduce) { .art-tile::after, .art-cap { transition: none; } }
+
+		/* Prompt bar: the status sentence is the shared .prompt-status; this is the rule between the blur and the prompts. */
+		.prompt-sep { width: 1px; height: 1.25rem; background: var(--hairline); }
+
+		@media (prefers-reduced-motion: reduce) {
+			.asset-tab, .asset-tab::after, .art-tile, .art-tile::after, .art-well::after, .art-cap { transition: none; }
+			.art-tile:hover { transform: none; }
+		}
 	`,
 })
 export class ArtStudioComponent implements OnInit {
@@ -1076,7 +1142,7 @@ export class ArtStudioComponent implements OnInit {
 		this.batchResults.set(null)
 	}
 
-	// ==================== Layout helpers (list | detail, marquee, batch toolbar) ====================
+	// ==================== Layout helpers (list | detail, stage header, prompt bar) ====================
 
 	/** Album art modes vs background modes, and "missing" vs "all charts" scope. */
 	isArtMode = computed(() => this.viewMode() === 'albumArt' || this.viewMode() === 'browseAll')
@@ -1180,14 +1246,16 @@ export class ArtStudioComponent implements OnInit {
 		this.applyCurrentFilter()
 	}
 
-	/** Column-header sorting: the same field flips direction, a new field starts ascending. */
-	sortBy(field: 'artist' | 'name'): void {
-		if (this.sortField() === field) {
-			this.sortDirection.update(d => d === 'asc' ? 'desc' : 'asc')
-		} else {
-			this.onSortFieldChange(field)
-			this.sortDirection.set('asc')
-		}
+	/** Sort strip: choosing a field keeps the direction and re-sorts the current list. */
+	setSortField(field: 'artist' | 'name'): void {
+		if (this.sortField() === field) return
+		this.onSortFieldChange(field)
+		this.applyCurrentFilter()
+	}
+
+	/** Sort strip direction button: A to Z / Z to A for the current list (any mode, browse lists included). */
+	flipSortDirection(): void {
+		this.sortDirection.update(d => d === 'asc' ? 'desc' : 'asc')
 		this.applyCurrentFilter()
 	}
 
@@ -1236,18 +1304,26 @@ export class ArtStudioComponent implements OnInit {
 		}
 	}
 
-	// ----- Marquee -----
+	// ----- Stage header and prompt bar -----
 
-	marqueeTitle = computed(() => {
-		const chart = this.selectedChart()
-		if (chart) return chart.chartName || 'Untitled chart'
-		switch (this.viewMode()) {
-			case 'albumArt': return 'Missing album art'
-			case 'backgrounds': return 'Missing backgrounds'
-			case 'browseAll': return 'Album art'
-			case 'browseBackgrounds': return 'Backgrounds'
-		}
+	/**
+	 * The starburst: the current list's size once it is known ("12 missing", or "4,816 charts" under All charts).
+	 * None with an empty library, where "0 missing" would be a false all-clear.
+	 */
+	headerBadge = computed(() => {
+		if (!this.loadedOnce() || (this.loadingCharts() && this.scopeTotal() === 0) || this.libraryEmpty()) return undefined
+		return this.scopeTotal()
 	})
+	headerBadgeLabel = computed(() => this.showAll() ? 'charts' : 'missing')
+
+	tickedCount = computed(() => this.batchSelection().size)
+
+	/**
+	 * One lit (primary) button per screen state: the batch action in the prompt bar, unless a chart is open and nothing
+	 * is ticked, when the open chart's next step lights instead.
+	 */
+	batchLit = computed(() => !this.selectedChart() || this.tickedCount() > 0)
+	detailLit = computed(() => !this.batchLit())
 
 	missingArtFigure = computed(() => this.loadedOnce() ? this.chartsMissingAlbumArt().length.toLocaleString() : '-')
 	missingBackgroundFigure = computed(() => this.loadedOnce() ? this.chartsMissingBackground().length.toLocaleString() : '-')
@@ -1268,7 +1344,7 @@ export class ArtStudioComponent implements OnInit {
 		return { index, share }
 	})
 
-	/** Marquee bulbs: undefined (no row) unless a batch runs; null (chase) until the first chart reports. */
+	/** Header tube: undefined (no tube) unless a batch runs; null (sweeping) until the first chart reports. */
 	batchProgress = computed<number | null | undefined>(() => {
 		if (!this.batchRunning()) return undefined
 		const step = this.batchStep()
@@ -1286,12 +1362,14 @@ export class ArtStudioComponent implements OnInit {
 	/** Batch buttons are off with nothing ticked or while any art job runs. */
 	batchBlocked = computed(() => this.batchSelection().size === 0 || this.isProcessing() || this.batchRunning())
 
-	tickedLabel = computed(() => {
-		const count = this.batchSelection().size
-		return count ? `${count.toLocaleString()} selected` : 'Tick charts for batch actions'
+	/** Prompt-bar status while a batch runs: the chart being worked on (null until one reports) and the batch size. */
+	batchPosition = computed(() => {
+		const step = this.batchStep()
+		return step ? step.index + 1 : null
 	})
+	batchTotal = computed(() => this.batchIds().length)
 
-	/** Runs one of the existing batch methods and tracks it for the marquee. */
+	/** Runs one of the existing batch methods and tracks it for the header tube. */
 	async runBatch(job: BatchJob): Promise<void> {
 		if (this.batchRunning()) return
 		const ids = Array.from(this.batchSelection())
@@ -1375,7 +1453,7 @@ export class ArtStudioComponent implements OnInit {
 		if (!chart?.hasAlbumArt) return
 		await this.deleteSelectedAlbumArt()
 		if (!chart.hasAlbumArt) {
-			// Put it back on the missing list and keep the marquee counts honest.
+			// Put it back on the missing list and keep the header counts honest.
 			await this.loadCharts()
 		}
 	}

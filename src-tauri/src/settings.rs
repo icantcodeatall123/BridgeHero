@@ -60,7 +60,7 @@ impl Default for Settings {
 	fn default() -> Self {
 		Settings {
 			download_videos: true,
-			theme: "marquee".into(),
+			theme: "headliner".into(),
 			custom_theme: None,
 			custom_theme_path: None,
 			library_path: None,
@@ -119,9 +119,15 @@ impl Settings {
 		// One-time move from Bridge's old default theme to Bridge Hero's. A theme picked later is left alone.
 		if !self.extra.contains_key(THEME_MIGRATED) {
 			if self.theme == "dark" {
-				self.theme = "marquee".into();
+				self.theme = "headliner".into();
 			}
 			self.extra.insert(THEME_MIGRATED.into(), Value::Bool(true));
+		}
+		// The first house themes were renamed with the stage redesign; carry their users across.
+		match self.theme.as_str() {
+			"marquee" => self.theme = "headliner".into(),
+			"matinee" => self.theme = "soundcheck".into(),
+			_ => {}
 		}
 		self
 	}
@@ -215,13 +221,25 @@ mod tests {
 	}
 
 	#[test]
+	fn renamed_house_themes_carry_over() {
+		let dir = tempfile::tempdir().unwrap();
+		let ours = dir.path().join("settings.json");
+		std::fs::write(&ours, r#"{"theme":"marquee","bridgeHeroThemeMigrated":true}"#).unwrap();
+		assert_eq!(load(&ours, &[]).0.theme, "headliner");
+		std::fs::write(&ours, r#"{"theme":"matinee","bridgeHeroThemeMigrated":true}"#).unwrap();
+		assert_eq!(load(&ours, &[]).0.theme, "soundcheck");
+		std::fs::write(&ours, r#"{"theme":"nord","bridgeHeroThemeMigrated":true}"#).unwrap();
+		assert_eq!(load(&ours, &[]).0.theme, "nord");
+	}
+
+	#[test]
 	fn corrupt_settings_are_backed_up_not_lost() {
 		let dir = tempfile::tempdir().unwrap();
 		let ours = dir.path().join("settings.json");
 		std::fs::write(&ours, "{ not json").unwrap();
 		let (s, note) = load(&ours, &[]);
 		assert!(note.starts_with("invalid"));
-		assert_eq!(s.theme, "marquee");
+		assert_eq!(s.theme, "headliner");
 		assert!(dir.path().join("settings.json.corrupt").exists());
 	}
 }

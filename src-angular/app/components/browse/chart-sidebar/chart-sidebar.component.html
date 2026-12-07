@@ -1,7 +1,7 @@
 @if (selectedChart(); as chart) {
 	<div class="flex min-h-0 flex-1 flex-col overflow-y-auto overflow-x-hidden rounded-t-box">
-		<!-- Album art (square, full width) with the chart's source icon -->
-		<div class="relative shrink-0">
+		<!-- Album art (square, full width) with the chart's source icon; its foot fades into the plate -->
+		<div class="detail-art relative shrink-0">
 			@if (albumArtMd5()) {
 				@if (albumLoading()) {
 					<div class="skeleton aspect-square w-full rounded-none"></div>
@@ -14,12 +14,15 @@
 					(error)="albumLoading.set(false)"
 					[class.hidden]="albumLoading()" />
 			} @else {
-				<div class="flex h-24 items-center justify-center bg-base-300 text-[13px] muted">No album art</div>
+				<div class="no-art">
+					<i class="bi bi-music-note-beamed text-2xl" aria-hidden="true"></i>
+					<span class="menu-caps text-xs">No album art</span>
+				</div>
 			}
 			@if (hasIcons() && icon()) {
-				<div class="tooltip tooltip-right absolute bottom-3 left-3 flex" [attr.data-tip]="iconTooltip()">
+				<div class="tooltip tooltip-right absolute bottom-3 left-3 z-[1] flex" [attr.data-tip]="iconTooltip()">
 					<img
-						class="w-12"
+						class="source-icon w-12"
 						src="https://sources.clonehero.net/icons/{{ icon() }}"
 						[alt]="iconTooltip() ?? chart.icon ?? 'Source'"
 						(load)="iconLoading.set(false)"
@@ -29,27 +32,27 @@
 			}
 		</div>
 
-		<div class="flex flex-col gap-4 p-4">
+		<div class="flex flex-col gap-5 px-4 pb-5 pt-2">
 			<!-- Song -->
-			<div class="flex flex-col gap-0.5">
-				<h2 class="text-xl font-semibold leading-tight [overflow-wrap:anywhere]">{{ chart.name | removeStyleTags }}</h2>
+			<header class="flex flex-col gap-1">
+				<h2 class="detail-title">{{ chart.name | removeStyleTags }}</h2>
 				@if (chart.artist) {
-					<p class="text-sm [overflow-wrap:anywhere]">{{ chart.artist | removeStyleTags }}</p>
+					<p class="detail-artist">{{ chart.artist | removeStyleTags }}</p>
 				}
 				@if (chart.album) {
 					<p class="text-[13px] muted [overflow-wrap:anywhere]">{{ chart.album | removeStyleTags }}</p>
 				}
 				@if (isInLibrary()) {
-					<p class="mt-2 flex items-center gap-2 text-[13px]">
-						<span class="bulb bulb-owned" aria-hidden="true"></span>
+					<p class="owned-tag">
+						<span class="gem gem-owned" aria-hidden="true"></span>
 						In your library
 					</p>
 				}
-			</div>
+			</header>
 
 			<!-- Metadata -->
-			<dl class="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-1 text-[13px]">
-				<dt class="muted">Charter</dt>
+			<dl class="facts">
+				<dt>Charter</dt>
 				<dd>
 					<button
 						type="button"
@@ -60,7 +63,7 @@
 						<i class="bi bi-box-arrow-up-right text-[0.625rem]" aria-hidden="true"></i>
 					</button>
 				</dd>
-				<dt class="muted">Length</dt>
+				<dt>Length</dt>
 				<dd
 					class="tabular"
 					title="The first value runs from the first note to the last note. The second is the audio without notes: from the start of the audio to the first note, plus from the last note to the end.">
@@ -70,25 +73,25 @@
 					}
 				</dd>
 				@if (chart.year) {
-					<dt class="muted">Year</dt>
+					<dt>Year</dt>
 					<dd class="tabular">{{ chart.year }}</dd>
 				}
 				@if (chart.genre) {
-					<dt class="muted">Genre</dt>
+					<dt>Genre</dt>
 					<dd>{{ chart.genre }}</dd>
 				}
 				@if (iconTooltip()) {
-					<dt class="muted">Source</dt>
+					<dt>Source</dt>
 					<dd>{{ iconTooltip() }}</dd>
 				}
 			</dl>
 
 			<!-- Chart issues -->
 			@if (hasIssuesComputed()) {
-				<details class="group rounded-field border border-base-content/12 text-[13px]">
+				<details class="issues group text-[13px]">
 					<summary class="flex cursor-pointer list-none items-center gap-2 px-3 py-2">
 						<i class="bi bi-exclamation-triangle-fill text-warning" aria-hidden="true"></i>
-						<span class="flex-1 font-medium">
+						<span class="flex-1 font-semibold">
 							@if (issueCount() > 0) {
 								{{ issueCount() }} {{ issueCount() === 1 ? 'issue' : 'issues' }} found in this chart
 							} @else {
@@ -97,7 +100,7 @@
 						</span>
 						<i class="bi bi-chevron-down text-xs transition-transform duration-200 group-open:rotate-180 motion-reduce:transition-none" aria-hidden="true"></i>
 					</summary>
-					<div class="flex flex-col gap-3 border-t border-base-content/8 px-3 py-3">
+					<div class="issues-body flex flex-col gap-3 px-3 py-3">
 						@if (metadataIssues().length > 0) {
 							<div>
 								<h4 class="section-title mb-1">Metadata</h4>
@@ -145,7 +148,7 @@
 			<!-- Instruments: intensity and charted difficulties -->
 			<section>
 				<h3 class="section-title mb-2">Instruments</h3>
-				<div class="grid grid-cols-[repeat(auto-fill,minmax(8.5rem,1fr))] gap-x-3 gap-y-2">
+				<div class="grid grid-cols-[repeat(auto-fill,minmax(9.5rem,1fr))] gap-1.5">
 					@if (chart.notesData.hasVocals) {
 						<app-chart-sidebar-instrument [chart]="chart" instrument="vocals" />
 					}
@@ -178,24 +181,30 @@
 				} @else if (instrumentsList().length) {
 					<p class="mb-2 text-[13px] muted">{{ shortInstrumentDisplay(instrumentDropdown.value) }}, {{ difficultyDisplay(difficultyDropdown.value) }}</p>
 				}
-				<dl class="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-1 text-[13px] tabular">
-					<dt class="muted">Average NPS</dt>
-					<dd>{{ averageNps() || 'N/A' }}</dd>
-					<dt class="muted">Max NPS</dt>
-					<dd>{{ maximumNps() }}</dd>
-					<dt class="muted">Note count</dt>
-					<dd>{{ noteCount() | number }}</dd>
+				<dl class="stat-well">
+					<div class="stat">
+						<dt class="stat-label">Average NPS</dt>
+						<dd class="stat-value">{{ averageNps() || 'N/A' }}</dd>
+					</div>
+					<div class="stat">
+						<dt class="stat-label">Max NPS</dt>
+						<dd class="stat-value">{{ maximumNps() }}</dd>
+					</div>
+					<div class="stat">
+						<dt class="stat-label">Note count</dt>
+						<dd class="stat-value">{{ noteCount() | number }}</dd>
+					</div>
 				</dl>
-				<button type="button" class="btn btn-sm mt-3 border-base-content/15 [--btn-color:var(--color-base-100)]" (click)="previewModal.showModal()">
-					<i class="bi bi-play-fill" aria-hidden="true"></i>
+				<button type="button" class="btn btn-sm mt-3" aria-haspopup="dialog" (click)="previewModal.showModal()">
+					<i class="bi bi-play-fill text-base" aria-hidden="true"></i>
 					Preview chart
 				</button>
 				<dialog #previewModal class="modal" (close)="chartPreview.endChartPreview()">
 					<div class="modal-box flex h-[60vh] w-[80vw] max-w-full flex-col gap-3 p-4">
 						<div class="flex items-center gap-3">
-							<h3 class="min-w-0 flex-1 truncate text-base font-semibold">
-								{{ chart.name | removeStyleTags }}
-								<span class="text-[13px] font-normal muted">
+							<h3 class="flex min-w-0 flex-1 items-baseline gap-3">
+								<span class="dialog-title truncate">{{ chart.name | removeStyleTags }}</span>
+								<span class="shrink-0 text-[13px] muted">
 									{{ shortInstrumentDisplay(instrumentDropdown.value) }}, {{ difficultyDisplay(difficultyDropdown.value) }}
 								</span>
 							</h3>
@@ -205,7 +214,7 @@
 								</button>
 							</form>
 						</div>
-						<div class="min-h-0 flex-1">
+						<div class="min-h-0 flex-1 overflow-hidden rounded-field">
 							<app-chart-sidebar-preview
 								#chartPreview
 								[selectedChart]="chart"
@@ -225,13 +234,13 @@
 				<ul class="grid grid-cols-2 gap-x-3 gap-y-1.5 text-[13px]">
 					@if (chart.modchart) {
 						<li class="flex items-center gap-2">
-							<span class="bulb bulb-lit" aria-hidden="true"></span>
+							<span class="gem gem-hit" aria-hidden="true"></span>
 							Modchart
 						</li>
 					}
 					@for (pair of boolProperties(); track pair.text) {
 						<li class="flex items-center gap-2" [class.muted]="!pair.value">
-							<span class="bulb" [class.bulb-on]="pair.value" [class.bulb-hollow]="!pair.value" aria-hidden="true"></span>
+							<span class="gem" [class.gem-on]="pair.value" [class.gem-miss]="!pair.value" aria-hidden="true"></span>
 							<span><span class="sr-only">{{ pair.value ? 'Has ' : 'No ' }}</span>{{ pair.text }}</span>
 						</li>
 					}
@@ -240,9 +249,9 @@
 		</div>
 	</div>
 
-	<!-- The one action of the sidebar -->
-	<div class="flex shrink-0 gap-2 border-t border-base-content/8 p-3">
-		<button type="button" class="btn btn-primary flex-1" (click)="onDownloadClicked()">
+	<!-- The action of the panel: Download (the screen's primary action unless charts are ticked for a batch download) -->
+	<div class="detail-actions">
+		<button type="button" class="btn flex-1" [class.btn-primary]="!batchSelected()" (click)="onDownloadClicked()">
 			<i class="bi bi-download" aria-hidden="true"></i>
 			Download
 		</button>
@@ -255,7 +264,7 @@
 			<button
 				#menuButton
 				type="button"
-				class="btn btn-square border-base-content/15 [--btn-color:var(--color-base-100)]"
+				class="btn btn-square"
 				aria-label="More: versions, links and reporting"
 				title="Versions, links and reporting"
 				aria-haspopup="true"
@@ -266,7 +275,7 @@
 		</div>
 		<dialog #libraryDirectoryErrorModal class="modal">
 			<div class="modal-box max-w-md">
-				<h3 class="text-base font-semibold">Choose a library folder first</h3>
+				<h3 class="dialog-title">Choose a library folder first</h3>
 				<p class="mt-2 text-sm muted">Bridge Hero saves downloads into your chart library folder. Pick one in Settings, then press Download again.</p>
 				<form method="dialog" class="modal-action mt-5">
 					<button class="btn">Not now</button>
@@ -279,8 +288,12 @@
 		</dialog>
 	</div>
 } @else {
-	<div class="flex flex-1 flex-col items-center justify-center gap-1.5 p-6 text-center">
-		<p class="text-sm font-medium">No chart selected</p>
-		<p class="max-w-[16rem] text-[13px] muted">Pick a result to see its album art, instruments and features, preview it, and download it.</p>
+	<!-- Nothing highlighted yet: the shared empty state, a sleeve where the album art goes -->
+	<div class="empty-state">
+		<div class="empty-tile" aria-hidden="true">
+			<i class="bi bi-music-note-beamed"></i>
+		</div>
+		<h2 class="empty-title">No chart selected</h2>
+		<p class="empty-body">Pick a result to see its album art, instruments and features, preview it, and download it.</p>
 	</div>
 }

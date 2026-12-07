@@ -3,7 +3,7 @@
 
 use std::path::{Path, PathBuf};
 
-use anyhow::{anyhow, bail, Context, Result};
+use anyhow::{bail, Context, Result};
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum ChartContainer {
@@ -38,20 +38,6 @@ impl Edits {
 	}
 }
 
-/// A real folder containing the chart's files: the chart folder itself, or a temporary extraction of a `.sng`.
-pub struct Materialized {
-	pub dir: PathBuf,
-	temp: Option<PathBuf>,
-}
-
-impl Drop for Materialized {
-	fn drop(&mut self) {
-		if let Some(temp) = &self.temp {
-			let _ = std::fs::remove_dir_all(temp);
-		}
-	}
-}
-
 fn check_name(name: &str) -> Result<()> {
 	if name.is_empty() || name == "." || name == ".." || name.contains(['/', '\\', ':', '\0']) {
 		bail!("invalid chart file name: {name:?}");
@@ -75,10 +61,6 @@ impl ChartContainer {
 		match self {
 			ChartContainer::Folder(p) | ChartContainer::Sng(p) => p,
 		}
-	}
-
-	pub fn is_sng(&self) -> bool {
-		matches!(self, ChartContainer::Sng(_))
 	}
 
 	/// Names of the chart's files (top level of a folder; every file of a `.sng`, without the virtual song.ini).
@@ -188,20 +170,8 @@ impl ChartContainer {
 		}
 	}
 
-	/// A real folder with the chart's files, for tools like ffmpeg. For `.sng` charts this is a temporary extraction
-	/// under `temp_root` that is deleted when the returned value is dropped (changes there are NOT saved; use `edit`).
-	pub fn materialize(&self, temp_root: &Path) -> Result<Materialized> {
-		match self {
-			ChartContainer::Folder(dir) => Ok(Materialized { dir: dir.clone(), temp: None }),
-			ChartContainer::Sng(path) => {
-				let dir = temp_root.join(format!("sng-{}", uuid::Uuid::new_v4()));
-				sng::extract_to_dir(path, &dir, true, &mut |_, _| true).map_err(|e| anyhow!("couldn't read {}: {e}", path.display()))?;
-				Ok(Materialized { dir: dir.clone(), temp: Some(dir) })
-			}
-		}
-	}
-
 	/// The chart's `[song]` metadata: song.ini for folders, the header for `.sng` files. Keys are lowercase.
+	#[cfg(test)]
 	pub fn metadata(&self) -> Result<Vec<(String, String)>> {
 		match self {
 			ChartContainer::Folder(_) => {
@@ -245,6 +215,7 @@ impl ChartContainer {
 }
 
 /// Parses the `[song]` (or `[Song]`) section of a song.ini into lowercase keys.
+#[cfg(test)]
 pub fn parse_song_ini(text: &str) -> Vec<(String, String)> {
 	let text = text.trim_start_matches('\u{feff}');
 	let mut in_song = false;
@@ -331,18 +302,14 @@ mod tests {
 		let path = dir.path().join("c.sng");
 		sng::write_sng(&path, &[("name".into(), "Song".into())], &[("notes.chart".into(), b"x".to_vec())], None).unwrap();
 		let chart = ChartContainer::open(&path).unwrap();
-		assert!(chart.is_sng());
+		assert!(matches!(chart, ChartContainer::Sng(_)));
 		let mut edits = Edits::default();
 		edits.put_bytes("album.png", vec![1, 2, 3]);
 		chart.edit(edits).unwrap();
 		assert_eq!(chart.list().unwrap(), vec!["notes.chart", "album.png"]);
 		chart.update_metadata(&[("artist".into(), "A".into())]).unwrap();
 		assert_eq!(chart.metadata().unwrap(), vec![("name".into(), "Song".into()), ("artist".into(), "A".into())]);
-		let m = chart.materialize(dir.path()).unwrap();
-		assert_eq!(std::fs::read(m.dir.join("album.png")).unwrap(), vec![1, 2, 3]);
-		let temp = m.dir.clone();
-		drop(m);
-		assert!(!temp.exists());
+		assert_eq!(chart.read("album.png").unwrap().unwrap(), vec![1, 2, 3]);
 	}
 
 	#[test]

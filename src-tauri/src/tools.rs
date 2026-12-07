@@ -17,7 +17,6 @@ use crate::AppState;
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Tool {
 	Ffmpeg,
-	Ffprobe,
 	YtDlp,
 }
 
@@ -26,8 +25,6 @@ impl Tool {
 		match (self, cfg!(windows)) {
 			(Tool::Ffmpeg, true) => "ffmpeg.exe",
 			(Tool::Ffmpeg, false) => "ffmpeg",
-			(Tool::Ffprobe, true) => "ffprobe.exe",
-			(Tool::Ffprobe, false) => "ffprobe",
 			(Tool::YtDlp, true) => "yt-dlp.exe",
 			(Tool::YtDlp, false) => "yt-dlp",
 		}

@@ -30,7 +30,7 @@ export interface LibraryFolder {
 }
 
 /**
- * Represents Bridge's user settings.
+ * Represents Bridge Hero's user settings (mirrored by src-tauri/src/settings.rs).
  */
 export interface Settings {
 	downloadVideos: boolean                   // If background videos should be downloaded
@@ -49,10 +49,17 @@ export interface Settings {
 	instrument: Instrument | null             // The instrument selected by default, or `null` for "Any Instrument"
 	difficulty: Difficulty | null             // The difficulty selected by default, or `null` for "Any Difficulty"
 	volume: number                            // The volume of the chart preview (0-100)
+	downloadConcurrency: number               // How many charts download at the same time (1-4)
+	setlistFolder?: string                    // Where setlist downloads go; unset = the default library folder
+	setlistDlcSubfolder: boolean              // Put each game's DLC in a "DLC" subfolder of the game folder
+	setlistPreferFullBand: boolean            // Prefer community "Full Band" upgrades of official rips
+	setlistAllowOtherOfficial: boolean        // Allow the same song from another official game when the game's own rip is missing
+	setlistAllowCustom: boolean               // Allow a community chart when no official chart exists
+	setlistSkipOwnedSongs: boolean            // Skip songs already in the library from a different chart
 }
 
 /**
- * Bridge's default user settings.
+ * Bridge Hero's default user settings.
  */
 export const defaultSettings: Settings = {
 	downloadVideos: true,
@@ -71,4 +78,10 @@ export const defaultSettings: Settings = {
 	instrument: 'guitar',
 	difficulty: null,
 	volume: 50,
+	downloadConcurrency: 2,
+	setlistDlcSubfolder: true,
+	setlistPreferFullBand: false,
+	setlistAllowOtherOfficial: true,
+	setlistAllowCustom: true,
+	setlistSkipOwnedSongs: true,
 }

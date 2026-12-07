@@ -1,6 +1,6 @@
 /** Setlist mode: whole Guitar Hero / Rock Band setlists resolved against Chorus Encore. Mirrors src-tauri/src/setlists. */
 
-export type Franchise = 'gh' | 'rb'
+export type Franchise = 'Guitar Hero' | 'Rock Band'
 export type SetlistPart = 'disc' | 'dlc'
 export type MatchTier = 'official' | 'otherOfficial' | 'custom'
 export type ResolveStatus = 'matched' | 'fallback' | 'missing' | 'owned' | 'error'
@@ -9,7 +9,7 @@ export interface SetlistGame {
 	id: string
 	name: string
 	folder: string
-	franchise: Franchise | string
+	franchise: Franchise
 	year: number
 	developers: string[]
 	icon: string

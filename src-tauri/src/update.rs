@@ -53,6 +53,12 @@ pub async fn check(app: AppHandle) {
 			set_status(&state, "no");
 			let _ = app.emit("updateAvailable", Option::<UpdateInfo>::None);
 		}
+		// No published release manifest yet (e.g. a fork before its first release): nothing to update to.
+		Err(tauri_plugin_updater::Error::ReleaseNotFound) => {
+			log::info!("update check: no release manifest published");
+			set_status(&state, "no");
+			let _ = app.emit("updateAvailable", Option::<UpdateInfo>::None);
+		}
 		Err(err) => {
 			set_status(&state, "error");
 			log::warn!("update check failed: {err}");

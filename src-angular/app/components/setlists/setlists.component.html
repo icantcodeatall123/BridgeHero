@@ -1,0 +1,374 @@
+<div class="page pb-3">
+	<app-marquee [title]="marqueeTitle()" [progress]="marqueeProgress()" [progressLabel]="progressLabel()">
+		<div class="marquee-meta">
+			@if (setlists.rows().length > 0) {
+				<div class="marquee-figure">
+					<span class="marquee-letters marquee-md">{{ setlists.counts().matched + setlists.counts().fallback | number }}</span>
+					<span class="marquee-figure-label">charts found</span>
+				</div>
+				<div class="marquee-figure">
+					<span class="marquee-letters marquee-md" [class.marquee-red]="setlists.counts().missing > 0">{{ setlists.counts().missing | number }}</span>
+					<span class="marquee-figure-label">missing</span>
+				</div>
+				<div class="marquee-figure">
+					<span class="marquee-letters marquee-md">{{ setlists.counts().owned | number }}</span>
+					<span class="marquee-figure-label">in library</span>
+				</div>
+			} @else if (setlists.picks().size > 0) {
+				<div class="marquee-figure">
+					<span class="marquee-letters marquee-md">{{ setlists.pickedSongCount() | number }}</span>
+					<span class="marquee-figure-label">songs</span>
+				</div>
+			} @else {
+				<div class="marquee-figure">
+					<span class="marquee-letters marquee-md">{{ setlists.totals().games }}</span>
+					<span class="marquee-figure-label">games</span>
+				</div>
+				<div class="marquee-figure">
+					<span class="marquee-letters marquee-md">{{ setlists.totals().songs | number }}</span>
+					<span class="marquee-figure-label">songs with DLC</span>
+				</div>
+			}
+		</div>
+	</app-marquee>
+
+	@if (!reviewing()) {
+		<!-- Pick games -->
+		<div class="flex flex-wrap items-center gap-2">
+			<div class="join" role="group" aria-label="Franchise">
+				@for (f of franchises; track f.value) {
+					<button
+						class="btn btn-sm join-item"
+						[class.btn-active]="setlists.franchise() === f.value"
+						[attr.aria-pressed]="setlists.franchise() === f.value"
+						(click)="setlists.franchise.set(f.value)">
+						{{ f.label }}
+					</button>
+				}
+			</div>
+			<label class="input input-sm w-56">
+				<i class="bi bi-search text-xs opacity-60"></i>
+				<input type="search" placeholder="Filter games" [value]="setlists.gameQuery()" (input)="onGameQuery($event)" />
+			</label>
+			<div class="flex-1"></div>
+			@if (setlists.picks().size > 0) {
+				<span class="text-sm muted tabular">
+					{{ setlists.picks().size }} {{ setlists.picks().size === 1 ? 'game' : 'games' }} · {{ setlists.pickedSongCount() | number }} songs
+				</span>
+				<button class="btn btn-sm btn-ghost" (click)="setlists.clearPicks()">Clear</button>
+			}
+			<button class="btn btn-sm btn-primary" [disabled]="setlists.picks().size === 0" (click)="setlists.resolve()">
+				<i class="bi bi-search"></i>
+				Find charts
+			</button>
+		</div>
+
+		@if (setlists.loadError()) {
+			<div role="alert" class="alert alert-error alert-soft text-sm">
+				Couldn't load the setlists: {{ setlists.loadError() }}
+				<button class="btn btn-xs" (click)="setlists.loadGames()">Try again</button>
+			</div>
+		}
+
+		<div class="flex-1 min-h-0 overflow-y-auto pr-1 -mr-1">
+			@if (setlists.picks().size === 0 && setlists.games().length > 0) {
+				<p class="text-sm muted mb-3">
+					Pick one or more games. Bridge Hero finds every song of the setlist on Chorus Encore, preferring the game's own
+					official chart, and shows you each match before anything downloads.
+				</p>
+			}
+			@for (group of groups(); track group.franchise) {
+				<section class="mb-5">
+					<h2 class="section-title mb-2">{{ group.franchise }}</h2>
+					<div class="grid gap-2 grid-cols-[repeat(auto-fill,minmax(19rem,1fr))]">
+						@for (game of group.games; track game.id) {
+							<div class="game-tile panel flex flex-col" [attr.aria-pressed]="setlists.isPicked(game.id)">
+								<button
+									class="flex items-center gap-3 p-2.5 text-left w-full rounded-box cursor-pointer"
+									[attr.aria-pressed]="setlists.isPicked(game.id)"
+									(click)="setlists.toggleGame(game)">
+									@if (!brokenIcons().has(game.icon)) {
+										<img
+											class="size-11 shrink-0 rounded-sm object-contain"
+											[src]="iconUrl(game.icon)"
+											alt=""
+											loading="lazy"
+											(error)="iconFailed(game.icon)" />
+									} @else {
+										<span class="size-11 shrink-0 rounded-sm bg-base-300 grid place-items-center font-marquee text-lg tracking-wide">{{ initials(game) }}</span>
+									}
+									<span class="min-w-0 flex-1">
+										<span class="block font-semibold text-sm leading-tight truncate" [title]="game.name">{{ game.name }}</span>
+										<span class="block text-xs muted mt-0.5 truncate">{{ game.year }} · {{ game.developers.join(', ') }}</span>
+										<span class="flex items-center gap-2 mt-1.5 text-xs tabular">
+											<span>{{ game.discCount }} songs</span>
+											@if (game.dlcCount > 0) {
+												<span class="muted">+ {{ game.dlcCount | number }} DLC</span>
+											}
+										</span>
+									</span>
+									<span class="bulb" [class.bulb-lit]="setlists.isPicked(game.id)" [class.bulb-hollow]="!setlists.isPicked(game.id)" aria-hidden="true"></span>
+								</button>
+								<div class="px-2.5 pb-2.5 flex items-center gap-2">
+									<div
+										class="owned-track flex-1"
+										[title]="game.downloadedCount + ' of ' + (game.discCount + game.dlcCount) + ' downloaded with Bridge Hero'">
+										<div class="owned-fill" [style.width.%]="ownedShare(game) * 100"></div>
+									</div>
+									@if (setlists.picks().get(game.id); as pick) {
+										<label class="flex items-center gap-1 text-xs cursor-pointer">
+											<input
+												type="checkbox"
+												class="checkbox checkbox-xs checkbox-primary"
+												[checked]="pick.disc"
+												[disabled]="game.discCount === 0"
+												(change)="setlists.setPart(game, 'disc', $any($event.target).checked)" />
+											Disc
+										</label>
+										@if (game.dlcCount > 0) {
+											<label class="flex items-center gap-1 text-xs cursor-pointer">
+												<input
+													type="checkbox"
+													class="checkbox checkbox-xs checkbox-primary"
+													[checked]="pick.dlc"
+													(change)="setlists.setPart(game, 'dlc', $any($event.target).checked)" />
+												DLC
+											</label>
+										}
+									}
+								</div>
+							</div>
+						}
+					</div>
+				</section>
+			} @empty {
+				@if (setlists.games().length > 0) {
+					<p class="text-sm muted">No games match "{{ setlists.gameQuery() }}".</p>
+				}
+			}
+		</div>
+	} @else {
+		<!-- Review -->
+		<div class="flex flex-wrap items-center gap-2">
+			<button class="btn btn-sm btn-ghost" (click)="setlists.closeReview()" [disabled]="!!setlists.resolving()">
+				<i class="bi bi-arrow-left"></i>
+				Change games
+			</button>
+			@if (!setlists.resolving()) {
+				<div class="join" role="group" aria-label="Show">
+					@for (f of statusFilters; track f.value) {
+						<button
+							class="btn btn-sm join-item gap-1.5"
+							[class.btn-active]="setlists.statusFilter() === f.value"
+							[attr.aria-pressed]="setlists.statusFilter() === f.value"
+							[disabled]="f.value !== 'all' && setlists.counts()[f.value] === 0"
+							(click)="setlists.statusFilter.set(f.value)">
+							@if (f.bulb) {
+								<span class="bulb size-2.5" [class]="f.bulb"></span>
+							}
+							{{ f.label }}
+							<span class="opacity-60 tabular">{{ setlists.counts()[f.value] | number }}</span>
+						</button>
+					}
+				</div>
+				<label class="input input-sm w-52">
+					<i class="bi bi-search text-xs opacity-60"></i>
+					<input type="search" placeholder="Filter songs" [value]="setlists.songQuery()" (input)="onSongQuery($event)" />
+				</label>
+			}
+		</div>
+
+		<div class="panel flex-1 min-h-0 flex flex-col overflow-hidden">
+			@if (setlists.resolving(); as progress) {
+				<div class="flex items-center gap-3 px-4 py-3 border-b border-base-content/8">
+					<span class="text-sm">
+						@if (progress.total) {
+							Looking up {{ progress.done | number }} of {{ progress.total | number }}
+						} @else {
+							Starting the lookup
+						}
+					</span>
+					<span class="text-sm muted truncate flex-1">{{ progress.current }}</span>
+					<button class="btn btn-sm" (click)="setlists.cancelResolve()">Cancel</button>
+				</div>
+				<div class="p-4 flex flex-col gap-3" aria-hidden="true">
+					@for (i of [1, 2, 3, 4, 5, 6, 7, 8]; track i) {
+						<div class="flex items-center gap-3">
+							<span class="bulb bulb-hollow"></span>
+							<div class="skeleton-line" [style.width.%]="22 + ((i * 37) % 30)"></div>
+							<div class="skeleton-line ml-auto" [style.width.%]="12 + ((i * 17) % 10)"></div>
+						</div>
+					}
+				</div>
+			} @else if (setlists.resolveError()) {
+				<div class="p-6 flex flex-col items-start gap-3">
+					<p class="text-sm">The lookup stopped: {{ setlists.resolveError() }}</p>
+					<button class="btn btn-sm btn-primary" (click)="setlists.resolve()">Try again</button>
+				</div>
+			} @else {
+				<div class="flex-1 min-h-0 overflow-auto">
+					<table class="table table-sm data-table">
+						<thead>
+							<tr>
+								<th class="w-10">
+									<input
+										type="checkbox"
+										class="checkbox checkbox-xs"
+										aria-label="Select all shown songs"
+										[checked]="allVisibleSelected()"
+										[disabled]="visibleSelectable().length === 0"
+										(change)="setlists.setVisibleSelected($any($event.target).checked)" />
+								</th>
+								<th class="w-6"><span class="sr-only">Status</span></th>
+								<th>Song</th>
+								<th>Chart</th>
+								<th class="text-right w-24">Size</th>
+							</tr>
+						</thead>
+						<tbody>
+							@for (item of reviewItems(); track item.kind === 'group' ? item.key : item.row.key) {
+								@if (item.kind === 'group') {
+									<tr class="group-row">
+										<th colspan="5" class="text-xs font-semibold py-1.5">
+											{{ item.label }} <span class="muted font-normal tabular">· {{ item.count | number }}</span>
+										</th>
+									</tr>
+								} @else {
+									@let row = item.row;
+									@let pick = setlists.pickedCandidate(row);
+									<tr class="review-row" [class.is-selected]="row.selected">
+										<td>
+											@if (setlists.canSelect(row) && row.status !== 'owned') {
+												<input
+													type="checkbox"
+													class="checkbox checkbox-xs checkbox-primary"
+													[attr.aria-label]="'Download ' + row.title"
+													[checked]="row.selected"
+													(change)="onRowCheck(row, $event)" />
+											}
+										</td>
+										<td><span class="bulb" [class]="bulbClass(row)" [title]="statusText(row)" role="img" [attr.aria-label]="statusText(row)"></span></td>
+										<td class="max-w-0 w-[38%]">
+											<div class="truncate font-medium" [title]="row.title">{{ row.title }}</div>
+											<div class="truncate text-xs muted" [title]="row.artist">
+												{{ row.artist }}
+												@if (row.pack) {
+													· {{ row.pack }}
+												} @else if (row.section) {
+													· {{ row.section }}
+												}
+											</div>
+										</td>
+										<td class="max-w-0">
+											@switch (row.status) {
+												@case ('missing') {
+													<div class="flex items-center gap-2">
+														<span class="text-sm muted">Not on Chorus Encore yet</span>
+														<button class="btn btn-xs btn-ghost" (click)="searchInBrowse(row)">Search in Browse</button>
+													</div>
+												}
+												@case ('error') {
+													<span class="text-sm text-error">{{ row.error || 'The lookup failed for this song.' }}</span>
+												}
+												@case ('owned') {
+													<span class="text-sm muted truncate block" [title]="row.ownedPath ?? ''">In your library</span>
+												}
+												@default {
+													@if (pick) {
+														<div class="flex items-center gap-2 min-w-0">
+															@if (setlists.candidates(row).length > 1) {
+																<select
+																	class="select select-xs min-w-0 flex-1 max-w-80"
+																	[attr.aria-label]="'Chart for ' + row.title"
+																	[value]="row.pickMd5"
+																	(change)="onPickChange(row, $event)">
+																	@for (c of setlists.candidates(row); track c.chart.md5) {
+																		<option [value]="c.chart.md5" [selected]="c.chart.md5 === row.pickMd5">{{ optionLabel(c) }}</option>
+																	}
+																</select>
+															} @else {
+																<span class="truncate text-sm">
+																	{{ charter(pick) }} <span class="muted">· {{ tierLabel(pick) }}</span>
+																</span>
+															}
+															@if (confidenceNote(row, pick); as note) {
+																<span class="badge badge-sm badge-warning badge-outline shrink-0" [title]="note">Check</span>
+															}
+														</div>
+													}
+												}
+											}
+										</td>
+										<td class="text-right text-xs muted tabular">
+											@if (row.selected && setlists.rowSize(row)) {
+												{{ formatBytes(setlists.rowSize(row)) }}
+											}
+										</td>
+									</tr>
+								}
+							} @empty {
+								<tr>
+									<td colspan="5" class="py-10 text-center text-sm muted">No songs in this view.</td>
+								</tr>
+							}
+						</tbody>
+					</table>
+				</div>
+
+				<!-- Download bar -->
+				<div class="flex flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3 border-t border-base-content/8 bg-base-200">
+					@if (setlists.batchProgress(); as batch) {
+						<div class="flex items-center gap-3 text-sm min-w-0">
+							<span class="bulb" [class.bulb-lit]="batch.finished && batch.errors === 0" [class.bulb-half]="!batch.finished" [class.bulb-struck]="batch.finished && batch.errors > 0"></span>
+							<span class="tabular">
+								@if (batch.finished) {
+									{{ batch.done | number }} of {{ batch.total | number }} downloaded
+								} @else {
+									Downloading {{ batch.done | number }} of {{ batch.total | number }}
+								}
+								@if (batch.errors > 0) {
+									<span class="text-error"> · {{ batch.errors }} failed</span>
+								}
+							</span>
+							<button class="btn btn-xs btn-ghost" (click)="openFolder(setlists.batch()!.response.folder)">Open folder</button>
+							@if (!batch.finished) {
+								<button class="btn btn-xs btn-ghost" (click)="setlists.cancelDownloads()">Cancel downloads</button>
+							} @else {
+								<button class="btn btn-xs btn-ghost" (click)="setlists.dismissBatch()">Dismiss</button>
+							}
+						</div>
+					}
+					@if (setlists.batch(); as b) {
+						@if (b.response.skipped > 0) {
+							<span class="text-xs muted">{{ b.response.skipped }} skipped (already downloaded or queued)</span>
+						}
+					}
+					<div class="flex-1"></div>
+					@if (setlists.downloadError()) {
+						<span class="text-sm text-error" role="alert">{{ setlists.downloadError() }}</span>
+					}
+					<div class="text-sm text-right tabular">
+						<span>{{ setlists.selectedRows().length | number }} selected</span>
+						@if (setlists.selectedBytes() > 0) {
+							<span class="muted"> · {{ formatBytes(setlists.selectedBytes()) }}</span>
+						}
+						@if (setlists.freeSpace()?.freeBytes !== null && setlists.freeSpace()?.freeBytes !== undefined) {
+							<span class="muted" [class.text-error]="spaceWarning()"> · {{ formatBytes(setlists.freeSpace()!.freeBytes!) }} free</span>
+						}
+						@if (setlists.freeSpace()?.folder) {
+							<div class="text-xs muted truncate max-w-md" [title]="setlists.freeSpace()!.folder!">to {{ setlists.freeSpace()!.folder }}</div>
+						}
+					</div>
+					<button
+						class="btn btn-primary"
+						[disabled]="!!downloadBlockedReason()"
+						[title]="downloadBlockedReason() ?? ''"
+						(click)="setlists.download()">
+						<i class="bi bi-download"></i>
+						Download {{ setlists.selectedRows().length | number }} {{ setlists.selectedRows().length === 1 ? 'chart' : 'charts' }}
+					</button>
+				</div>
+			}
+		</div>
+	}
+</div>

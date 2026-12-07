@@ -464,19 +464,22 @@
 					<div class="field">
 						<div>
 							<div class="text-sm font-medium">App updates</div>
-							<p class="muted help mt-0.5">Bridge Hero checks its GitHub releases each time it starts.</p>
+							<p class="muted help mt-0.5">New versions download in the background and install the next time Bridge Hero restarts</p>
 						</div>
 						<div class="flex flex-col gap-2 min-w-0">
 							<div aria-live="polite">
-								@if (updateDownloaded()) {
-									<p class="flex items-center gap-2 text-sm">
-										<span class="bulb bulb-half" aria-hidden="true"></span>
-										The update is downloaded. Install it when you are ready.
-									</p>
+								@if (updateAvailable() === 'ready') {
+									<div class="flex items-start gap-2 text-sm">
+										<span class="bulb bulb-lit mt-1" aria-hidden="true"></span>
+										<div>
+											<p>{{ latestVersion() ? 'Version ' + latestVersion() + ' is ready' : 'An update is ready' }}</p>
+											<p class="muted help mt-0.5">It installs when you close Bridge Hero, or restart now to get it straight away</p>
+										</div>
+									</div>
 								} @else if (updateAvailable() === 'yes') {
-									<p class="flex items-center gap-2 text-sm">
-										<span class="bulb bulb-hollow" aria-hidden="true"></span>
-										{{ latestVersion() ? 'Version ' + latestVersion() + ' is available.' : 'A new version is available.' }}
+									<p class="flex items-center gap-2 text-sm tabular">
+										<span class="bulb bulb-half" aria-hidden="true"></span>
+										Downloading {{ latestVersion() ? 'version ' + latestVersion() : 'the update' }}{{ updatePercent() !== null ? ' · ' + updatePercent()!.toFixed(0) + '%' : '…' }}
 									</p>
 								} @else if (updateAvailable() === 'error') {
 									<div class="flex items-start gap-2 text-sm">
@@ -493,14 +496,10 @@
 									</p>
 								}
 							</div>
-							@if (updateAvailable() === 'yes') {
-								<button
-									type="button"
-									class="btn btn-sm btn-primary w-fit tabular"
-									[disabled]="updateDownloading() && !updateDownloaded()"
-									(click)="downloadUpdate()">
-									<i class="bi" [ngClass]="updateDownloaded() ? 'bi-arrow-repeat' : 'bi-cloud-arrow-down'"></i>
-									{{ downloadUpdateText() }}
+							@if (updateAvailable() === 'ready') {
+								<button type="button" class="btn btn-sm btn-primary w-fit" [disabled]="updateRestarting()" (click)="restartToUpdate()">
+									<i class="bi bi-arrow-repeat"></i>
+									{{ updateRestarting() ? 'Restarting…' : 'Restart now' }}
 								</button>
 							}
 							@if (updateAvailable() === 'error') {

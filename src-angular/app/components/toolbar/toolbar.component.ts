@@ -66,7 +66,7 @@ export class ToolbarComponent implements OnInit {
 	]
 
 	isMaximized = signal(false)
-	updateAvailable = signal<'yes' | 'no' | 'error'>('no')
+	updateAvailable = signal<'yes' | 'no' | 'error' | 'ready'>('no')
 
 	private current = computed(() => this.downloadService.downloads().filter(d => !d.stale))
 	totalDownloads = computed(() => this.current().length)
@@ -79,6 +79,7 @@ export class ToolbarComponent implements OnInit {
 		window.electron.on.maximized(() => this.isMaximized.set(true))
 		window.electron.on.updateAvailable(result => this.updateAvailable.set(result !== null ? 'yes' : 'no'))
 		window.electron.on.updateError(() => this.updateAvailable.set('error'))
+		window.electron.on.updateDownloaded(() => this.updateAvailable.set('ready'))
 		this.updateAvailable.set(await window.electron.invoke.getUpdateAvailable())
 	}
 

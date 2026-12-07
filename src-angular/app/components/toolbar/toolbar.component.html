@@ -24,8 +24,8 @@
 				routerLinkActive="is-active"
 				ariaCurrentWhenActive="page">
 				{{ tab.label }}
-				@if (tab.path === '/settings' && updateAvailable() === 'yes') {
-					<span class="ml-1.5 size-1.5 rounded-full bg-primary" aria-label="Update available"></span>
+				@if (tab.path === '/settings' && updateAvailable() === 'ready') {
+					<span class="ml-1.5 size-1.5 rounded-full bg-primary" aria-label="Update ready, installs when Bridge Hero restarts" title="Update ready: it installs when Bridge Hero restarts"></span>
 				}
 				@if (tab.path === '/settings' && updateAvailable() === 'error') {
 					<i class="bi bi-exclamation-triangle-fill text-warning text-xs ml-1.5" aria-label="Update check failed"></i>

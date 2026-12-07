@@ -102,13 +102,12 @@ export class SettingsComponent implements OnInit {
 	difficultyColumn: FormControl<boolean>
 	uploadedColumn: FormControl<boolean>
 
-	updateAvailable = signal<'yes' | 'no' | 'error'>('no')
+	/** yes = found and downloading in the background, ready = downloaded and installs when the app restarts. */
+	updateAvailable = signal<'yes' | 'no' | 'error' | 'ready'>('no')
 	loginClicked = signal(false)
-	downloadUpdateText = signal('Download update')
 	retryUpdateText = signal('Try again')
-	updateDownloading = signal(false)
-	updateDownloaded = signal(false)
 	updateRetrying = signal(false)
+	updateRestarting = signal(false)
 	currentVersion = signal('')
 	/** The version offered by the last `updateAvailable` event, e.g. "v1.2.0". */
 	latestVersion = signal<string | null>(null)
@@ -120,7 +119,7 @@ export class SettingsComponent implements OnInit {
 
 	/** The marquee's bulb row: only while an update is downloading. */
 	marqueeProgress = computed<number | null | undefined>(() => {
-		if (!this.updateDownloading() || this.updateDownloaded()) {
+		if (this.updateAvailable() !== 'yes') {
 			return undefined
 		}
 		const percent = this.updatePercent()
@@ -128,14 +127,9 @@ export class SettingsComponent implements OnInit {
 	})
 
 	updateFigure = computed(() => {
-		if (this.updateDownloaded()) {
-			return { value: 'Ready', label: 'restart to update' }
-		}
-		if (this.updateDownloading()) {
-			return { value: `${(this.updatePercent() ?? 0).toFixed(0)}%`, label: 'downloading update' }
-		}
 		switch (this.updateAvailable()) {
-			case 'yes': return { value: this.latestVersion()?.replace(/^v/, '') ?? 'New', label: 'update available' }
+			case 'ready': return { value: 'Ready', label: 'restart to update' }
+			case 'yes': return { value: `${(this.updatePercent() ?? 0).toFixed(0)}%`, label: 'downloading update' }
 			case 'error': return { value: 'Check failed', label: 'updates' }
 			default: return { value: 'Up to date', label: 'updates' }
 		}
@@ -180,11 +174,13 @@ export class SettingsComponent implements OnInit {
 			this.updateRetrying.set(false)
 			this.retryUpdateText.set('Try again')
 			if (result !== null) {
-				const version = result.version.startsWith('v') ? result.version : `v${result.version}`
-				this.latestVersion.set(version)
-				this.downloadUpdateText.set(`Download update (${version})`)
+				this.latestVersion.set(result.version.startsWith('v') ? result.version : `v${result.version}`)
+				this.updatePercent.set(null)
 			}
 		})
+		// Updates download by themselves; these keep the section in step with the background download.
+		window.electron.on.updateProgress(result => this.updatePercent.set(result.percent))
+		window.electron.on.updateDownloaded(() => this.updateAvailable.set('ready'))
 		window.electron.on.updateError(err => {
 			console.log(err)
 			this.updateAvailable.set('error')
@@ -196,6 +192,9 @@ export class SettingsComponent implements OnInit {
 		})
 		window.electron.invoke.getUpdateAvailable().then(isAvailable => {
 			this.updateAvailable.set(isAvailable)
+		})
+		window.electron.invoke.getUpdateVersion().then(version => {
+			if (version) this.latestVersion.set(`v${version}`)
 		})
 	}
 
@@ -330,27 +329,11 @@ export class SettingsComponent implements OnInit {
 		return _.capitalize(text)
 	}
 
-	async downloadUpdate() {
-		if (this.updateDownloaded()) {
-			window.electron.emit.quitAndInstall()
-		} else if (!this.updateDownloading()) {
-			if (await window.electron.invoke.getPlatform() === 'darwin') { // Thanks Apple…
-				this.openUrl('https://github.com/icantcodeatall123/BridgeHero/releases/latest')
-			} else {
-				this.updateDownloading.set(true)
-				this.updatePercent.set(null)
-				window.electron.emit.downloadUpdate()
-				this.downloadUpdateText.set('Downloading… (0%)')
-				window.electron.on.updateProgress(result => {
-					this.updatePercent.set(result.percent)
-					this.downloadUpdateText.set(`Downloading… (${result.percent.toFixed(0)}%)`)
-				})
-				window.electron.on.updateDownloaded(() => {
-					this.downloadUpdateText.set('Quit and install update')
-					this.updateDownloaded.set(true)
-				})
-			}
-		}
+	/** Installs the downloaded update now and reopens the app (it would otherwise install at the next restart). */
+	restartToUpdate() {
+		if (this.updateRestarting()) return
+		this.updateRestarting.set(true)
+		window.electron.emit.quitAndInstall()
 	}
 
 	retryUpdate() {

@@ -22,7 +22,8 @@ tidy. It is a Rust (Tauri 2) rebuild of [Bridge](https://github.com/Geomitron/Br
 - **Video, Art and Lyrics**: find and sync background videos (yt-dlp and ffmpeg, installable from the Tools tab),
   fetch album art and generate backgrounds, and add synced lyrics from LRCLIB. These work on `.sng` files too.
 - **Tools**: the chart issue scanner writes an Excel report of problems in a folder of charts.
-- Themes, including your own theme JSON, and in-app updates from this repository's releases.
+- Themes, including your own theme JSON.
+- Automatic updates: new versions download in the background and install the next time you close the app.
 
 On first start Bridge Hero imports your settings from Bridge, if you had it installed. Scan your library once in the
 Library tab to rebuild the catalog.
@@ -30,8 +31,13 @@ Library tab to rebuild the catalog.
 ## Install
 
 Download the installer for your system from the [Releases](https://github.com/icantcodeatall123/BridgeHero/releases)
-page (Windows, macOS and Linux). Builds are not code-signed, so Windows SmartScreen and macOS Gatekeeper will ask
-you to confirm the first launch.
+page (Windows, macOS and Linux). On Windows run `Bridge Hero_x.y.z_x64-setup.exe`: it installs for your user
+account, with no admin prompt, and adds a Start menu shortcut. Builds are not code-signed, so Windows SmartScreen and
+macOS Gatekeeper will ask you to confirm the first launch.
+
+After that there is nothing to download by hand. Bridge Hero checks for a new version when it starts and every six
+hours, downloads it in the background, and installs it silently when you close the app, so the next launch is the new
+version. Settings shows when an update is ready and has a Restart now button if you want it straight away.
 
 ## Development
 
@@ -57,9 +63,18 @@ type-check the UI.
 
 ### Releases
 
-Pushing a `v*` tag builds and drafts a release for all three platforms. The updater needs the release signing key:
-add `TAURI_SIGNING_PRIVATE_KEY` (and `TAURI_SIGNING_PRIVATE_KEY_PASSWORD` if the key has one) as repository secrets.
-The matching public key is in `src-tauri/tauri.conf.json`.
+To ship an update to everyone who has the app installed:
+
+1. Bump the version in `src-tauri/tauri.conf.json` (and `package.json`, `src-tauri/Cargo.toml`), commit, and push a
+   matching tag, e.g. `git tag v4.0.2 && git push origin v4.0.2`.
+2. The Build and Release workflow builds every platform, signs the update files, and drafts a GitHub release with
+   `latest.json`.
+3. Publish the draft. Installed apps pick it up within six hours (or on their next start), download it, and install
+   it when they close.
+
+The workflow needs the updater signing key as repository secrets: `TAURI_SIGNING_PRIVATE_KEY` (the private key file's
+contents) and `TAURI_SIGNING_PRIVATE_KEY_PASSWORD`. The matching public key is in `src-tauri/tauri.conf.json`; a release
+signed with any other key is rejected by installed apps.
 
 ## Credits
 

@@ -235,7 +235,7 @@ The backlit letterboard. A bone plate (theme text colour) with ink letters (them
 Under the plate runs a row of 56 bulbs (6px, 2px apart). Idle, they rest as unlit sockets (the compact strip hides them). With a known total they light left to right in amber, with errors counted in error red from the end of the lit run; with an unknown total they chase in thirds (900ms stepped). The row is a `progressbar` with a label. Letter drops and the chase stop under reduced motion.
 
 ### Bulb State Glyphs (signature)
-12px circles where shape carries the state and colour reinforces it: **lit** (filled amber) = official match, done or picked; **owned** (amber dot in an amber socket ring) = already in the library; **half** (left half filled, amber ring) = fallback or in progress; **hollow** (55% bone ring) = missing or unpicked; **struck** (error-red ring with a diagonal bar) = error. Every glyph in a table carries an accessible label.
+12px circles where shape carries the state and colour reinforces it: **lit** (filled amber) = official match, done or picked; **on** (filled, 58% bone) = plain presence in dense columns such as has art, has lyrics or a chart feature, so amber keeps meaning found, done or active; **owned** (amber dot in an amber socket ring) = already in the library; **half** (left half filled, amber ring) = fallback or in progress; **hollow** (55% bone ring) = missing or unpicked; **struck** (error-red ring with a diagonal bar) = error. Every glyph in a table carries an accessible label.
 
 ### Data Tables
 Dense daisyUI tables with sticky base-200 headers in the Label style, a 5% bone hover wash, a 12% amber wash for selected rows, and tabular numerals. Sticky group rows sit on base-300 with a muted count. Deselected review rows step back.

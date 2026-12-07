@@ -1,7 +1,7 @@
 {
   "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
   "productName": "Bridge Hero",
-  "version": "4.0.0",
+  "version": "4.0.1",
   "identifier": "io.github.icantcodeatall123.bridgehero",
   "build": {
     "frontendDist": "../dist/angular/browser",
@@ -64,7 +64,7 @@
         "https://github.com/icantcodeatall123/BridgeHero/releases/latest/download/latest.json"
       ],
       "windows": {
-        "installMode": "passive"
+        "installMode": "quiet"
       }
     }
   }

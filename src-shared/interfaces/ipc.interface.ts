@@ -55,9 +55,14 @@ export interface IpcInvokeEvents {
 		input: void
 		output: Platform
 	}
+	/** yes = found and downloading, ready = downloaded (installs when the app restarts). */
 	getUpdateAvailable: {
 		input: void
-		output: 'yes' | 'no' | 'error'
+		output: 'yes' | 'no' | 'error' | 'ready'
+	}
+	getUpdateVersion: {
+		input: void
+		output: string | null
 	}
 	isMaximized: {
 		input: void

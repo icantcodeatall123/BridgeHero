@@ -147,7 +147,7 @@ pub fn run() {
 
 			tauri::async_runtime::spawn(setlists::refresh_from_remote(handle.clone()));
 			if !cfg!(debug_assertions) {
-				tauri::async_runtime::spawn(update::check(handle));
+				tauri::async_runtime::spawn(update::watch(handle));
 			}
 			Ok(())
 		})
@@ -170,6 +170,7 @@ pub fn run() {
 			commands::download,
 			commands::frontend_ready,
 			update::get_update_available,
+			update::get_update_version,
 			update::retry_update,
 			update::download_update,
 			update::quit_and_install,
@@ -232,6 +233,12 @@ pub fn run() {
 			lyrics::lyrics_delete,
 			lyrics::lyrics_get_audio_path,
 		])
-		.run(tauri::generate_context!())
-		.expect("error while running Bridge Hero");
+		.build(tauri::generate_context!())
+		.expect("error while building Bridge Hero")
+		.run(|app, event| {
+			// A downloaded update installs as the app closes, so the next launch is the new version.
+			if let tauri::RunEvent::Exit = event {
+				update::install_on_exit(app);
+			}
+		});
 }

@@ -134,7 +134,7 @@ pub fn evaluate(song: &SongQuery, chart: &ApiChart, policy: &MatchPolicy) -> Opt
 		Tier::Custom
 	};
 	let charter = chart.charter.as_deref().unwrap_or("").to_lowercase().split_whitespace().collect::<Vec<_>>().join(" ");
-	let by_developer = policy.developers.iter().any(|d| charter == *d);
+	let by_developer = policy.developers.contains(&charter);
 
 	Some(Candidate { chart: chart.clone(), tier, exact_title, exact_artist, extra, variant, full_band, by_developer })
 }

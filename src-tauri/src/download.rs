@@ -431,11 +431,10 @@ async fn run_download(app: &AppHandle, item: &QueueItem, cancel: &Arc<AtomicBool
 	}
 	file.flush().await.map_err(|e| Failure::new("Failed to write the chart file", e.to_string()))?;
 	drop(file);
-	if let Some(t) = total {
-		if downloaded != t {
+	if let Some(t) = total
+		&& downloaded != t {
 			return Err(Failure::new("Download incomplete", format!("Received {downloaded} of {t} bytes.")).retryable());
 		}
-	}
 
 	// 3. Extract (folder mode) and move into place
 	let staged = if settings.is_sng {

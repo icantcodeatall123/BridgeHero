@@ -1,7 +1,6 @@
 //! The local library catalog (port of CatalogDatabase.ts). Types match src-shared/interfaces/catalog.interface.ts.
 
 pub mod commands;
-pub mod scan_shim;
 pub mod scanner;
 
 use std::collections::HashMap;

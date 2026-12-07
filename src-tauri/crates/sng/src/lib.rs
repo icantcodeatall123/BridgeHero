@@ -102,7 +102,7 @@ pub fn read_header<R: Read>(r: &mut R) -> Result<SngHeader> {
 	r.read_exact(&mut xor_mask).map_err(eof_to_corrupt)?;
 
 	let metadata_len = read_u64(r).map_err(eof_to_corrupt)?;
-	if metadata_len > MAX_SECTION_LEN || metadata_len < 8 {
+	if !(8..=MAX_SECTION_LEN).contains(&metadata_len) {
 		return Err(SngError::Corrupt(format!("invalid metadata section length {metadata_len}")));
 	}
 	let mut remaining = metadata_len - 8;
@@ -135,7 +135,7 @@ pub fn read_header<R: Read>(r: &mut R) -> Result<SngHeader> {
 	}
 
 	let file_meta_len = read_u64(r).map_err(eof_to_corrupt)?;
-	if file_meta_len > MAX_SECTION_LEN || file_meta_len < 8 {
+	if !(8..=MAX_SECTION_LEN).contains(&file_meta_len) {
 		return Err(SngError::Corrupt(format!("invalid file metadata section length {file_meta_len}")));
 	}
 	let mut remaining = file_meta_len - 8;
@@ -221,11 +221,10 @@ pub fn generate_song_ini(header: &SngHeader) -> String {
 	}
 	let mut ini = String::from("[song]\n");
 	for (key, default) in DEFAULT_METADATA {
-		if let Some(value) = header.metadata_value(key) {
-			if !value.is_empty() && value != *default {
+		if let Some(value) = header.metadata_value(key)
+			&& !value.is_empty() && value != *default {
 				ini.push_str(&format!("{key} = {value}\n"));
 			}
-		}
 	}
 	for (key, value) in &header.metadata {
 		if DEFAULT_METADATA.iter().any(|(k, _)| k == key) {
@@ -311,8 +310,11 @@ pub fn read_file<R: Read + Seek>(reader: &mut R, header: &SngHeader, filename: &
 	Ok(Some(buf))
 }
 
+/// `(file name, contents)` pairs, in package order.
+pub type NamedFiles = Vec<(String, Vec<u8>)>;
+
 /// Reads the header and every file of a `.sng` into memory.
-pub fn read_all(path: &Path) -> Result<(SngHeader, Vec<(String, Vec<u8>)>)> {
+pub fn read_all(path: &Path) -> Result<(SngHeader, NamedFiles)> {
 	let mut reader = BufReader::new(File::open(path)?);
 	let header = read_header(&mut reader)?;
 	let mut files = Vec::with_capacity(header.files.len());
@@ -390,7 +392,7 @@ pub fn write_sng(path: &Path, metadata: &[(String, String)], files: &[(String, V
 mod tests {
 	use super::*;
 
-	fn sample() -> (Vec<(String, String)>, Vec<(String, Vec<u8>)>) {
+	fn sample() -> (Vec<(String, String)>, NamedFiles) {
 		let metadata = vec![
 			("name".to_string(), "Cult of Personality".to_string()),
 			("artist".to_string(), "Living Colour".to_string()),

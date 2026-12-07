@@ -22,11 +22,10 @@ pub fn get_settings(state: State<'_, AppState>) -> Settings {
 #[tauri::command]
 pub fn set_settings(app: AppHandle, state: State<'_, AppState>, input: Settings) -> CmdResult<()> {
 	let previous = state.settings();
-	if (previous.zoom_factor - input.zoom_factor).abs() > f64::EPSILON {
-		if let Some(window) = app.get_webview_window("main") {
+	if (previous.zoom_factor - input.zoom_factor).abs() > f64::EPSILON
+		&& let Some(window) = app.get_webview_window("main") {
 			let _ = window.set_zoom(input.zoom_factor.clamp(0.3, 3.0));
 		}
-	}
 	settings::save(&state.paths.settings, &input)?;
 	let concurrency_changed = previous.download_concurrency != input.download_concurrency;
 	state.replace_settings(input);

@@ -1,6 +1,5 @@
 [workspace]
-members = [".", "crates/sng"]
-exclude = ["crates/scan-chart"]
+members = [".", "crates/sng", "crates/scan-chart"]
 resolver = "3"
 
 [package]
@@ -23,6 +22,7 @@ tauri-build = { version = "2.7.6", features = [] }
 
 [dependencies]
 sng = { path = "crates/sng" }
+scan-chart = { path = "crates/scan-chart" }
 tauri = { version = "2.12.7", features = ["devtools"] }
 tauri-plugin-dialog = "2.8"
 tauri-plugin-opener = "2.7"

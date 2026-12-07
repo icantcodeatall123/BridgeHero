@@ -12,8 +12,7 @@ use serde::Serialize;
 use serde_json::Value;
 use sha2::{Digest, Sha256};
 
-// Temporary: replace with the real `scan_chart` crate once its port lands.
-use super::scan_shim as scan_chart;
+use scan_chart::{ScanChartFolderConfig, scan_chart_folder_with_config};
 use super::{all_hashes, delete_orphans, get_chart_by_path, touch_charts, upsert_charts, ChartRecord};
 use crate::db::Db;
 
@@ -282,7 +281,14 @@ fn to_record(scanned: &Value, found: &Found, hash: String, file_names: &[String]
 fn scan_one(found: &Found, hash: String) -> anyhow::Result<ChartRecord> {
 	let files = load_files(found)?;
 	let names: Vec<String> = files.iter().map(|f| f.file_name.clone()).collect();
-	let scanned = serde_json::to_value(scan_chart::scan_chart_folder(&files))?;
+	// The folder hash already identifies the chart, and audio isn't loaded, so skip the whole-folder md5.
+	let mut chart = scan_chart_folder_with_config(&files, ScanChartFolderConfig { include_md5: false, include_b_chart: false });
+	// Album art bytes would serialize as a huge {"0":byte,...} object; only its presence matters here.
+	let has_album_art = chart.album_art.take().is_some();
+	let mut scanned = serde_json::to_value(&chart)?;
+	if has_album_art {
+		scanned["albumArt"] = Value::Bool(true);
+	}
 	Ok(to_record(&scanned, found, hash, &names))
 }
 
@@ -437,5 +443,26 @@ mod tests {
 		assert_eq!(r.drums_diffs, "");
 		assert!(r.has_ghl && r.has_vocals && !r.has_lyrics && r.has_album_art && r.has_background && r.has_stems);
 		assert_eq!(r.chart_type.as_deref(), Some("mid"));
+	}
+
+	#[test]
+	fn scans_a_real_chart_with_scan_chart() {
+		let dir = tempfile::tempdir().unwrap();
+		let song = dir.path().join("Band - Song");
+		std::fs::create_dir_all(&song).unwrap();
+		std::fs::write(song.join("song.ini"), "[song]\nname = Song\nartist = Band\ncharter = Me\ndiff_guitar = 3\nyear = 2001\n").unwrap();
+		std::fs::write(
+			song.join("notes.chart"),
+			"[Song]\n{\n  Resolution = 192\n}\n[SyncTrack]\n{\n  0 = TS 4\n  0 = B 120000\n}\n[Events]\n{\n}\n[ExpertSingle]\n{\n  0 = N 0 0\n  192 = N 1 0\n  384 = N 2 0\n}\n[EasySingle]\n{\n  0 = N 0 0\n}\n",
+		)
+		.unwrap();
+		std::fs::write(song.join("song.ogg"), b"").unwrap();
+		let found = discover(dir.path(), &AtomicBool::new(false)).pop().unwrap();
+		let r = scan_one(&found, "h".into()).unwrap();
+		assert_eq!((r.name.as_str(), r.artist.as_str(), r.charter.as_str()), ("Song", "Band", "Me"));
+		assert_eq!((r.diff_guitar, r.year), (Some(3), Some(2001)));
+		assert!(r.has_guitar && !r.has_drums);
+		assert_eq!(r.guitar_diffs, "e,x");
+		assert_eq!(r.chart_type.as_deref(), Some("chart"));
 	}
 }

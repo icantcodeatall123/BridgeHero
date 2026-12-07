@@ -136,20 +136,25 @@ impl ChartContainer {
 		}
 		match self {
 			ChartContainer::Folder(dir) => {
-				let existing = self.list()?;
-				let actual = |name: &str| existing.iter().find(|n| n.eq_ignore_ascii_case(name)).cloned();
-				for name in &edits.removes {
-					if let Some(n) = actual(name) {
-						std::fs::remove_file(dir.join(n))?;
+				// Every case-insensitive match, like the .sng branch (case-sensitive filesystems can hold several).
+				let remove_matching = |name: &str, keep_exact: bool| -> Result<()> {
+					for n in self.list()?.into_iter().filter(|n| n.eq_ignore_ascii_case(name)) {
+						if keep_exact && n == name {
+							continue;
+						}
+						match std::fs::remove_file(dir.join(&n)) {
+							Err(e) if e.kind() != std::io::ErrorKind::NotFound => return Err(e.into()),
+							_ => {}
+						}
 					}
+					Ok(())
+				};
+				for name in &edits.removes {
+					remove_matching(name, false)?;
 				}
 				for (name, source) in edits.puts {
 					// Replace an existing file with different casing rather than creating a near-duplicate.
-					if let Some(n) = actual(&name) {
-						if n != name {
-							std::fs::remove_file(dir.join(&n))?;
-						}
-					}
+					remove_matching(&name, true)?;
 					let target = dir.join(&name);
 					let tmp = dir.join(format!(".{name}.bridgehero-tmp"));
 					match source {

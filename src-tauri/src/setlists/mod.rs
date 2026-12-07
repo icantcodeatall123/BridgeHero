@@ -183,11 +183,10 @@ fn index_version(dir: &std::path::Path) -> Option<u32> {
 fn required_files(index: &Index) -> Vec<String> {
 	let mut ids: Vec<String> = index.games.iter().map(|g| g.id.clone()).collect();
 	for g in &index.games {
-		if let Some(from) = &g.dlc_from {
-			if !ids.contains(&from.file) {
+		if let Some(from) = &g.dlc_from
+			&& !ids.contains(&from.file) {
 				ids.push(from.file.clone());
 			}
-		}
 	}
 	ids
 }
@@ -376,11 +375,10 @@ fn owned_song_keys(state: &AppState) -> HashSet<(String, String)> {
 
 async fn cached_search(state: &AppState, text: &str, per_page: u32) -> Result<Vec<ApiChart>, String> {
 	let key = format!("search:{per_page}:{}", text.to_lowercase());
-	if let Ok(Some(json)) = state.db.cache_get(&key, 24 * 3600) {
-		if let Ok(rows) = serde_json::from_str::<Vec<ApiChart>>(&json) {
+	if let Ok(Some(json)) = state.db.cache_get(&key, 24 * 3600)
+		&& let Ok(rows) = serde_json::from_str::<Vec<ApiChart>>(&json) {
 			return Ok(rows);
 		}
-	}
 	let rows = state.encore.search(text, per_page).await.map_err(|e| e.to_string())?;
 	if let Ok(json) = serde_json::to_string(&rows) {
 		let _ = state.db.cache_put(&key, &json);
@@ -390,11 +388,10 @@ async fn cached_search(state: &AppState, text: &str, per_page: u32) -> Result<Ve
 
 async fn cached_size(state: &AppState, md5: &str, no_video: bool) -> Option<u64> {
 	let key = format!("size:{md5}:{no_video}");
-	if let Ok(Some(v)) = state.db.cache_get(&key, 30 * 24 * 3600) {
-		if let Ok(n) = v.parse() {
+	if let Ok(Some(v)) = state.db.cache_get(&key, 30 * 24 * 3600)
+		&& let Ok(n) = v.parse() {
 			return Some(n);
 		}
-	}
 	let size = state.encore.file_size(md5, no_video).await?;
 	let _ = state.db.cache_put(&key, &size.to_string());
 	Some(size)
@@ -550,12 +547,11 @@ async fn resolve_one(
 		}
 	};
 	let mut outcome = choose(&query, &charts, &policy);
-	if outcome.chosen.as_ref().is_none_or(|c| c.tier != Tier::Official) {
-		if let Ok(more) = cached_search(state, &base_title, 100).await {
+	if outcome.chosen.as_ref().is_none_or(|c| c.tier != Tier::Official)
+		&& let Ok(more) = cached_search(state, &base_title, 100).await {
 			charts.extend(more);
 			outcome = choose(&query, &charts, &policy);
 		}
-	}
 	out.alternatives = outcome.alternatives;
 	let Some(chosen) = outcome.chosen else {
 		return out;

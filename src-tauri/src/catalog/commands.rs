@@ -122,11 +122,10 @@ fn delete_one(state: &AppState, id: i64) -> DeleteResult {
 		Err(e) => return DeleteResult { success: false, error: Some(e.to_string()) },
 	};
 	let path = Path::new(&chart.path);
-	if path.exists() {
-		if let Err(err) = trash::delete(path) {
+	if path.exists()
+		&& let Err(err) = trash::delete(path) {
 			return DeleteResult { success: false, error: Some(format!("Failed to move the chart to the Recycle Bin: {err}\nPath: {}", chart.path)) };
 		}
-	}
 	match super::delete_chart_row(&state.db, id) {
 		Ok(_) => DeleteResult { success: true, error: None },
 		Err(e) => DeleteResult { success: false, error: Some(e.to_string()) },

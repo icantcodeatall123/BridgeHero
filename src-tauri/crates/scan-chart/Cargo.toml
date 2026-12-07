@@ -1,0 +1,26 @@
+[package]
+name = "scan-chart"
+version = "7.0.2"
+description = "Rust port of the scan-chart TypeScript library (v7.0.2, by Geomitron): scans Clone Hero chart folders and produces metadata, issues and track hashes."
+authors = ["Bridge Hero contributors", "Geo (original scan-chart)"]
+license = "MIT"
+edition = "2024"
+rust-version = "1.88"
+publish = false
+
+
+[lib]
+name = "scan_chart"
+path = "src/lib.rs"
+
+[dependencies]
+base64 = "0.22"
+blake3 = "1"
+encoding_rs = "0.8"
+md5 = "0.7"
+regex = "1"
+ryu-js = "1"
+serde = { version = "1", features = ["derive"] }
+
+[dev-dependencies]
+serde_json = "1"

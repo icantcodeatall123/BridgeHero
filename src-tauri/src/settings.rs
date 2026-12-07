@@ -141,13 +141,12 @@ pub fn load(path: &Path, import_candidates: &[PathBuf]) -> (Settings, String) {
 		Err(_) => {}
 	}
 	for candidate in import_candidates {
-		if let Ok(text) = std::fs::read_to_string(candidate) {
-			if let Ok(settings) = serde_json::from_str::<Settings>(&text) {
+		if let Ok(text) = std::fs::read_to_string(candidate)
+			&& let Ok(settings) = serde_json::from_str::<Settings>(&text) {
 				let settings = settings.sanitized();
 				let _ = save(path, &settings);
 				return (settings, format!("imported from {}", candidate.display()));
 			}
-		}
 	}
 	let settings = Settings::default();
 	let _ = save(path, &settings);
@@ -195,7 +194,7 @@ mod tests {
 		let theirs = dir.path().join("Bridge/bridge_data/settings.json");
 		std::fs::create_dir_all(theirs.parent().unwrap()).unwrap();
 		std::fs::write(&theirs, r#"{"libraryFolders":[{"path":"E:/CH","isDefault":true}],"theme":"dim"}"#).unwrap();
-		let (s, note) = load(&ours, &[theirs.clone()]);
+		let (s, note) = load(&ours, std::slice::from_ref(&theirs));
 		assert!(note.starts_with("imported"));
 		assert_eq!(s.theme, "dim");
 		assert!(ours.exists());

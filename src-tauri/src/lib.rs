@@ -9,6 +9,7 @@ mod db;
 mod download;
 mod encore;
 mod error;
+mod lyrics;
 mod paths;
 mod sanitize;
 mod setlists;
@@ -219,6 +220,15 @@ pub fn run() {
 			video::video_build_search_query,
 			video::video_batch_download,
 			video::video_delete_from_chart,
+			lyrics::lyrics_search,
+			lyrics::lyrics_get,
+			lyrics::lyrics_get_by_id,
+			lyrics::lyrics_download,
+			lyrics::lyrics_get_charts_missing,
+			lyrics::lyrics_batch_download,
+			lyrics::lyrics_check_chart,
+			lyrics::lyrics_delete,
+			lyrics::lyrics_get_audio_path,
 		])
 		.run(tauri::generate_context!())
 		.expect("error while running Bridge Hero");

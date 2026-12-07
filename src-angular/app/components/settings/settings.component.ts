@@ -334,16 +334,16 @@ export class SettingsComponent implements OnInit {
 		if (this.updateDownloaded()) {
 			window.electron.emit.quitAndInstall()
 		} else if (!this.updateDownloading()) {
-			if (await window.electron.invoke.getPlatform() === 'darwin') { // Thanks Apple...
+			if (await window.electron.invoke.getPlatform() === 'darwin') { // Thanks Apple…
 				this.openUrl('https://github.com/icantcodeatall123/BridgeHero/releases/latest')
 			} else {
 				this.updateDownloading.set(true)
 				this.updatePercent.set(null)
 				window.electron.emit.downloadUpdate()
-				this.downloadUpdateText.set('Downloading... (0%)')
+				this.downloadUpdateText.set('Downloading… (0%)')
 				window.electron.on.updateProgress(result => {
 					this.updatePercent.set(result.percent)
-					this.downloadUpdateText.set(`Downloading... (${result.percent.toFixed(0)}%)`)
+					this.downloadUpdateText.set(`Downloading… (${result.percent.toFixed(0)}%)`)
 				})
 				window.electron.on.updateDownloaded(() => {
 					this.downloadUpdateText.set('Quit and install update')
@@ -356,7 +356,7 @@ export class SettingsComponent implements OnInit {
 	retryUpdate() {
 		if (this.updateRetrying() === false) {
 			this.updateRetrying.set(true)
-			this.retryUpdateText.set('Retrying...')
+			this.retryUpdateText.set('Retrying…')
 			window.electron.emit.retryUpdate()
 		}
 	}

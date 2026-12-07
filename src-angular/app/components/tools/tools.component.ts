@@ -165,7 +165,7 @@ export class ToolsComponent {
 			this.scanning.set(true)
 			this.scanFinished.set(false)
 			this.scanErrorText.set('')
-			this.scanMessage.set('Looking for charts...')
+			this.scanMessage.set('Looking for charts…')
 			this.scanProgress.set(null)
 			window.electron.emit.scanIssues()
 		}
@@ -185,7 +185,7 @@ export class ToolsComponent {
 			return
 		}
 		this.installing.set(id)
-		this.installMessage.set(`Starting ${id} download...`)
+		this.installMessage.set(`Starting ${id} download…`)
 		this.installPercent.set(null)
 		this.installErrors.update(errors => ({ ...errors, [id]: undefined }))
 		try {

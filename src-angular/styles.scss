@@ -383,9 +383,9 @@ a:not(.btn) { text-underline-offset: 0.2em; }
 .marquee-figure-label {
 	font-family: var(--font-sans);
 	font-size: 0.6875rem;
-	font-weight: 600;
-	letter-spacing: 0.04em;
-	opacity: 0.7;
+	font-weight: 500;
+	letter-spacing: 0.01em;
+	opacity: 0.72;
 	margin-top: 0.2rem;
 }
 
@@ -426,6 +426,8 @@ a:not(.btn) { text-underline-offset: 0.2em; }
 	vertical-align: middle;
 }
 .bulb-lit { background: var(--color-primary); }
+/* Presence in dense columns (has art, has lyrics...): filled but neutral, so amber keeps meaning "found / done / active". */
+.bulb-on { background: color-mix(in oklab, var(--color-base-content) 58%, transparent); }
 /* Owned: a lit bulb inside its socket ring (shape differs from lit, not only colour). */
 .bulb-owned { background: radial-gradient(closest-side, var(--color-primary) 0 46%, transparent 52% 68%, var(--color-primary) 74% 100%); }
 .bulb-half { background: linear-gradient(90deg, var(--color-primary) 50%, transparent 50%); box-shadow: inset 0 0 0 1.5px var(--color-primary); }

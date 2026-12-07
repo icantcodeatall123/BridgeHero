@@ -371,7 +371,7 @@
 								<td class="text-center">
 									@if (chart.hasVideo) {
 										<button type="button" class="btn btn-ghost btn-xs btn-square" (click)="deleteVideo(chart)" title="Has a video. Click to delete it.">
-											<span class="bulb bulb-lit"></span><span class="sr-only">Has a video. Delete it</span>
+											<span class="bulb bulb-on"></span><span class="sr-only">Has a video. Delete it</span>
 										</button>
 									} @else {
 										<button type="button" class="btn btn-ghost btn-xs btn-square" (click)="goToVideo(chart)" title="No video. Click to find one in the Video tab.">
@@ -382,7 +382,7 @@
 								<td class="text-center">
 									@if (chart.hasBackground) {
 										<button type="button" class="btn btn-ghost btn-xs btn-square" (click)="deleteBackground(chart)" title="Has a background. Click to delete it.">
-											<span class="bulb bulb-lit"></span><span class="sr-only">Has a background. Delete it</span>
+											<span class="bulb bulb-on"></span><span class="sr-only">Has a background. Delete it</span>
 										</button>
 									} @else {
 										<button
@@ -398,7 +398,7 @@
 									@if (chart.hasAlbumArt) {
 										<div class="group relative inline-block">
 											<button type="button" class="btn btn-ghost btn-xs btn-square" (click)="deleteAlbumArt(chart)">
-												<span class="bulb bulb-lit"></span><span class="sr-only">Has album art. Delete it</span>
+												<span class="bulb bulb-on"></span><span class="sr-only">Has album art. Delete it</span>
 											</button>
 											<!-- Preview drops below the cell; only built while the row is hovered so art loads on demand -->
 											@if (hoveredChartId() === chart.id) {
@@ -425,7 +425,7 @@
 								<td class="text-center">
 									@if (chart.hasLyrics) {
 										<button type="button" class="btn btn-ghost btn-xs btn-square" (click)="deleteLyrics(chart)" title="Has lyrics. Click to delete them.">
-											<span class="bulb bulb-lit"></span><span class="sr-only">Has lyrics. Delete them</span>
+											<span class="bulb bulb-on"></span><span class="sr-only">Has lyrics. Delete them</span>
 										</button>
 									} @else {
 										<button type="button" class="btn btn-ghost btn-xs btn-square" (click)="goToLyrics(chart)" title="No lyrics. Click to find them in the Lyrics tab.">
@@ -479,7 +479,7 @@
 							} @else {
 								<tr>
 									<td colspan="12" class="py-10 text-center">
-										<span class="muted">No charts match these filters.</span>
+										<span class="muted">No charts match these filters</span>
 										<button type="button" class="btn btn-ghost btn-xs ms-2" (click)="clearFilters()">Clear filters</button>
 									</td>
 								</tr>

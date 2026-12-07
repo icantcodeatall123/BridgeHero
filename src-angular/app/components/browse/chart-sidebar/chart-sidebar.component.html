@@ -231,7 +231,7 @@
 					}
 					@for (pair of boolProperties(); track pair.text) {
 						<li class="flex items-center gap-2" [class.muted]="!pair.value">
-							<span class="bulb" [class.bulb-lit]="pair.value" [class.bulb-hollow]="!pair.value" aria-hidden="true"></span>
+							<span class="bulb" [class.bulb-on]="pair.value" [class.bulb-hollow]="!pair.value" aria-hidden="true"></span>
 							<span><span class="sr-only">{{ pair.value ? 'Has ' : 'No ' }}</span>{{ pair.text }}</span>
 						</li>
 					}

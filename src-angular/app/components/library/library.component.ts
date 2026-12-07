@@ -406,7 +406,7 @@ export class LibraryComponent implements OnInit, OnDestroy, AfterViewInit {
 		this.lastScanCancelled.set(false)
 		this.lastScanFailed.set(false)
 		// Set immediate loading state before async operation starts
-		this.scanProgress.set({ phase: 'starting', current: 0, total: 0, message: 'Starting scan...' })
+		this.scanProgress.set({ phase: 'starting', current: 0, total: 0, message: 'Starting scan…' })
 
 		const result = await this.catalogService.scanLibrary()
 

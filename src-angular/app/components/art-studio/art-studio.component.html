@@ -289,7 +289,7 @@
 									<td class="px-0! text-center">
 										<span
 											class="bulb"
-											[class.bulb-lit]="chart.hasAlbumArt"
+											[class.bulb-on]="chart.hasAlbumArt"
 											[class.bulb-hollow]="!chart.hasAlbumArt"
 											role="img"
 											[attr.aria-label]="chart.hasAlbumArt ? 'Has album art' : 'No album art'"
@@ -298,7 +298,7 @@
 									<td class="px-0! text-center">
 										<span
 											class="bulb"
-											[class.bulb-lit]="chart.hasBackground"
+											[class.bulb-on]="chart.hasBackground"
 											[class.bulb-hollow]="!chart.hasBackground"
 											role="img"
 											[attr.aria-label]="chart.hasBackground ? 'Has a background' : 'No background'"
@@ -360,14 +360,14 @@
 
 					<div class="grid max-w-[46rem] grid-cols-[minmax(0,9fr)_minmax(0,16fr)] gap-x-4 gap-y-2">
 						<div class="flex min-h-6 min-w-0 items-center gap-2 text-sm">
-							<span class="bulb" [class.bulb-lit]="chart.hasAlbumArt" [class.bulb-hollow]="!chart.hasAlbumArt" aria-hidden="true"></span>
+							<span class="bulb" [class.bulb-on]="chart.hasAlbumArt" [class.bulb-hollow]="!chart.hasAlbumArt" aria-hidden="true"></span>
 							<span class="font-medium">Album art</span>
 							@if (chart.hasAlbumArt && imageSizes()['art:' + chart.chartPath]; as size) {
 								<span class="muted truncate text-xs tabular">{{ size }}</span>
 							}
 						</div>
 						<div class="flex min-h-6 min-w-0 items-center gap-2 text-sm">
-							<span class="bulb" [class.bulb-lit]="chart.hasBackground" [class.bulb-hollow]="!chart.hasBackground" aria-hidden="true"></span>
+							<span class="bulb" [class.bulb-on]="chart.hasBackground" [class.bulb-hollow]="!chart.hasBackground" aria-hidden="true"></span>
 							<span class="font-medium">Background</span>
 							@if (chart.hasBackground && imageSizes()['bg:' + chart.chartPath]; as size) {
 								<span class="muted truncate text-xs tabular">{{ size }}</span>
@@ -428,7 +428,7 @@
 									(click)="generateSelectedBackground()"
 									[disabled]="isProcessing()">
 									<i class="bi bi-magic" aria-hidden="true"></i>
-									{{ singleJob() === 'background' ? 'Generating...' : chart.hasBackground ? 'Regenerate background' : 'Generate background' }}
+									{{ singleJob() === 'background' ? 'Generating…' : chart.hasBackground ? 'Regenerate background' : 'Generate background' }}
 								</button>
 							</div>
 							@if (!chart.hasAlbumArt) {
@@ -467,7 +467,7 @@
 									(click)="searchAlbumArt()"
 									[disabled]="isSearchingArt()">
 									<i class="bi bi-search" aria-hidden="true"></i>
-									{{ isSearchingArt() ? 'Searching...' : 'Search iTunes' }}
+									{{ isSearchingArt() ? 'Searching…' : 'Search iTunes' }}
 								</button>
 							</div>
 							@if (albumArtResults().length) {
@@ -479,7 +479,7 @@
 									[disabled]="!chosenArt() || isProcessing()"
 									[title]="chosenArt() ? 'Save the chosen image into this chart' : 'Click an image to choose it first'">
 									<i class="bi bi-check2" aria-hidden="true"></i>
-									{{ singleJob() === 'art' ? 'Saving...' : 'Use this art' }}
+									{{ singleJob() === 'art' ? 'Saving…' : 'Use this art' }}
 								</button>
 							}
 						</div>

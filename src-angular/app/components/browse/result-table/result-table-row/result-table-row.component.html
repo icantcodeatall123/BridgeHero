@@ -17,32 +17,35 @@
 		}
 	</div>
 </td>
-<td class="font-medium">
-	@if (song().length > 1) {
-		<span class="badge badge-sm badge-ghost mr-1.5 px-1.5 align-[1px]" [title]="song().length + ' charts of this song'">{{ song().length }}</span>
-	}
-	{{ song()[0].name }}
+<!-- One line per row: long values truncate and show in full on hover. -->
+<td class="font-medium max-w-0 w-[34%]">
+	<div class="flex items-center gap-1.5 min-w-0">
+		@if (song().length > 1) {
+			<span class="badge badge-sm badge-ghost shrink-0 px-1.5" [title]="song().length + ' charts of this song'">{{ song().length }}</span>
+		}
+		<span class="truncate" [title]="song()[0].name">{{ song()[0].name }}</span>
+	</div>
 </td>
 @if (hasColumn('artist')) {
-	<td>{{ song()[0].artist }}</td>
+	<td class="max-w-0 w-[22%]"><div class="truncate" [title]="song()[0].artist">{{ song()[0].artist }}</div></td>
 }
 @if (hasColumn('album')) {
-	<td>{{ song()[0].album || 'Various' }}</td>
+	<td class="max-w-0 w-[24%]"><div class="truncate" [title]="song()[0].album || 'Various'">{{ song()[0].album || 'Various' }}</div></td>
 }
 @if (hasColumn('genre')) {
-	<td class="col-genre">{{ song()[0].genre || 'Various' }}</td>
+	<td class="col-genre max-w-0 w-[14%]"><div class="truncate" [title]="song()[0].genre || 'Various'">{{ song()[0].genre || 'Various' }}</div></td>
 }
 @if (hasColumn('year')) {
-	<td class="col-year">{{ song()[0].year || 'Various' }}</td>
+	<td class="col-year whitespace-nowrap tabular">{{ song()[0].year || 'Various' }}</td>
 }
 @if (hasColumn('charter')) {
-	<td>{{ song()[0].charter || 'Various' }}</td>
+	<td class="max-w-0 w-[16%]"><div class="truncate" [title]="song()[0].charter || 'Various'">{{ song()[0].charter || 'Various' }}</div></td>
 }
 @if (hasColumn('length')) {
 	<td class="whitespace-nowrap">{{ songLength() }}</td>
 }
 @if (hasColumn('difficulty')) {
-	<td>{{ songDifficulty() }}</td>
+	<td class="whitespace-nowrap">{{ songDifficulty() }}</td>
 }
 @if (hasColumn('uploaded')) {
 	<td class="whitespace-nowrap">{{ uploaded() | date: 'yyyy-MM-dd' }}</td>

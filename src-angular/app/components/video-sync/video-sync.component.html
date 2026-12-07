@@ -185,7 +185,7 @@
 									<td class="pr-0">
 										<input
 											type="checkbox"
-											class="checkbox checkbox-xs checkbox-primary"
+											class="checkbox checkbox-xs"
 											[checked]="isChecked(chart)"
 											[attr.aria-label]="'Select ' + chart.chartName"
 											(click)="onCheck(chart, i, $event)" />
@@ -528,7 +528,7 @@
 							@case ('local') {
 								<div class="flex items-center justify-end gap-3">
 									@if (!selectedLocalFile()) {
-										<span class="text-sm muted">Choose a video file first.</span>
+										<span class="text-sm muted">Choose a video file first</span>
 									}
 									<button
 										class="btn btn-primary"

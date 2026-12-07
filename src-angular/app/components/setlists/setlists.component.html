@@ -125,7 +125,7 @@
 										<label class="flex items-center gap-1 text-xs cursor-pointer">
 											<input
 												type="checkbox"
-												class="checkbox checkbox-xs checkbox-primary"
+												class="checkbox checkbox-xs"
 												[checked]="pick.disc"
 												[disabled]="game.discCount === 0"
 												(change)="setlists.setPart(game, 'disc', $any($event.target).checked)" />
@@ -135,7 +135,7 @@
 											<label class="flex items-center gap-1 text-xs cursor-pointer">
 												<input
 													type="checkbox"
-													class="checkbox checkbox-xs checkbox-primary"
+													class="checkbox checkbox-xs"
 													[checked]="pick.dlc"
 													(change)="setlists.setPart(game, 'dlc', $any($event.target).checked)" />
 												DLC
@@ -253,7 +253,7 @@
 											@if (setlists.canSelect(row) && row.status !== 'owned') {
 												<input
 													type="checkbox"
-													class="checkbox checkbox-xs checkbox-primary"
+													class="checkbox checkbox-xs"
 													[attr.aria-label]="'Download ' + row.title"
 													[checked]="row.selected"
 													(change)="onRowCheck(row, $event)" />

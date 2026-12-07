@@ -33,7 +33,7 @@
 								<i class="bi bi-folder2-open"></i>
 							</button>
 						}
-						<button class="btn btn-sm btn-soft" (click)="getIssueScanDirectory()">Choose...</button>
+						<button class="btn btn-sm btn-soft" (click)="getIssueScanDirectory()">Choose…</button>
 					</div>
 				</div>
 
@@ -58,7 +58,7 @@
 								<i class="bi bi-folder2-open"></i>
 							</button>
 						}
-						<button class="btn btn-sm btn-soft" (click)="getSpreadsheetOutputDirectory()">Choose...</button>
+						<button class="btn btn-sm btn-soft" (click)="getSpreadsheetOutputDirectory()">Choose…</button>
 					</div>
 				</div>
 
@@ -70,12 +70,12 @@
 								(click)="scanIssues()"
 								class="btn btn-sm btn-primary"
 								[disabled]="settingsService.issueScanDirectory === undefined || settingsService.spreadsheetOutputDirectory === undefined || scanning()">
-								{{ scanning() ? 'Scanning...' : scanFinished() ? 'Scan again' : 'Scan for issues' }}
+								{{ scanning() ? 'Scanning…' : scanFinished() ? 'Scan again' : 'Scan for issues' }}
 							</button>
 							@if (scanning()) {
 								<span class="text-sm tabular" aria-live="polite">{{ scanMessage() }}</span>
 							} @else if (settingsService.issueScanDirectory === undefined || settingsService.spreadsheetOutputDirectory === undefined) {
-								<span class="muted help">Choose both folders to start a scan.</span>
+								<span class="muted help">Choose both folders to start a scan</span>
 							}
 						</div>
 						@if (!scanning() && scanFinished() && !scanErrorText()) {
@@ -128,7 +128,7 @@
 							<div class="min-w-0">
 								<div class="flex items-baseline gap-2">
 									<span class="text-sm font-semibold">{{ row.id }}</span>
-									<span class="muted text-xs">{{ info ? toolSourceText(info) : 'Checking...' }}</span>
+									<span class="muted text-xs">{{ info ? toolSourceText(info) : 'Checking…' }}</span>
 								</div>
 								<p class="muted help mt-0.5">{{ row.purpose }}</p>
 								@if (info?.path) {
@@ -163,7 +163,7 @@
 												: 'Downloads the official release and checks it against its published checksum'
 										"
 										(click)="installTool(row.id)">
-										{{ installing() === row.id ? 'Installing...' : info?.source === 'bridgeHero' ? 'Reinstall' : 'Install' }}
+										{{ installing() === row.id ? 'Installing…' : info?.source === 'bridgeHero' ? 'Reinstall' : 'Install' }}
 									</button>
 								}
 							</div>

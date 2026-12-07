@@ -412,7 +412,7 @@ export class LyricsComponent implements OnInit, OnDestroy {
 			)
 
 			if (result.success) {
-				this.successMessage.set('Lyrics added successfully!')
+				this.successMessage.set('Lyrics added to the chart')
 				this.lastAdded.set({ chartId: chart.chartId, chartName: chart.chartName })
 				this.confirmRemove.set(false)
 				this.removeError.set(null)

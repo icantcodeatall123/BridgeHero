@@ -1,21 +1,102 @@
 /* Tailwind CSS 4 - CSS-first configuration */
 @import 'tailwindcss' source('./app');
 
+/* Self-hosted faces (the app runs offline in a webview): Barlow for the UI, League Gothic for marquee letters. */
+@import '@fontsource/barlow/400.css';
+@import '@fontsource/barlow/500.css';
+@import '@fontsource/barlow/600.css';
+@import '@fontsource/barlow/700.css';
+@import '@fontsource/barlow/400-italic.css';
+@import '@fontsource/league-gothic/400.css';
+
 /* Additional source directories to scan */
 @source './app/**/*.ts';
 @source './app/**/*.html';
 
-/* Theme customization */
 @theme {
 	--breakpoint-3xl: 1900px;
+	--font-sans: 'Barlow', 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif;
+	--font-marquee: 'League Gothic', 'Barlow Condensed', 'Arial Narrow', sans-serif;
+	--font-mono: 'Cascadia Mono', 'Consolas', ui-monospace, monospace;
 }
 
 /* Tailwind plugins */
 @plugin "tailwind-scrollbar";
 
-/* DaisyUI plugin with themes */
+/* DaisyUI with the built-in themes Bridge always offered */
 @plugin "daisyui" {
 	themes: dark, business, dim, night, sunset, synthwave, aqua, emerald, lemonade, nord, valentine, winter;
+}
+
+/* Marquee: the default Bridge Hero theme. Night street ground, bone letters, bulb amber for action and selection. */
+@plugin "daisyui/theme" {
+	name: "marquee";
+	default: true;
+	prefersdark: true;
+	color-scheme: dark;
+	--color-base-100: #17181f;
+	--color-base-200: #111218;
+	--color-base-300: #0b0c10;
+	--color-base-content: #ebe6da;
+	--color-primary: #ffb12b;
+	--color-primary-content: #1d1304;
+	--color-secondary: #e0313f;
+	--color-secondary-content: #fff4f1;
+	--color-accent: #3fb8a8;
+	--color-accent-content: #04140f;
+	--color-neutral: #2a2c36;
+	--color-neutral-content: #ebe6da;
+	--color-info: #6aa8ff;
+	--color-info-content: #06101f;
+	--color-success: #6fd08c;
+	--color-success-content: #05140a;
+	--color-warning: #ff8a3d;
+	--color-warning-content: #1d0b02;
+	--color-error: #ff5a5f;
+	--color-error-content: #1f0405;
+	--radius-selector: 0.25rem;
+	--radius-field: 0.25rem;
+	--radius-box: 0.375rem;
+	--size-selector: 0.25rem;
+	--size-field: 0.25rem;
+	--border: 1px;
+	--depth: 0;
+	--noise: 0;
+}
+
+/* Matinee: the same venue in daylight. */
+@plugin "daisyui/theme" {
+	name: "matinee";
+	default: false;
+	color-scheme: light;
+	--color-base-100: #f4f4f1;
+	--color-base-200: #e9e9e4;
+	--color-base-300: #d9d9d2;
+	--color-base-content: #17181f;
+	--color-primary: #f0a020;
+	--color-primary-content: #1d1304;
+	--color-secondary: #c8202f;
+	--color-secondary-content: #fff4f1;
+	--color-accent: #138a7c;
+	--color-accent-content: #f2fffb;
+	--color-neutral: #2a2c36;
+	--color-neutral-content: #f4f4f1;
+	--color-info: #1f6fd1;
+	--color-info-content: #f3f8ff;
+	--color-success: #1f8a45;
+	--color-success-content: #f2fff6;
+	--color-warning: #c25a12;
+	--color-warning-content: #fff7f2;
+	--color-error: #c92a32;
+	--color-error-content: #fff4f4;
+	--radius-selector: 0.25rem;
+	--radius-field: 0.25rem;
+	--radius-box: 0.375rem;
+	--size-selector: 0.25rem;
+	--size-field: 0.25rem;
+	--border: 1px;
+	--depth: 0;
+	--noise: 0;
 }
 
 /* DaisyUI custom themes */
@@ -163,12 +244,210 @@ chart-preview-player:fullscreen canvas {
 	opacity: 0.55;
 }
 
-/* Apply left border to first cell in the row */
-.in-library-row td:first-child {
-	border-left: 3px solid oklch(var(--color-success));
-}
-
 /* Restore opacity on hover for better readability */
 .in-library-row:hover {
 	opacity: 0.8;
 }
+
+/* ───────────────────────── Bridge Hero design system ─────────────────────────
+   One reversed plate per screen (the marquee), state carried by bulb shape as well as colour,
+   everything else is standard controls on the theme's tokens so every daisyUI theme keeps working. */
+
+html {
+	font-family: var(--font-sans);
+	font-feature-settings: 'tnum' 0;
+	-webkit-font-smoothing: antialiased;
+	text-rendering: optimizeLegibility;
+}
+
+body {
+	background: var(--color-base-100);
+	color: var(--color-base-content);
+}
+
+/* Numbers in tables, counts and sizes line up. */
+table, .tabular, .stat-value, .badge, progress { font-variant-numeric: tabular-nums; }
+
+::selection {
+	background: color-mix(in oklab, var(--color-primary) 45%, transparent);
+	color: var(--color-base-content);
+}
+
+input, textarea, [contenteditable] {
+	user-select: text;
+	caret-color: var(--color-primary);
+}
+
+:focus-visible {
+	outline: 2px solid var(--color-primary);
+	outline-offset: 2px;
+}
+
+a:not(.btn) { text-underline-offset: 0.2em; }
+
+/* Scrollbars drawn from the palette. */
+* {
+	scrollbar-width: thin;
+	scrollbar-color: color-mix(in oklab, var(--color-base-content) 22%, transparent) transparent;
+}
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+	background: color-mix(in oklab, var(--color-base-content) 20%, transparent);
+	border: 3px solid transparent;
+	border-radius: 999px;
+	background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:hover { background-color: color-mix(in oklab, var(--color-base-content) 35%, transparent); }
+::-webkit-scrollbar-corner { background: transparent; }
+
+/* Marquee: a backlit letterboard strip. Plate = the theme's text colour, letters = its ground colour,
+   so it reverses correctly in every theme. Letters come in three fixed heights only. */
+.marquee {
+	--marquee-plate: var(--color-base-content);
+	--marquee-ink: var(--color-base-100);
+	--marquee-red: var(--color-secondary);
+	--marquee-track: 0.5rem;
+	position: relative;
+	display: flex;
+	align-items: center;
+	gap: 1.5rem;
+	min-height: 3.25rem;
+	padding: 0.35rem 1rem;
+	border-radius: var(--radius-box);
+	background-color: var(--marquee-plate);
+	/* the slotted letter tracks */
+	background-image: repeating-linear-gradient(
+		to bottom,
+		transparent 0,
+		transparent calc(var(--marquee-track) - 1px),
+		color-mix(in oklab, var(--marquee-ink) 9%, transparent) calc(var(--marquee-track) - 1px),
+		color-mix(in oklab, var(--marquee-ink) 9%, transparent) var(--marquee-track)
+	);
+	color: var(--marquee-ink);
+	box-shadow: 0 1px 0 color-mix(in oklab, var(--marquee-ink) 30%, transparent) inset, 0 6px 18px -8px rgb(0 0 0 / 0.45);
+}
+
+.marquee-letters {
+	font-family: var(--font-marquee);
+	font-weight: 400;
+	line-height: 1;
+	text-transform: uppercase;
+	letter-spacing: 0.045em;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+.marquee-lg { font-size: 2.125rem; }
+.marquee-md { font-size: 1.5rem; }
+.marquee-sm { font-size: 1.0625rem; letter-spacing: 0.06em; }
+.marquee-red { color: var(--marquee-red); }
+
+.marquee-letter {
+	display: inline-block;
+	animation: marquee-letter-in 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+	animation-delay: calc(var(--i, 0) * 14ms);
+}
+@keyframes marquee-letter-in {
+	from { transform: translateY(-0.35em); opacity: 0; }
+	to { transform: none; opacity: 1; }
+}
+
+.marquee-meta {
+	display: flex;
+	align-items: baseline;
+	gap: 1.25rem;
+	margin-left: auto;
+	flex-shrink: 0;
+}
+.marquee-figure { display: flex; flex-direction: column; align-items: flex-end; line-height: 1; }
+.marquee-figure-label {
+	font-family: var(--font-sans);
+	font-size: 0.6875rem;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	opacity: 0.7;
+	margin-top: 0.2rem;
+}
+
+/* The bulb row under the plate: progress, or a chase while the total is unknown. */
+.marquee-bulbs {
+	display: flex;
+	justify-content: space-between;
+	gap: 2px;
+	height: 6px;
+	margin: 0.4rem 0.25rem 0;
+}
+.marquee-bulb {
+	flex: 0 0 6px;
+	height: 6px;
+	border-radius: 999px;
+	background: color-mix(in oklab, var(--color-base-content) 14%, transparent);
+	transition: background-color 180ms ease-out;
+}
+.marquee-bulb.lit { background: var(--color-primary); }
+.marquee-bulb.err { background: var(--color-error); }
+.marquee-bulbs.chase .marquee-bulb { animation: bulb-chase 900ms steps(1, end) infinite; animation-delay: var(--d, 0ms); }
+@keyframes bulb-chase {
+	0% { background: var(--color-primary); }
+	33.34% { background: color-mix(in oklab, var(--color-base-content) 14%, transparent); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.marquee-letter, .marquee-bulbs.chase .marquee-bulb { animation: none; }
+}
+
+/* Bulb state glyphs: shape carries the state, colour reinforces it. */
+.bulb {
+	display: inline-block;
+	flex-shrink: 0;
+	width: 0.75rem;
+	height: 0.75rem;
+	border-radius: 999px;
+	vertical-align: middle;
+}
+.bulb-lit { background: var(--color-primary); }
+.bulb-owned { background: var(--color-success); }
+.bulb-half { background: linear-gradient(90deg, var(--color-primary) 50%, transparent 50%); box-shadow: inset 0 0 0 1.5px var(--color-primary); }
+.bulb-hollow { box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--color-base-content) 55%, transparent); }
+.bulb-struck {
+	box-shadow: inset 0 0 0 1.5px var(--color-error);
+	background: linear-gradient(135deg, transparent calc(50% - 0.75px), var(--color-error) calc(50% - 0.75px), var(--color-error) calc(50% + 0.75px), transparent calc(50% + 0.75px));
+}
+
+/* Page frame shared by every tab. */
+.page {
+	display: flex;
+	flex-direction: column;
+	gap: 0.75rem;
+	min-height: 0;
+	flex: 1 1 auto;
+	padding: 0.75rem 1rem 0;
+}
+.panel {
+	background: var(--color-base-200);
+	border-radius: var(--radius-box);
+	border: 1px solid color-mix(in oklab, var(--color-base-content) 7%, transparent);
+}
+.section-title {
+	font-size: 0.8125rem;
+	font-weight: 600;
+	letter-spacing: 0.02em;
+	color: color-mix(in oklab, var(--color-base-content) 70%, transparent);
+}
+.muted { color: color-mix(in oklab, var(--color-base-content) 62%, transparent); }
+
+/* Dense data tables share one vocabulary. */
+.data-table thead th {
+	position: sticky;
+	top: 0;
+	z-index: 1;
+	background: var(--color-base-200);
+	font-size: 0.75rem;
+	font-weight: 600;
+	letter-spacing: 0.02em;
+	color: color-mix(in oklab, var(--color-base-content) 65%, transparent);
+}
+.data-table tbody tr { transition: background-color 120ms ease-out; }
+.data-table tbody tr:hover { background: color-mix(in oklab, var(--color-base-content) 5%, transparent); }
+.data-table tbody tr.is-selected { background: color-mix(in oklab, var(--color-primary) 12%, transparent); }

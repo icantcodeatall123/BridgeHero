@@ -3,6 +3,8 @@ import { Difficulty, Instrument } from 'scan-chart'
 import { ThemeColors } from './interfaces/theme.interface'
 
 export const themes = [
+	'marquee',
+	'matinee',
 	'business',
 	'dark',
 	'dim',
@@ -54,7 +56,7 @@ export interface Settings {
  */
 export const defaultSettings: Settings = {
 	downloadVideos: true,
-	theme: 'dark',
+	theme: 'marquee',
 	customTheme: null,
 	customThemePath: null,
 	libraryPath: undefined,

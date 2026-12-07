@@ -1,29 +1,56 @@
-<div class="navbar p-0 min-h-8 h-8 bg-base-100 flex-nowrap gap-0" data-tauri-drag-region>
-	<div class="flex flex-nowrap gap-0">
-		<button class="btn btn-ghost btn-sm rounded-none px-5 min-h-8 h-8" routerLinkActive="btn-active" routerLink="/browse">Browse</button>
-		<button class="btn btn-ghost btn-sm rounded-none px-5 min-h-8 h-8" routerLinkActive="btn-active" routerLink="/library">Library</button>
-		<button class="btn btn-ghost btn-sm rounded-none px-5 min-h-8 h-8" routerLinkActive="btn-active" routerLink="/video-sync">Video</button>
-		<button class="btn btn-ghost btn-sm rounded-none px-5 min-h-8 h-8" routerLinkActive="btn-active" routerLink="/art-studio">Art</button>
-		<button class="btn btn-ghost btn-sm rounded-none px-5 min-h-8 h-8" routerLinkActive="btn-active" routerLink="/lyrics">Lyrics</button>
-		<button class="btn btn-ghost btn-sm rounded-none px-5 min-h-8 h-8" routerLinkActive="btn-active" routerLink="/tools">Tools</button>
-		<button class="btn btn-ghost btn-sm rounded-none px-5 min-h-8 h-8 gap-2" routerLinkActive="btn-active" routerLink="/settings">
-			@if (updateAvailable() === 'error') {
-				<i class="bi bi-exclamation-triangle-fill text-warning"></i>
-			}
-			Settings
-			@if (updateAvailable() === 'yes') {
-				<div class="badge badge-accent badge-sm">Update Available</div>
-			}
+<header class="titlebar flex items-stretch h-10 shrink-0 bg-base-200 border-b border-base-content/8 select-none" data-tauri-drag-region>
+	<a
+		routerLink="/browse"
+		class="flex items-center gap-1.5 pl-4 pr-5 text-base-content hover:text-primary transition-colors"
+		aria-label="Bridge Hero home">
+		<svg class="h-[15px] w-auto" viewBox="0 0 835 445" aria-hidden="true">
+			<g fill="none" stroke="currentColor" stroke-width="38" stroke-linecap="round" stroke-linejoin="round">
+				<path d="M5,5v180c0,41.4,33.6,75,75,75c41.4,0,75-33.6,75-75c0-41.4-33.6-75-75-75c-41.4,0-75,33.6-75,75" />
+				<path d="M185,260v-75c0-41.4,33.6-75,75-75" />
+				<path d="M290,110v150" />
+				<path d="M470,185c0-41.4-33.6-75-75-75c-41.4,0-75,33.6-75,75c0,41.4,33.6,75,75,75C436.4,260,470,226.4,470,185V5" />
+				<path d="M650,185c0,41.4-33.6,75-75,75c-41.4,0-75-33.6-75-75s33.6-75,75-75S650,143.6,650,185v180c0,41.4-33.6,75-75,75c-41.4,0-75-33.6-75-75" />
+				<path d="M680,185h150c0-41.4-33.6-75-75-75S680,143.6,680,185c0,41.4,33.6,75,75,75" />
+			</g>
+		</svg>
+		<span class="font-marquee text-[1.05rem] leading-none tracking-[0.06em] text-primary translate-y-[1px]">HERO</span>
+	</a>
+
+	<nav class="flex items-stretch" aria-label="Sections">
+		@for (tab of tabs; track tab.path) {
+			<a
+				class="tab-link"
+				[routerLink]="tab.path"
+				routerLinkActive="is-active"
+				ariaCurrentWhenActive="page">
+				{{ tab.label }}
+				@if (tab.path === '/settings' && updateAvailable() === 'yes') {
+					<span class="ml-1.5 size-1.5 rounded-full bg-primary" aria-label="Update available"></span>
+				}
+				@if (tab.path === '/settings' && updateAvailable() === 'error') {
+					<i class="bi bi-exclamation-triangle-fill text-warning text-xs ml-1.5" aria-label="Update check failed"></i>
+				}
+			</a>
+		}
+	</nav>
+
+	<div class="flex-1" data-tauri-drag-region></div>
+
+	@if (activeDownloads() > 0) {
+		<a
+			routerLink="/browse"
+			class="flex items-center gap-2 px-3 text-xs font-semibold text-base-content/80 hover:text-base-content tabular"
+			[attr.aria-label]="'Downloading ' + activeDownloads() + ' charts'">
+			<span class="bulb bulb-lit size-2"></span>
+			{{ finishedDownloads() }} / {{ totalDownloads() }}
+		</a>
+	}
+
+	<div class="flex items-stretch">
+		<button class="window-btn" (click)="minimize()" aria-label="Minimize"><i class="bi bi-dash-lg"></i></button>
+		<button class="window-btn" (click)="toggleMaximized()" [attr.aria-label]="isMaximized() ? 'Restore' : 'Maximize'">
+			<i class="bi" [ngClass]="isMaximized() ? 'bi-window-stack' : 'bi-square'"></i>
 		</button>
+		<button class="window-btn window-btn-close" (click)="close()" aria-label="Close"><i class="bi bi-x-lg"></i></button>
 	</div>
-	<div class="flex-1 self-stretch" data-tauri-drag-region></div>
-	<div class="flex flex-nowrap gap-0">
-		<button class="btn btn-square btn-ghost btn-sm rounded-none min-h-8 h-8 w-8 cursor-default" (click)="minimize()"><i class="bi bi-dash-lg"></i></button>
-		<button class="btn btn-square btn-ghost btn-sm rounded-none min-h-8 h-8 w-8 cursor-default" (click)="toggleMaximized()">
-			<i class="bi" [ngClass]="isMaximized() ? 'bi-window-stack' : 'bi-window'"></i>
-		</button>
-		<button class="btn btn-square btn-ghost btn-sm rounded-none min-h-8 h-8 w-8 hover:bg-red-600/20 cursor-default" (click)="close()">
-			<i class="bi bi-x-lg"></i>
-		</button>
-	</div>
-</div>
+</header>

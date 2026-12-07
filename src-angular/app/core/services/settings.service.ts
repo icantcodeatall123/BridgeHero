@@ -39,8 +39,8 @@ export class SettingsService {
 			console.log('[DEBUG] Setting custom theme colors')
 			setThemeColors(settings.customTheme)
 		} else if (!themes.includes(settings.theme)) {
-			console.log('[DEBUG] Theme not in themes list, defaulting to dark')
-			this.changeTheme('dark')
+			console.log('[DEBUG] Theme not in themes list, defaulting to marquee')
+			this.changeTheme('marquee')
 		} else {
 			console.log('[DEBUG] Changing theme to:', settings.theme)
 			this.changeTheme(settings.theme)

@@ -60,7 +60,7 @@ impl Default for Settings {
 	fn default() -> Self {
 		Settings {
 			download_videos: true,
-			theme: "dark".into(),
+			theme: "marquee".into(),
 			custom_theme: None,
 			custom_theme_path: None,
 			library_path: None,
@@ -116,9 +116,18 @@ impl Settings {
 		if !self.zoom_factor.is_finite() || self.zoom_factor <= 0.0 {
 			self.zoom_factor = 1.0;
 		}
+		// One-time move from Bridge's old default theme to Bridge Hero's. A theme picked later is left alone.
+		if !self.extra.contains_key(THEME_MIGRATED) {
+			if self.theme == "dark" {
+				self.theme = "marquee".into();
+			}
+			self.extra.insert(THEME_MIGRATED.into(), Value::Bool(true));
+		}
 		self
 	}
 }
+
+const THEME_MIGRATED: &str = "bridgeHeroThemeMigrated";
 
 /// Loads settings from `path`. If it doesn't exist, imports from the first existing Electron Bridge settings file.
 /// Returns the settings and a note describing where they came from.
@@ -177,7 +186,7 @@ mod tests {
 		}"#;
 		let s: Settings = serde_json::from_str(electron).unwrap();
 		assert!(!s.download_videos);
-		assert_eq!(s.theme, "nord");
+		assert_eq!(s.theme, "nord", "a chosen theme survives the migration");
 		assert_eq!(s.default_library_path().unwrap(), PathBuf::from("D:/Songs"));
 		assert_eq!(s.download_concurrency, 2, "new fields get defaults");
 		assert_eq!(s.extra.get("somethingNew").unwrap()["a"], 1);
@@ -212,7 +221,7 @@ mod tests {
 		std::fs::write(&ours, "{ not json").unwrap();
 		let (s, note) = load(&ours, &[]);
 		assert!(note.starts_with("invalid"));
-		assert_eq!(s.theme, "dark");
+		assert_eq!(s.theme, "marquee");
 		assert!(dir.path().join("settings.json.corrupt").exists());
 	}
 }

@@ -24,7 +24,7 @@ import { MarqueeComponent } from '../shared/marquee/marquee.component'
 		.owned-track { height: 5px; border-radius: 2px; background: color-mix(in oklab, var(--color-base-content) 12%, transparent); overflow: hidden; }
 		.owned-fill { height: 100%; background: var(--color-primary); }
 		.review-row { content-visibility: auto; contain-intrinsic-size: auto 48px; }
-		.review-row.row-off td:not(:first-child) { opacity: 0.55; }
+		.review-row.row-off td:not(:first-child) { opacity: 0.72; }
 		.group-row th { position: sticky; top: 2.1rem; z-index: 1; background: var(--color-base-300); }
 		.skeleton-line { height: 0.75rem; border-radius: 3px; background: color-mix(in oklab, var(--color-base-content) 8%, transparent); }
 	`,

@@ -21,11 +21,14 @@ const BULBS = 56
 			<ng-content />
 		</div>
 		@if (progress() === undefined) {
+			<!-- Idle sockets belong to the headline plates; the compact status strip shows bulbs only while working. -->
+			@if (size() !== 'sm') {
 			<div class="marquee-bulbs" aria-hidden="true">
 				@for (bulb of bulbs(); track bulb.index) {
 					<span class="marquee-bulb"></span>
 				}
 			</div>
+			}
 		} @else {
 			<div
 				class="marquee-bulbs"

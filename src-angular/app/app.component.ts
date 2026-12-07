@@ -20,9 +20,9 @@ export class AppComponent {
 		// Ensure settings are loaded before rendering the application
 		this.settingsService.loadSettings()
 			.then(() => {
-				console.log('[DEBUG] Setting settingsLoaded = true')
 				this.settingsLoaded.set(true)
-				console.log('[DEBUG] settingsLoaded:', this.settingsLoaded())
+				// Lets the backend resume the download queue saved from the last session.
+				window.electron.emit.frontendReady()
 			})
 			.catch(err => console.error('Failed to load settings:', err))
 

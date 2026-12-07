@@ -1,5 +1,5 @@
-<div class="navbar p-0 min-h-8 h-8 bg-base-100 flex-nowrap gap-0" style="-webkit-app-region: drag">
-	<div class="flex flex-nowrap gap-0" style="-webkit-app-region: no-drag">
+<div class="navbar p-0 min-h-8 h-8 bg-base-100 flex-nowrap gap-0" data-tauri-drag-region>
+	<div class="flex flex-nowrap gap-0">
 		<button class="btn btn-ghost btn-sm rounded-none px-5 min-h-8 h-8" routerLinkActive="btn-active" routerLink="/browse">Browse</button>
 		<button class="btn btn-ghost btn-sm rounded-none px-5 min-h-8 h-8" routerLinkActive="btn-active" routerLink="/library">Library</button>
 		<button class="btn btn-ghost btn-sm rounded-none px-5 min-h-8 h-8" routerLinkActive="btn-active" routerLink="/video-sync">Video</button>
@@ -16,8 +16,8 @@
 			}
 		</button>
 	</div>
-	<div class="flex-1"></div>
-	<div class="flex flex-nowrap gap-0" style="-webkit-app-region: no-drag">
+	<div class="flex-1 self-stretch" data-tauri-drag-region></div>
+	<div class="flex flex-nowrap gap-0">
 		<button class="btn btn-square btn-ghost btn-sm rounded-none min-h-8 h-8 w-8 cursor-default" (click)="minimize()"><i class="bi bi-dash-lg"></i></button>
 		<button class="btn btn-square btn-ghost btn-sm rounded-none min-h-8 h-8 w-8 cursor-default" (click)="toggleMaximized()">
 			<i class="bi" [ngClass]="isMaximized() ? 'bi-window-stack' : 'bi-window'"></i>

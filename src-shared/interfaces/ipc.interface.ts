@@ -1,5 +1,3 @@
-import { OpenDialogOptions, OpenDialogReturnValue } from 'electron'
-import { UpdateInfo } from 'electron-updater'
 
 import { Settings } from '../Settings.js'
 import { CatalogFilter, CatalogStats, ChartRecord, ScanProgress, ScanResult } from './catalog.interface.js'
@@ -7,8 +5,33 @@ import { VideoDownloadOptions, VideoDownloadProgress, YouTubeSearchResult } from
 import { AlbumArtResult, ArtDownloadOptions, ArtDownloadProgress, BackgroundGenerateOptions, ChartArtMatch } from './art-studio.interface.js'
 import { LyricsSearchResult, ChartLyricsMatch, LyricsDownloadProgress } from './lyrics.interface.js'
 import { Download, DownloadProgress } from './download.interface.js'
+import {
+	FreeSpace, ResolvedSong, ResolveProgress, ResolveRequest, SetlistDownloadResponse, SetlistDownloadSelection,
+	SetlistGamesResponse, SetlistSongsResponse, ToolInstallProgress, ToolsStatus,
+} from './setlists.interface.js'
 import { ThemeColors } from './theme.interface.js'
 import { UpdateProgress } from './update.interface.js'
+
+/** The subset of Electron's OpenDialogOptions the backend supports. */
+export interface OpenDialogOptions {
+	title?: string
+	defaultPath?: string
+	properties?: Array<'openFile' | 'openDirectory' | 'multiSelections' | 'createDirectory' | 'showHiddenFiles'>
+	filters?: Array<{ name: string; extensions: string[] }>
+}
+
+export interface OpenDialogReturnValue {
+	canceled: boolean
+	filePaths: string[]
+}
+
+export interface UpdateInfo {
+	version: string
+	releaseDate?: string | null
+	releaseNotes?: string | null
+}
+
+export type Platform = 'win32' | 'darwin' | 'linux'
 
 export interface ContextBridgeApi {
 	invoke: IpcInvokeHandlers
@@ -30,7 +53,7 @@ export interface IpcInvokeEvents {
 	}
 	getPlatform: {
 		input: void
-		output: NodeJS.Platform
+		output: Platform
 	}
 	getUpdateAvailable: {
 		input: void
@@ -52,6 +75,10 @@ export interface IpcInvokeEvents {
 	catalogScan: {
 		input: string[]  // Array of library folder paths to scan
 		output: ScanResult
+	}
+	catalogCancelScan: {
+		input: void
+		output: void
 	}
 	catalogGetCharts: {
 		input: CatalogFilter
@@ -245,6 +272,44 @@ export interface IpcInvokeEvents {
 		input: string
 		output: { dataUrl: string; vocalStartMs: number | null; hasVocalsTrack: boolean } | null
 	}
+	// Setlists
+	setlistsGetGames: {
+		input: void
+		output: SetlistGamesResponse
+	}
+	setlistsGetSongs: {
+		input: string
+		output: SetlistSongsResponse
+	}
+	setlistsResolve: {
+		input: ResolveRequest
+		output: ResolvedSong[]
+	}
+	setlistsCancel: {
+		input: string
+		output: void
+	}
+	setlistsDownload: {
+		input: SetlistDownloadSelection[]
+		output: SetlistDownloadResponse
+	}
+	setlistsCancelDownloads: {
+		input: string[] | null
+		output: number
+	}
+	setlistsFreeSpace: {
+		input: void
+		output: FreeSpace
+	}
+	// External tools (yt-dlp, ffmpeg)
+	toolsStatus: {
+		input: void
+		output: ToolsStatus
+	}
+	toolsInstall: {
+		input: 'yt-dlp' | 'ffmpeg'
+		output: string
+	}
 }
 
 export type IpcInvokeHandlers = {
@@ -270,6 +335,7 @@ export interface IpcToMainEmitEvents {
 	showFolder: string
 	showFile: string
 	scanIssues: void
+	frontendReady: void
 	// Catalog Manager
 	catalogOpenFolder: number
 }
@@ -300,6 +366,10 @@ export interface IpcFromMainEmitEvents {
 	artDownloadProgress: ArtDownloadProgress
 	// Lyrics
 	lyricsProgress: LyricsDownloadProgress
+	// Setlists
+	setlistResolveProgress: ResolveProgress
+	setlistsUpdated: void
+	toolInstallProgress: ToolInstallProgress
 }
 
 export type IpcFromMainEmitHandlers = {

@@ -7,8 +7,9 @@ import { AppComponent } from './app/app.component.js'
 import { routes } from './app/app.routes.js'
 import { TabPersistStrategy } from './app/core/tab-persist.strategy.js'
 import { environment } from './environments/environment.js'
+import { installTauriBridge } from './app/core/tauri-bridge.js'
 
-console.log('[DEBUG] main.ts loaded, window.electron:', typeof window.electron, window.electron ? Object.keys(window.electron) : 'undefined')
+installTauriBridge()
 
 window.electron.on.errorLog(data => console.error(data))
 

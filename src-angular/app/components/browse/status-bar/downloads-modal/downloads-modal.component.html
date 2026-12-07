@@ -1,70 +1,71 @@
-<div class="flex flex-col gap-4 min-h-0">
-	<div
-		class="flex flex-col gap-2 p-1 overflow-y-auto max-h-[75vh] scrollbar scrollbar-w-2 scrollbar-h-2 scrollbar-thumb-neutral scrollbar-thumb-rounded-full">
+<div class="flex shrink-0 items-center gap-3 border-b border-base-content/8 py-3 pl-5 pr-3">
+	<h2 class="text-base font-semibold">Downloads</h2>
+	<span class="text-[13px] tabular muted">
+		{{ doneCount() }} of {{ downloadService.downloadCount() }} downloaded@if (errorCount() > 0) {<span class="text-error">, {{ errorCount() }} failed</span>}
+	</span>
+	<form method="dialog" class="ml-auto">
+		<button class="btn btn-ghost btn-sm btn-square" aria-label="Close downloads" title="Close">
+			<i class="bi bi-x-lg" aria-hidden="true"></i>
+		</button>
+	</form>
+</div>
+
+@if (downloadService.downloadCount() === 0) {
+	<p class="px-5 py-10 text-center text-sm muted">No downloads yet. Select charts in the results and press Download.</p>
+} @else {
+	<ul class="min-h-0 flex-1 overflow-y-auto">
 		@for (download of downloadService.downloads(); track download.md5) {
-			<div
-				class="card bg-neutral text-neutral-content shadow-xl"
-				[class.border-error]="download.type === 'error'"
-				[class.border-2]="download.type === 'error'">
-				<div class="card-body">
-					<div class="card-actions justify-end">
-						@if (download.type === 'done') {
+			<li class="flex items-start gap-3 border-b border-base-content/6 py-3 pl-5 pr-3 last:border-b-0">
+				<span
+					class="bulb mt-1"
+					[class.bulb-lit]="download.type === 'done'"
+					[class.bulb-half]="download.type === 'good'"
+					[class.bulb-struck]="download.type === 'error'"
+					role="img"
+					[attr.aria-label]="statusLabel(download)"></span>
+				<div class="flex min-w-0 flex-1 flex-col gap-0.5">
+					<p class="truncate text-sm font-medium" [title]="getDownloadName(download)">{{ getDownloadName(download) }}</p>
+					<p class="text-[13px]" [class.text-error]="download.type === 'error'" [class.muted]="download.type !== 'error'">{{ download.header }}</p>
+					@if (download.body) {
+						@if (download.isPath) {
 							<button
-								class="btn btn-sm btn-circle btn-ghost absolute right-2 top-2 tooltip tooltip-left tooltip-accent"
-								data-tip="Clear"
-								(click)="downloadService.cancelDownload(download.md5)">
-								<i class="bi bi-x-lg text-lg"></i>
+								type="button"
+								class="link link-hover max-w-full truncate text-left font-mono text-xs muted"
+								title="Show in folder"
+								(click)="showFile(download.body)">
+								{{ download.body }}
 							</button>
 						} @else {
-							<button
-								class="btn btn-sm btn-circle btn-ghost absolute right-2 top-2 tooltip tooltip-left tooltip-error"
-								data-tip="Cancel"
-								(click)="downloadService.cancelDownload(download.md5)">
-								<i class="bi bi-x-lg text-lg text-error"></i>
-							</button>
+							<p class="text-xs [overflow-wrap:anywhere] muted">{{ download.body }}</p>
 						}
-					</div>
-					<h2 class="card-title">{{ getDownloadName(download) }}</h2>
-					<progress
-						[attr.value]="download.percent"
-						max="100"
-						class="progress progress-primary w-full"
-						[class.progress-error]="download.type === 'error'"></progress>
-					<div class="flex justify-between gap-4">
-						<div>
-							<p class="text-lg">
-								@if (download.type === 'done') {
-									<a class="link link-hover" (click)="showFile(download.body)">{{ download.header }}</a>
-								} @else {
-									{{ download.header }}
-								}
-							</p>
-							@if (download.type !== 'done') {
-								@if (download.isPath) {
-									<p>
-										<a (click)="showFile(download.body)" class="link">{{ download.body }}</a>
-									</p>
-								} @else {
-									<p>{{ download.body }}</p>
-								}
-							}
-						</div>
-						@if (download.type === 'error') {
-							<div class="flex flex-col justify-end">
-								<button class="btn btn-outline btn-error flex-nowrap" (click)="downloadService.retryDownload(download.md5)">
-									<i class="bi bi-arrow-repeat"></i>
-									Retry
-								</button>
-							</div>
-						}
-					</div>
+					}
+					@if (download.type === 'good') {
+						<progress class="progress progress-primary mt-1.5 h-1" [attr.value]="download.percent" max="100" [attr.aria-label]="'Progress of ' + getDownloadName(download)"></progress>
+					}
 				</div>
-			</div>
+				<div class="flex shrink-0 items-center gap-1">
+					@if (download.type === 'error') {
+						<button type="button" class="btn btn-sm" (click)="downloadService.retryDownload(download.md5)">
+							<i class="bi bi-arrow-repeat" aria-hidden="true"></i>
+							Retry
+						</button>
+					}
+					<button
+						type="button"
+						class="btn btn-ghost btn-sm btn-square"
+						[attr.aria-label]="removeLabel(download)"
+						[title]="removeLabel(download)"
+						(click)="downloadService.cancelDownload(download.md5)">
+						<i class="bi bi-x-lg" aria-hidden="true"></i>
+					</button>
+				</div>
+			</li>
+		}
+	</ul>
+	<div class="flex shrink-0 items-center justify-between gap-3 border-t border-base-content/8 py-3 pl-5 pr-3">
+		<p class="text-xs muted">Downloads keep going while this window is closed.</p>
+		@if (downloadService.completedCount() > 0) {
+			<button type="button" class="btn btn-sm" (click)="downloadService.cancelAllCompleted()">Clear completed</button>
 		}
 	</div>
-	@if (downloadService.completedCount() > 1) {
-		<div class="flex justify-end">
-			<button class="btn btn-success btn-sm" (click)="downloadService.cancelAllCompleted()">Clear completed</button>
-		</div>
-	}
-</div>
+}

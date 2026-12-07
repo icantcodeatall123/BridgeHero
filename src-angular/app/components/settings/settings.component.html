@@ -1,375 +1,555 @@
-<div class="flex-1 p-8 flex flex-col gap-8 pb-24 overflow-y-auto">
-	<!-- Library Section -->
-	<section class="card bg-base-200 shadow-md">
-		<div class="card-body">
-			<h2 class="card-title text-xl font-bold mb-4">
-				<i class="bi bi-folder2-open mr-2"></i>
-				Library Folders
-			</h2>
-			<p class="text-sm text-base-content/70 mb-4">
-				Manage your chart library folders. Downloads will be saved to the folder marked as default.
-			</p>
+<div class="page">
+	<app-marquee title="SETTINGS" [progress]="marqueeProgress()" progressLabel="Downloading update">
+		<div class="marquee-meta">
+			@if (currentVersion()) {
+				<div class="marquee-figure">
+					<span class="marquee-letters marquee-md tabular">{{ versionNumber() }}</span>
+					<span class="marquee-figure-label">version</span>
+				</div>
+			}
+			<div class="marquee-figure">
+				<span class="marquee-letters marquee-md tabular">{{ updateFigure().value }}</span>
+				<span class="marquee-figure-label">{{ updateFigure().label }}</span>
+			</div>
+		</div>
+	</app-marquee>
 
-			<!-- Library Folders List -->
-			<div class="flex flex-col gap-2 mb-4">
-				@if (settingsService.libraryFolders.length === 0) {
-					<div class="alert alert-warning">
-						<i class="bi bi-exclamation-triangle"></i>
-						<span>No library folders configured. Add a folder to start downloading charts.</span>
-					</div>
-				}
-				@for (folder of settingsService.libraryFolders; track folder.path) {
-					<div class="flex items-center gap-2 bg-base-100 rounded-lg p-3">
-						<div class="flex-1 flex items-center gap-3 min-w-0">
+	<div class="flex-1 min-h-0 flex gap-4">
+		<!-- Section index -->
+		<nav class="w-40 shrink-0 flex flex-col gap-0.5" aria-label="Settings sections">
+			@for (section of sectionIndex; track section.id) {
+				<button
+					type="button"
+					class="text-left text-sm px-3 py-1.5 rounded-box transition-colors duration-150"
+					[ngClass]="
+						activeSection() === section.id
+							? 'bg-base-200 text-base-content font-medium'
+							: 'text-base-content/70 hover:bg-base-200/60 hover:text-base-content'
+					"
+					[attr.aria-current]="activeSection() === section.id ? 'true' : null"
+					(click)="scrollToSection(section.id)">
+					{{ section.label }}
+				</button>
+			}
+		</nav>
+
+		<div #sections class="flex-1 min-h-0 overflow-y-auto pb-4" (scroll)="onSectionsScroll()">
+			<div class="flex flex-col gap-3 max-w-4xl">
+				<!-- Library -->
+				<section id="settings-library" class="panel px-4 pt-4" aria-labelledby="settings-library-title">
+					<h2 id="settings-library-title" class="section-title">Library</h2>
+					<div class="field">
+						<div>
+							<div class="text-sm font-medium">Library folders</div>
+							<p class="muted help mt-0.5">Bridge Hero scans these folders. New downloads go to the default folder.</p>
+						</div>
+						<div class="flex flex-col gap-2 min-w-0">
+							@if (settingsService.libraryFolders.length === 0) {
+								<div class="flex items-start gap-2">
+									<span class="bulb bulb-hollow mt-1" aria-hidden="true"></span>
+									<div>
+										<p class="text-sm">No library folder yet.</p>
+										<p class="muted help mt-0.5">Add the songs folder your game reads (Clone Hero, YARG) so downloads land where you play them.</p>
+									</div>
+								</div>
+							} @else {
+								<ul class="flex flex-col gap-1">
+									@for (folder of settingsService.libraryFolders; track folder.path) {
+										<li class="flex items-center gap-2 h-9 pl-1 pr-1 rounded-field bg-base-300">
+											<button
+												type="button"
+												class="btn btn-xs btn-ghost btn-square"
+												(click)="setDefaultFolder(folder.path)"
+												[attr.aria-pressed]="folder.isDefault"
+												[title]="folder.isDefault ? 'Default download folder' : 'Make this the default download folder'"
+												[attr.aria-label]="folder.isDefault ? 'Default download folder' : 'Make this the default download folder'">
+												<i class="bi" [ngClass]="folder.isDefault ? 'bi-star-fill' : 'bi-star muted'"></i>
+											</button>
+											<span class="flex-1 truncate font-mono text-[0.8125rem]" [title]="folder.path">{{ folder.path }}</span>
+											@if (folder.isDefault) {
+												<span class="badge badge-sm badge-primary">Default</span>
+											}
+											<button
+												type="button"
+												class="btn btn-xs btn-ghost btn-square"
+												(click)="openFolder(folder.path)"
+												title="Open folder"
+												aria-label="Open folder">
+												<i class="bi bi-folder2-open"></i>
+											</button>
+											<button
+												type="button"
+												class="btn btn-xs btn-ghost btn-square hover:text-error"
+												(click)="removeLibraryFolder(folder.path)"
+												title="Remove from Bridge Hero (the folder and its charts stay on disk)"
+												aria-label="Remove library folder">
+												<i class="bi bi-x-lg"></i>
+											</button>
+										</li>
+									}
+								</ul>
+							}
 							<button
-								(click)="setDefaultFolder(folder.path)"
-								class="btn btn-circle btn-sm"
-								[class.btn-primary]="folder.isDefault"
-								[class.btn-ghost]="!folder.isDefault"
-								[attr.data-tip]="folder.isDefault ? 'Default folder' : 'Set as default'">
-								<i class="bi" [ngClass]="folder.isDefault ? 'bi-star-fill' : 'bi-star'"></i>
+								type="button"
+								class="btn btn-sm w-fit"
+								[class.btn-primary]="settingsService.libraryFolders.length === 0"
+								[class.btn-soft]="settingsService.libraryFolders.length > 0"
+								(click)="addLibraryFolder()">
+								<i class="bi bi-plus-lg"></i>
+								Add folder
 							</button>
-							<span class="truncate flex-1 font-mono text-sm" [title]="folder.path">{{ folder.path }}</span>
-							@if (folder.isDefault) {
-								<span class="badge badge-primary badge-sm">Default</span>
+						</div>
+					</div>
+				</section>
+
+				<!-- Downloads -->
+				<section id="settings-downloads" class="panel px-4 pt-4" aria-labelledby="settings-downloads-title">
+					<h2 id="settings-downloads-title" class="section-title">Downloads</h2>
+
+					<div class="field">
+						<div>
+							<label class="text-sm font-medium" for="chart-folder-name">Chart folder name</label>
+							<p class="muted help mt-0.5">Where each chart goes inside the default library folder. Use / for subfolders.</p>
+						</div>
+						<div class="flex flex-col gap-1.5 min-w-0">
+							<input
+								id="chart-folder-name"
+								[formControl]="chartFolderName"
+								class="input input-sm w-full font-mono"
+								type="text"
+								placeholder="{artist} - {name} ({charter})" />
+							<button
+								type="button"
+								class="link link-hover text-xs w-fit muted"
+								[attr.aria-expanded]="showFolderNameHelp()"
+								aria-controls="chart-folder-name-help"
+								(click)="showFolderNameHelp.set(!showFolderNameHelp())">
+								{{ showFolderNameHelp() ? 'Hide tags and examples' : 'Show tags and examples' }}
+							</button>
+							@if (showFolderNameHelp()) {
+								<div id="chart-folder-name-help" class="rounded-field bg-base-300 px-3 py-2 text-[0.8125rem] flex flex-col gap-2">
+									<div>
+										<span class="font-medium">Tags: </span>
+										<span class="font-mono">{{ '{name}, {artist}, {album}, {album_track}, {genre}, {year}, {charter}' }}</span>
+									</div>
+									<p class="muted">
+										<span class="font-mono">{{ '{album_track}' }}</span> is the song's track number on its album. If a chart has none, nothing
+										takes its place: <span class="font-mono">{{ '{album_track}. {artist} - {name}' }}</span> becomes
+										<span class="font-mono">. Queen - Bohemian Rhapsody</span>.
+									</p>
+									<table class="w-full">
+										<tbody>
+											<tr>
+												<td class="font-mono pr-4 py-0.5 align-top">{{ '{artist} - {name} ({charter})' }}</td>
+												<td class="muted py-0.5">Queen - Bohemian Rhapsody (Harmonix), straight in the library folder</td>
+											</tr>
+											<tr>
+												<td class="font-mono pr-4 py-0.5 align-top">{{ '{artist}/{name} ({charter})' }}</td>
+												<td class="muted py-0.5">Queen/Bohemian Rhapsody (Harmonix), one folder per artist</td>
+											</tr>
+											<tr>
+												<td class="font-mono pr-4 py-0.5 align-top">{{ '{genre}/{artist}/{name}' }}</td>
+												<td class="muted py-0.5">Rock/Queen/Bohemian Rhapsody, by genre, then artist</td>
+											</tr>
+										</tbody>
+									</table>
+								</div>
 							}
 						</div>
-						<div class="flex gap-1">
-							<button (click)="openFolder(folder.path)" class="btn btn-ghost btn-sm btn-square" data-tip="Open folder">
-								<i class="bi bi-folder2-open"></i>
-							</button>
-							<button (click)="removeLibraryFolder(folder.path)" class="btn btn-ghost btn-sm btn-square text-error" data-tip="Remove">
-								<i class="bi bi-trash"></i>
-							</button>
+					</div>
+
+					<div class="field">
+						<div>
+							<div class="text-sm font-medium" id="download-format-label">Download format</div>
+							<p class="muted help mt-0.5">
+								A chart folder works in every game. A .sng is one file per chart that the game reads without extracting; check your
+								game supports it.
+								<button type="button" class="link link-hover" (click)="openUrl('https://github.com/mdsitton/SngFileFormat/releases')">
+									Get the .sng converter
+								</button>
+							</p>
 						</div>
-					</div>
-				}
-			</div>
-
-			<button (click)="addLibraryFolder()" class="btn btn-primary btn-sm w-fit">
-				<i class="bi bi-plus-lg"></i>
-				Add Library Folder
-			</button>
-		</div>
-	</section>
-
-	<!-- Two-column layout for Download and Appearance sections -->
-	<div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-		<!-- Download Settings Section -->
-		<section class="card bg-base-200 shadow-md">
-			<div class="card-body">
-				<h2 class="card-title text-xl font-bold mb-4">
-					<i class="bi bi-download mr-2"></i>
-					Download Settings
-				</h2>
-
-				<!-- Chart Folder Name -->
-				<label class="form-control w-full mb-4">
-					<div class="label justify-start gap-1">
-						<span class="label-text font-medium">Chart folder name</span>
-						<button class="btn btn-xs btn-circle btn-ghost" (click)="chartFolderNameModal.showModal()">
-							<i class="bi bi-info-circle text-sm"></i>
-						</button>
-					</div>
-					<input [formControl]="chartFolderName" class="input input-bordered input-sm" type="text" placeholder="{artist} - {name} ({charter})" />
-				</label>
-
-				<!-- Download Format -->
-				<div class="form-control mb-4">
-					<div class="label justify-start gap-1 pb-3">
-						<span class="label-text font-medium">Download format</span>
-						<button class="btn btn-xs btn-circle btn-ghost" (click)="selectSngModal.showModal()">
-							<i class="bi bi-info-circle text-sm"></i>
-						</button>
-					</div>
-					<div class="flex gap-4">
-						<label class="label cursor-pointer gap-2 p-0">
-							<input type="radio" name="isSng" class="radio radio-primary radio-sm" [value]="true" [formControl]="isSng" />
-							<span class="label-text">.sng</span>
-						</label>
-						<label class="label cursor-pointer gap-2 p-0">
-							<input type="radio" name="isSng" class="radio radio-primary radio-sm" [value]="false" [formControl]="isSng" />
-							<span class="label-text">Chart Folder</span>
-						</label>
-					</div>
-				</div>
-
-				<!-- Download Videos -->
-				<label class="label cursor-pointer justify-start gap-3">
-					<input type="checkbox" class="checkbox checkbox-primary checkbox-sm" [formControl]="downloadVideos" />
-					<span class="label-text">Download video backgrounds</span>
-				</label>
-			</div>
-		</section>
-
-		<!-- Appearance Section -->
-		<section class="card bg-base-200 shadow-md">
-			<div class="card-body">
-				<h2 class="card-title text-xl font-bold mb-4">
-					<i class="bi bi-palette mr-2"></i>
-					Appearance
-				</h2>
-
-				<div class="flex flex-col gap-4">
-					<!-- Zoom Controls -->
-					<div class="form-control">
-						<div class="label-text font-medium mb-3">Zoom level</div>
-						<div class="flex items-center gap-2">
-							<div class="join">
-								<button class="join-item btn btn-neutral btn-sm" (click)="settingsService.zoomOut()">
-									<i class="bi bi-zoom-out"></i>
-								</button>
-								<button class="join-item btn btn-neutral btn-sm" (click)="settingsService.zoomIn()">
-									<i class="bi bi-zoom-in"></i>
-								</button>
-							</div>
-							<span class="text-sm text-base-content/70">Use Ctrl +/- to adjust</span>
+						<div class="flex items-center gap-5 h-8" role="radiogroup" aria-labelledby="download-format-label">
+							<label class="flex items-center gap-2 cursor-pointer text-sm">
+								<input type="radio" name="isSng" class="radio radio-primary radio-sm" [value]="false" [formControl]="isSng" />
+								Chart folder
+							</label>
+							<label class="flex items-center gap-2 cursor-pointer text-sm">
+								<input type="radio" name="isSng" class="radio radio-primary radio-sm" [value]="true" [formControl]="isSng" />
+								.sng file
+							</label>
 						</div>
 					</div>
 
-					<!-- Theme Selection -->
-					<div class="form-control">
-						<div class="label-text font-medium mb-3">Theme</div>
-						@if (!settingsService.customTheme) {
-							<div class="flex flex-wrap items-center gap-2">
-								<div class="dropdown dropdown-hover">
-									<label tabindex="0" class="btn btn-neutral btn-sm">{{ capitalize(settingsService.theme) }}</label>
-									<ul tabindex="0" class="dropdown-content z-[2] menu p-2 shadow bg-neutral text-neutral-content rounded-box w-36">
-										<li>
-											<h2 class="menu-title text-neutral-content/50">Dark</h2>
-											<ul>
-												<li><a (click)="setTheme('business')">Business</a></li>
-												<li><a (click)="setTheme('dark')">Dark</a></li>
-												<li><a (click)="setTheme('dim')">Dim</a></li>
-												<li><a (click)="setTheme('night')">Night</a></li>
-												<li><a (click)="setTheme('sunset')">Sunset</a></li>
-												<li><a (click)="setTheme('synthwave')">Synthwave</a></li>
-											</ul>
-										</li>
-										<li>
-											<h2 class="menu-title text-neutral-content/50">Light</h2>
-											<ul>
-												<li><a (click)="setTheme('aqua')">Aqua</a></li>
-												<li><a (click)="setTheme('emerald')">Emerald</a></li>
-												<li><a (click)="setTheme('lemonade')">Lemonade</a></li>
-												<li><a (click)="setTheme('nord')">Nord</a></li>
-												<li><a (click)="setTheme('valentine')">Valentine</a></li>
-												<li><a (click)="setTheme('winter')">Winter</a></li>
-											</ul>
-										</li>
-									</ul>
+					<div class="field">
+						<div>
+							<label class="text-sm font-medium" for="download-videos">Background videos</label>
+							<p class="muted help mt-0.5">Also download a chart's background video when it has one.</p>
+						</div>
+						<input id="download-videos" type="checkbox" class="toggle toggle-sm toggle-primary mt-0.5" [formControl]="downloadVideos" />
+					</div>
+
+					<div class="field">
+						<div>
+							<div class="text-sm font-medium" id="download-concurrency-label">Downloads at once</div>
+							<p class="muted help mt-0.5">How many charts download at the same time. More empties a big queue sooner on a fast connection.</p>
+						</div>
+						<div class="join" role="radiogroup" aria-labelledby="download-concurrency-label">
+							@for (option of concurrencyOptions; track option) {
+								<button
+									type="button"
+									role="radio"
+									class="join-item btn btn-sm w-10 tabular"
+									[class.btn-primary]="settingsService.downloadConcurrency === option"
+									[class.btn-soft]="settingsService.downloadConcurrency !== option"
+									[attr.aria-checked]="settingsService.downloadConcurrency === option"
+									(click)="setDownloadConcurrency(option)">
+									{{ option }}
+								</button>
+							}
+						</div>
+					</div>
+				</section>
+
+				<!-- Setlists -->
+				<section id="settings-setlists" class="panel px-4 pt-4" aria-labelledby="settings-setlists-title">
+					<h2 id="settings-setlists-title" class="section-title">Setlists</h2>
+
+					<div class="field">
+						<div>
+							<div class="text-sm font-medium">Setlist folder</div>
+							<p class="muted help mt-0.5">Each game gets its own folder in here, named after the game.</p>
+						</div>
+						<div class="flex flex-col gap-1.5 min-w-0">
+							<div class="flex items-center gap-2 min-w-0">
+								<div class="path flex-1" [title]="settingsService.setlistFolder || settingsService.defaultLibraryPath || ''">
+									@if (settingsService.setlistFolder) {
+										<span class="truncate">{{ settingsService.setlistFolder }}</span>
+									} @else if (settingsService.defaultLibraryPath) {
+										<span class="truncate"><span class="font-sans">Default library folder: </span>{{ settingsService.defaultLibraryPath }}</span>
+									} @else {
+										<span class="truncate muted font-sans">Default library folder (none added yet)</span>
+									}
 								</div>
-								<button (click)="getCustomTheme()" class="btn btn-primary btn-sm">Use custom theme</button>
+								@if (settingsService.setlistFolder || settingsService.defaultLibraryPath) {
+									<button
+										type="button"
+										class="btn btn-sm btn-ghost btn-square"
+										(click)="openFolder(settingsService.setlistFolder || settingsService.defaultLibraryPath || '')"
+										title="Open folder"
+										aria-label="Open the setlist folder">
+										<i class="bi bi-folder2-open"></i>
+									</button>
+								}
+								<button type="button" class="btn btn-sm btn-soft" (click)="chooseSetlistFolder()">Choose...</button>
+							</div>
+							@if (settingsService.setlistFolder) {
+								<button type="button" class="link link-hover text-xs w-fit muted" (click)="useDefaultSetlistFolder()">
+									Use the default library folder
+								</button>
+							}
+						</div>
+					</div>
+
+					<div class="field">
+						<div>
+							<label class="text-sm font-medium" for="setlist-dlc">DLC subfolder</label>
+							<p class="muted help mt-0.5">Put a game's DLC songs in a DLC folder inside that game's folder.</p>
+						</div>
+						<input
+							id="setlist-dlc"
+							type="checkbox"
+							class="toggle toggle-sm toggle-primary mt-0.5"
+							[checked]="settingsService.setlistDlcSubfolder"
+							(change)="settingsService.setlistDlcSubfolder = checked($event)" />
+					</div>
+
+					<div class="field">
+						<div>
+							<label class="text-sm font-medium" for="setlist-other-official">Other official games</label>
+							<p class="muted help mt-0.5">If a game's own chart of a song is missing, use the same song from another official game.</p>
+						</div>
+						<input
+							id="setlist-other-official"
+							type="checkbox"
+							class="toggle toggle-sm toggle-primary mt-0.5"
+							[checked]="settingsService.setlistAllowOtherOfficial"
+							(change)="settingsService.setlistAllowOtherOfficial = checked($event)" />
+					</div>
+
+					<div class="field">
+						<div>
+							<label class="text-sm font-medium" for="setlist-custom">Community charts</label>
+							<p class="muted help mt-0.5">If no official chart of a song exists, use a community-made chart instead.</p>
+						</div>
+						<input
+							id="setlist-custom"
+							type="checkbox"
+							class="toggle toggle-sm toggle-primary mt-0.5"
+							[checked]="settingsService.setlistAllowCustom"
+							(change)="settingsService.setlistAllowCustom = checked($event)" />
+					</div>
+
+					<div class="field">
+						<div>
+							<label class="text-sm font-medium" for="setlist-full-band">Prefer Full Band upgrades</label>
+							<p class="muted help mt-0.5">Use a community Full Band upgrade instead of the game's own rip when one exists.</p>
+						</div>
+						<input
+							id="setlist-full-band"
+							type="checkbox"
+							class="toggle toggle-sm toggle-primary mt-0.5"
+							[checked]="settingsService.setlistPreferFullBand"
+							(change)="settingsService.setlistPreferFullBand = checked($event)" />
+					</div>
+
+					<div class="field">
+						<div>
+							<label class="text-sm font-medium" for="setlist-skip-owned">Skip songs I already have</label>
+							<p class="muted help mt-0.5">Skip songs already in your library, even when they came from a different chart.</p>
+						</div>
+						<input
+							id="setlist-skip-owned"
+							type="checkbox"
+							class="toggle toggle-sm toggle-primary mt-0.5"
+							[checked]="settingsService.setlistSkipOwnedSongs"
+							(change)="settingsService.setlistSkipOwnedSongs = checked($event)" />
+					</div>
+				</section>
+
+				<!-- Appearance -->
+				<section id="settings-appearance" class="panel px-4 pt-4" aria-labelledby="settings-appearance-title">
+					<h2 id="settings-appearance-title" class="section-title">Appearance</h2>
+
+					<div class="field">
+						<div>
+							<div class="text-sm font-medium" id="theme-label">Theme</div>
+							@if (settingsService.customTheme) {
+								<p class="muted help mt-0.5">A custom theme is in use. Clear it below to pick a built-in theme.</p>
+							} @else {
+								<p class="muted help mt-0.5">Marquee is the default. Matinee is its daylight version.</p>
+							}
+						</div>
+						<div class="grid grid-cols-[repeat(auto-fill,minmax(6rem,1fr))] gap-1.5" role="group" aria-labelledby="theme-label">
+							@for (theme of themes; track theme) {
+								@let isActive = !settingsService.customTheme && settingsService.theme === theme;
+								<button
+									type="button"
+									class="swatch"
+									[class.is-active]="isActive"
+									[attr.aria-pressed]="isActive"
+									[disabled]="!!settingsService.customTheme"
+									[title]="settingsService.customTheme ? 'Clear the custom theme to use ' + capitalize(theme) : capitalize(theme)"
+									(click)="setTheme(theme)">
+									<span class="preview" [attr.data-theme]="theme" aria-hidden="true">
+										Aa
+										<span class="flex-1"></span>
+										<span class="chip bg-primary"></span>
+										<span class="chip bg-secondary"></span>
+									</span>
+									<span class="flex items-center gap-1.5 px-0.5 text-xs" [class.font-semibold]="isActive" [class.muted]="!isActive">
+										@if (isActive) {
+											<span class="bulb bulb-lit size-2!" aria-hidden="true"></span>
+										}
+										{{ capitalize(theme) }}
+									</span>
+								</button>
+							}
+						</div>
+					</div>
+
+					<div class="field">
+						<div>
+							<div class="text-sm font-medium">Custom theme</div>
+							<p class="muted help mt-0.5">Load a daisyUI theme JSON file to use your own colours.</p>
+						</div>
+						@if (!settingsService.customTheme) {
+							<div class="flex flex-col gap-1.5 min-w-0">
+								<button type="button" class="btn btn-sm btn-soft w-fit" (click)="getCustomTheme()">Import theme file...</button>
+								@if (customThemeError()) {
+									<div role="alert">
+										<p class="text-error help break-all">{{ customThemeError() }}</p>
+										<p class="muted help mt-0.5">Pick a .json file that holds a daisyUI theme's colours, then try again.</p>
+									</div>
+								}
 							</div>
 						} @else {
-							<button (click)="clearCustomTheme()" class="btn btn-neutral btn-sm w-fit">Clear custom theme</button>
+							<div class="flex items-center gap-3">
+								<span class="flex items-center gap-2 text-sm"><span class="bulb bulb-lit" aria-hidden="true"></span>Custom theme in use</span>
+								<button type="button" class="btn btn-sm btn-soft" (click)="clearCustomTheme()">Clear custom theme</button>
+							</div>
 						}
 					</div>
-				</div>
-			</div>
-		</section>
-	</div>
 
-	<!-- Table Settings Section -->
-	<section class="card bg-base-200 shadow-md">
-		<div class="card-body">
-			<h2 class="card-title text-xl font-bold mb-4">
-				<i class="bi bi-table mr-2"></i>
-				Table Display
-			</h2>
-
-			<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-				<!-- Table Layout -->
-				<div class="form-control">
-					<div class="label-text font-medium mb-3">Table layout</div>
-					<div class="flex gap-4">
-						<label class="label cursor-pointer gap-2 p-0">
-							<input type="radio" name="isCompactTable" class="radio radio-primary radio-sm" [value]="false" [formControl]="isCompactTable" />
-							<span class="label-text">Default</span>
-						</label>
-						<label class="label cursor-pointer gap-2 p-0">
-							<input type="radio" name="isCompactTable" class="radio radio-primary radio-sm" [value]="true" [formControl]="isCompactTable" />
-							<span class="label-text">Compact</span>
-						</label>
-					</div>
-				</div>
-
-				<!-- Visible Columns -->
-				<div class="form-control">
-					<div class="label-text font-medium mb-3">Visible columns</div>
-					<div class="flex flex-wrap gap-x-4 gap-y-2">
-						<label class="label cursor-pointer gap-2 p-0">
-							<input type="checkbox" class="checkbox checkbox-primary checkbox-sm" [formControl]="artistColumn" />
-							<span class="label-text">Artist</span>
-						</label>
-						<label class="label cursor-pointer gap-2 p-0">
-							<input type="checkbox" class="checkbox checkbox-primary checkbox-sm" [formControl]="albumColumn" />
-							<span class="label-text">Album</span>
-						</label>
-						<label class="label cursor-pointer gap-2 p-0">
-							<input type="checkbox" class="checkbox checkbox-primary checkbox-sm" [formControl]="genreColumn" />
-							<span class="label-text">Genre</span>
-						</label>
-						<label class="label cursor-pointer gap-2 p-0">
-							<input type="checkbox" class="checkbox checkbox-primary checkbox-sm" [formControl]="yearColumn" />
-							<span class="label-text">Year</span>
-						</label>
-						<label class="label cursor-pointer gap-2 p-0">
-							<input type="checkbox" class="checkbox checkbox-primary checkbox-sm" [formControl]="charterColumn" />
-							<span class="label-text">Charter</span>
-						</label>
-						<label class="label cursor-pointer gap-2 p-0">
-							<input type="checkbox" class="checkbox checkbox-primary checkbox-sm" [formControl]="lengthColumn" />
-							<span class="label-text">Length</span>
-						</label>
-						<label class="label cursor-pointer gap-2 p-0">
-							<input type="checkbox" class="checkbox checkbox-primary checkbox-sm" [formControl]="difficultyColumn" />
-							<span class="label-text">Difficulty</span>
-						</label>
-						<label class="label cursor-pointer gap-2 p-0">
-							<input type="checkbox" class="checkbox checkbox-primary checkbox-sm" [formControl]="uploadedColumn" />
-							<span class="label-text">Upload Date</span>
-						</label>
-					</div>
-				</div>
-			</div>
-		</div>
-	</section>
-
-	<!-- Modals -->
-	<dialog #chartFolderNameModal class="modal whitespace-normal">
-		<div class="modal-box bg-base-100 text-base-content flex flex-col gap-2">
-			<form method="dialog">
-				<button class="btn btn-sm btn-circle btn-ghost absolute right-2 top-2">
-					<i class="bi bi-x-lg text-lg"></i>
-				</button>
-			</form>
-			<div class="flex-1">
-				<span class="font-bold text-lg">Chart Folder Name</span>
-				<ul class="list-disc pl-5 mt-2">
-					<li>Describes where Bridge will put the chart inside the chart library directory</li>
-					<li>Use "/" to describe subfolders</li>
-					<li>Use "{{ '{tag}' }}" as a placeholder for chart-specific properties</li>
-				</ul>
-				<div class="mt-4">
-					<span class="font-medium">Available tags:</span>
-					<div class="text-sm font-mono bg-base-200 p-2 rounded mt-1">{{ '{name}, {artist}, {album}, {album_track}, {genre}, {year}, {charter}' }}</div>
-					<div class="text-xs text-base-content/70 mt-1">
-						<span class="font-mono">{{ '{album_track}' }}</span> is the song's track number on its album. If the chart has no
-						track number, nothing takes its place: "<span class="font-mono">{{ '{album_track}. {artist} - {name}' }}</span>" becomes
-						"<span class="font-mono">. Queen - Bohemian Rhapsody</span>".
-					</div>
-				</div>
-				<div class="mt-4">
-					<span class="font-medium">Examples:</span>
-					<div class="bg-base-200 rounded p-3 mt-2 space-y-3">
+					<div class="field">
 						<div>
-							<div class="font-mono text-sm text-primary">{{ '{artist} - {name} ({charter})' }}</div>
-							<div class="text-xs text-base-content/70 mt-1">
-								Creates: <span class="font-mono">Queen - Bohemian Rhapsody (Harmonix)</span>
-							</div>
-							<div class="text-xs text-base-content/50">All charts are placed directly in your library folder.</div>
+							<div class="text-sm font-medium" id="zoom-label">Zoom</div>
+							<p class="muted help mt-0.5">Ctrl + and Ctrl - (or Ctrl and the mouse wheel) also zoom. Ctrl 0 resets.</p>
 						</div>
-						<div class="border-t border-base-300 pt-3">
-							<div class="font-mono text-sm text-primary">{{ '{artist}/{name} ({charter})' }}</div>
-							<div class="text-xs text-base-content/70 mt-1">
-								Creates: <span class="font-mono">Queen/Bohemian Rhapsody (Harmonix)</span>
-							</div>
-							<div class="text-xs text-base-content/50">Charts are organized into subfolders by artist name.</div>
-						</div>
-						<div class="border-t border-base-300 pt-3">
-							<div class="font-mono text-sm text-primary">{{ '{genre}/{artist}/{name}' }}</div>
-							<div class="text-xs text-base-content/70 mt-1">
-								Creates: <span class="font-mono">Rock/Queen/Bohemian Rhapsody</span>
-							</div>
-							<div class="text-xs text-base-content/50">Charts are organized into nested folders by genre, then artist.</div>
+						<div class="join" role="group" aria-labelledby="zoom-label">
+							<button type="button" class="join-item btn btn-sm btn-soft" (click)="settingsService.zoomOut()" aria-label="Zoom out" title="Zoom out">
+								<i class="bi bi-dash-lg"></i>
+							</button>
+							<button type="button" class="join-item btn btn-sm btn-soft w-16 tabular" (click)="resetZoom()" title="Reset to 100%">
+								{{ zoomPercent() }}%
+							</button>
+							<button type="button" class="join-item btn btn-sm btn-soft" (click)="settingsService.zoomIn()" aria-label="Zoom in" title="Zoom in">
+								<i class="bi bi-plus-lg"></i>
+							</button>
 						</div>
 					</div>
-				</div>
-			</div>
-		</div>
-		<form method="dialog" class="modal-backdrop">
-			<button>close</button>
-		</form>
-	</dialog>
 
-	<dialog #selectSngModal class="modal whitespace-normal">
-		<div class="modal-box bg-base-100 text-base-content flex flex-col gap-2">
-			<form method="dialog">
-				<button class="btn btn-sm btn-circle btn-ghost absolute right-2 top-2">
-					<i class="bi bi-x-lg text-lg"></i>
-				</button>
-			</form>
-			<div class="flex gap-6">
-				<div class="flex-1">
-					<span class="font-bold text-lg">Chart Folder</span>
-					<ul class="list-disc pl-5 mt-2">
-						<li>Chart files (such as audio and album art) are placed inside a folder</li>
-						<li>Supported across many games</li>
-					</ul>
-				</div>
-				<div class="flex-1">
-					<span class="font-bold text-lg">.sng (new)</span>
-					<ul class="list-disc pl-5 mt-2">
-						<li>Single chart file</li>
-						<li>Can be scanned in-game directly without extracting</li>
-						<li>Currently only supported by Clone Hero's current test build and YARG</li>
-					</ul>
-				</div>
-			</div>
-			<div class="text-xs mt-4">
-				A program to convert between .sng files and chart folders can be found
-				<a class="link" (click)="openUrl('https://github.com/mdsitton/SngFileFormat/releases')">here</a>.
-			</div>
-		</div>
-		<form method="dialog" class="modal-backdrop">
-			<button>close</button>
-		</form>
-	</dialog>
+					<div class="field">
+						<div>
+							<div class="text-sm font-medium" id="table-layout-label">Search results rows</div>
+							<p class="muted help mt-0.5">Compact fits more charts on screen in Browse.</p>
+						</div>
+						<div class="flex items-center gap-5 h-8" role="radiogroup" aria-labelledby="table-layout-label">
+							<label class="flex items-center gap-2 cursor-pointer text-sm">
+								<input type="radio" name="isCompactTable" class="radio radio-primary radio-sm" [value]="false" [formControl]="isCompactTable" />
+								Default
+							</label>
+							<label class="flex items-center gap-2 cursor-pointer text-sm">
+								<input type="radio" name="isCompactTable" class="radio radio-primary radio-sm" [value]="true" [formControl]="isCompactTable" />
+								Compact
+							</label>
+						</div>
+					</div>
 
-	<!-- Footer Links -->
-	<div class="fixed bottom-0 left-0 right-0 bg-base-100/95 backdrop-blur border-t border-base-300 px-8 py-4 flex justify-between items-center">
-		<div class="flex gap-2">
-			<a class="btn btn-ghost btn-sm" (click)="openUrl('https://github.com/Geomitron/Bridge')">
-				<i class="bi bi-github text-lg"></i>
-				Github
-			</a>
-			<a class="btn btn-ghost btn-sm" (click)="openUrl('https://discord.gg/cqaUXGm')">
-				<i class="bi bi-discord text-lg"></i>
-				Discord
-			</a>
-			<a class="btn btn-ghost btn-sm" (click)="openUrl('https://www.patreon.com/ChorusEncore701')">
-				<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 20 20" class="flex-shrink-0">
-					<path
-						fill="currentColor"
-						fill-rule="evenodd"
-						d="M0 9.71C0 1.63 10.32-3.476 16.916 2.818c3.532 3.36 4.143 8.902 1.248 12.951-3.591 4.92-8.282 4.193-12.76 4.193v-9.588c.041-2.117.747-3.943 3.324-4.816 2.245-.664 4.863.581 5.653 2.947.832 2.533-.374 4.234-1.787 5.272-1.413 1.039-3.616 1.039-5.07.042v3.279c3.138 1.5 8.105-.303 9.684-4.4 1.08-2.864.332-6.185-1.912-8.26-2.701-2.2-5.653-2.74-8.811-1.204-2.204 1.12-3.741 3.404-4.116 5.894v10.834H.042L0 9.71z"></path>
-				</svg>
-				Patreon
-			</a>
-		</div>
+					<div class="field">
+						<div>
+							<div class="text-sm font-medium" id="columns-label">Search results columns</div>
+							<p class="muted help mt-0.5">Extra columns shown in Browse.</p>
+						</div>
+						<div class="grid grid-cols-[repeat(auto-fill,minmax(7.5rem,1fr))] gap-x-4 gap-y-2" role="group" aria-labelledby="columns-label">
+							<label class="flex items-center gap-2 cursor-pointer text-sm">
+								<input type="checkbox" class="checkbox checkbox-primary checkbox-sm" [formControl]="artistColumn" />
+								Artist
+							</label>
+							<label class="flex items-center gap-2 cursor-pointer text-sm">
+								<input type="checkbox" class="checkbox checkbox-primary checkbox-sm" [formControl]="albumColumn" />
+								Album
+							</label>
+							<label class="flex items-center gap-2 cursor-pointer text-sm">
+								<input type="checkbox" class="checkbox checkbox-primary checkbox-sm" [formControl]="genreColumn" />
+								Genre
+							</label>
+							<label class="flex items-center gap-2 cursor-pointer text-sm">
+								<input type="checkbox" class="checkbox checkbox-primary checkbox-sm" [formControl]="yearColumn" />
+								Year
+							</label>
+							<label class="flex items-center gap-2 cursor-pointer text-sm">
+								<input type="checkbox" class="checkbox checkbox-primary checkbox-sm" [formControl]="charterColumn" />
+								Charter
+							</label>
+							<label class="flex items-center gap-2 cursor-pointer text-sm">
+								<input type="checkbox" class="checkbox checkbox-primary checkbox-sm" [formControl]="lengthColumn" />
+								Length
+							</label>
+							<label class="flex items-center gap-2 cursor-pointer text-sm">
+								<input type="checkbox" class="checkbox checkbox-primary checkbox-sm" [formControl]="difficultyColumn" />
+								Difficulty
+							</label>
+							<label class="flex items-center gap-2 cursor-pointer text-sm">
+								<input type="checkbox" class="checkbox checkbox-primary checkbox-sm" [formControl]="uploadedColumn" />
+								Upload date
+							</label>
+						</div>
+					</div>
+				</section>
 
-		<div class="flex gap-4 items-center">
-			<div class="join">
-				@if (updateAvailable() === 'yes') {
-					<button class="join-item btn btn-primary btn-sm" (click)="downloadUpdate()">
-						<i class="bi text-lg" [ngClass]="updateDownloaded() ? 'bi-arrow-repeat' : 'bi-cloud-arrow-down'"></i>
-						{{ downloadUpdateText() }}
-					</button>
-				}
-				@if (updateAvailable() === 'error') {
-					<button class="join-item btn btn-warning btn-sm" [class.disabled]="updateRetrying()" (click)="retryUpdate()">
-						<i class="bi bi-arrow-repeat text-lg" [class.loading]="updateRetrying()"></i>
-						{{ retryUpdateText() }}
-					</button>
-				}
-				<button class="join-item btn btn-outline btn-sm" disabled>{{ currentVersion() }}</button>
-			</div>
+				<!-- Updates -->
+				<section id="settings-updates" class="panel px-4 pt-4" aria-labelledby="settings-updates-title">
+					<h2 id="settings-updates-title" class="section-title">Updates</h2>
+					<div class="field">
+						<div>
+							<div class="text-sm font-medium">App updates</div>
+							<p class="muted help mt-0.5">Bridge Hero checks its GitHub releases each time it starts.</p>
+						</div>
+						<div class="flex flex-col gap-2 min-w-0">
+							<div aria-live="polite">
+								@if (updateDownloaded()) {
+									<p class="flex items-center gap-2 text-sm">
+										<span class="bulb bulb-half" aria-hidden="true"></span>
+										The update is downloaded. Install it when you are ready.
+									</p>
+								} @else if (updateAvailable() === 'yes') {
+									<p class="flex items-center gap-2 text-sm">
+										<span class="bulb bulb-hollow" aria-hidden="true"></span>
+										{{ latestVersion() ? 'Version ' + latestVersion() + ' is available.' : 'A new version is available.' }}
+									</p>
+								} @else if (updateAvailable() === 'error') {
+									<div class="flex items-start gap-2 text-sm">
+										<span class="bulb bulb-struck mt-1" aria-hidden="true"></span>
+										<div>
+											<p>Couldn't check for updates.</p>
+											<p class="muted help mt-0.5">Check your internet connection, then try again.</p>
+										</div>
+									</div>
+								} @else {
+									<p class="flex items-center gap-2 text-sm">
+										<span class="bulb bulb-lit" aria-hidden="true"></span>
+										You have the latest version{{ currentVersion() ? ' (' + currentVersion() + ')' : '' }}.
+									</p>
+								}
+							</div>
+							@if (updateAvailable() === 'yes') {
+								<button
+									type="button"
+									class="btn btn-sm btn-primary w-fit tabular"
+									[disabled]="updateDownloading() && !updateDownloaded()"
+									(click)="downloadUpdate()">
+									<i class="bi" [ngClass]="updateDownloaded() ? 'bi-arrow-repeat' : 'bi-cloud-arrow-down'"></i>
+									{{ downloadUpdateText() }}
+								</button>
+							}
+							@if (updateAvailable() === 'error') {
+								<button type="button" class="btn btn-sm btn-soft w-fit" [disabled]="updateRetrying()" (click)="retryUpdate()">
+									{{ retryUpdateText() }}
+								</button>
+							}
+						</div>
+					</div>
+				</section>
 
-			<div class="tooltip tooltip-left" data-tip="Toggle developer tools">
-				<button class="btn btn-square btn-neutral btn-sm" (click)="toggleDevTools()">
-					<i class="bi bi-gear"></i>
-				</button>
+				<!-- About -->
+				<section id="settings-about" class="panel px-4 pt-4" aria-labelledby="settings-about-title">
+					<h2 id="settings-about-title" class="section-title">About</h2>
+					<div class="field">
+						<div>
+							<div class="text-sm font-medium tabular">Bridge Hero {{ currentVersion() }}</div>
+							<p class="muted help mt-0.5">Free software under the GPL-3.0 license.</p>
+						</div>
+						<p class="text-sm">
+							Bridge Hero is a fork of
+							<button type="button" class="link link-hover" (click)="openUrl('https://github.com/Geomitron/Bridge')">Bridge</button>
+							by Geomitron, the desktop version of
+							<button type="button" class="link link-hover" (click)="openUrl('https://www.enchor.us/')">Chorus Encore</button>.
+						</p>
+					</div>
+					<div class="field">
+						<div>
+							<div class="text-sm font-medium">Links</div>
+						</div>
+						<div class="flex flex-wrap gap-x-5 gap-y-1 text-sm">
+							<button type="button" class="link link-hover" (click)="openUrl('https://github.com/icantcodeatall123/BridgeHero')">
+								Bridge Hero on GitHub
+							</button>
+							<button type="button" class="link link-hover" (click)="openUrl('https://github.com/Geomitron/Bridge')">Bridge on GitHub</button>
+							<button type="button" class="link link-hover" (click)="openUrl('https://discord.gg/cqaUXGm')">Discord</button>
+							<button type="button" class="link link-hover" (click)="openUrl('https://www.patreon.com/ChorusEncore701')">
+								Chorus Encore on Patreon
+							</button>
+						</div>
+					</div>
+					<div class="field">
+						<div>
+							<div class="text-sm font-medium">Developer tools</div>
+							<p class="muted help mt-0.5">Opens the web inspector, useful when reporting a bug.</p>
+						</div>
+						<button type="button" class="btn btn-sm btn-soft w-fit" (click)="toggleDevTools()">Toggle developer tools</button>
+					</div>
+				</section>
 			</div>
 		</div>
 	</div>

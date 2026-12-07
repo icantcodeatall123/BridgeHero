@@ -1,411 +1,223 @@
-<div
-	class="collapse bg-base-100 rounded-none border-t border-t-base-200 py-1 px-3 overflow-visible"
-	[ngClass]="showAdvanced() ? 'collapse-open' : 'collapse-close'">
-	<div class="flex flex-wrap justify-end gap-1 collapse-title p-0 min-h-0">
-		<!-- Search Input -->
-		<div class="flex items-center flex-1 flex-grow-[2] min-w-[21rem]">
-			<label class="input input-bordered flex items-center gap-2 w-full pr-3">
-				<input #searchInput type="text" [ngModel]="searchValue()" (ngModelChange)="onSearchInput($event)" [disabled]="showAdvanced()" placeholder="Search..." class="grow" />
-				@if (searchLoading()) {
-					<span class="loading loading-spinner loading-sm"></span>
-				} @else {
-					<i class="bi bi-search opacity-70"></i>
-				}
-			</label>
-		</div>
-		<div class="join">
-			<!-- Instrument Dropdown -->
-			<div class="dropdown">
-				<label tabindex="0" class="btn btn-neutral join-item uppercase">
-					@if (instrument()) {
-						<img class="w-8 hidden sm:block" src="https://static.enchor.us/instrument-{{ instrument() }}.png" />
-					}
-					{{ instrumentDisplay(instrument()) }}
-				</label>
-				<ul tabindex="0" class="menu dropdown-content z-[2] p-2 shadow bg-neutral text-neutral-content rounded-box w-64">
-					<li>
-						<a (click)="setInstrument(null, $event)">{{ instrumentDisplay(null) }}</a>
-					</li>
-					@for (instrument of instruments; track $index) {
-						<li>
-							<a (click)="setInstrument(instrument, $event)">
-								<img class="w-8" src="https://static.enchor.us/instrument-{{ instrument }}.png" />
-								{{ instrumentDisplay(instrument) }}
-							</a>
-						</li>
-					}
-				</ul>
-			</div>
-			<!-- Difficulty Dropdown -->
-			<div class="dropdown">
-				<label tabindex="0" class="btn btn-neutral join-item uppercase" [class.rounded-r-none]="instrument() === 'drums'">{{
-					difficultyDisplay(difficulty())
-				}}</label>
-				<ul tabindex="0" class="menu dropdown-content z-[2] p-2 shadow bg-neutral text-neutral-content rounded-box w-40">
-					<li>
-						<a (click)="setDifficulty(null, $event)">{{ difficultyDisplay(null) }}</a>
-					</li>
-					@for (difficulty of difficulties; track $index) {
-						<li>
-							<a (click)="setDifficulty(difficulty, $event)">{{ difficultyDisplay(difficulty) }}</a>
-						</li>
-					}
-				</ul>
-			</div>
-			@if (instrument() === 'drums') {
-				<!-- Drum Type Dropdown -->
-				<div class="dropdown">
-					<label tabindex="0" class="btn btn-neutral join-item uppercase">{{ drumTypeDisplay(drumType()) }}</label>
-					<ul tabindex="0" class="menu dropdown-content z-[2] p-2 shadow bg-neutral text-neutral-content rounded-box w-40">
-						<li>
-							<a (click)="setDrumType(null, $event)">{{ drumTypeDisplay(null) }}</a>
-						</li>
-						@for (drumType of drumTypes; track $index) {
-							<li>
-								<a (click)="setDrumType(drumType, $event)">{{ drumTypeDisplay(drumType) }}</a>
-							</li>
-						}
-					</ul>
-				</div>
-				<!-- Drums Reviewed Dropdown -->
-				<div class="dropdown">
-					<label tabindex="0" class="btn btn-neutral join-item uppercase">{{ drumsReviewedDisplay(drumsReviewed()) }}</label>
-					<ul tabindex="0" class="menu dropdown-content z-[2] w-40 rounded-box bg-neutral p-2 text-neutral-content shadow">
-						<li>
-							<a (click)="setDrumsReviewed(true, $event)">{{ drumsReviewedDisplay(true) }}</a>
-						</li>
-						<li>
-							<a (click)="setDrumsReviewed(false, $event)">{{ drumsReviewedDisplay(false) }}</a>
-						</li>
-					</ul>
-				</div>
-			}
-		</div>
-		<div class="flex-1 flex-grow-[3] h-0"></div>
-		<!-- Advanced Search -->
-		<div>
-			<button class="btn btn-ghost uppercase gap-2" (click)="setShowAdvanced(!showAdvanced())">
-				Advanced Search
-				<span class="swap swap-rotate" [class.swap-active]="showAdvanced()">
-					<i class="swap-off bi bi-chevron-down"></i>
-					<i class="swap-on bi bi-chevron-up"></i>
-				</span>
+<div class="flex flex-wrap items-center gap-2">
+	<!-- Search: the primary control of the screen -->
+	<label class="input min-w-64 flex-[2_1_16rem] text-base">
+		<i class="bi bi-search text-base-content/60" aria-hidden="true"></i>
+		<input
+			#searchInput
+			type="text"
+			class="grow"
+			aria-label="Search Chorus Encore"
+			[placeholder]="showAdvanced() ? 'Advanced search is open: use the fields below' : 'Search songs, artists, albums and charters'"
+			[ngModel]="searchValue()"
+			(ngModelChange)="onSearchInput($event)"
+			[disabled]="showAdvanced()" />
+		@if (searchLoading()) {
+			<span class="loading loading-spinner loading-xs text-base-content/60" role="status" aria-label="Searching"></span>
+		} @else if (searchValue() && !showAdvanced()) {
+			<button type="button" class="btn btn-ghost btn-xs btn-square -mr-1" aria-label="Clear search" title="Clear search" (click)="clearSearch()">
+				<i class="bi bi-x-lg" aria-hidden="true"></i>
 			</button>
-		</div>
-	</div>
-	<div class="collapse-content p-0">
-		<form [formGroup]="advancedSearchForm">
-			<div class="flex flex-wrap gap-5 justify-center">
-				<div>
-					<table class="table table-xs [&_th]:border-0 [&_td]:border-0">
-						<thead>
-							<tr>
-								<th>
-									<div
-										class="tooltip tooltip-bottom font-normal [text-wrap:balance]"
-										data-tip='Search for text in these specific chart properties. Note: you can put a minus sign (-) before words to return only results without that word. (e.g. "Dragon -Dragonforce")'>
-										<span class="font-bold underline decoration-dotted cursor-help">Search by</span>
-									</div>
-								</th>
-								<th>
-									<div
-										class="tooltip tooltip-bottom font-normal [text-wrap:balance]"
-										data-tip="Only include results that match perfectly. (not case sensitive)">
-										<span class="font-bold underline decoration-dotted cursor-help">Exact</span>
-									</div>
-								</th>
-								<th>
-									<div class="tooltip tooltip-bottom font-normal [text-wrap:balance]" data-tip="Do not include results that match this.">
-										<span class="font-bold underline decoration-dotted cursor-help">Exclude</span>
-									</div>
-								</th>
-							</tr>
-						</thead>
-						<tbody>
-							<tr class="border-b-0" formGroupName="name">
-								<td><input type="text" placeholder="Name" class="input input-bordered input-sm" formControlName="value" /></td>
-								<td><input type="checkbox" class="checkbox" formControlName="exact" /></td>
-								<td><input type="checkbox" class="checkbox" formControlName="exclude" /></td>
-							</tr>
-							<tr class="border-b-0" formGroupName="artist">
-								<td><input type="text" placeholder="Artist" class="input input-bordered input-sm" formControlName="value" /></td>
-								<td><input type="checkbox" class="checkbox" formControlName="exact" /></td>
-								<td><input type="checkbox" class="checkbox" formControlName="exclude" /></td>
-							</tr>
-							<tr class="border-b-0" formGroupName="album">
-								<td><input type="text" placeholder="Album" class="input input-bordered input-sm" formControlName="value" /></td>
-								<td><input type="checkbox" class="checkbox" formControlName="exact" /></td>
-								<td><input type="checkbox" class="checkbox" formControlName="exclude" /></td>
-							</tr>
-							<tr class="border-b-0" formGroupName="genre">
-								<td><input type="text" placeholder="Genre" class="input input-bordered input-sm" formControlName="value" /></td>
-								<td><input type="checkbox" class="checkbox" formControlName="exact" /></td>
-								<td><input type="checkbox" class="checkbox" formControlName="exclude" /></td>
-							</tr>
-							<tr class="border-b-0" formGroupName="year">
-								<td><input type="text" placeholder="Year" class="input input-bordered input-sm" formControlName="value" /></td>
-								<td><input type="checkbox" class="checkbox" formControlName="exact" /></td>
-								<td><input type="checkbox" class="checkbox" formControlName="exclude" /></td>
-							</tr>
-							<tr class="border-b-0" formGroupName="charter">
-								<td><input type="text" placeholder="Charter" class="input input-bordered input-sm" formControlName="value" /></td>
-								<td><input type="checkbox" class="checkbox" formControlName="exact" /></td>
-								<td><input type="checkbox" class="checkbox" formControlName="exclude" /></td>
-							</tr>
-						</tbody>
-					</table>
+		}
+	</label>
+
+	<!-- Instrument -->
+	<label class="select w-56">
+		@if (instrument()) {
+			<img class="size-5 shrink-0" src="https://static.enchor.us/instrument-{{ instrument() }}.png" alt="" />
+		}
+		<select #instrumentSelect aria-label="Instrument" (change)="setInstrument(instrumentSelect.value)">
+			<option value="" [selected]="instrument() === null">{{ sentenceCase(instrumentDisplay(null)) }}</option>
+			@for (option of instruments; track option) {
+				<option [value]="option" [selected]="instrument() === option">{{ sentenceCase(instrumentDisplay(option)) }}</option>
+			}
+		</select>
+	</label>
+
+	<!-- Difficulty -->
+	<select #difficultySelect class="select w-40" aria-label="Difficulty" (change)="setDifficulty(difficultySelect.value)">
+		<option value="" [selected]="difficulty() === null">{{ sentenceCase(difficultyDisplay(null)) }}</option>
+		@for (option of difficulties; track option) {
+			<option [value]="option" [selected]="difficulty() === option">{{ difficultyDisplay(option) }}</option>
+		}
+	</select>
+
+	@if (instrument() === 'drums') {
+		<!-- Drum type -->
+		<select #drumTypeSelect class="select w-40" aria-label="Drum type" (change)="setDrumType(drumTypeSelect.value)">
+			<option value="" [selected]="drumType() === null">{{ sentenceCase(drumTypeDisplay(null)) }}</option>
+			@for (option of drumTypes; track option) {
+				<option [value]="option" [selected]="drumType() === option">{{ sentenceCase(drumTypeDisplay(option)) }}</option>
+			}
+		</select>
+		<!-- Drums reviewed -->
+		<select
+			#drumsReviewedSelect
+			class="select w-40"
+			aria-label="Drum chart quality"
+			title="Quality reviewed: only drum charts that passed a quality review."
+			(change)="setDrumsReviewed(drumsReviewedSelect.value === 'true')">
+			<option value="false" [selected]="!drumsReviewed()">{{ sentenceCase(drumsReviewedDisplay(false)) }}</option>
+			<option value="true" [selected]="drumsReviewed()">{{ sentenceCase(drumsReviewedDisplay(true)) }}</option>
+		</select>
+	}
+
+	<!-- Advanced search toggle -->
+	<button
+		type="button"
+		class="btn gap-2 border-base-content/20"
+		[class.btn-active]="showAdvanced()"
+		aria-controls="advancedSearchPanel"
+		[attr.aria-expanded]="showAdvanced()"
+		(click)="setShowAdvanced(!showAdvanced())">
+		<i class="bi bi-sliders" aria-hidden="true"></i>
+		Advanced search
+		<i
+			class="bi bi-chevron-down text-xs transition-transform duration-200 ease-out motion-reduce:transition-none"
+			[class.rotate-180]="showAdvanced()"
+			aria-hidden="true"></i>
+	</button>
+</div>
+
+<!-- Advanced search: kept in the DOM while closed so the form and the three-state switches keep their values -->
+<div
+	id="advancedSearchPanel"
+	class="grid transition-[grid-template-rows] duration-200 ease-out motion-reduce:transition-none"
+	[style.grid-template-rows]="showAdvanced() ? '1fr' : '0fr'"
+	[attr.inert]="showAdvanced() ? null : ''"
+	[attr.aria-hidden]="!showAdvanced()">
+	<div class="min-h-0 overflow-hidden">
+		<form class="panel mt-3 p-4" [formGroup]="advancedSearchForm" aria-label="Advanced search">
+			<div class="flex flex-wrap gap-x-10 gap-y-6">
+				<!-- Text fields -->
+				<div class="grid grid-cols-[minmax(9rem,13rem)_auto_auto] content-start items-center gap-x-4 gap-y-1.5">
+					<span
+						class="section-title tooltip tooltip-right cursor-help [text-wrap:balance]"
+						data-tip='Search for text in these chart properties. Put a minus sign before a word to leave out results with that word (e.g. "Dragon -Dragonforce").'>
+						Search by <i class="bi bi-question-circle text-xs" aria-hidden="true"></i>
+					</span>
+					<span class="section-title tooltip tooltip-bottom cursor-help" data-tip="Only results that match exactly (not case sensitive).">Exact</span>
+					<span class="section-title tooltip tooltip-bottom cursor-help" data-tip="Leave out results that match this.">Exclude</span>
+					@for (field of textFields; track field.key) {
+						<ng-container [formGroupName]="field.key">
+							<input type="text" class="input input-sm w-full" [placeholder]="field.label" [attr.aria-label]="field.label" formControlName="value" />
+							<input type="checkbox" class="checkbox checkbox-sm justify-self-center" [attr.aria-label]="'Exact ' + field.label.toLowerCase()" formControlName="exact" />
+							<input type="checkbox" class="checkbox checkbox-sm justify-self-center" [attr.aria-label]="'Exclude ' + field.label.toLowerCase()" formControlName="exclude" />
+						</ng-container>
+					}
 				</div>
-				<div class="flex flex-col">
-					<div class="flex flex-wrap justify-between gap-0">
-						<div class="flex flex-col gap-2 justify-end">
-							<table class="table table-xs [&_th]:border-0 [&_td]:border-0">
-								<tbody>
-									<tr class="border-b-0">
-										<td class="text-sm">Length (minutes)</td>
-										<td>
-											<div class="join">
-												<input type="number" placeholder="Min" class="input input-bordered join-item input-sm w-16" formControlName="minLength" />
-												<input type="number" placeholder="Max" class="input input-bordered join-item input-sm w-16" formControlName="maxLength" />
-											</div>
-										</td>
-									</tr>
-									<tr class="border-b-0">
-										<td class="text-sm">
-											<span
-												class="label-text underline decoration-dotted cursor-help tooltip [text-wrap:balance]"
-												data-tip="Also known as chart difficulty. Typically a number between 0 and 6.">
-												Intensity
-											</span>
-										</td>
-										<td>
-											<div class="join">
-												<input type="number" placeholder="Min" class="input input-bordered join-item input-sm w-16" formControlName="minIntensity" />
-												<input type="number" placeholder="Max" class="input input-bordered join-item input-sm w-16" formControlName="maxIntensity" />
-											</div>
-										</td>
-									</tr>
-									<tr class="border-b-0">
-										<td class="text-sm">Average NPS</td>
-										<td>
-											<div class="join">
-												<input type="number" placeholder="Min" class="input input-bordered join-item input-sm w-16" formControlName="minAverageNPS" />
-												<input type="number" placeholder="Max" class="input input-bordered join-item input-sm w-16" formControlName="maxAverageNPS" />
-											</div>
-										</td>
-									</tr>
-									<tr class="border-b-0">
-										<td class="text-sm">Max NPS</td>
-										<td>
-											<div class="join">
-												<input type="number" placeholder="Min" class="input input-bordered join-item input-sm w-16" formControlName="minMaxNPS" />
-												<input type="number" placeholder="Max" class="input input-bordered join-item input-sm w-16" formControlName="maxMaxNPS" />
-											</div>
-										</td>
-									</tr>
-								</tbody>
-							</table>
+
+				<!-- Ranges -->
+				<div class="grid grid-cols-[auto_auto] content-start items-center gap-x-4 gap-y-1.5">
+					<span class="section-title col-span-2 mb-0.5">Ranges</span>
+					@for (range of ranges; track range.min) {
+						@if (range.tip) {
+							<span class="tooltip tooltip-right cursor-help text-sm underline decoration-dotted underline-offset-4 [text-wrap:balance]" [attr.data-tip]="range.tip">
+								{{ range.label }}
+							</span>
+						} @else {
+							<span class="text-sm">{{ range.label }}</span>
+						}
+						<div class="join">
+							<input type="number" placeholder="Min" class="input input-sm join-item w-20" [attr.aria-label]="'Minimum ' + range.label.toLowerCase()" [formControlName]="range.min" />
+							<input type="number" placeholder="Max" class="input input-sm join-item w-20" [attr.aria-label]="'Maximum ' + range.label.toLowerCase()" [formControlName]="range.max" />
 						</div>
-						<div class="flex flex-col gap-2 justify-end">
-							<table class="table table-xs [&_th]:border-0 [&_td]:border-0">
-								<tbody>
-									<tr class="border-b-0">
-										<td class="text-sm">Year</td>
-										<td>
-											<div class="join">
-												<input type="number" placeholder="Min" class="input input-bordered join-item input-sm w-16" formControlName="minYear" />
-												<input type="number" placeholder="Max" class="input input-bordered join-item input-sm w-16" formControlName="maxYear" />
-											</div>
-										</td>
-									</tr>
-									<tr class="border-b-0">
-										<td class="text-sm">
-											<span
-												class="label-text underline decoration-dotted cursor-help tooltip [text-wrap:balance]"
-												data-tip="The date of the last time this chart was modified in Google Drive.">
-												Modified After
-											</span>
-										</td>
-										<td>
-											<input
-												type="date"
-												min="2012-01-01"
-												[max]="todayDate"
-												placeholder="YYYY/MM/DD"
-												class="input input-bordered join-item input-sm w-32"
-												formControlName="modifiedAfter"
-								(blur)="startValidation.set(true)"
-								[class.input-error]="advancedSearchForm.invalid && startValidation()" />
-										</td>
-									</tr>
-									<tr class="border-b-0">
-										<td class="text-sm">
-											<span
-												class="label-text underline decoration-dotted cursor-help tooltip [text-wrap:balance]"
-												data-tip="The MD5 hash of the chart folder or .sng file. You can enter multiple values if they are separated by commas.">
-												Hash
-											</span>
-										</td>
-										<td>
-											<input
-												type="text"
-												class="input input-bordered join-item input-sm w-32"
-												formControlName="hash"
-												[class.input-error]="rejectedFields().has('hash')" />
-										</td>
-									</tr>
-									<tr class="border-b-0">
-										<td class="text-sm">
-											<span
-												class="label-text tooltip cursor-help underline decoration-dotted [text-wrap:balance]"
-												data-tip="The hash of only things that impact scoring on a specific track. You can enter multiple values if they are separated by commas. (this is used by leaderboards to distinguish charts)">
-												Track Hash
-											</span>
-										</td>
-										<td>
-											<input
-												type="text"
-												class="input join-item input-bordered input-sm w-32"
-												formControlName="trackHash"
-												[class.input-error]="rejectedFields().has('trackHash')" />
-										</td>
-									</tr>
-								</tbody>
-							</table>
-						</div>
-					</div>
-					<div class="flex flex-wrap justify-center gap-2">
-						<div class="flex flex-col">
-							<div class="form-control">
-								<label class="label cursor-pointer justify-normal gap-2">
-									<input
-										#hasForcedNotes
-										type="checkbox"
-										class="toggle toggle-sm"
-										[indeterminate]="true"
-										(click)="clickCheckbox('hasForcedNotes', $event)" />
-									<span class="label-text" [class.text-opacity-70]="formValue('hasForcedNotes') === null">
-										{{ formValue('hasForcedNotes') === false ? 'No ' : '' }}Forced Notes
-									</span>
-								</label>
-							</div>
-							<div class="form-control">
-								<label class="label cursor-pointer justify-normal gap-2">
-									<input
-										#hasOpenNotes
-										type="checkbox"
-										class="toggle toggle-sm"
-										[indeterminate]="true"
-										(click)="clickCheckbox('hasOpenNotes', $event)" />
-									<span class="label-text" [class.text-opacity-70]="formValue('hasOpenNotes') === null">
-										{{ formValue('hasOpenNotes') === false ? 'No ' : '' }}Open Notes
-									</span>
-								</label>
-							</div>
-							<div class="form-control">
-								<label class="label cursor-pointer justify-normal gap-2">
-									<input
-										#hasTapNotes
-										type="checkbox"
-										class="toggle toggle-sm"
-										[indeterminate]="true"
-										(click)="clickCheckbox('hasTapNotes', $event)" />
-									<span class="label-text" [class.text-opacity-70]="formValue('hasTapNotes') === null">
-										{{ formValue('hasTapNotes') === false ? 'No ' : '' }}Tap Notes
-									</span>
-								</label>
-							</div>
-						</div>
-						<div class="flex flex-col">
-							<div class="form-control">
-								<label class="label cursor-pointer justify-normal gap-2">
-									<input
-										#hasSoloSections
-										type="checkbox"
-										class="toggle toggle-sm"
-										[indeterminate]="true"
-										(click)="clickCheckbox('hasSoloSections', $event)" />
-									<span class="label-text" [class.text-opacity-70]="formValue('hasSoloSections') === null">
-										{{ formValue('hasSoloSections') === false ? 'No ' : '' }}Solo Sections
-									</span>
-								</label>
-							</div>
-							<div class="form-control">
-								<label class="label cursor-pointer justify-normal gap-2">
-									<input type="checkbox" class="toggle toggle-sm" [indeterminate]="true" (click)="clickCheckbox('hasLyrics', $event)" />
-									<span class="label-text" [class.text-opacity-70]="formValue('hasLyrics') === null">
-										{{ formValue('hasLyrics') === false ? 'No ' : '' }}Lyrics
-									</span>
-								</label>
-							</div>
-							<div class="form-control">
-								<label class="label cursor-pointer justify-normal gap-2">
-									<input type="checkbox" class="toggle toggle-sm" [indeterminate]="true" (click)="clickCheckbox('hasVocals', $event)" />
-									<span class="label-text" [class.text-opacity-70]="formValue('hasVocals') === null">
-										{{ formValue('hasVocals') === false ? 'No ' : '' }}Vocals
-									</span>
-								</label>
-							</div>
-						</div>
-						<div class="flex flex-col">
-							<div class="form-control">
-								<label class="label cursor-pointer justify-normal gap-2">
-									<input type="checkbox" class="toggle toggle-sm" [indeterminate]="true" (click)="clickCheckbox('hasIssues', $event)" />
-									<span class="label-text" [class.text-opacity-70]="formValue('hasIssues') === null">
-										{{ formValue('hasIssues') === false ? 'No ' : '' }}Chart Issues
-									</span>
-								</label>
-							</div>
-							<div class="form-control">
-								<label class="label cursor-pointer justify-normal gap-2">
-									<input type="checkbox" class="toggle toggle-sm" [indeterminate]="true" (click)="clickCheckbox('hasVideoBackground', $event)" />
-									<span class="label-text" [class.text-opacity-70]="formValue('hasVideoBackground') === null">
-										{{ formValue('hasVideoBackground') === false ? 'No ' : '' }}Video Background
-									</span>
-								</label>
-							</div>
-							<div class="form-control">
-								<label class="label cursor-pointer justify-normal gap-2">
-									<input type="checkbox" class="toggle toggle-sm" [indeterminate]="true" (click)="clickCheckbox('modchart', $event)" />
-									<span class="label-text" [class.text-opacity-70]="formValue('modchart') === null">
-										{{ formValue('modchart') === false ? 'Not a ' : '' }}Modchart
-									</span>
-								</label>
-							</div>
-						</div>
-						<div class="flex flex-col">
-							<div class="form-control">
-								<label class="label cursor-pointer justify-normal gap-2">
-									<input
-										#hasRollLanes
-										type="checkbox"
-										class="toggle toggle-sm"
-										[indeterminate]="true"
-										(click)="clickCheckbox('hasRollLanes', $event)" />
-									<span class="label-text" [class.text-opacity-70]="formValue('hasRollLanes') === null">
-										{{ formValue('hasRollLanes') === false ? 'No ' : '' }}Roll Lanes
-									</span>
-								</label>
-							</div>
-							<div class="form-control">
-								<label class="label cursor-pointer justify-normal gap-2">
-									<input #has2xKick type="checkbox" class="toggle toggle-sm" [indeterminate]="true" (click)="clickCheckbox('has2xKick', $event)" />
-									<span class="label-text" [class.text-opacity-70]="formValue('has2xKick') === null">
-										{{ formValue('has2xKick') === false ? 'No ' : '' }}2x Kick
-									</span>
-								</label>
-							</div>
-							<button
-								class="btn btn-sm btn-primary uppercase"
-								[disabled]="advancedSearchForm.invalid && startValidation()"
-								(click)="searchAdvanced()">
-								Search{{ advancedSearchForm.invalid && startValidation() ? ' ("Modified After" is invalid)' : '' }}
-							</button>
-							@for (error of advancedSearchErrors(); track $index) {
-								<p class="text-error text-sm max-w-48">{{ error.message }}</p>
-							}
-						</div>
+					}
+					<span class="tooltip tooltip-right cursor-help text-sm underline decoration-dotted underline-offset-4" data-tip="The last time this chart was changed in Google Drive.">
+						Modified after
+					</span>
+					<input
+						type="date"
+						min="2012-01-01"
+						[max]="todayDate"
+						class="input input-sm w-40"
+						aria-label="Modified after"
+						formControlName="modifiedAfter"
+						(blur)="startValidation.set(true)"
+						[class.input-error]="advancedSearchForm.invalid && startValidation()" />
+					<span
+						class="tooltip tooltip-right cursor-help text-sm underline decoration-dotted underline-offset-4 [text-wrap:balance]"
+						data-tip="The MD5 hash of the chart folder or .sng file. Separate several values with commas.">
+						Hash
+					</span>
+					<input type="text" class="input input-sm w-40" aria-label="Hash" formControlName="hash" [class.input-error]="rejectedFields().has('hash')" />
+					<span
+						class="tooltip tooltip-right cursor-help text-sm underline decoration-dotted underline-offset-4 [text-wrap:balance]"
+						data-tip="The hash of only what affects scoring on one track; leaderboards use it to tell charts apart. Separate several values with commas.">
+						Track hash
+					</span>
+					<input type="text" class="input input-sm w-40" aria-label="Track hash" formControlName="trackHash" [class.input-error]="rejectedFields().has('trackHash')" />
+				</div>
+
+				<!-- Chart features: three-state switches (any, has, doesn't have) -->
+				<div class="flex flex-col gap-1.5">
+					<span class="section-title">Features</span>
+					<p class="mb-1 max-w-[22rem] text-xs muted">Each switch cycles through any, has, and doesn't have.</p>
+					<div class="grid grid-cols-[repeat(2,max-content)] gap-x-6 gap-y-2 text-sm">
+						<label class="flex cursor-pointer items-center gap-2 has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-50">
+							<input #hasSoloSections type="checkbox" class="toggle toggle-xs" [indeterminate]="true" (click)="clickCheckbox('hasSoloSections', $event)" />
+							<span [class.muted]="formValue('hasSoloSections') === null">{{ formValue('hasSoloSections') === false ? 'No solo sections' : 'Solo sections' }}</span>
+						</label>
+						<label class="flex cursor-pointer items-center gap-2 has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-50">
+							<input #hasForcedNotes type="checkbox" class="toggle toggle-xs" [indeterminate]="true" (click)="clickCheckbox('hasForcedNotes', $event)" />
+							<span [class.muted]="formValue('hasForcedNotes') === null">{{ formValue('hasForcedNotes') === false ? 'No forced notes' : 'Forced notes' }}</span>
+						</label>
+						<label class="flex cursor-pointer items-center gap-2 has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-50">
+							<input #hasOpenNotes type="checkbox" class="toggle toggle-xs" [indeterminate]="true" (click)="clickCheckbox('hasOpenNotes', $event)" />
+							<span [class.muted]="formValue('hasOpenNotes') === null">{{ formValue('hasOpenNotes') === false ? 'No open notes' : 'Open notes' }}</span>
+						</label>
+						<label class="flex cursor-pointer items-center gap-2 has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-50">
+							<input #hasTapNotes type="checkbox" class="toggle toggle-xs" [indeterminate]="true" (click)="clickCheckbox('hasTapNotes', $event)" />
+							<span [class.muted]="formValue('hasTapNotes') === null">{{ formValue('hasTapNotes') === false ? 'No tap notes' : 'Tap notes' }}</span>
+						</label>
+						<label class="flex cursor-pointer items-center gap-2 has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-50">
+							<input #hasRollLanes type="checkbox" class="toggle toggle-xs" [indeterminate]="true" (click)="clickCheckbox('hasRollLanes', $event)" />
+							<span [class.muted]="formValue('hasRollLanes') === null">{{ formValue('hasRollLanes') === false ? 'No roll lanes' : 'Roll lanes' }}</span>
+						</label>
+						<label class="flex cursor-pointer items-center gap-2 has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-50">
+							<input #has2xKick type="checkbox" class="toggle toggle-xs" [indeterminate]="true" (click)="clickCheckbox('has2xKick', $event)" />
+							<span [class.muted]="formValue('has2xKick') === null">{{ formValue('has2xKick') === false ? 'No 2x kick' : '2x kick' }}</span>
+						</label>
+						<label class="flex cursor-pointer items-center gap-2">
+							<input type="checkbox" class="toggle toggle-xs" [indeterminate]="true" (click)="clickCheckbox('hasLyrics', $event)" />
+							<span [class.muted]="formValue('hasLyrics') === null">{{ formValue('hasLyrics') === false ? 'No lyrics' : 'Lyrics' }}</span>
+						</label>
+						<label class="flex cursor-pointer items-center gap-2">
+							<input type="checkbox" class="toggle toggle-xs" [indeterminate]="true" (click)="clickCheckbox('hasVocals', $event)" />
+							<span [class.muted]="formValue('hasVocals') === null">{{ formValue('hasVocals') === false ? 'No vocals' : 'Vocals' }}</span>
+						</label>
+						<label class="flex cursor-pointer items-center gap-2">
+							<input type="checkbox" class="toggle toggle-xs" [indeterminate]="true" (click)="clickCheckbox('hasVideoBackground', $event)" />
+							<span [class.muted]="formValue('hasVideoBackground') === null">
+								{{ formValue('hasVideoBackground') === false ? 'No video background' : 'Video background' }}
+							</span>
+						</label>
+						<label class="flex cursor-pointer items-center gap-2">
+							<input type="checkbox" class="toggle toggle-xs" [indeterminate]="true" (click)="clickCheckbox('hasIssues', $event)" />
+							<span [class.muted]="formValue('hasIssues') === null">{{ formValue('hasIssues') === false ? 'No chart issues' : 'Chart issues' }}</span>
+						</label>
+						<label class="flex cursor-pointer items-center gap-2">
+							<input type="checkbox" class="toggle toggle-xs" [indeterminate]="true" (click)="clickCheckbox('modchart', $event)" />
+							<span [class.muted]="formValue('modchart') === null">{{ formValue('modchart') === false ? 'Not a modchart' : 'Modchart' }}</span>
+						</label>
 					</div>
 				</div>
+			</div>
+
+			<div class="mt-6 flex items-end justify-end gap-4">
+				@if ((advancedSearchForm.invalid && startValidation()) || advancedSearchErrors().length) {
+					<div class="flex min-w-0 flex-col gap-1 text-sm text-error" role="alert">
+						@if (advancedSearchForm.invalid && startValidation()) {
+							<p>"Modified after" isn't a valid date. Pick one from the calendar or clear the field.</p>
+						}
+						@for (error of advancedSearchErrors(); track $index) {
+							<p>{{ error.message }}</p>
+						}
+					</div>
+				}
+				<button class="btn btn-primary shrink-0" [disabled]="advancedSearchForm.invalid && startValidation()" (click)="searchAdvanced()">
+					<i class="bi bi-search" aria-hidden="true"></i>
+					Search
+				</button>
 			</div>
 		</form>
 	</div>

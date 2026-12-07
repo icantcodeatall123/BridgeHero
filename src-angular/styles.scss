@@ -40,7 +40,7 @@
 	--color-base-content: #ebe6da;
 	--color-primary: #ffb12b;
 	--color-primary-content: #1d1304;
-	--color-secondary: #e0313f;
+	--color-secondary: #d42a37;
 	--color-secondary-content: #fff4f1;
 	--color-accent: #3fb8a8;
 	--color-accent-content: #04140f;
@@ -73,7 +73,7 @@
 	--color-base-200: #e9e9e4;
 	--color-base-300: #d9d9d2;
 	--color-base-content: #17181f;
-	--color-primary: #f0a020;
+	--color-primary: #c07a00;
 	--color-primary-content: #1d1304;
 	--color-secondary: #c8202f;
 	--color-secondary-content: #fff4f1;
@@ -282,6 +282,8 @@ input, textarea, [contenteditable] {
 	outline: 2px solid var(--color-primary);
 	outline-offset: 2px;
 }
+/* daisyUI draws the ring on the .input/.select wrapper; the field inside must not draw a second one. */
+.input :focus-visible, .select :focus-visible { outline: none; }
 
 a:not(.btn) { text-underline-offset: 0.2em; }
 
@@ -326,6 +328,11 @@ a:not(.btn) { text-underline-offset: 0.2em; }
 	);
 	color: var(--marquee-ink);
 	box-shadow: 0 1px 0 color-mix(in oklab, var(--marquee-ink) 30%, transparent) inset, 0 6px 18px -8px rgb(0 0 0 / 0.45);
+}
+
+.marquee.marquee-compact {
+	min-height: 2.5rem;
+	padding-block: 0.25rem;
 }
 
 .marquee-letters {

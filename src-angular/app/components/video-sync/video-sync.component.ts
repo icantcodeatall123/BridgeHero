@@ -2,12 +2,12 @@
  * Bridge Video Sync Module - Component
  */
 
-import { Component, OnInit, OnDestroy, inject, signal, effect, DestroyRef } from '@angular/core'
+import { Component, OnInit, OnDestroy, inject, signal, effect, computed, untracked, DestroyRef } from '@angular/core'
 import { FormsModule } from '@angular/forms'
-import { DecimalPipe, SlicePipe } from '@angular/common'
+import { DecimalPipe } from '@angular/common'
 import { VideoSyncService } from '../../core/services/video-sync.service'
 import { CatalogService } from '../../core/services/catalog.service'
-import { NavigationEnd, Router } from '@angular/router'
+import { NavigationEnd, Router, RouterLink } from '@angular/router'
 import { filter } from 'rxjs'
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop'
 import {
@@ -15,12 +15,33 @@ import {
 	VideoDownloadProgress,
 	ChartVideoMatch,
 } from '../../../../src-shared/interfaces/video-sync.interface.js'
+import { MarqueeComponent } from '../shared/marquee/marquee.component'
+
+interface VideoBatchReport {
+	success: number
+	failed: number
+	skipped: number
+	errors: Array<{ chartId: number; error: string; name: string }>
+}
 
 @Component({
 	selector: 'app-video-sync',
 	standalone: true,
-	imports: [FormsModule, DecimalPipe, SlicePipe],
+	imports: [FormsModule, DecimalPipe, RouterLink, MarqueeComponent],
 	templateUrl: './video-sync.component.html',
+	styles: `
+		:host { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; }
+		.chart-row { content-visibility: auto; contain-intrinsic-size: auto 42px; }
+		.result-row { transition: background-color 150ms ease-out, box-shadow 150ms ease-out; }
+		.result-row:hover { background: color-mix(in oklab, var(--color-base-content) 5%, transparent); }
+		.result-row[aria-selected='true'] {
+			background: color-mix(in oklab, var(--color-primary) 12%, transparent);
+			box-shadow: inset 0 0 0 1.5px var(--color-primary);
+		}
+		.sk { height: 0.75rem; border-radius: 3px; background: color-mix(in oklab, var(--color-base-content) 8%, transparent); }
+		.thumb { width: 8rem; aspect-ratio: 16 / 9; }
+		@media (prefers-reduced-motion: reduce) { .result-row { transition: none; } }
+	`,
 })
 export class VideoSyncComponent implements OnInit, OnDestroy {
 	private videoSyncService = inject(VideoSyncService)
@@ -53,6 +74,8 @@ export class VideoSyncComponent implements OnInit, OnDestroy {
 	isSearching = signal(false)
 	searchError = signal<string | null>(null)
 	searchSource = signal<'youtube' | 'url' | 'local'>('youtube')
+	/** True once a search has run for the selected chart (so "no results" is not shown before the first search). */
+	hasSearched = signal(false)
 
 	// URL paste
 	pasteUrl = signal('')
@@ -66,8 +89,90 @@ export class VideoSyncComponent implements OnInit, OnDestroy {
 	isDownloading = signal(false)
 	downloadError = signal<string | null>(null)
 
+	// Sync options for a YouTube download: cut seconds from the start (-ss) and stop at a timestamp (-to), via ffmpeg.
+	trimStart = signal<number | null>(null)
+	trimEnd = signal<number | null>(null)
+
+	// The chart that last received a video, so it can be removed again.
+	lastAdded = signal<{ chartId: number; chartName: string } | null>(null)
+	confirmRemove = signal(false)
+	removing = signal(false)
+	removeError = signal<string | null>(null)
+
+	// Multi-select and batch download
+	checked = signal<Set<number>>(new Set())
+	private lastCheckedIndex: number | null = null
+	batchRunning = signal(false)
+	batchTotal = signal(0)
+	batchSettled = signal<Set<number>>(new Set())
+	batchReport = signal<VideoBatchReport | null>(null)
+	batchError = signal<string | null>(null)
+	showBatchDetails = signal(false)
+	failedIds = signal<Set<number>>(new Set())
+
 	// View mode
 	viewMode = signal<'list' | 'search'>('list')
+
+	readonly checkedCharts = computed(() => {
+		const ids = this.checked()
+		return this.chartsMissingVideo().filter(c => ids.has(c.chartId))
+	})
+
+	readonly allVisibleChecked = computed(() => {
+		const visible = this.filteredCharts()
+		const ids = this.checked()
+		return visible.length > 0 && visible.every(c => ids.has(c.chartId))
+	})
+
+	readonly missingTools = computed(() => {
+		const tools = this.toolsAvailable()
+		if (!tools) return [] as string[]
+		const missing: string[] = []
+		if (!tools.ytDlp) missing.push('yt-dlp')
+		if (!tools.ffmpeg) missing.push('ffmpeg')
+		return missing
+	})
+
+	readonly marqueeTitle = computed(() => this.selectedChart()?.chartName || 'Missing video')
+
+	readonly marqueeProgress = computed<number | null | undefined>(() => {
+		const progress = this.downloadProgress()
+		const active = !!progress && (progress.phase === 'downloading' || progress.phase === 'converting')
+		if (this.batchRunning()) {
+			const total = this.batchTotal()
+			if (!total) return null
+			const partial = active ? progress!.percent / 100 : 0
+			return Math.min(1, (this.batchSettled().size + partial) / total)
+		}
+		if (this.isDownloading() && progress) {
+			// A local import reports 0% until it is done: chase instead of an empty bulb row.
+			return progress.phase === 'converting' && !progress.percent ? null : Math.min(1, progress.percent / 100)
+		}
+		return undefined
+	})
+
+	readonly marqueeProgressLabel = computed(() => (this.batchRunning() ? 'Auto-download progress' : 'Video download progress'))
+
+	/** The 1-based chart the batch is working on. */
+	readonly batchPosition = computed(() => Math.min(this.batchSettled().size + 1, this.batchTotal()))
+
+	/** Why the batch download is unavailable, or null when it can run. */
+	readonly batchBlockedReason = computed(() => {
+		if (this.isDownloading()) return 'Wait for the current download to finish'
+		if (this.toolsAvailable() && !this.toolsAvailable()!.ytDlp) return 'Auto-download needs yt-dlp. Install it from the Tools tab.'
+		return null
+	})
+
+	readonly skeletonRows = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+
+	/** Why the main download action is unavailable, or null when it can run. */
+	readonly downloadBlockedReason = computed(() => {
+		if (this.batchRunning()) return 'Wait for the auto-download to finish'
+		if (this.toolsAvailable() && !this.toolsAvailable()!.ytDlp) return 'yt-dlp is not installed. Install it from the Tools tab.'
+		if (this.searchSource() === 'youtube' && !this.selectedVideo()) return 'Pick a video from the results first'
+		if (this.searchSource() === 'url' && !this.pasteUrl().trim()) return 'Paste a video link first'
+		return null
+	})
 
 	constructor() {
 		// Subscribe to toolsAvailable
@@ -83,6 +188,13 @@ export class VideoSyncComponent implements OnInit, OnDestroy {
 		effect(() => {
 			const progress = this.videoSyncService.downloadProgress()
 			this.downloadProgress.set(progress)
+			const batch = untracked(() => this.batchRunning())
+
+			// Count finished charts while a batch runs
+			if (batch && progress?.chartId !== undefined && (progress.phase === 'complete' || progress.phase === 'error')) {
+				const chartId = progress.chartId
+				untracked(() => this.batchSettled.update(set => new Set(set).add(chartId)))
+			}
 
 			// Refresh chart list when download completes
 			if (progress?.phase === 'complete') {
@@ -91,8 +203,8 @@ export class VideoSyncComponent implements OnInit, OnDestroy {
 				this.catalogService.refreshStats()
 			}
 
-			// Handle download errors
-			if (progress?.phase === 'error') {
+			// Handle download errors (batch errors are reported per chart when the batch ends)
+			if (progress?.phase === 'error' && !batch) {
 				this.downloadError.set(progress.message)
 			}
 		})
@@ -203,6 +315,7 @@ export class VideoSyncComponent implements OnInit, OnDestroy {
 		})
 
 		this.filteredCharts.set(result)
+		this.lastCheckedIndex = null
 	}
 
 	toggleSortDirection(): void {
@@ -217,6 +330,9 @@ export class VideoSyncComponent implements OnInit, OnDestroy {
 	}
 
 	selectChart(chart: ChartVideoMatch): void {
+		// Clicking the open chart again keeps its search results
+		if (this.selectedChart()?.chartId === chart.chartId) return
+
 		this.selectedChart.set(chart)
 		this.searchQuery.set(chart.suggestedQuery)
 		this.searchResults.set([])
@@ -225,6 +341,9 @@ export class VideoSyncComponent implements OnInit, OnDestroy {
 		this.searchSource.set('youtube')
 		this.pasteUrl.set('')
 		this.selectedLocalFile.set(null)
+		this.hasSearched.set(false)
+		this.trimStart.set(null)
+		this.trimEnd.set(null)
 		this.viewMode.set('search')
 	}
 
@@ -245,6 +364,7 @@ export class VideoSyncComponent implements OnInit, OnDestroy {
 		this.isSearching.set(true)
 		this.searchError.set(null)
 		this.searchResults.set([])
+		this.selectedVideo.set(null)
 
 		try {
 			const results = await this.videoSyncService.searchVideos(query, 'youtube')
@@ -253,13 +373,14 @@ export class VideoSyncComponent implements OnInit, OnDestroy {
 			this.searchError.set(`Search failed: ${err}`)
 		} finally {
 			this.isSearching.set(false)
+			this.hasSearched.set(true)
 		}
 	}
 
 	async downloadFromUrl(): Promise<void> {
 		const chart = this.selectedChart()
 		const url = this.pasteUrl()
-		if (!chart || !url.trim()) return
+		if (!chart || !url.trim() || this.batchRunning()) return
 
 		this.downloadError.set(null)
 
@@ -269,6 +390,7 @@ export class VideoSyncComponent implements OnInit, OnDestroy {
 				url: url.trim(),
 				outputPath: chart.chartPath,
 			})
+			this.markAdded(chart)
 			this.goBackToList()
 		} catch (err) {
 			console.error('Download failed:', err)
@@ -299,6 +421,7 @@ export class VideoSyncComponent implements OnInit, OnDestroy {
 				sourcePath: localFile,
 				outputPath: chart.chartPath,
 			})
+			this.markAdded(chart)
 			this.goBackToList()
 		} catch (err) {
 			console.error('Import failed:', err)
@@ -313,7 +436,7 @@ export class VideoSyncComponent implements OnInit, OnDestroy {
 	async downloadVideo(): Promise<void> {
 		const chart = this.selectedChart()
 		const video = this.selectedVideo()
-		if (!chart || !video) return
+		if (!chart || !video || this.batchRunning()) return
 
 		// Clear any previous error
 		this.downloadError.set(null)
@@ -323,9 +446,12 @@ export class VideoSyncComponent implements OnInit, OnDestroy {
 				chartId: chart.chartId,
 				videoId: video.videoId,
 				outputPath: chart.chartPath,
+				trimStart: this.trimStart() || undefined,
+				trimEnd: this.trimEnd() || undefined,
 			})
 
 			// Go back to list after successful download
+			this.markAdded(chart)
 			this.goBackToList()
 		} catch (err) {
 			console.error('Download failed:', err)
@@ -337,6 +463,9 @@ export class VideoSyncComponent implements OnInit, OnDestroy {
 		const video = this.selectedVideo()
 		if (video) {
 			this.videoSyncService.cancelDownload(video.videoId)
+		} else if (this.searchSource() === 'url' && this.pasteUrl().trim()) {
+			// A pasted-link download is cancelled by its URL
+			this.videoSyncService.cancelDownload(this.pasteUrl().trim())
 		}
 	}
 
@@ -351,6 +480,7 @@ export class VideoSyncComponent implements OnInit, OnDestroy {
 		this.pasteUrl.set('')
 		this.selectedLocalFile.set(null)
 		this.searchSource.set('youtube')
+		this.hasSearched.set(false)
 	}
 
 	formatDuration(seconds: number | null): string {
@@ -358,6 +488,15 @@ export class VideoSyncComponent implements OnInit, OnDestroy {
 		const mins = Math.floor(seconds / 60)
 		const secs = Math.floor(seconds % 60)
 		return `${mins}:${secs.toString().padStart(2, '0')}`
+	}
+
+	/** How a result's length compares with the chart's song, to help pick the version that lines up. */
+	lengthNote(video: YouTubeSearchResult): { text: string; match: boolean } | null {
+		const songMs = this.selectedChart()?.songLength
+		if (!songMs || !video.durationSeconds) return null
+		const diff = Math.round(video.durationSeconds - songMs / 1000)
+		if (Math.abs(diff) <= 3) return { text: 'Same length as the chart', match: true }
+		return { text: `${this.formatDuration(Math.abs(diff))} ${diff > 0 ? 'longer' : 'shorter'} than the chart`, match: false }
 	}
 
 	openYtDlpInstall(): void {
@@ -375,6 +514,144 @@ export class VideoSyncComponent implements OnInit, OnDestroy {
 	refreshTools(): void {
 		this.checkingTools.set(true)
 		this.videoSyncService.checkTools()
+	}
+
+	// ==================== Multi-select and batch ====================
+
+	isChecked(chart: ChartVideoMatch): boolean {
+		return this.checked().has(chart.chartId)
+	}
+
+	/** Checkbox click; shift-click checks or unchecks the range from the last clicked row. */
+	onCheck(chart: ChartVideoMatch, index: number, event: MouseEvent): void {
+		event.stopPropagation()
+		const on = (event.target as HTMLInputElement).checked
+		const next = new Set(this.checked())
+		const rows = this.filteredCharts()
+		if (event.shiftKey && this.lastCheckedIndex !== null && this.lastCheckedIndex < rows.length) {
+			const [from, to] = [Math.min(this.lastCheckedIndex, index), Math.max(this.lastCheckedIndex, index)]
+			for (let i = from; i <= to; i++) {
+				if (on) next.add(rows[i].chartId)
+				else next.delete(rows[i].chartId)
+			}
+		} else if (on) {
+			next.add(chart.chartId)
+		} else {
+			next.delete(chart.chartId)
+		}
+		this.lastCheckedIndex = index
+		this.checked.set(next)
+	}
+
+	setVisibleChecked(on: boolean): void {
+		const next = new Set(this.checked())
+		for (const chart of this.filteredCharts()) {
+			if (on) next.add(chart.chartId)
+			else next.delete(chart.chartId)
+		}
+		this.checked.set(next)
+	}
+
+	clearChecked(): void {
+		this.checked.set(new Set())
+		this.lastCheckedIndex = null
+	}
+
+	bulbClass(chart: ChartVideoMatch): string {
+		const progress = this.downloadProgress()
+		if (progress?.chartId === chart.chartId && (progress.phase === 'downloading' || progress.phase === 'converting')) return 'bulb-half'
+		if (this.failedIds().has(chart.chartId)) return 'bulb-struck'
+		return 'bulb-hollow'
+	}
+
+	bulbLabel(chart: ChartVideoMatch): string {
+		switch (this.bulbClass(chart)) {
+			case 'bulb-half':
+				return 'Downloading'
+			case 'bulb-struck':
+				return 'Auto-download failed'
+			default:
+				return 'No video'
+		}
+	}
+
+	/** Searches YouTube for every checked chart and downloads the first result into it. */
+	async batchDownload(): Promise<void> {
+		const charts = this.checkedCharts()
+		if (charts.length === 0 || this.batchRunning() || this.isDownloading()) return
+
+		const names = new Map(charts.map(c => [c.chartId, `${c.chartArtist} - ${c.chartName}`]))
+		this.batchRunning.set(true)
+		this.batchTotal.set(charts.length)
+		this.batchSettled.set(new Set())
+		this.batchReport.set(null)
+		this.batchError.set(null)
+		this.showBatchDetails.set(false)
+		this.failedIds.set(new Set())
+
+		try {
+			const result = await window.electron.invoke.videoBatchDownload(charts.map(c => c.chartId))
+			const errors = result.errors.map(e => ({ ...e, name: names.get(e.chartId) ?? `Chart ${e.chartId}` }))
+			this.batchReport.set({ success: result.success, failed: result.failed, skipped: result.skipped, errors })
+			const failed = new Set(errors.map(e => e.chartId))
+			this.failedIds.set(failed)
+			// Keep the failed charts ticked so a retry is one click away
+			this.checked.set(failed)
+		} catch (err) {
+			this.batchError.set(`Auto-download stopped: ${err}`)
+		} finally {
+			this.batchRunning.set(false)
+			this.lastCheckedIndex = null
+			await this.loadChartsMissingVideo()
+			this.catalogService.refreshCharts()
+			this.catalogService.refreshStats()
+		}
+	}
+
+	/** Stops the video the batch is downloading right now; the batch moves on to the next chart. */
+	skipBatchItem(): void {
+		const videoId = this.downloadProgress()?.videoId
+		if (videoId) {
+			this.videoSyncService.cancelDownload(videoId)
+		}
+	}
+
+	dismissBatchReport(): void {
+		this.batchReport.set(null)
+		this.batchError.set(null)
+		this.showBatchDetails.set(false)
+	}
+
+	// ==================== Remove the video just added ====================
+
+	private markAdded(chart: ChartVideoMatch): void {
+		this.lastAdded.set({ chartId: chart.chartId, chartName: chart.chartName })
+		this.confirmRemove.set(false)
+		this.removeError.set(null)
+	}
+
+	async removeLastVideo(): Promise<void> {
+		const added = this.lastAdded()
+		if (!added || this.removing()) return
+
+		this.removing.set(true)
+		this.removeError.set(null)
+		try {
+			const result = await window.electron.invoke.videoDeleteFromChart(added.chartId)
+			if (result.success) {
+				this.lastAdded.set(null)
+				await this.loadChartsMissingVideo()
+				this.catalogService.refreshCharts()
+				this.catalogService.refreshStats()
+			} else {
+				this.removeError.set(result.error || 'The video could not be removed')
+			}
+		} catch (err) {
+			this.removeError.set(`The video could not be removed: ${err}`)
+		} finally {
+			this.removing.set(false)
+			this.confirmRemove.set(false)
+		}
 	}
 
 	// Event handler methods for template two-way binding
@@ -403,5 +680,12 @@ export class VideoSyncComponent implements OnInit, OnDestroy {
 
 	onSearchSourceChange(value: 'youtube' | 'url' | 'local'): void {
 		this.searchSource.set(value)
+	}
+
+	onTrimChange(which: 'start' | 'end', value: string): void {
+		const seconds = parseFloat(value)
+		const next = Number.isFinite(seconds) && seconds > 0 ? seconds : null
+		if (which === 'start') this.trimStart.set(next)
+		else this.trimEnd.set(next)
 	}
 }

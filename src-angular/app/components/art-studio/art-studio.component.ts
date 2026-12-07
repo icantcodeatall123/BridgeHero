@@ -2,30 +2,64 @@
  * Bridge Art Studio Module - Component
  */
 
-import { Component, OnInit, inject, signal, computed, effect } from '@angular/core'
+import { Component, OnInit, inject, signal, computed, effect, linkedSignal, untracked } from '@angular/core'
 import { FormsModule } from '@angular/forms'
 import { ArtStudioService } from '../../core/services/art-studio.service'
 import { CatalogService } from '../../core/services/catalog.service'
+import { MarqueeComponent } from '../shared/marquee/marquee.component'
 import {
 	AlbumArtResult,
 	ArtDownloadProgress,
 	ChartArtMatch,
 } from '../../../../src-shared/interfaces/art-studio.interface.js'
 
-type ViewMode = 'overview' | 'albumArt' | 'backgrounds' | 'browseAll' | 'browseBackgrounds'
+/** Asset (album art / backgrounds) x scope (missing / all charts). */
+type ViewMode = 'albumArt' | 'backgrounds' | 'browseAll' | 'browseBackgrounds'
+type BatchJob = 'fetchArt' | 'generate' | 'regenerate' | 'delete'
+
+/** Rows rendered at once in the chart list; "Show more" adds another page. */
+const LIST_PAGE = 400
+
+const SOURCE_LABELS: Record<AlbumArtResult['source'], string> = {
+	itunes: 'iTunes',
+	lastfm: 'Last.fm',
+	musicbrainz: 'MusicBrainz',
+	spotify: 'Spotify',
+}
 
 @Component({
 	selector: 'app-art-studio',
 	standalone: true,
-	imports: [FormsModule],
+	imports: [FormsModule, MarqueeComponent],
 	templateUrl: './art-studio.component.html',
+	host: { class: 'flex flex-col flex-1 min-h-0' },
+	styles: `
+		.well { position: relative; overflow: hidden; background: var(--color-base-300); border-radius: var(--radius-field); }
+		.well::after, .art-tile::after {
+			content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+			box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--color-base-content) 12%, transparent);
+			transition: box-shadow 150ms ease-out;
+		}
+		.art-tile { position: relative; display: block; overflow: hidden; background: var(--color-base-300); border-radius: var(--radius-field); }
+		.art-tile:hover::after { box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--color-base-content) 45%, transparent); }
+		.art-tile.is-chosen::after { box-shadow: inset 0 0 0 3px var(--color-primary); }
+		.art-cap {
+			position: absolute; inset-inline: 0; bottom: 0; padding: 4px 8px; font-size: 12px; text-align: left;
+			background: color-mix(in oklab, var(--color-base-100) 88%, transparent); opacity: 0; transition: opacity 150ms ease-out;
+		}
+		.art-tile:hover .art-cap, .art-tile:focus-visible .art-cap, .art-tile.is-chosen .art-cap { opacity: 1; }
+		.art-pick { position: absolute; top: 8px; right: 8px; width: 1rem; height: 1rem; box-shadow: 0 0 0 2px var(--color-base-100); }
+		@media (prefers-reduced-motion: reduce) { .art-tile::after, .art-cap { transition: none; } }
+	`,
 })
 export class ArtStudioComponent implements OnInit {
 	private artStudioService = inject(ArtStudioService)
 	catalogService = inject(CatalogService)
 
 	// View state
-	viewMode = signal<ViewMode>('overview')
+	viewMode = signal<ViewMode>('albumArt')
+	/** True once the first load finished, so counts and empty states don't claim "0 missing" before we know. */
+	loadedOnce = signal(false)
 
 	// Charts lists
 	chartsMissingAlbumArt = signal<ChartArtMatch[]>([])
@@ -102,6 +136,7 @@ export class ArtStudioComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.loadCharts().then(() => {
+			this.loadedOnce.set(true)
 			// Check if we were navigated here with a pre-selected chart
 			this.checkForPreselectedChart()
 		})
@@ -733,15 +768,19 @@ export class ArtStudioComponent implements OnInit {
 		this.searchError.set(null)
 		this.albumArtResults.set([])
 
+		// An edited query is searched as typed; the untouched default keeps the artist + album search with its
+		// artist-only fallback.
+		const query = this.artQuery().trim()
+		const custom = query !== '' && query !== this.defaultArtQuery()
+
 		try {
-			const results = await this.artStudioService.searchAlbumArt(
-				chart.chartArtist,
-				chart.chartAlbum || chart.chartName
-			)
+			const results = custom
+				? await this.artStudioService.searchAlbumArt(query, '')
+				: await this.artStudioService.searchAlbumArt(chart.chartArtist, chart.chartAlbum || chart.chartName)
 			this.albumArtResults.set(results)
 
 			if (results.length === 0) {
-				this.searchError.set('No album art found. Try searching manually.')
+				this.searchError.set('No album art found on iTunes. Edit the search (try just the album or the artist) and search again.')
 			}
 		} catch (err) {
 			this.searchError.set(`Search failed: ${err}`)
@@ -1035,5 +1074,350 @@ export class ArtStudioComponent implements OnInit {
 
 	clearBatchResults(): void {
 		this.batchResults.set(null)
+	}
+
+	// ==================== Layout helpers (list | detail, marquee, batch toolbar) ====================
+
+	/** Album art modes vs background modes, and "missing" vs "all charts" scope. */
+	isArtMode = computed(() => this.viewMode() === 'albumArt' || this.viewMode() === 'browseAll')
+	showAll = computed(() => this.viewMode() === 'browseAll' || this.viewMode() === 'browseBackgrounds')
+
+	/** The filtered list the left panel shows in the current mode. */
+	currentCharts = computed(() => {
+		switch (this.viewMode()) {
+			case 'albumArt': return this.filteredAlbumArtCharts()
+			case 'backgrounds': return this.filteredBackgroundCharts()
+			case 'browseAll': return this.filteredBrowseCharts()
+			case 'browseBackgrounds': return this.filteredBrowseBackgroundCharts()
+		}
+	})
+
+	/** Unfiltered size of the current list. */
+	scopeTotal = computed(() => {
+		switch (this.viewMode()) {
+			case 'albumArt': return this.chartsMissingAlbumArt().length
+			case 'backgrounds': return this.chartsMissingBackground().length
+			case 'browseAll': return this.allChartsForBrowse().length
+			case 'browseBackgrounds': return this.allChartsForBrowseBackgrounds().length
+		}
+	})
+
+	artistOptions = computed(() => {
+		switch (this.viewMode()) {
+			case 'albumArt': return this.albumArtArtistOptions()
+			case 'backgrounds': return this.backgroundArtistOptions()
+			case 'browseAll': return this.browseArtistOptions()
+			case 'browseBackgrounds': return this.browseBackgroundArtistOptions()
+		}
+	})
+
+	/** How many rows are rendered; resets to one page when the list's mode or filters change. */
+	listLimit = linkedSignal({
+		source: () => [this.viewMode(), this.filterQuery(), this.filterArtist()],
+		computation: () => LIST_PAGE,
+	})
+	visibleCharts = computed(() => this.currentCharts().slice(0, this.listLimit()))
+
+	showMoreCharts(): void {
+		this.listLimit.update(n => n + LIST_PAGE)
+	}
+
+	readonly skeletonRows = Array.from({ length: 12 }, (_, i) => i)
+	readonly skeletonTiles = Array.from({ length: 8 }, (_, i) => i)
+
+	/** With no library at all, "every chart has art" would be a false claim. */
+	libraryEmpty = computed(() => (this.catalogService.stats()?.totalCharts ?? 0) === 0)
+
+	/** Ticked charts for batch work: browse-backgrounds keeps its own set, the other modes share one. */
+	batchSelection = computed(() =>
+		this.viewMode() === 'browseBackgrounds' ? this.selectedBrowseBackgroundIds() : this.selectedChartIds()
+	)
+	allTicked = computed(() => {
+		const count = this.currentCharts().length
+		return count > 0 && this.batchSelection().size === count
+	})
+	someTicked = computed(() => this.batchSelection().size > 0 && !this.allTicked())
+
+	toggleTicked(chartId: number): void {
+		if (this.viewMode() === 'browseBackgrounds') {
+			this.toggleBrowseBackgroundSelection(chartId)
+		} else {
+			this.toggleChartSelection(chartId)
+		}
+	}
+
+	toggleTickAll(): void {
+		if (this.viewMode() === 'browseBackgrounds') {
+			this.selectAllBrowseBackgrounds()
+		} else {
+			this.selectAll(this.currentCharts())
+		}
+	}
+
+	setAsset(asset: 'art' | 'background'): void {
+		const all = this.showAll()
+		const mode: ViewMode = asset === 'art' ? (all ? 'browseAll' : 'albumArt') : (all ? 'browseBackgrounds' : 'backgrounds')
+		if (mode !== this.viewMode()) this.setViewMode(mode)
+	}
+
+	setScope(all: boolean): void {
+		const art = this.isArtMode()
+		const mode: ViewMode = art ? (all ? 'browseAll' : 'albumArt') : (all ? 'browseBackgrounds' : 'backgrounds')
+		if (mode !== this.viewMode()) this.setViewMode(mode)
+	}
+
+	applyCurrentFilter(): void {
+		switch (this.viewMode()) {
+			case 'albumArt': this.applyAlbumArtFilter(); break
+			case 'backgrounds': this.applyBackgroundFilter(); break
+			case 'browseAll': this.applyBrowseFilter(); break
+			case 'browseBackgrounds': this.applyBrowseBackgroundsFilter(); break
+		}
+	}
+
+	resetFilters(): void {
+		this.clearFilters()
+		this.applyCurrentFilter()
+	}
+
+	/** Column-header sorting: the same field flips direction, a new field starts ascending. */
+	sortBy(field: 'artist' | 'name'): void {
+		if (this.sortField() === field) {
+			this.sortDirection.update(d => d === 'asc' ? 'desc' : 'asc')
+		} else {
+			this.onSortFieldChange(field)
+			this.sortDirection.set('asc')
+		}
+		this.applyCurrentFilter()
+	}
+
+	ariaSort(field: 'artist' | 'name'): string | null {
+		if (this.sortField() !== field) return null
+		return this.sortDirection() === 'asc' ? 'ascending' : 'descending'
+	}
+
+	/** Enter opens a row, Space ticks it, arrow keys move between rows. */
+	onRowKey(event: KeyboardEvent, chart: ChartArtMatch): void {
+		if (event.target !== event.currentTarget) return
+		switch (event.key) {
+			case 'Enter':
+				this.selectChart(chart)
+				break
+			case ' ':
+				this.toggleTicked(chart.chartId)
+				break
+			case 'ArrowDown':
+			case 'ArrowUp': {
+				const row = event.currentTarget as HTMLElement
+				const next = (event.key === 'ArrowDown' ? row.nextElementSibling : row.previousElementSibling) as HTMLElement | null
+				next?.focus()
+				break
+			}
+			default:
+				return
+		}
+		event.preventDefault()
+	}
+
+	async reload(): Promise<void> {
+		await this.loadCharts()
+		if (this.viewMode() === 'browseBackgrounds') {
+			await this.loadAllChartsForBrowseBackgrounds()
+		}
+	}
+
+	/** "All charts" lists the library catalog's loaded page; this pulls in the next one. */
+	async loadMoreLibrary(): Promise<void> {
+		await this.catalogService.loadMoreCharts()
+		if (this.viewMode() === 'browseAll') {
+			await this.loadAllChartsForBrowse()
+		} else if (this.viewMode() === 'browseBackgrounds') {
+			await this.loadAllChartsForBrowseBackgrounds()
+		}
+	}
+
+	// ----- Marquee -----
+
+	marqueeTitle = computed(() => {
+		const chart = this.selectedChart()
+		if (chart) return chart.chartName || 'Untitled chart'
+		switch (this.viewMode()) {
+			case 'albumArt': return 'Missing album art'
+			case 'backgrounds': return 'Missing backgrounds'
+			case 'browseAll': return 'Album art'
+			case 'browseBackgrounds': return 'Backgrounds'
+		}
+	})
+
+	missingArtFigure = computed(() => this.loadedOnce() ? this.chartsMissingAlbumArt().length.toLocaleString() : '-')
+	missingBackgroundFigure = computed(() => this.loadedOnce() ? this.chartsMissingBackground().length.toLocaleString() : '-')
+
+	// ----- Batch jobs: progress comes from artDownloadProgress events, which carry the chart being worked on -----
+
+	batchRunning = signal(false)
+	private batchIds = signal<number[]>([])
+	private batchStartEvent: ArtDownloadProgress | null = null
+
+	private batchStep = computed(() => {
+		if (!this.batchRunning()) return null
+		const progress = this.downloadProgress()
+		if (!progress || progress === this.batchStartEvent || progress.chartId == null) return null
+		const index = this.batchIds().indexOf(progress.chartId)
+		if (index < 0) return null
+		const share = progress.phase === 'complete' ? 1 : Math.min(1, Math.max(0, progress.percent / 100))
+		return { index, share }
+	})
+
+	/** Marquee bulbs: undefined (no row) unless a batch runs; null (chase) until the first chart reports. */
+	batchProgress = computed<number | null | undefined>(() => {
+		if (!this.batchRunning()) return undefined
+		const step = this.batchStep()
+		const total = this.batchIds().length
+		return step && total ? (step.index + step.share) / total : null
+	})
+
+	batchStatus = computed(() => {
+		if (!this.batchRunning()) return ''
+		const step = this.batchStep()
+		const total = this.batchIds().length
+		return step ? `Working on ${step.index + 1} of ${total}` : `Working on ${total} chart${total === 1 ? '' : 's'}`
+	})
+
+	/** Batch buttons are off with nothing ticked or while any art job runs. */
+	batchBlocked = computed(() => this.batchSelection().size === 0 || this.isProcessing() || this.batchRunning())
+
+	tickedLabel = computed(() => {
+		const count = this.batchSelection().size
+		return count ? `${count.toLocaleString()} selected` : 'Tick charts for batch actions'
+	})
+
+	/** Runs one of the existing batch methods and tracks it for the marquee. */
+	async runBatch(job: BatchJob): Promise<void> {
+		if (this.batchRunning()) return
+		const ids = Array.from(this.batchSelection())
+		if (ids.length === 0) return
+
+		this.batchIds.set(ids)
+		this.batchStartEvent = this.downloadProgress()
+		this.batchRunning.set(true)
+		try {
+			switch (job) {
+				case 'fetchArt':
+					await this.batchFetchAlbumArt()
+					break
+				case 'generate':
+					await this.batchGenerateBackgrounds()
+					break
+				case 'regenerate':
+					await (this.viewMode() === 'browseBackgrounds' ? this.regenerateSelectedBackgrounds() : this.batchRegenerateBackgrounds())
+					break
+				case 'delete':
+					await this.batchDeleteBackgrounds()
+					break
+			}
+		} finally {
+			this.batchRunning.set(false)
+		}
+	}
+
+	skippedHint = computed(() => {
+		switch (this.viewMode()) {
+			case 'albumArt':
+			case 'browseAll': return 'already had album art'
+			case 'backgrounds': return 'already had a background'
+			case 'browseBackgrounds': return 'no album art to blur, background kept'
+		}
+	})
+
+	failedHint = computed(() => this.isArtMode() ? 'no iTunes match, or the download failed' : 'the chart could not be read or written')
+
+	// ----- Selected chart: single-chart work -----
+
+	/**
+	 * Starts loading the open chart's album art and background previews (and reloads them when their cache entry is
+	 * cleared). The template only reads the caches: writing signals while a template renders is an error (NG0600).
+	 */
+	private loadSelectedPreviews = effect(() => {
+		const chart = this.selectedChart()
+		const artCache = this.albumArtCache()
+		const backgroundCache = this.backgroundCache()
+		if (!chart) return
+		untracked(() => {
+			if (chart.hasAlbumArt && !artCache.has(chart.chartPath)) this.getAlbumArtUrl(chart)
+			if (chart.hasBackground && !backgroundCache.has(chart.chartPath)) this.getBackgroundUrl(chart)
+		})
+	})
+
+	/** Single (non-batch) work in progress for the open chart. */
+	singleJob = computed<'art' | 'background' | null>(() => {
+		if (!this.isProcessing() || this.batchRunning()) return null
+		const progress = this.downloadProgress()
+		if (progress?.phase === 'downloading') return 'art'
+		if (progress?.phase === 'processing') return 'background'
+		return null
+	})
+
+	/** The service reports download / generate failures as an error event for the chart. */
+	selectedError = computed(() => {
+		const progress = this.downloadProgress()
+		const chart = this.selectedChart()
+		if (progress?.phase !== 'error' || !chart || progress.chartId !== chart.chartId) return null
+		return progress.message.replace(/^Error:\s*/, '').replace(/\.\s*$/, '')
+	})
+
+	/** Generates or regenerates the open chart's background (blurred art, or a gradient without art) and keeps it open. */
+	async generateSelectedBackground(): Promise<void> {
+		await this.regenerateSingleBackground()
+	}
+
+	async deleteArt(): Promise<void> {
+		const chart = this.selectedChart()
+		if (!chart?.hasAlbumArt) return
+		await this.deleteSelectedAlbumArt()
+		if (!chart.hasAlbumArt) {
+			// Put it back on the missing list and keep the marquee counts honest.
+			await this.loadCharts()
+		}
+	}
+
+	// ----- Album art search -----
+
+	defaultArtQuery = computed(() => {
+		const chart = this.selectedChart()
+		return chart ? `${chart.chartArtist} ${chart.chartAlbum || chart.chartName}`.trim() : ''
+	})
+	/** Editable search text; resets to the chart's artist + album whenever another chart opens. */
+	artQuery = linkedSignal(() => this.defaultArtQuery())
+
+	/** The result picked in the grid; cleared whenever the results change. */
+	chosenArt = linkedSignal<AlbumArtResult[], AlbumArtResult | null>({
+		source: this.albumArtResults,
+		computation: () => null,
+	})
+
+	async useChosenArt(): Promise<void> {
+		const result = this.chosenArt()
+		if (!result || this.isProcessing()) return
+		await this.downloadAlbumArt(result)
+	}
+
+	/** Pixel sizes of loaded images (search results by URL, previews by `art:` / `bg:` + chart path). */
+	imageSizes = signal<Record<string, string>>({})
+
+	noteImageSize(key: string, event: Event): void {
+		const img = event.target as HTMLImageElement
+		if (!img.naturalWidth) return
+		const size = `${img.naturalWidth} × ${img.naturalHeight}`
+		if (this.imageSizes()[key] !== size) {
+			this.imageSizes.update(sizes => ({ ...sizes, [key]: size }))
+		}
+	}
+
+	sourceLabel(source: AlbumArtResult['source']): string {
+		return SOURCE_LABELS[source] ?? source
+	}
+
+	resultLabel(result: AlbumArtResult): string {
+		return `${this.sourceLabel(result.source)} · ${this.imageSizes()[result.url] ?? result.size}`
 	}
 }

@@ -2,11 +2,14 @@
  * Bridge Lyrics Module - Angular Component
  */
 
-import { Component, OnInit, ViewChild, ElementRef, OnDestroy, inject, signal, effect, DestroyRef } from '@angular/core'
+import { Component, OnInit, ViewChild, ElementRef, OnDestroy, inject, signal, effect, computed, untracked, DestroyRef } from '@angular/core'
 import { FormsModule } from '@angular/forms'
+import { DecimalPipe } from '@angular/common'
+import { RouterLink } from '@angular/router'
 import { ChartLyricsMatch, LyricsSearchResult, LyricsDownloadProgress } from '../../../../src-shared/interfaces/lyrics.interface.js'
 import { LyricsService } from '../../core/services/lyrics.service'
 import { CatalogService } from '../../core/services/catalog.service'
+import { MarqueeComponent } from '../shared/marquee/marquee.component'
 
 interface LyricLine {
 	time: number  // ms
@@ -16,8 +19,25 @@ interface LyricLine {
 @Component({
 	selector: 'app-lyrics',
 	standalone: true,
-	imports: [FormsModule],
+	imports: [FormsModule, DecimalPipe, RouterLink, MarqueeComponent],
 	templateUrl: './lyrics.component.html',
+	styles: `
+		:host { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; }
+		.chart-row { content-visibility: auto; contain-intrinsic-size: auto 42px; }
+		.result-row { transition: background-color 150ms ease-out, box-shadow 150ms ease-out; }
+		.result-row:hover { background: color-mix(in oklab, var(--color-base-content) 5%, transparent); }
+		.result-row[aria-selected='true'] {
+			background: color-mix(in oklab, var(--color-primary) 12%, transparent);
+			box-shadow: inset 0 0 0 1.5px var(--color-primary);
+		}
+		.sk { height: 0.75rem; border-radius: 3px; background: color-mix(in oklab, var(--color-base-content) 8%, transparent); }
+		.line { transition: background-color 150ms ease-out, color 150ms ease-out; }
+		.line:not(:disabled):hover { background: color-mix(in oklab, var(--color-base-content) 6%, transparent); }
+		.line.is-past { color: color-mix(in oklab, var(--color-base-content) 55%, transparent); }
+		.line.is-current, .line.is-current:hover { background: var(--color-primary); color: var(--color-primary-content); font-weight: 600; }
+		.line.is-current .line-time { color: inherit; }
+		@media (prefers-reduced-motion: reduce) { .result-row, .line { transition: none; } }
+	`,
 })
 export class LyricsComponent implements OnInit, OnDestroy {
 	private lyricsService = inject(LyricsService)
@@ -25,6 +45,7 @@ export class LyricsComponent implements OnInit, OnDestroy {
 	private destroyRef = inject(DestroyRef)
 
 	@ViewChild('audioPlayer') audioPlayerRef!: ElementRef<HTMLAudioElement>
+	@ViewChild('linesBox') linesBoxRef?: ElementRef<HTMLElement>
 
 	// Data
 	chartsMissingLyrics = signal<ChartLyricsMatch[]>([])
@@ -44,6 +65,8 @@ export class LyricsComponent implements OnInit, OnDestroy {
 	// Search state
 	searchArtist = signal('')
 	searchTitle = signal('')
+	/** True once a search has run for the selected chart. */
+	hasSearched = signal(false)
 
 	// Timing offset in milliseconds (positive = delay lyrics)
 	offsetMs = signal(0)
@@ -61,7 +84,10 @@ export class LyricsComponent implements OnInit, OnDestroy {
 	syncTargetTime = signal(0)  // Where in the audio the first lyric should appear (ms)
 	maxSyncTime = signal(60000)  // Max slider value (60 seconds)
 	offsetConfirmed = signal(false)
+	loadingAudio = signal(false)
 	private audioTimeInterval: any = null
+	/** Bumped for every audio load and on close, so a stale load can't overwrite a newer chart's audio. */
+	private audioRequest = 0
 
 	// Expose Math for template
 	Math = Math
@@ -73,10 +99,105 @@ export class LyricsComponent implements OnInit, OnDestroy {
 	sortDirection = signal<'asc' | 'desc'>('asc')
 	artistOptions = signal<string[]>([])
 
+	// The chart that last received lyrics, so they can be removed again.
+	lastAdded = signal<{ chartId: number; chartName: string } | null>(null)
+	confirmRemove = signal(false)
+	removing = signal(false)
+	removeError = signal<string | null>(null)
+
+	// Multi-select and batch
+	checked = signal<Set<number>>(new Set())
+	private lastCheckedIndex: number | null = null
+	batchRunning = signal(false)
+	batchTotal = signal(0)
+	batchSettled = signal<Set<number>>(new Set())
+	batchReport = signal<{ success: number; failed: number; skipped: number } | null>(null)
+	failedIds = signal<Set<number>>(new Set())
+
+	readonly skeletonRows = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+
+	readonly checkedCharts = computed(() => {
+		const ids = this.checked()
+		return this.chartsMissingLyrics().filter(c => ids.has(c.chartId))
+	})
+
+	/** Batch only writes into .chart files; MIDI and .sng charts are skipped by the backend. */
+	readonly eligibleChecked = computed(() => this.checkedCharts().filter(c => c.chartType === 'chart'))
+
+	readonly allVisibleChecked = computed(() => {
+		const visible = this.filteredCharts()
+		const ids = this.checked()
+		return visible.length > 0 && visible.every(c => ids.has(c.chartId))
+	})
+
+	readonly marqueeTitle = computed(() => this.selectedChart()?.chartName || 'Missing lyrics')
+
+	readonly marqueeProgress = computed<number | null | undefined>(() => {
+		const progress = this.progress()
+		if (this.batchRunning()) {
+			const total = this.batchTotal()
+			if (!total) return null
+			const partial = progress && progress.phase !== 'complete' && progress.phase !== 'error' ? progress.percent / 100 : 0
+			return Math.min(1, (this.batchSettled().size + partial) / total)
+		}
+		if (this.isDownloading()) return progress ? Math.min(1, progress.percent / 100) : null
+		return undefined
+	})
+
+	readonly batchPosition = computed(() => Math.min(this.batchSettled().size + 1, this.batchTotal()))
+
+	readonly batchBlockedReason = computed(() => {
+		if (this.isDownloading()) return 'Wait for the current lyrics to finish'
+		if (this.eligibleChecked().length === 0) return 'Auto-add only writes into .chart files. Pick those charts one at a time instead.'
+		return null
+	})
+
+	/** Why "Add lyrics" is unavailable, or null when it can run. */
+	readonly addBlockedReason = computed(() => {
+		if (this.batchRunning()) return 'Wait for auto-add to finish'
+		const lyrics = this.selectedLyrics()
+		if (!lyrics) return 'Pick a result first'
+		if (!lyrics.syncedLyrics) return 'This result has no timing. Pick one marked synced.'
+		return null
+	})
+
+	/** Index of the line being sung at the current playback position (with the offset applied), or -1. */
+	readonly currentLineIndex = computed(() => {
+		const lines = this.lyricsPreviewLines()
+		if (!this.audioLoaded() || (!this.isPlaying() && this.currentTime() === 0)) return -1
+		const lrcMs = this.currentTime() * 1000 - this.offsetMs()
+		let index = -1
+		for (let i = 0; i < lines.length; i++) {
+			if (lines[i].time <= lrcMs) index = i
+			else break
+		}
+		return index
+	})
+
 	constructor() {
 		// Subscribe to progress signal from service
 		effect(() => {
-			this.progress.set(this.lyricsService.progress())
+			const progress = this.lyricsService.progress()
+			this.progress.set(progress)
+
+			// Count finished charts while a batch runs
+			if (progress && untracked(() => this.batchRunning()) && (progress.phase === 'complete' || progress.phase === 'error')) {
+				untracked(() => {
+					this.batchSettled.update(set => new Set(set).add(progress.chartId))
+					if (progress.phase === 'error') this.failedIds.update(set => new Set(set).add(progress.chartId))
+				})
+			}
+		})
+
+		// Keep the line being sung in view while the preview plays
+		effect(() => {
+			const index = this.currentLineIndex()
+			if (index < 0 || !this.isPlaying()) return
+			const box = this.linesBoxRef?.nativeElement
+			const line = box?.querySelector<HTMLElement>(`[data-line="${index}"]`)
+			if (!box || !line) return
+			const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+			box.scrollTo({ top: line.offsetTop - box.clientHeight / 2 + line.offsetHeight / 2, behavior: reduce ? 'auto' : 'smooth' })
 		})
 	}
 
@@ -170,6 +291,7 @@ export class LyricsComponent implements OnInit, OnDestroy {
 		})
 
 		this.filteredCharts.set(filtered)
+		this.lastCheckedIndex = null
 	}
 
 	toggleSortDirection(): void {
@@ -186,6 +308,13 @@ export class LyricsComponent implements OnInit, OnDestroy {
 	}
 
 	selectChart(chart: ChartLyricsMatch): void {
+		// Clicking the open chart again keeps its search and preview
+		if (this.selectedChart()?.chartId === chart.chartId) return
+
+		// The audio belongs to the previous chart
+		this.closeSyncTool()
+		this.lyricsPreviewLines.set([])
+
 		this.selectedChart.set(chart)
 		this.searchResults.set([])
 		this.selectedLyrics.set(null)
@@ -194,6 +323,7 @@ export class LyricsComponent implements OnInit, OnDestroy {
 		this.offsetMs.set(0)
 		this.offsetConfirmed.set(false)
 		this.syncTargetTime.set(0)
+		this.hasSearched.set(false)
 
 		// Pre-fill search fields
 		this.searchArtist.set(chart.chartArtist)
@@ -201,6 +331,8 @@ export class LyricsComponent implements OnInit, OnDestroy {
 	}
 
 	clearSelection(): void {
+		this.closeSyncTool()
+		this.lyricsPreviewLines.set([])
 		this.selectedChart.set(null)
 		this.searchResults.set([])
 		this.selectedLyrics.set(null)
@@ -208,6 +340,7 @@ export class LyricsComponent implements OnInit, OnDestroy {
 		this.searchTitle.set('')
 		this.error.set(null)
 		this.successMessage.set(null)
+		this.hasSearched.set(false)
 	}
 
 	async searchLyrics(): Promise<void> {
@@ -222,6 +355,7 @@ export class LyricsComponent implements OnInit, OnDestroy {
 		this.error.set(null)
 		this.searchResults.set([])
 		this.selectedLyrics.set(null)
+		this.stopPreview()
 
 		try {
 			const results = await this.lyricsService.searchLyrics(artist.trim(), title.trim())
@@ -234,11 +368,23 @@ export class LyricsComponent implements OnInit, OnDestroy {
 			this.error.set(`Search failed: ${err}`)
 		} finally {
 			this.isSearching.set(false)
+			this.hasSearched.set(true)
 		}
 	}
 
 	selectLyrics(lyrics: LyricsSearchResult): void {
+		if (this.selectedLyrics()?.id === lyrics.id) return
+		this.stopPreview()
 		this.selectedLyrics.set(lyrics)
+		this.offsetConfirmed.set(false)
+
+		if (this.showSyncTool()) {
+			// Audio for this chart is already loaded (or loading): just re-time against the new lyrics
+			this.parseLyricsPreview()
+			this.resetSyncTarget()
+		} else {
+			this.openSyncTool()
+		}
 	}
 
 	previewLyrics(lyrics: LyricsSearchResult): void {
@@ -249,11 +395,12 @@ export class LyricsComponent implements OnInit, OnDestroy {
 	async downloadLyrics(): Promise<void> {
 		const chart = this.selectedChart()
 		const lyrics = this.selectedLyrics()
-		if (!chart || !lyrics) return
+		if (!chart || !lyrics || this.batchRunning()) return
 
 		this.isDownloading.set(true)
 		this.error.set(null)
 		this.successMessage.set(null)
+		this.stopPreview()
 
 		try {
 			const result = await this.lyricsService.downloadLyrics(
@@ -266,6 +413,9 @@ export class LyricsComponent implements OnInit, OnDestroy {
 
 			if (result.success) {
 				this.successMessage.set('Lyrics added successfully!')
+				this.lastAdded.set({ chartId: chart.chartId, chartName: chart.chartName })
+				this.confirmRemove.set(false)
+				this.removeError.set(null)
 
 				// Remove from list
 				this.chartsMissingLyrics.update(charts =>
@@ -280,9 +430,11 @@ export class LyricsComponent implements OnInit, OnDestroy {
 				// Reset offset for next chart
 				this.offsetMs.set(0)
 
-				// Clear selection after a moment
+				// Clear selection after a moment (unless another chart was picked meanwhile)
 				setTimeout(() => {
-					this.clearSelection()
+					if (this.selectedChart()?.chartId === chart.chartId) {
+						this.clearSelection()
+					}
 				}, 1500)
 			} else {
 				this.error.set(result.error || 'Failed to add lyrics')
@@ -306,6 +458,29 @@ export class LyricsComponent implements OnInit, OnDestroy {
 		const mins = Math.floor(seconds / 60)
 		const secs = Math.floor(seconds % 60)
 		return `${mins}:${secs.toString().padStart(2, '0')}`
+	}
+
+	/** How a result's length compares with the chart's song. */
+	lengthNote(lyrics: LyricsSearchResult): { text: string; match: boolean } | null {
+		const songMs = this.selectedChart()?.songLength
+		if (!songMs || !lyrics.duration) return null
+		const diff = Math.round(lyrics.duration - songMs / 1000)
+		if (Math.abs(diff) <= 3) return { text: 'Same length as the chart', match: true }
+		return { text: `${this.formatLyricsDuration(Math.abs(diff))} ${diff > 0 ? 'longer' : 'shorter'} than the chart`, match: false }
+	}
+
+	/** The file the lyrics are written into, in the player's words. */
+	chartFileLabel(chart: ChartLyricsMatch): string {
+		switch (chart.chartType) {
+			case 'chart':
+				return 'notes.chart'
+			case 'mid':
+				return 'notes.mid'
+			case 'sng':
+				return 'the .sng package'
+			default:
+				return 'the chart file'
+		}
 	}
 
 	// Preview synced lyrics
@@ -351,11 +526,16 @@ export class LyricsComponent implements OnInit, OnDestroy {
 		const previewLines = this.lyricsPreviewLines()
 		if (previewLines.length > 0 && !this.offsetConfirmed()) {
 			this.syncTargetTime.set(previewLines[0].time)
+			this.updateOffsetFromSyncTarget()
 		}
 
 		// Find audio file in chart folder and load as data URL
+		const request = ++this.audioRequest
+		this.loadingAudio.set(true)
 		try {
 			const result = await this.lyricsService.getChartAudioPath(chart.chartPath)
+			// The player may have moved on to another chart while the audio loaded
+			if (request !== this.audioRequest) return
 			if (result) {
 				this.audioSrc.set(result.dataUrl)
 				this.hasVocalsTrack.set(result.hasVocalsTrack)
@@ -378,13 +558,17 @@ export class LyricsComponent implements OnInit, OnDestroy {
 				console.log('No audio file found')
 			}
 		} catch (err) {
+			if (request !== this.audioRequest) return
 			console.error('Failed to get audio:', err)
 			this.audioSrc.set(null)
 			this.audioError.set(`Failed to load audio: ${err}`)
+		} finally {
+			if (request === this.audioRequest) this.loadingAudio.set(false)
 		}
 	}
 
 	closeSyncTool(): void {
+		this.audioRequest++
 		this.showSyncTool.set(false)
 		this.stopAudioTracking()
 
@@ -401,6 +585,7 @@ export class LyricsComponent implements OnInit, OnDestroy {
 		this.audioError.set(null)
 		this.hasVocalsTrack.set(false)
 		this.detectedVocalStartMs.set(null)
+		this.loadingAudio.set(false)
 		// Don't reset syncTargetTime - we need it for the confirmed display
 	}
 
@@ -437,6 +622,41 @@ export class LyricsComponent implements OnInit, OnDestroy {
 		}
 	}
 
+	/** Sets the offset directly and moves the "first line at" point with it. */
+	setOffsetMs(ms: number): void {
+		const value = Math.round(ms)
+		this.offsetMs.set(value)
+		const lines = this.lyricsPreviewLines()
+		if (lines.length > 0) {
+			this.syncTargetTime.set(Math.max(0, lines[0].time + value))
+		}
+	}
+
+	nudgeOffset(deltaMs: number): void {
+		this.setOffsetMs(this.offsetMs() + deltaMs)
+	}
+
+	onOffsetSecondsChange(value: string): void {
+		const seconds = parseFloat(value)
+		this.setOffsetMs(Number.isFinite(seconds) ? seconds * 1000 : 0)
+	}
+
+	/** Back to the detected vocal start, or to LRCLIB's own timing when nothing was detected. */
+	private resetSyncTarget(): void {
+		const lines = this.lyricsPreviewLines()
+		if (lines.length === 0) {
+			this.syncTargetTime.set(0)
+			this.offsetMs.set(0)
+			return
+		}
+		this.syncTargetTime.set(this.detectedVocalStartMs() ?? lines[0].time)
+		this.updateOffsetFromSyncTarget()
+	}
+
+	useDetectedTiming(): void {
+		this.resetSyncTarget()
+	}
+
 	previewFromTarget(): void {
 		if (!this.audioPlayerRef?.nativeElement || !this.audioLoaded()) return
 
@@ -445,6 +665,17 @@ export class LyricsComponent implements OnInit, OnDestroy {
 		// Seek to slightly before the target time (0.5s before) so user can hear the lead-in
 		const seekTime = Math.max(0, (this.syncTargetTime() / 1000) - 0.5)
 		audio.currentTime = seekTime
+		audio.play()
+		this.isPlaying.set(true)
+		this.startAudioTracking()
+	}
+
+	/** Plays from just before a line, with the current offset applied. */
+	playFromLine(line: LyricLine): void {
+		if (!this.audioPlayerRef?.nativeElement || !this.audioLoaded()) return
+
+		const audio = this.audioPlayerRef.nativeElement
+		audio.currentTime = Math.max(0, (line.time + this.offsetMs()) / 1000 - 0.5)
 		audio.play()
 		this.isPlaying.set(true)
 		this.startAudioTracking()
@@ -490,9 +721,6 @@ export class LyricsComponent implements OnInit, OnDestroy {
 					lines.push({ time, text })
 				}
 			}
-
-			// Only show first 8 lines
-			if (lines.length >= 8) break
 		}
 
 		this.lyricsPreviewLines.set(lines)
@@ -527,6 +755,126 @@ export class LyricsComponent implements OnInit, OnDestroy {
 		return `${mins}:${secs.toString().padStart(2, '0')}.${ms}`
 	}
 
+	/** Signed offset in seconds, e.g. "+1.20 s". */
+	formatOffset(ms: number): string {
+		const sign = ms > 0 ? '+' : ms < 0 ? '−' : ''
+		return `${sign}${(Math.abs(ms) / 1000).toFixed(2)} s`
+	}
+
+	// ==================== Multi-select and batch ====================
+
+	isChecked(chart: ChartLyricsMatch): boolean {
+		return this.checked().has(chart.chartId)
+	}
+
+	/** Checkbox click; shift-click checks or unchecks the range from the last clicked row. */
+	onCheck(chart: ChartLyricsMatch, index: number, event: MouseEvent): void {
+		event.stopPropagation()
+		const on = (event.target as HTMLInputElement).checked
+		const next = new Set(this.checked())
+		const rows = this.filteredCharts()
+		if (event.shiftKey && this.lastCheckedIndex !== null && this.lastCheckedIndex < rows.length) {
+			const [from, to] = [Math.min(this.lastCheckedIndex, index), Math.max(this.lastCheckedIndex, index)]
+			for (let i = from; i <= to; i++) {
+				if (on) next.add(rows[i].chartId)
+				else next.delete(rows[i].chartId)
+			}
+		} else if (on) {
+			next.add(chart.chartId)
+		} else {
+			next.delete(chart.chartId)
+		}
+		this.lastCheckedIndex = index
+		this.checked.set(next)
+	}
+
+	setVisibleChecked(on: boolean): void {
+		const next = new Set(this.checked())
+		for (const chart of this.filteredCharts()) {
+			if (on) next.add(chart.chartId)
+			else next.delete(chart.chartId)
+		}
+		this.checked.set(next)
+	}
+
+	clearChecked(): void {
+		this.checked.set(new Set())
+		this.lastCheckedIndex = null
+	}
+
+	bulbClass(chart: ChartLyricsMatch): string {
+		const progress = this.progress()
+		if (progress?.chartId === chart.chartId && progress.phase !== 'complete' && progress.phase !== 'error') return 'bulb-half'
+		if (this.failedIds().has(chart.chartId)) return 'bulb-struck'
+		return 'bulb-hollow'
+	}
+
+	bulbLabel(chart: ChartLyricsMatch): string {
+		switch (this.bulbClass(chart)) {
+			case 'bulb-half':
+				return 'Adding lyrics'
+			case 'bulb-struck':
+				return 'Adding lyrics failed'
+			default:
+				return 'No lyrics'
+		}
+	}
+
+	/** Writes the first LRCLIB match (no offset) into every checked .chart chart. */
+	async batchDownload(): Promise<void> {
+		const charts = this.checkedCharts()
+		if (charts.length === 0 || this.batchRunning() || this.isDownloading()) return
+
+		this.batchRunning.set(true)
+		this.batchTotal.set(this.eligibleChecked().length)
+		this.batchSettled.set(new Set())
+		this.batchReport.set(null)
+		this.failedIds.set(new Set())
+
+		try {
+			const result = await this.lyricsService.batchDownloadLyrics(charts.map(c => c.chartId))
+			this.batchReport.set(result)
+		} finally {
+			this.batchRunning.set(false)
+			this.lastCheckedIndex = null
+			await this.loadChartsMissingLyrics()
+			// Charts that got lyrics left the list; keep the rest ticked for another try
+			this.checked.set(new Set(this.checkedCharts().map(c => c.chartId)))
+			this.catalogService.refreshCharts()
+			this.catalogService.refreshStats()
+		}
+	}
+
+	dismissBatchReport(): void {
+		this.batchReport.set(null)
+	}
+
+	// ==================== Remove the lyrics just added ====================
+
+	async removeLastLyrics(): Promise<void> {
+		const added = this.lastAdded()
+		if (!added || this.removing()) return
+
+		this.removing.set(true)
+		this.removeError.set(null)
+		try {
+			const result = await window.electron.invoke.lyricsDelete(added.chartId)
+			if (result.success) {
+				this.lastAdded.set(null)
+				await this.loadChartsMissingLyrics()
+				this.catalogService.refreshCharts()
+				this.catalogService.refreshStats()
+			} else {
+				this.removeError.set(result.error || 'The lyrics could not be removed')
+			}
+		} catch (err) {
+			this.removeError.set(`The lyrics could not be removed: ${err}`)
+		} finally {
+			this.removing.set(false)
+			this.confirmRemove.set(false)
+		}
+	}
+
 	// Event handlers for template two-way binding
 	onFilterQueryChange(value: string): void {
 		this.filterQuery.set(value)
@@ -535,6 +883,11 @@ export class LyricsComponent implements OnInit, OnDestroy {
 
 	onFilterArtistChange(value: string): void {
 		this.filterArtist.set(value)
+		this.applyFilter()
+	}
+
+	onSortFieldChange(value: 'artist' | 'name'): void {
+		this.sortField.set(value)
 		this.applyFilter()
 	}
 

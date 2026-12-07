@@ -1,198 +1,286 @@
-@if (selectedChart()) {
-	<div class="flex h-full flex-col">
-		<div class="relative">
+@if (selectedChart(); as chart) {
+	<div class="flex min-h-0 flex-1 flex-col overflow-y-auto overflow-x-hidden rounded-t-box">
+		<!-- Album art (square, full width) with the chart's source icon -->
+		<div class="relative shrink-0">
 			@if (albumArtMd5()) {
-				@if (hasIcons() && icon()) {
-					<div class="tooltip absolute bottom-3 left-3" [attr.data-tip]="iconTooltip()">
-						<img
-							class="w-16"
-							src="https://sources.clonehero.net/icons/{{ icon() }}"
-							[alt]="selectedChart()!.icon"
-							(load)="iconLoading.set(false)"
-							(error)="iconLoading.set(false)"
-							[class.hidden]="iconLoading()" />
-					</div>
-				}
 				@if (albumLoading()) {
-					<div class="skeleton w-full aspect-square"></div>
+					<div class="skeleton aspect-square w-full rounded-none"></div>
 				}
 				<img
+					class="aspect-square w-full object-cover align-top"
 					src="https://files.enchor.us/{{ albumArtMd5() }}.jpg"
 					alt="Album art"
 					(load)="albumLoading.set(false)"
 					(error)="albumLoading.set(false)"
 					[class.hidden]="albumLoading()" />
+			} @else {
+				<div class="flex h-24 items-center justify-center bg-base-300 text-[13px] muted">No album art</div>
+			}
+			@if (hasIcons() && icon()) {
+				<div class="tooltip tooltip-right absolute bottom-3 left-3 flex" [attr.data-tip]="iconTooltip()">
+					<img
+						class="w-12"
+						src="https://sources.clonehero.net/icons/{{ icon() }}"
+						[alt]="iconTooltip() ?? chart.icon ?? 'Source'"
+						(load)="iconLoading.set(false)"
+						(error)="iconLoading.set(false)"
+						[class.hidden]="iconLoading()" />
+				</div>
 			}
 		</div>
-		<div
-			class="flex flex-1 p-2 gap-1 justify-between overflow-x-hidden overflow-y-auto scrollbar scrollbar-w-2 scrollbar-h-2 scrollbar-track-base-300 scrollbar-thumb-neutral scrollbar-thumb-rounded-full">
-			<div class="flex flex-1 flex-col gap-1">
-				<div>
-					<b>Charter: </b>
-					<a class="link link-hover" (click)="onSourceLinkClicked()">
-						{{ selectedChart()!.charter | removeStyleTags }}<i class="bi bi-box-arrow-up-right text-xs ml-1"></i>
-					</a>
-				</div>
-				<div class="whitespace-nowrap">
-					<span class="font-bold">Length:</span>
-					{{ effectiveLength() }}@if (extraLengthSeconds() !== null) {
-						(+{{ extraLengthSeconds() }}s)
+
+		<div class="flex flex-col gap-4 p-4">
+			<!-- Song -->
+			<div class="flex flex-col gap-0.5">
+				<h2 class="text-xl font-semibold leading-tight [overflow-wrap:anywhere]">{{ chart.name | removeStyleTags }}</h2>
+				@if (chart.artist) {
+					<p class="text-sm [overflow-wrap:anywhere]">{{ chart.artist | removeStyleTags }}</p>
+				}
+				@if (chart.album) {
+					<p class="text-[13px] muted [overflow-wrap:anywhere]">{{ chart.album | removeStyleTags }}</p>
+				}
+				@if (isInLibrary()) {
+					<p class="mt-2 flex items-center gap-2 text-[13px]">
+						<span class="bulb bulb-owned" aria-hidden="true"></span>
+						In your library
+					</p>
+				}
+			</div>
+
+			<!-- Metadata -->
+			<dl class="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-1 text-[13px]">
+				<dt class="muted">Charter</dt>
+				<dd>
+					<button
+						type="button"
+						class="link link-hover inline-flex max-w-full items-center gap-1 text-left"
+						title="Open the charter's Google Drive folder"
+						(click)="onSourceLinkClicked()">
+						<span class="[overflow-wrap:anywhere]">{{ chart.charter | removeStyleTags }}</span>
+						<i class="bi bi-box-arrow-up-right text-[0.625rem]" aria-hidden="true"></i>
+					</button>
+				</dd>
+				<dt class="muted">Length</dt>
+				<dd
+					class="tabular"
+					title="The first value runs from the first note to the last note. The second is the audio without notes: from the start of the audio to the first note, plus from the last note to the end.">
+					{{ effectiveLength() }}
+					@if (extraLengthSeconds() !== null) {
+						<span class="muted">+{{ extraLengthSeconds() }}s without notes</span>
 					}
-					<div
-						class="tooltip tooltip-bottom cursor-help [text-wrap:balance]"
-						data-tip="The first value is the time from the first note to the last note. The second value is the time without notes: from the start of the audio to the first note, plus from the last note to the end of the audio.">
-						<i class="bi bi-info-circle text-xs"></i>
-					</div>
-				</div>
-				<div class="flex flex-wrap">
-					<div class="flex-1">
-						@if (hasIssuesComputed()) {
-							<div class="dropdown dropdown-hover">
-								<label tabindex="0" class="cursor-help"><i class="bi bi-exclamation-triangle text-lg -my-3 ml-1"></i> Issues Detected</label>
-								<div tabindex="0" class="dropdown-content z-[1] menu p-2 shadow bg-base-100 rounded-box min-w-max">
-									@if (metadataIssues().length > 0) {
-										<div class="menu-title">Metadata Issues Found:</div>
-										<ul class="list-disc ml-9 min-w-[246px] max-w-[min(26.1vw,444px)]">
-											@for (issue of metadataIssues(); track issue) {
-												<li class="list-item">{{ issue.description }}</li>
-											}
-										</ul>
+				</dd>
+				@if (chart.year) {
+					<dt class="muted">Year</dt>
+					<dd class="tabular">{{ chart.year }}</dd>
+				}
+				@if (chart.genre) {
+					<dt class="muted">Genre</dt>
+					<dd>{{ chart.genre }}</dd>
+				}
+				@if (iconTooltip()) {
+					<dt class="muted">Source</dt>
+					<dd>{{ iconTooltip() }}</dd>
+				}
+			</dl>
+
+			<!-- Chart issues -->
+			@if (hasIssuesComputed()) {
+				<details class="group rounded-field border border-base-content/12 text-[13px]">
+					<summary class="flex cursor-pointer list-none items-center gap-2 px-3 py-2">
+						<i class="bi bi-exclamation-triangle-fill text-warning" aria-hidden="true"></i>
+						<span class="flex-1 font-medium">
+							@if (issueCount() > 0) {
+								{{ issueCount() }} {{ issueCount() === 1 ? 'issue' : 'issues' }} found in this chart
+							} @else {
+								Issues detected in this chart
+							}
+						</span>
+						<i class="bi bi-chevron-down text-xs transition-transform duration-200 group-open:rotate-180 motion-reduce:transition-none" aria-hidden="true"></i>
+					</summary>
+					<div class="flex flex-col gap-3 border-t border-base-content/8 px-3 py-3">
+						@if (metadataIssues().length > 0) {
+							<div>
+								<h4 class="section-title mb-1">Metadata</h4>
+								<ul class="list-disc pl-4">
+									@for (issue of metadataIssues(); track issue) {
+										<li>{{ issue.description }}</li>
 									}
-									@if (folderIssues().length > 0) {
-										<div class="menu-title">Chart Folder Issues Found:</div>
-										<ul class="list-disc ml-9 min-w-[246px] max-w-[min(26.1vw,444px)]">
-											@for (issue of folderIssues(); track issue) {
-												<li class="list-item">{{ issue.description }}</li>
-											}
-										</ul>
-									}
-									@if (globalChartIssues().length > 0) {
-										<div class="menu-title">Chart Issues Found:</div>
-										<ul class="list-disc ml-9 min-w-[246px] max-w-[min(26.1vw,444px)]">
-											@for (issue of globalChartIssues(); track issue) {
-												<li class="list-item">{{ issue }}</li>
-											}
-										</ul>
-									}
-									@for (trackIssues of trackIssuesGroups(); track $index) {
-										<div class="menu-title">{{ trackIssues.groupName }}</div>
-										<ul class="list-disc ml-9 min-w-[246px] max-w-[min(26.1vw,444px)]">
-											@for (issue of trackIssues.issues; track issue) {
-												<li class="list-item">{{ issue }}</li>
-											}
-										</ul>
-									}
-								</div>
+								</ul>
 							</div>
 						}
-						@if (selectedChart()!.modchart) {
-							<div><i class="bi bi-star text-lg -my-3 ml-1"></i> Modchart</div>
+						@if (folderIssues().length > 0) {
+							<div>
+								<h4 class="section-title mb-1">Chart folder</h4>
+								<ul class="list-disc pl-4">
+									@for (issue of folderIssues(); track issue) {
+										<li>{{ issue.description }}</li>
+									}
+								</ul>
+							</div>
 						}
-						@for (pair of boolProperties(); track $index) {
-							<p class="flex items-center">
-								<i class="bi text-2xl -my-3" [ngClass]="pair.value ? 'bi-check2' : 'bi-x'" [ngStyle]="{ color: pair.value ? 'green' : 'red' }"> </i>
-								<span class="ml-1 whitespace-nowrap" [class.font-bold]="pair.value">{{ pair.text }}</span>
-							</p>
+						@if (globalChartIssues().length > 0) {
+							<div>
+								<h4 class="section-title mb-1">Chart</h4>
+								<ul class="list-disc pl-4">
+									@for (issue of globalChartIssues(); track issue) {
+										<li>{{ issue }}</li>
+									}
+								</ul>
+							</div>
+						}
+						@for (trackIssues of trackIssuesGroups(); track $index) {
+							<div>
+								<h4 class="section-title mb-1">{{ trackIssues.groupName }}</h4>
+								<ul class="list-disc pl-4">
+									@for (issue of trackIssues.issues; track issue) {
+										<li>{{ issue }}</li>
+									}
+								</ul>
+							</div>
 						}
 					</div>
-				</div>
-			</div>
-			<div class="flex flex-1 flex-col gap-1">
-				<div
-					class="flex flex-wrap gap-1 max-h-40 min-h-[44px] max-w-[234px] overflow-y-auto scrollbar scrollbar-w-2 scrollbar-h-2 scrollbar-track-base-300 scrollbar-thumb-neutral scrollbar-thumb-rounded-full">
-					@if (selectedChart()!.notesData.hasVocals) {
-						<app-chart-sidebar-instrument [chart]="selectedChart()!" instrument="vocals" />
+				</details>
+			}
+
+			<!-- Instruments: intensity and charted difficulties -->
+			<section>
+				<h3 class="section-title mb-2">Instruments</h3>
+				<div class="grid grid-cols-[repeat(auto-fill,minmax(8.5rem,1fr))] gap-x-3 gap-y-2">
+					@if (chart.notesData.hasVocals) {
+						<app-chart-sidebar-instrument [chart]="chart" instrument="vocals" />
 					}
 					@for (instrument of instrumentsList(); track $index) {
-						<app-chart-sidebar-instrument [chart]="selectedChart()!" [instrument]="instrument" />
+						<app-chart-sidebar-instrument [chart]="chart" [instrument]="instrument" />
 					}
 				</div>
-				<div class="flex flex-1 flex-col">
-					@if (instrumentsList().length > 1 || difficultiesList().length > 1) {
-						<div class="flex flex-wrap gap-1">
-							@if (instrumentsList().length > 1) {
-								<select class="select select-bordered select-sm grow-[40]" [formControl]="instrumentDropdown">
-									@for (instrument of instrumentsList(); track $index) {
-										<option [value]="instrument">{{ shortInstrumentDisplay(instrument) }}</option>
-									}
-								</select>
-							}
-							@if (difficultiesList().length > 1) {
-								<select class="select select-bordered select-sm flex-1" [formControl]="difficultyDropdown">
-									@for (difficulty of difficultiesList(); track $index) {
-										<option [value]="difficulty">{{ difficultyDisplay(difficulty) }}</option>
-									}
-								</select>
-							}
-						</div>
-					}
-					<p class="whitespace-nowrap"><span class="font-bold">Average NPS:</span> {{ averageNps() || 'N/A' }}</p>
-					<p class="whitespace-nowrap"><span class="font-bold">Maximum NPS:</span> {{ maximumNps() }}</p>
-					<p class="whitespace-nowrap"><span class="font-bold">Note Count:</span> {{ noteCount() }}</p>
-					<button class="btn btn-sm btn-neutral my-1 max-w-fit flex-nowrap" (click)="previewModal.showModal()">
-						<i class="bi bi-play text-lg text-neutral-content"></i>
-						Chart Preview
-					</button>
-					<dialog #previewModal class="modal" (close)="chartPreview.endChartPreview()">
-						<div class="modal-box bg-base-100 text-base-content flex flex-col gap-2 h-[50vh] w-[80vw] max-w-full max-h-full">
+			</section>
+
+			<!-- Note stats for one track, and the preview player -->
+			<section>
+				<h3 class="section-title mb-2">Notes</h3>
+				@if (instrumentsList().length > 1 || difficultiesList().length > 1) {
+					<div class="mb-2 flex gap-2">
+						@if (instrumentsList().length > 1) {
+							<select class="select select-sm min-w-0 flex-[2]" aria-label="Instrument for the note stats and preview" [formControl]="instrumentDropdown">
+								@for (instrument of instrumentsList(); track $index) {
+									<option [value]="instrument">{{ shortInstrumentDisplay(instrument) }}</option>
+								}
+							</select>
+						}
+						@if (difficultiesList().length > 1) {
+							<select class="select select-sm min-w-0 flex-1" aria-label="Difficulty for the note stats and preview" [formControl]="difficultyDropdown">
+								@for (difficulty of difficultiesList(); track $index) {
+									<option [value]="difficulty">{{ difficultyDisplay(difficulty) }}</option>
+								}
+							</select>
+						}
+					</div>
+				} @else if (instrumentsList().length) {
+					<p class="mb-2 text-[13px] muted">{{ shortInstrumentDisplay(instrumentDropdown.value) }}, {{ difficultyDisplay(difficultyDropdown.value) }}</p>
+				}
+				<dl class="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-1 text-[13px] tabular">
+					<dt class="muted">Average NPS</dt>
+					<dd>{{ averageNps() || 'N/A' }}</dd>
+					<dt class="muted">Max NPS</dt>
+					<dd>{{ maximumNps() }}</dd>
+					<dt class="muted">Note count</dt>
+					<dd>{{ noteCount() | number }}</dd>
+				</dl>
+				<button type="button" class="btn btn-sm mt-3 border-base-content/15 [--btn-color:var(--color-base-100)]" (click)="previewModal.showModal()">
+					<i class="bi bi-play-fill" aria-hidden="true"></i>
+					Preview chart
+				</button>
+				<dialog #previewModal class="modal" (close)="chartPreview.endChartPreview()">
+					<div class="modal-box flex h-[60vh] w-[80vw] max-w-full flex-col gap-3 p-4">
+						<div class="flex items-center gap-3">
+							<h3 class="min-w-0 flex-1 truncate text-base font-semibold">
+								{{ chart.name | removeStyleTags }}
+								<span class="text-[13px] font-normal muted">
+									{{ shortInstrumentDisplay(instrumentDropdown.value) }}, {{ difficultyDisplay(difficultyDropdown.value) }}
+								</span>
+							</h3>
 							<form method="dialog">
-								<button class="btn btn-sm btn-circle btn-ghost absolute right-2 top-2">
-									<i class="bi bi-x-lg text-lg"></i>
+								<button class="btn btn-ghost btn-sm btn-square" aria-label="Close preview">
+									<i class="bi bi-x-lg" aria-hidden="true"></i>
 								</button>
 							</form>
+						</div>
+						<div class="min-h-0 flex-1">
 							<app-chart-sidebar-preview
 								#chartPreview
-								[selectedChart]="selectedChart()!"
+								[selectedChart]="chart"
 								[instrument]="instrumentDropdown.value"
 								[difficulty]="difficultyDropdown.value" />
 						</div>
-						<form method="dialog" class="modal-backdrop">
-							<button>close</button>
-						</form>
-					</dialog>
-				</div>
-			</div>
-		</div>
-		@if (isInLibrary()) {
-			<div class="flex items-center justify-center gap-2 py-2 px-3 bg-success/15 border-t border-success/30">
-				<i class="bi bi-check-circle-fill text-success"></i>
-				<span class="text-sm font-medium text-success">Already in your library</span>
-			</div>
-		}
-		<div class="join">
-			<button class="btn rounded-md flex-1 join-item btn-primary capitalize" (click)="onDownloadClicked()">Download</button>
-			<div
-				#menu
-				class="cursor-pointer bg-neutral rounded-md join-item dropdown dropdown-top dropdown-end p-1 flex items-center"
-				(click)="onMenuClick($event)"
-				[class.dropdown-open]="menuVisible()"
-				[class.dropdown-close]="!menuVisible()">
-				<i
-					#menuButton
-					class="bi bi-three-dots text-2xl px-1 text-neutral-content"
-					role="button"
-					aria-label="Chart options"
-					tabindex="0"
-					aria-haspopup="true"
-					[attr.aria-expanded]="menuVisible()"
-					(keydown.enter)="toggleMenu()"
-					(keydown.space)="$event.preventDefault(); toggleMenu()"></i>
-				<app-chart-sidebar-menu [chartVersions]="charts()![0]" (selectedVersionChanges)="setSelectedChart($event)" />
-			</div>
-			<dialog #libraryDirectoryErrorModal class="modal">
-				<div class="modal-box bg-base-100 text-base-content flex flex-col gap-2">
-					<form method="dialog">
-						<button class="btn btn-sm btn-circle btn-ghost absolute right-2 top-2">
-							<i class="bi bi-x-lg text-lg"></i>
-						</button>
+					</div>
+					<form method="dialog" class="modal-backdrop">
+						<button>close</button>
 					</form>
-					<h3 class="text-lg font-bold">Chart can't be downloaded yet</h3>
-					<p class="py-4">Please select a chart library directory in the Settings tab before downloading.</p>
-				</div>
-				<form method="dialog" class="modal-backdrop">
-					<button>close</button>
-				</form>
-			</dialog>
+				</dialog>
+			</section>
+
+			<!-- Features -->
+			<section>
+				<h3 class="section-title mb-2">Features</h3>
+				<ul class="grid grid-cols-2 gap-x-3 gap-y-1.5 text-[13px]">
+					@if (chart.modchart) {
+						<li class="flex items-center gap-2">
+							<span class="bulb bulb-lit" aria-hidden="true"></span>
+							Modchart
+						</li>
+					}
+					@for (pair of boolProperties(); track pair.text) {
+						<li class="flex items-center gap-2" [class.muted]="!pair.value">
+							<span class="bulb" [class.bulb-lit]="pair.value" [class.bulb-hollow]="!pair.value" aria-hidden="true"></span>
+							<span><span class="sr-only">{{ pair.value ? 'Has ' : 'No ' }}</span>{{ pair.text }}</span>
+						</li>
+					}
+				</ul>
+			</section>
 		</div>
+	</div>
+
+	<!-- The one action of the sidebar -->
+	<div class="flex shrink-0 gap-2 border-t border-base-content/8 p-3">
+		<button type="button" class="btn btn-primary flex-1" (click)="onDownloadClicked()">
+			<i class="bi bi-download" aria-hidden="true"></i>
+			Download
+		</button>
+		<div
+			#menu
+			class="dropdown dropdown-top dropdown-end"
+			(click)="onMenuClick($event)"
+			[class.dropdown-open]="menuVisible()"
+			[class.dropdown-close]="!menuVisible()">
+			<button
+				#menuButton
+				type="button"
+				class="btn btn-square border-base-content/15 [--btn-color:var(--color-base-100)]"
+				aria-label="More: versions, links and reporting"
+				title="Versions, links and reporting"
+				aria-haspopup="true"
+				[attr.aria-expanded]="menuVisible()">
+				<i class="bi bi-three-dots text-lg" aria-hidden="true"></i>
+			</button>
+			<app-chart-sidebar-menu [chartVersions]="charts()![0]" (selectedVersionChanges)="setSelectedChart($event)" />
+		</div>
+		<dialog #libraryDirectoryErrorModal class="modal">
+			<div class="modal-box max-w-md">
+				<h3 class="text-base font-semibold">Choose a library folder first</h3>
+				<p class="mt-2 text-sm muted">Bridge Hero saves downloads into your chart library folder. Pick one in Settings, then press Download again.</p>
+				<form method="dialog" class="modal-action mt-5">
+					<button class="btn">Not now</button>
+					<button class="btn btn-primary" routerLink="/settings">Open Settings</button>
+				</form>
+			</div>
+			<form method="dialog" class="modal-backdrop">
+				<button>close</button>
+			</form>
+		</dialog>
+	</div>
+} @else {
+	<div class="flex flex-1 flex-col items-center justify-center gap-1.5 p-6 text-center">
+		<p class="text-sm font-medium">No chart selected</p>
+		<p class="max-w-[16rem] text-[13px] muted">Pick a result to see its album art, instruments and features, preview it, and download it.</p>
 	</div>
 }

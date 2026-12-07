@@ -1,42 +1,37 @@
-<div class="border-t border-t-neutral p-2 flex gap-2 items-center max-w-full">
-	@if (searchService.songsResponse()) {
-		<div class="text-nowrap">
-			{{ searchService.songsResponse().found | number: '1.0-0' }} Result{{ searchService.songsResponse().found === 1 ? '' : 's' }}
+<app-marquee size="sm" [title]="title()" [progress]="progress()" [progressLabel]="progressLabel()">
+	<div class="marquee-meta">
+		<div class="flex items-center gap-4">
+			@if (selectedGroupIds().length > 0) {
+				<button type="button" class="btn btn-primary btn-sm" (click)="downloadSelected()">
+					<i class="bi bi-download" aria-hidden="true"></i>
+					Download {{ selectedGroupIds().length | number }} selected
+				</button>
+			}
+			@if (downloadService.downloadCount() > 0) {
+				@if (downloadService.currentDownloadText()) {
+					<span class="hidden max-w-80 truncate text-xs font-medium opacity-75 xl:block">{{ downloadService.currentDownloadText() }}</span>
+				}
+				<div class="marquee-figure">
+					<span class="marquee-letters marquee-sm">{{ doneCount() | number }} of {{ batchCount() | number }}</span>
+					<span class="marquee-figure-label">downloaded</span>
+				</div>
+				@if (errorCount() > 0) {
+					<div class="marquee-figure">
+						<span class="marquee-letters marquee-sm marquee-red">{{ errorCount() | number }}</span>
+						<span class="marquee-figure-label">failed</span>
+					</div>
+				}
+				<button type="button" class="btn btn-sm" (click)="downloadsModal.showModal()">Downloads</button>
+			}
 		</div>
-	}
-	<div class="flex-1">
-		@if (selectedGroupIds().length > 1) {
-			<button (click)="downloadSelected()" class="btn btn-sm btn-primary text-nowrap">Download {{ selectedGroupIds().length }} Results</button>
-		}
 	</div>
-	@if (downloadService.downloadCount() > 0) {
-		<div class="text-ellipsis text-nowrap overflow-hidden whitespace-nowrap max-w-full">
-			{{ downloadService.currentDownloadText() }}
-		</div>
-	}
-	@if (downloadService.downloadCount() > 0) {
-		<div class="flex gap-2 items-center">
-			<button (click)="downloadsModal.showModal()" class="btn btn-sm btn-ghost w-[30vw] flex gap-2">
-				<div class="flex-1">
-					<progress
-						[attr.value]="downloadService.totalDownloadingPercent()"
-						max="100"
-						class="progress h-3 rounded-md"
-						[class.progress-error]="downloadService.anyErrorsExist()"></progress>
-				</div>
-				<div>
-					<i class="bi bi-info-circle text-xs"></i>
-				</div>
-			</button>
-		</div>
-	}
+</app-marquee>
 
-	<dialog #downloadsModal class="modal whitespace-normal">
-		<div class="modal-box bg-base-100 text-base-content flex flex-col gap-2 w-9/12 max-w-7xl min-h-0 overflow-y-clip">
-			<app-downloads-modal />
-		</div>
-		<form method="dialog" class="modal-backdrop">
-			<button>close</button>
-		</form>
-	</dialog>
-</div>
+<dialog #downloadsModal class="modal">
+	<div class="modal-box flex max-h-[80vh] w-11/12 max-w-3xl flex-col p-0">
+		<app-downloads-modal />
+	</div>
+	<form method="dialog" class="modal-backdrop">
+		<button>close</button>
+	</form>
+</dialog>

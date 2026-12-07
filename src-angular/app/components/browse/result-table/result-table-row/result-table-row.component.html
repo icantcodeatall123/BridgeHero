@@ -1,15 +1,25 @@
-<td>
-	<input type="checkbox" class="checkbox" (click)="$event.stopPropagation()" (focus)="rowFocused.emit()" [ngModel]="selected()" (ngModelChange)="setSelected($event)" />
+<td class="w-px">
+	<div class="flex items-center gap-2">
+		<input
+			type="checkbox"
+			class="checkbox checkbox-sm"
+			[attr.aria-label]="'Select ' + (song()[0].name ?? 'this chart')"
+			(click)="$event.stopPropagation()"
+			(focus)="rowFocused.emit()"
+			[ngModel]="selected()"
+			(ngModelChange)="setSelected($event)" />
+		@if (isInLibrary()) {
+			<span class="tooltip tooltip-right flex" data-tip="In your library">
+				<span class="bulb bulb-owned" role="img" aria-label="In your library"></span>
+			</span>
+		} @else {
+			<span class="bulb" aria-hidden="true"></span>
+		}
+	</div>
 </td>
-<td>
-	@if (isInLibrary()) {
-		<span class="inline-flex items-center gap-1 px-1.5 py-0.5 mr-2 rounded text-xs font-semibold bg-success/25 text-success" title="Already in your library">
-			<i class="bi bi-check-circle-fill"></i>
-			In Library
-		</span>
-	}
+<td class="font-medium">
 	@if (song().length > 1) {
-		<span class="rounded-sm bg-accent text-accent-content px-1 mr-1 font-bold">{{ song().length }}</span>
+		<span class="badge badge-sm badge-ghost mr-1.5 px-1.5 align-[1px]" [title]="song().length + ' charts of this song'">{{ song().length }}</span>
 	}
 	{{ song()[0].name }}
 </td>
@@ -29,11 +39,11 @@
 	<td>{{ song()[0].charter || 'Various' }}</td>
 }
 @if (hasColumn('length')) {
-	<td>{{ songLength() }}</td>
+	<td class="whitespace-nowrap">{{ songLength() }}</td>
 }
 @if (hasColumn('difficulty')) {
 	<td>{{ songDifficulty() }}</td>
 }
 @if (hasColumn('uploaded')) {
-	<td class="text-nowrap">{{ uploaded() | date: 'yyyy-MM-dd' }}</td>
+	<td class="whitespace-nowrap">{{ uploaded() | date: 'yyyy-MM-dd' }}</td>
 }

@@ -1,8 +1,10 @@
-<app-search-bar />
-<div class="flex flex-1 overflow-hidden">
-	<app-result-table #resultTable (rowClicked)="chartSidebar.onRowClicked($event)" />
-	<div #chartSidebarDiv>
-		<app-chart-sidebar #chartSidebar />
+<div class="page">
+	<app-search-bar />
+	<div class="flex min-h-0 flex-1 gap-3">
+		<app-result-table #resultTable (rowClicked)="chartSidebar.onRowClicked($event)" />
+		<aside #chartSidebarDiv class="panel flex min-h-0 shrink-0 flex-col" aria-label="Selected chart">
+			<app-chart-sidebar #chartSidebar />
+		</aside>
 	</div>
+	<app-status-bar class="mb-3" />
 </div>
-<app-status-bar />

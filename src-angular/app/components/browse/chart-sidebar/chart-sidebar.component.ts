@@ -1,6 +1,7 @@
 import { Component, DestroyRef, ElementRef, HostBinding, OnInit, Renderer2, ViewChild, signal, computed, inject, effect } from '@angular/core'
 import { ReactiveFormsModule, FormControl } from '@angular/forms'
-import { NgClass, NgStyle } from '@angular/common'
+import { DecimalPipe } from '@angular/common'
+import { RouterLink } from '@angular/router'
 
 import _ from 'lodash'
 import { Difficulty, Instrument, NotesData } from 'scan-chart'
@@ -22,8 +23,8 @@ import { ChartSidebarPreviewComponent } from './chart-sidebar-preview/chart-side
 	standalone: true,
 	imports: [
 		ReactiveFormsModule,
-		NgClass,
-		NgStyle,
+		DecimalPipe,
+		RouterLink,
 		RemoveStyleTagsPipe,
 		ChartSidebarInstrumentComponent,
 		ChartSidebarMenuComponent,
@@ -138,10 +139,7 @@ export class ChartSidebarComponent implements OnInit {
 				g => instruments.indexOf(g.instrument!),
 				g => difficulties.indexOf(g.difficulty || '(all difficulties)' as Difficulty),
 			)
-			.groupBy(
-				g => `${_.capitalize(g.instrument!)
-					} - ${_.capitalize(g.difficulty || '(all difficulties)' as Difficulty)} Issues Found:`
-			)
+			.groupBy(g => `${shortInstrumentDisplay(g.instrument)}, ${g.difficulty || 'all difficulties'}`)
 			.toPairs()
 			.map(([groupName, group]) => ({
 				groupName,
@@ -158,6 +156,14 @@ export class ChartSidebarComponent implements OnInit {
 			.value()
 	})
 
+	/** How many issues the "issues found" list shows. */
+	issueCount = computed(() =>
+		this.metadataIssues().length
+		+ this.folderIssues().length
+		+ this.globalChartIssues().length
+		+ _.sumBy(this.trackIssuesGroups(), group => group.issues.length)
+	)
+
 	boolProperties = computed(() => {
 		const chart = this.selectedChart()
 		if (!chart) return []
@@ -165,14 +171,14 @@ export class ChartSidebarComponent implements OnInit {
 		const showGuitarlikeProperties = _.intersection(this.instrumentsList(), this.guitarlikeInstruments).length > 0
 		const showDrumlikeProperties = _.intersection(this.instrumentsList(), ['drums']).length > 0
 		return _.compact([
-			showGuitarlikeProperties ? { value: notesData.hasSoloSections, text: 'Solo Sections' } : null,
+			showGuitarlikeProperties ? { value: notesData.hasSoloSections, text: 'Solo sections' } : null,
 			{ value: notesData.hasLyrics, text: 'Lyrics' },
-			showGuitarlikeProperties ? { value: notesData.hasForcedNotes, text: 'Forced Notes' } : null,
-			showGuitarlikeProperties ? { value: notesData.hasTapNotes, text: 'Tap Notes' } : null,
-			showGuitarlikeProperties ? { value: notesData.hasOpenNotes, text: 'Open Notes' } : null,
-			showDrumlikeProperties ? { value: notesData.has2xKick, text: '2x Kick' } : null,
-			showDrumlikeProperties ? { value: notesData.hasFlexLanes, text: 'Roll Lanes' } : null,
-			{ value: chart.hasVideoBackground, text: 'Video Background' },
+			showGuitarlikeProperties ? { value: notesData.hasForcedNotes, text: 'Forced notes' } : null,
+			showGuitarlikeProperties ? { value: notesData.hasTapNotes, text: 'Tap notes' } : null,
+			showGuitarlikeProperties ? { value: notesData.hasOpenNotes, text: 'Open notes' } : null,
+			showDrumlikeProperties ? { value: notesData.has2xKick, text: '2x kick' } : null,
+			showDrumlikeProperties ? { value: notesData.hasFlexLanes, text: 'Roll lanes' } : null,
+			{ value: chart.hasVideoBackground, text: 'Video background' },
 		])
 	})
 

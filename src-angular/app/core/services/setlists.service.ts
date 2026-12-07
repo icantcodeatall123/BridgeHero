@@ -192,7 +192,13 @@ export class SetlistsService {
 		this.picks.set(new Map())
 	}
 
-	async resolve() {
+	/** Looks the setlist up again but keeps every row that already resolved (and the player's edits to it). */
+	async retryErrors() {
+		const kept = new Map(this.rows().filter(r => r.status !== 'error').map(r => [r.key, r]))
+		await this.resolve(kept)
+	}
+
+	async resolve(keep?: Map<string, ReviewRow>) {
 		const games = [...this.picks()].map(([gameId, pick]) => ({ gameId, disc: pick.disc, dlc: pick.dlc }))
 		if (games.length === 0 || this.resolving()) return
 		const requestId = crypto.randomUUID()
@@ -205,7 +211,7 @@ export class SetlistsService {
 		try {
 			const songs = await window.electron.invoke.setlistsResolve({ requestId, games })
 			if (this.resolveRequestId !== requestId) return
-			this.rows.set(songs.map(s => ({ ...s, pickMd5: s.chosen?.chart.md5 ?? null })))
+			this.rows.set(songs.map(s => keep?.get(s.key) ?? { ...s, pickMd5: s.chosen?.chart.md5 ?? null }))
 			this.refreshFreeSpace()
 		} catch (err) {
 			if (this.resolveRequestId === requestId) {

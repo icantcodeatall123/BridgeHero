@@ -99,7 +99,7 @@
 									}
 									<span class="min-w-0 flex-1">
 										<span class="block font-semibold text-sm leading-tight truncate" [title]="game.name">{{ game.name }}</span>
-										<span class="block text-xs muted mt-0.5 truncate">{{ game.year }} · {{ game.developers.join(', ') }}</span>
+										<span class="block text-xs muted mt-0.5 truncate">{{ game.year }} · {{ developers(game) }}</span>
 										<span class="flex items-center gap-2 mt-1.5 text-xs tabular">
 											<span>{{ game.discCount }} songs</span>
 											@if (game.dlcCount > 0) {
@@ -175,6 +175,12 @@
 					<i class="bi bi-search text-xs opacity-60"></i>
 					<input type="search" placeholder="Filter songs" [value]="setlists.songQuery()" (input)="onSongQuery($event)" />
 				</label>
+				@if (setlists.counts().error > 0) {
+					<button class="btn btn-sm btn-ghost" (click)="setlists.retryErrors()" title="Look up the songs that failed again; matches you already have are kept">
+						<i class="bi bi-arrow-repeat"></i>
+						Retry {{ setlists.counts().error }} failed
+					</button>
+				}
 			}
 		</div>
 
@@ -236,7 +242,7 @@
 								} @else {
 									@let row = item.row;
 									@let pick = setlists.pickedCandidate(row);
-									<tr class="review-row" [class.is-selected]="row.selected">
+									<tr class="review-row" [class.row-off]="!row.selected && row.status !== 'owned'">
 										<td>
 											@if (setlists.canSelect(row) && row.status !== 'owned') {
 												<input
@@ -278,7 +284,7 @@
 														<div class="flex items-center gap-2 min-w-0">
 															@if (setlists.candidates(row).length > 1) {
 																<select
-																	class="select select-xs min-w-0 flex-1 max-w-80"
+																	class="select select-sm min-w-0 flex-1 max-w-96"
 																	[attr.aria-label]="'Chart for ' + row.title"
 																	[value]="row.pickMd5"
 																	(change)="onPickChange(row, $event)">

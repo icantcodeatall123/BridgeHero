@@ -182,6 +182,59 @@ export class SettingsService {
 		this.saveSettings()
 	}
 
+	get downloadConcurrency() {
+		return this.settings.downloadConcurrency
+	}
+	set downloadConcurrency(value: number) {
+		const clamped = Math.min(4, Math.max(1, Math.round(value)))
+		this._settings.update(s => ({ ...s!, downloadConcurrency: clamped }))
+		this.saveSettings()
+	}
+
+	// Setlists
+	get setlistFolder() {
+		return this.settings.setlistFolder
+	}
+	set setlistFolder(value: string | undefined) {
+		this._settings.update(s => ({ ...s!, setlistFolder: value }))
+		this.saveSettings()
+	}
+	get setlistDlcSubfolder() {
+		return this.settings.setlistDlcSubfolder
+	}
+	set setlistDlcSubfolder(value: boolean) {
+		this._settings.update(s => ({ ...s!, setlistDlcSubfolder: value }))
+		this.saveSettings()
+	}
+	get setlistPreferFullBand() {
+		return this.settings.setlistPreferFullBand
+	}
+	set setlistPreferFullBand(value: boolean) {
+		this._settings.update(s => ({ ...s!, setlistPreferFullBand: value }))
+		this.saveSettings()
+	}
+	get setlistAllowOtherOfficial() {
+		return this.settings.setlistAllowOtherOfficial
+	}
+	set setlistAllowOtherOfficial(value: boolean) {
+		this._settings.update(s => ({ ...s!, setlistAllowOtherOfficial: value }))
+		this.saveSettings()
+	}
+	get setlistAllowCustom() {
+		return this.settings.setlistAllowCustom
+	}
+	set setlistAllowCustom(value: boolean) {
+		this._settings.update(s => ({ ...s!, setlistAllowCustom: value }))
+		this.saveSettings()
+	}
+	get setlistSkipOwnedSongs() {
+		return this.settings.setlistSkipOwnedSongs
+	}
+	set setlistSkipOwnedSongs(value: boolean) {
+		this._settings.update(s => ({ ...s!, setlistSkipOwnedSongs: value }))
+		this.saveSettings()
+	}
+
 	get theme() {
 		return this.settings.theme
 	}

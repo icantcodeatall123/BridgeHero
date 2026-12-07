@@ -1,5 +1,6 @@
 //! Client for the Chorus Encore API (api.enchor.us) and file host (files.enchor.us).
 
+use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::Arc;
 use std::time::{Duration, Instant};
 
@@ -112,22 +113,42 @@ struct SearchResponse {
 	data: Vec<Value>,
 }
 
-/// Spaces out requests so bulk work stays polite to a community-funded server.
+const BASE_INTERVAL_MS: u64 = 120;
+const MAX_INTERVAL_MS: u64 = 2_000;
+
+/// Spaces out requests so bulk work stays polite to a community-funded server. The spacing doubles whenever the
+/// server says "too many requests" and eases back towards the base rate as requests succeed.
 struct RateLimiter {
 	next: Mutex<Instant>,
-	interval: Duration,
+	interval_ms: AtomicU64,
 }
 
 impl RateLimiter {
+	fn new() -> Self {
+		RateLimiter { next: Mutex::new(Instant::now()), interval_ms: AtomicU64::new(BASE_INTERVAL_MS) }
+	}
+
 	async fn wait(&self) {
+		let interval = Duration::from_millis(self.interval_ms.load(Ordering::Relaxed));
 		let wait_until = {
 			let mut next = self.next.lock().await;
 			let now = Instant::now();
 			let slot = (*next).max(now);
-			*next = slot + self.interval;
+			*next = slot + interval;
 			slot
 		};
 		tokio::time::sleep_until(wait_until.into()).await;
+	}
+
+	fn slow_down(&self) {
+		// A lost update between concurrent callers only nudges the spacing; no need for a CAS loop.
+		let ms = self.interval_ms.load(Ordering::Relaxed);
+		self.interval_ms.store((ms * 2).min(MAX_INTERVAL_MS), Ordering::Relaxed);
+	}
+
+	fn speed_up(&self) {
+		let ms = self.interval_ms.load(Ordering::Relaxed);
+		self.interval_ms.store(ms.saturating_sub(ms / 20).max(BASE_INTERVAL_MS), Ordering::Relaxed);
 	}
 }
 
@@ -150,7 +171,7 @@ impl Encore {
 	pub fn new(client: reqwest::Client) -> Self {
 		Encore {
 			client,
-			limiter: Arc::new(RateLimiter { next: Mutex::new(Instant::now()), interval: Duration::from_millis(120) }),
+			limiter: Arc::new(RateLimiter::new()),
 			in_flight: Arc::new(Semaphore::new(3)),
 		}
 	}
@@ -179,9 +200,11 @@ impl Encore {
 	async fn post_with_retry(&self, path: &str, body: &Value) -> Result<Vec<Value>, EncoreError> {
 		let _permit = self.in_flight.acquire().await.map_err(|e| EncoreError::Network(e.to_string()))?;
 		let mut last_err = String::new();
-		for attempt in 0..5u32 {
+		let mut retry_after: Option<Duration> = None;
+		for attempt in 0..8u32 {
 			if attempt > 0 {
-				tokio::time::sleep(Duration::from_millis(1000 * 2u64.pow(attempt - 1))).await;
+				let backoff = Duration::from_millis(1000 * 2u64.pow((attempt - 1).min(4)));
+				tokio::time::sleep(retry_after.take().unwrap_or(backoff).min(Duration::from_secs(30))).await;
 			}
 			self.limiter.wait().await;
 			let response = self
@@ -192,8 +215,21 @@ impl Encore {
 				.send()
 				.await;
 			match response {
+				Ok(r) if r.status() == reqwest::StatusCode::TOO_MANY_REQUESTS => {
+					self.limiter.slow_down();
+					retry_after = r
+						.headers()
+						.get(reqwest::header::RETRY_AFTER)
+						.and_then(|v| v.to_str().ok())
+						.and_then(|v| v.trim().parse::<u64>().ok())
+						.map(Duration::from_secs);
+					last_err = "Chorus Encore is busy (too many requests); try again in a minute".into();
+				}
 				Ok(r) if r.status().is_success() => match r.json::<SearchResponse>().await {
-					Ok(parsed) => return Ok(parsed.data),
+					Ok(parsed) => {
+						self.limiter.speed_up();
+						return Ok(parsed.data);
+					}
 					Err(e) => last_err = format!("invalid response: {e}"),
 				},
 				Ok(r) if r.status() == reqwest::StatusCode::BAD_REQUEST => {

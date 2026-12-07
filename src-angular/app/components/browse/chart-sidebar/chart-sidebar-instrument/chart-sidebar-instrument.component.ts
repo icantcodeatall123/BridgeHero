@@ -3,7 +3,7 @@ import { Component, input, computed } from '@angular/core'
 import _ from 'lodash'
 import { Instrument } from 'scan-chart'
 import { ChartData } from 'src-shared/interfaces/search.interface'
-import { instrumentToDiff } from 'src-shared/UtilFunctions'
+import { instrumentToDiff, shortInstrumentDisplay } from 'src-shared/UtilFunctions'
 
 @Component({
 	selector: 'app-chart-sidebar-instrument',
@@ -15,6 +15,11 @@ export class ChartSidebarInstrumentComponent {
 
 	chart = input.required<ChartData>()
 	instrument = input.required<Instrument | 'vocals'>()
+
+	label = computed(() => {
+		const instrument = this.instrument()
+		return instrument === 'vocals' ? 'Vocals' : shortInstrumentDisplay(instrument)
+	})
 
 	diff = computed(() => {
 		const diff = this.chart()[instrumentToDiff(this.instrument())]

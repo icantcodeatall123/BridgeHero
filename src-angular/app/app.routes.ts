@@ -1,23 +1,45 @@
 import { Routes } from '@angular/router'
 
 import { BrowseComponent } from './components/browse/browse.component'
-import { SetlistsComponent } from './components/setlists/setlists.component'
-import { LibraryComponent } from './components/library/library.component'
-import { VideoSyncComponent } from './components/video-sync/video-sync.component'
-import { ArtStudioComponent } from './components/art-studio/art-studio.component'
-import { LyricsComponent } from './components/lyrics/lyrics.component'
-import { SettingsComponent } from './components/settings/settings.component'
-import { ToolsComponent } from './components/tools/tools.component'
 
+// Browse opens first and loads with the app; the other tabs load the first time they are opened.
 export const routes: Routes = [
 	{ path: 'browse', component: BrowseComponent, data: { shouldReuse: true } },
-	{ path: 'setlists', component: SetlistsComponent, data: { shouldReuse: true } },
-	{ path: 'library', component: LibraryComponent, data: { shouldReuse: true } },
-	{ path: 'video-sync', component: VideoSyncComponent, data: { shouldReuse: true } },
-	{ path: 'art-studio', component: ArtStudioComponent, data: { shouldReuse: true } },
-	{ path: 'lyrics', component: LyricsComponent, data: { shouldReuse: true } },
-	{ path: 'tools', component: ToolsComponent, data: { shouldReuse: true } },
-	{ path: 'settings', component: SettingsComponent, data: { shouldReuse: true } },
-	{ path: 'about', redirectTo: '/browse' },
+	{
+		path: 'setlists',
+		loadComponent: () => import('./components/setlists/setlists.component').then(m => m.SetlistsComponent),
+		data: { shouldReuse: true },
+	},
+	{
+		path: 'library',
+		loadComponent: () => import('./components/library/library.component').then(m => m.LibraryComponent),
+		data: { shouldReuse: true },
+	},
+	{
+		path: 'video-sync',
+		loadComponent: () => import('./components/video-sync/video-sync.component').then(m => m.VideoSyncComponent),
+		data: { shouldReuse: true },
+	},
+	{
+		path: 'art-studio',
+		loadComponent: () => import('./components/art-studio/art-studio.component').then(m => m.ArtStudioComponent),
+		data: { shouldReuse: true },
+	},
+	{
+		path: 'lyrics',
+		loadComponent: () => import('./components/lyrics/lyrics.component').then(m => m.LyricsComponent),
+		data: { shouldReuse: true },
+	},
+	{
+		path: 'tools',
+		loadComponent: () => import('./components/tools/tools.component').then(m => m.ToolsComponent),
+		data: { shouldReuse: true },
+	},
+	{
+		path: 'settings',
+		loadComponent: () => import('./components/settings/settings.component').then(m => m.SettingsComponent),
+		data: { shouldReuse: true },
+	},
+	{ path: 'about', redirectTo: '/settings' },
 	{ path: '**', redirectTo: '/browse' },
 ]

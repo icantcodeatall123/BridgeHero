@@ -1,77 +1,46 @@
-<div
-	#resultTableDiv
-	class="basis-2/3 flex-1 overflow-y-auto scrollbar scrollbar-w-2 scrollbar-h-2 scrollbar-track-base-300 scrollbar-thumb-neutral scrollbar-thumb-rounded-full"
-	(scroll)="tableScrolled()">
-	<table id="resultTable" class="table table-zebra table-pin-rows" [class.table-xs]="settingsService.isCompactTable">
+<div #resultTableDiv class="min-w-0 flex-1 overflow-auto rounded-box border border-base-content/8 bg-base-100" (scroll)="tableScrolled()">
+	<table
+		id="resultTable"
+		class="table data-table [&_td]:px-3 [&_th]:px-3 [&_th]:py-2"
+		[ngClass]="settingsService.isCompactTable ? '[&_td]:py-1' : '[&_td]:py-2'">
 		<thead>
 			<tr>
-				<th class="collapsing" id="checkboxColumn">
-					<input type="checkbox" class="checkbox" [ngModel]="allSelected()" (ngModelChange)="setAllSelected($event)" />
+				<th class="w-px" id="checkboxColumn">
+					<div class="flex items-center gap-2">
+						<input
+							type="checkbox"
+							class="checkbox checkbox-sm"
+							aria-label="Select all loaded results"
+							title="Select all loaded results"
+							[ngModel]="allSelected()"
+							(ngModelChange)="setAllSelected($event)" />
+						<!-- keeps the header in line with the "in your library" bulb of the rows -->
+						<span class="bulb" aria-hidden="true"></span>
+					</div>
 				</th>
-				<th [ngClass]="sortDirection()" class="cursor-pointer" (click)="onColClicked('name')">
-					Name
-					@if (sortColumn() === 'name') {
-						<i class="bi bi-caret-{{ sortDirection() === 'asc' ? 'down' : 'up' }}-fill"></i>
+				<th class="min-w-40" [attr.aria-sort]="ariaSort('name')">
+					<button type="button" class="inline-flex items-center gap-1 hover:text-base-content" (click)="onColClicked('name')">
+						Name
+						@if (sortColumn() === 'name') {
+							<i class="bi bi-caret-{{ sortDirection() === 'asc' ? 'down' : 'up' }}-fill text-[0.625rem]" aria-hidden="true"></i>
+						}
+					</button>
+				</th>
+				@for (column of optionalColumns; track column.id) {
+					@if (hasColumn(column.id)) {
+						<th [attr.aria-sort]="ariaSort(column.sort)">
+							@if (column.sort) {
+								<button type="button" class="inline-flex items-center gap-1 whitespace-nowrap hover:text-base-content" (click)="sortBy(column.sort)">
+									{{ column.label }}
+									@if (sortColumn() === column.sort) {
+										<i class="bi bi-caret-{{ sortDirection() === 'asc' ? 'down' : 'up' }}-fill text-[0.625rem]" aria-hidden="true"></i>
+									}
+								</button>
+							} @else {
+								{{ column.label }}
+							}
+						</th>
 					}
-				</th>
-				@if (hasColumn('artist')) {
-					<th [ngClass]="sortDirection()" class="cursor-pointer" (click)="onColClicked('artist')">
-						Artist
-						@if (sortColumn() === 'artist') {
-							<i class="bi bi-caret-{{ sortDirection() === 'asc' ? 'down' : 'up' }}-fill"></i>
-						}
-					</th>
-				}
-				@if (hasColumn('album')) {
-					<th [ngClass]="sortDirection()" class="cursor-pointer" (click)="onColClicked('album')">
-						Album
-						@if (sortColumn() === 'album') {
-							<i class="bi bi-caret-{{ sortDirection() === 'asc' ? 'down' : 'up' }}-fill"></i>
-						}
-					</th>
-				}
-				@if (hasColumn('genre')) {
-					<th [ngClass]="sortDirection()" class="cursor-pointer" (click)="onColClicked('genre')">
-						Genre
-						@if (sortColumn() === 'genre') {
-							<i class="bi bi-caret-{{ sortDirection() === 'asc' ? 'down' : 'up' }}-fill"></i>
-						}
-					</th>
-				}
-				@if (hasColumn('year')) {
-					<th [ngClass]="sortDirection()" class="cursor-pointer" (click)="onColClicked('year')">
-						Year
-						@if (sortColumn() === 'year') {
-							<i class="bi bi-caret-{{ sortDirection() === 'asc' ? 'down' : 'up' }}-fill"></i>
-						}
-					</th>
-				}
-				@if (hasColumn('charter')) {
-					<th [ngClass]="sortDirection()" class="cursor-pointer" (click)="onColClicked('charter')">
-						Charter
-						@if (sortColumn() === 'charter') {
-							<i class="bi bi-caret-{{ sortDirection() === 'asc' ? 'down' : 'up' }}-fill"></i>
-						}
-					</th>
-				}
-				@if (hasColumn('length')) {
-					<th [ngClass]="sortDirection()" class="cursor-pointer" (click)="onColClicked('length')">
-						Length (min)
-						@if (sortColumn() === 'length') {
-							<i class="bi bi-caret-{{ sortDirection() === 'asc' ? 'down' : 'up' }}-fill"></i>
-						}
-					</th>
-				}
-				@if (hasColumn('difficulty')) {
-					<th [ngClass]="sortDirection()" class="cursor-pointer">Difficulty</th>
-				}
-				@if (hasColumn('uploaded')) {
-					<th [ngClass]="sortDirection()" class="cursor-pointer" (click)="onColClicked('modifiedTime')">
-						Upload Date
-						@if (sortColumn() === 'modifiedTime') {
-							<i class="bi bi-caret-{{ sortDirection() === 'asc' ? 'down' : 'up' }}-fill"></i>
-						}
-					</th>
 				}
 			</tr>
 		</thead>
@@ -79,14 +48,38 @@
 			@for (song of songs(); track song) {
 				<tr
 					app-result-table-row
+					class="cursor-pointer"
 					(click)="onRowClicked(song)"
 					(rowFocused)="onRowClicked(song)"
-					[class.!bg-neutral]="activeSong() === song"
-					[class.!text-neutral-content]="activeSong() === song"
+					[class.is-selected]="activeSong() === song"
 					[class.in-library-row]="isAnyVersionInLibrary(song)"
 					[song]="song"
 					[isInLibrary]="isAnyVersionInLibrary(song)"></tr>
 			}
 		</tbody>
 	</table>
+
+	@if (songs().length === 0) {
+		@if (searchService.searchLoading() || searchService.songsResponse().found === undefined) {
+			<!-- Loading: skeleton rows in the shape of the table -->
+			<div class="flex flex-col" aria-label="Loading results" role="status">
+				@for (row of skeletonRows; track row) {
+					<div class="flex h-9 items-center gap-6 border-b border-base-content/5 px-3">
+						<div class="skeleton size-5 shrink-0"></div>
+						<div class="skeleton h-3" [style.width.%]="22 + (row % 3) * 6"></div>
+						<div class="skeleton h-3" [style.width.%]="14 + (row % 2) * 5"></div>
+						<div class="skeleton h-3 w-[18%]"></div>
+					</div>
+				}
+			</div>
+		} @else {
+			<div class="flex flex-col items-center gap-2 px-6 py-16 text-center">
+				<p class="text-base font-semibold">No charts match this search</p>
+				<p class="max-w-md text-sm muted">
+					Check the spelling or try fewer words. Setting the instrument and difficulty to "Any" also widens the search. In advanced search,
+					clear the fields you don't need.
+				</p>
+			</div>
+		}
+	}
 </div>

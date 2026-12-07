@@ -11,6 +11,8 @@ import { SelectionService } from '../../../core/services/selection.service'
 import { CatalogService } from '../../../core/services/catalog.service'
 import { ResultTableRowComponent } from './result-table-row/result-table-row.component'
 
+type SortColumn = 'name' | 'artist' | 'album' | 'genre' | 'year' | 'charter' | 'length' | 'modifiedTime'
+
 @Component({
 	selector: 'app-result-table',
 	standalone: true,
@@ -45,6 +47,21 @@ export class ResultTableComponent implements AfterViewChecked {
 	songs = computed(() => this.searchService.groupedSongs())
 
 	allSelected = computed(() => this.selectionService.isAllSelected())
+
+	/** The columns after "Name", in order; each shows only when it is turned on in Settings. */
+	readonly optionalColumns: { id: string; label: string; sort: SortColumn | null }[] = [
+		{ id: 'artist', label: 'Artist', sort: 'artist' },
+		{ id: 'album', label: 'Album', sort: 'album' },
+		{ id: 'genre', label: 'Genre', sort: 'genre' },
+		{ id: 'year', label: 'Year', sort: 'year' },
+		{ id: 'charter', label: 'Charter', sort: 'charter' },
+		{ id: 'length', label: 'Length', sort: 'length' },
+		{ id: 'difficulty', label: 'Difficulty', sort: null },
+		{ id: 'uploaded', label: 'Uploaded', sort: 'modifiedTime' },
+	]
+
+	/** Placeholder rows shown while the first page of results loads. */
+	readonly skeletonRows = Array.from({ length: 14 }, (_, index) => index)
 
 	constructor() {
 		// Handle new search
@@ -188,6 +205,18 @@ export class ResultTableComponent implements AfterViewChecked {
 		this.searchService.sortColumn.set(this.sortColumn())
 		this.searchService.sortDirection.set(this.sortDirection())
 		this.searchService.reloadSearch()
+	}
+
+	sortBy(column: SortColumn | null) {
+		if (column) {
+			this.onColClicked(column)
+		}
+	}
+
+	/** The `aria-sort` value of a column header, or `null` when the results aren't sorted by it. */
+	ariaSort(column: SortColumn | null) {
+		if (column === null || this.sortColumn() !== column) { return null }
+		return this.sortDirection() === 'asc' ? 'ascending' : 'descending'
 	}
 
 	setAllSelected(value: boolean) {

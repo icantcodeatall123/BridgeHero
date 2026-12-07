@@ -1,384 +1,565 @@
-<div class="flex flex-col flex-1 overflow-hidden p-4" style="height: calc(100vh - 48px)">
-	<div class="flex justify-between items-center mb-3">
-		<div class="flex items-baseline gap-3">
-			<h2 class="text-xl font-semibold">Lyrics</h2>
-			<span class="text-sm text-base-content/60"> {{ filteredCharts().length }} of {{ chartsMissingLyrics().length }} charts missing lyrics </span>
+<div class="page pb-3">
+	<app-marquee
+		[title]="marqueeTitle()"
+		size="lg"
+		[progress]="marqueeProgress()"
+		[progressLabel]="batchRunning() ? 'Auto-add progress' : 'Lyrics progress'">
+		<div class="marquee-meta">
+			@if (batchRunning()) {
+				<div class="marquee-figure">
+					<span class="marquee-letters marquee-md">{{ batchSettled().size | number }}/{{ batchTotal() | number }}</span>
+					<span class="marquee-figure-label">auto-add</span>
+				</div>
+			} @else if (checkedCharts().length > 0) {
+				<div class="marquee-figure">
+					<span class="marquee-letters marquee-md">{{ checkedCharts().length | number }}</span>
+					<span class="marquee-figure-label">selected</span>
+				</div>
+			}
+			@if (!isLoading() || chartsMissingLyrics().length > 0) {
+				<div class="marquee-figure">
+					<span class="marquee-letters marquee-md">{{ chartsMissingLyrics().length | number }}</span>
+					<span class="marquee-figure-label">without lyrics</span>
+				</div>
+			}
 		</div>
-		<div class="flex gap-2">
-			<button class="btn btn-sm btn-primary" (click)="loadChartsMissingLyrics()" [disabled]="isLoading()">
-				<i class="bi bi-arrow-clockwise" [class.animate-spin]="isLoading()"></i>
-				Refresh
-			</button>
-		</div>
-	</div>
+	</app-marquee>
 
-	<!-- Info banner -->
-	<div class="alert alert-info mb-4">
-		<i class="bi bi-info-circle"></i>
-		<div>
-			<div class="font-semibold">Download synced lyrics from LRCLIB</div>
-			<div class="text-sm">Select a chart, search for lyrics, then download to inject them into your chart files.</div>
-		</div>
-	</div>
-
-	<!-- Error alert -->
-	@if (error()) {
-		<div class="alert alert-error mb-3">
-			<i class="bi bi-exclamation-triangle"></i>
-			<span>{{ error() }}</span>
-			<button class="btn btn-sm btn-ghost" (click)="dismissError()">
-				<i class="bi bi-x"></i>
-			</button>
-		</div>
-	}
-
-	<!-- Success alert -->
-	@if (successMessage()) {
-		<div class="alert alert-success mb-3">
-			<i class="bi bi-check-circle"></i>
-			<span>{{ successMessage() }}</span>
-			<button class="btn btn-sm btn-ghost" (click)="dismissSuccess()">
-				<i class="bi bi-x"></i>
-			</button>
-		</div>
-	}
-
-	<div class="flex gap-4 flex-1 overflow-hidden">
-		<!-- Left: Chart list -->
-		<div class="w-1/2 flex flex-col overflow-hidden">
-			<!-- Filters -->
-			<div class="flex gap-2 mb-3 items-center flex-wrap">
-				<div class="join">
+	<div class="flex-1 min-h-0 flex gap-3">
+		<!-- Charts without lyrics -->
+		<section class="panel w-[clamp(18rem,32%,25rem)] shrink-0 flex flex-col min-h-0 overflow-hidden" aria-label="Charts without lyrics">
+			<div class="flex flex-col gap-2 p-2 border-b border-base-content/8">
+				<label class="input input-sm w-full">
+					<i class="bi bi-search text-xs opacity-60" aria-hidden="true"></i>
 					<input
-						type="text"
-						placeholder="Search..."
-						class="input input-sm input-bordered join-item w-40"
+						type="search"
+						placeholder="Filter by song or artist"
+						aria-label="Filter charts"
 						[ngModel]="filterQuery()"
 						(ngModelChange)="onFilterQueryChange($event)" />
-					@if (filterQuery()) {
-						<button class="btn btn-sm btn-ghost join-item" (click)="onFilterQueryChange('')">
-							<i class="bi bi-x"></i>
-						</button>
-					}
+				</label>
+				<div class="flex gap-2">
+					<select class="select select-sm flex-1 min-w-0" aria-label="Artist" [ngModel]="filterArtist()" (ngModelChange)="onFilterArtistChange($event)">
+						<option value="">All artists</option>
+						@for (artist of artistOptions(); track artist) {
+							<option [value]="artist">{{ artist }}</option>
+						}
+					</select>
+					<select class="select select-sm w-28" aria-label="Sort by" [ngModel]="sortField()" (ngModelChange)="onSortFieldChange($event)">
+						<option value="artist">By artist</option>
+						<option value="name">By song</option>
+					</select>
+					<button
+						class="btn btn-sm btn-ghost btn-square"
+						(click)="toggleSortDirection()"
+						[title]="sortDirection() === 'asc' ? 'A to Z (click for Z to A)' : 'Z to A (click for A to Z)'"
+						[attr.aria-label]="sortDirection() === 'asc' ? 'Sorted A to Z, switch to Z to A' : 'Sorted Z to A, switch to A to Z'">
+						<i class="bi" [class.bi-sort-alpha-down]="sortDirection() === 'asc'" [class.bi-sort-alpha-up]="sortDirection() === 'desc'"></i>
+					</button>
 				</div>
-				<select class="select select-sm select-bordered w-40" [ngModel]="filterArtist()" (ngModelChange)="onFilterArtistChange($event)">
-					<option value="">All Artists</option>
-					@for (artist of artistOptions(); track artist) {
-						<option [value]="artist">{{ artist }}</option>
-					}
-				</select>
-				<select class="select select-sm select-bordered w-28" [ngModel]="sortField()" (ngModelChange)="sortField.set($event); applyFilter()">
-					<option value="artist">Sort: Artist</option>
-					<option value="name">Sort: Song</option>
-				</select>
-				<button class="btn btn-sm btn-ghost" (click)="toggleSortDirection()">
-					<i class="bi" [class.bi-sort-alpha-down]="sortDirection() === 'asc'" [class.bi-sort-alpha-up]="sortDirection() === 'desc'"></i>
-				</button>
-				@if (filterQuery() || filterArtist()) {
-					<button class="btn btn-sm btn-ghost" (click)="clearFilters()"><i class="bi bi-x-circle"></i> Clear</button>
-				}
 			</div>
 
-			<!-- Loading -->
-			@if (isLoading()) {
-				<div class="flex-1 flex items-center justify-center">
-					<span class="loading loading-spinner loading-lg"></span>
-				</div>
+			<!-- Batch toolbar -->
+			<div class="flex items-center gap-2 px-3 min-h-10 border-b border-base-content/8 text-sm">
+				@if (batchRunning()) {
+					<span class="bulb bulb-half" aria-hidden="true"></span>
+					<span class="tabular truncate flex-1" role="status">Adding lyrics {{ batchPosition() | number }} of {{ batchTotal() | number }}</span>
+				} @else if (checkedCharts().length > 0) {
+					<span class="tabular">{{ checkedCharts().length | number }} selected</span>
+					<button class="btn btn-xs btn-ghost" (click)="clearChecked()">Clear</button>
+					<span class="flex-1"></span>
+					<button
+						class="btn btn-sm btn-primary"
+						(click)="batchDownload()"
+						[disabled]="!!batchBlockedReason()"
+						[title]="batchBlockedReason() ?? 'Write the first LRCLIB match into each selected .chart chart'">
+						<i class="bi bi-download" aria-hidden="true"></i>
+						Auto-add
+					</button>
+				} @else {
+					<span class="muted tabular truncate flex-1">
+						@if (filterQuery() || filterArtist()) {
+							{{ filteredCharts().length | number }} of {{ chartsMissingLyrics().length | number }} shown
+						} @else {
+							Tick charts to fill many at once
+						}
+					</span>
+					@if (filterQuery() || filterArtist()) {
+						<button class="btn btn-xs btn-ghost" (click)="clearFilters()">Clear filters</button>
+					}
+					<button class="btn btn-xs btn-ghost" (click)="loadChartsMissingLyrics()" [disabled]="isLoading()" title="Reload the list from your library">
+						<i class="bi bi-arrow-clockwise" aria-hidden="true"></i>
+						Refresh
+					</button>
+				}
+			</div>
+			@if (checkedCharts().length > 0 && !batchRunning()) {
+				<p class="px-3 py-1.5 text-xs muted border-b border-base-content/8">
+					Auto-add writes the first LRCLIB match with no offset, and only into .chart files.
+					@if (checkedCharts().length > eligibleChecked().length) {
+						{{ checkedCharts().length - eligibleChecked().length | number }} MIDI or .sng
+						{{ checkedCharts().length - eligibleChecked().length === 1 ? 'chart' : 'charts' }} will be skipped.
+					}
+				</p>
 			}
 
-			<!-- Empty state -->
-			@if (!isLoading() && chartsMissingLyrics().length === 0) {
-				<div class="flex-1 flex flex-col items-center justify-center">
-					<i class="bi bi-music-note-beamed text-6xl text-base-content/20 mb-4"></i>
-					<h3 class="text-lg font-semibold mb-2">All Charts Have Lyrics!</h3>
-					<p class="text-base-content/60">No charts are missing lyrics, or your library hasn't been scanned yet.</p>
-				</div>
-			}
-
-			<!-- No results -->
-			@if (!isLoading() && chartsMissingLyrics().length > 0 && filteredCharts().length === 0) {
-				<div class="flex-1 flex flex-col items-center justify-center">
-					<i class="bi bi-search text-4xl text-base-content/20 mb-4"></i>
-					<p class="text-base-content/60 mb-2">No charts match your filters</p>
-					<button class="btn btn-sm btn-ghost" (click)="clearFilters()">Clear Filters</button>
-				</div>
-			}
-
-			<!-- Chart list -->
-			@if (!isLoading() && filteredCharts().length > 0) {
-				<div class="flex-1 overflow-y-auto scrollbar scrollbar-w-2 scrollbar-track-base-300 scrollbar-thumb-neutral scrollbar-thumb-rounded-full">
-					@for (chart of filteredCharts(); track chart) {
-						<div
-							class="flex items-center gap-3 p-3 rounded-lg cursor-pointer transition-colors mb-1"
-							[class.bg-base-200]="selectedChart()?.chartId !== chart.chartId"
-							[class.bg-primary]="selectedChart()?.chartId === chart.chartId"
-							[class.hover:bg-base-300]="selectedChart()?.chartId !== chart.chartId"
-							(click)="selectChart(chart)">
-							<div class="flex-1 min-w-0">
-								<div class="font-medium truncate">{{ chart.chartName }}</div>
-								<div class="text-sm text-base-content/60 truncate">{{ chart.chartArtist }}</div>
-							</div>
-							<div class="text-xs text-base-content/50">
-								{{ formatDuration(chart.songLength) }}
-							</div>
-						</div>
+			<!-- Batch report -->
+			@if (!batchRunning() && batchReport(); as report) {
+				<div class="px-3 py-2 border-b border-base-content/8 text-sm" role="status">
+					<div class="flex items-center gap-2">
+						<span class="bulb" [class.bulb-lit]="report.failed === 0" [class.bulb-struck]="report.failed > 0" aria-hidden="true"></span>
+						<span class="tabular flex-1 min-w-0 truncate">
+							{{ report.success | number }} added
+							@if (report.skipped > 0) {
+								<span class="muted" title="MIDI and .sng charts, or charts that already had lyrics"> · {{ report.skipped | number }} skipped</span>
+							}
+							@if (report.failed > 0) {
+								· {{ report.failed | number }} failed
+							}
+						</span>
+						<button class="btn btn-xs btn-ghost btn-square" (click)="dismissBatchReport()" aria-label="Dismiss"><i class="bi bi-x-lg"></i></button>
+					</div>
+					@if (report.failed > 0 || report.skipped > 0) {
+						<p class="text-xs muted mt-1">
+							The rest stay ticked. Open one to search with other words or add it to a MIDI chart by hand.
+						</p>
 					}
 				</div>
 			}
-		</div>
 
-		<!-- Right: Search and results -->
-		<div class="w-1/2 flex flex-col overflow-hidden border-l border-base-300 pl-4">
-			<!-- No chart selected -->
-			@if (!selectedChart()) {
-				<div class="flex-1 flex flex-col items-center justify-center">
-					<i class="bi bi-arrow-left text-4xl text-base-content/20 mb-4"></i>
-					<p class="text-base-content/60">Select a chart to search for lyrics</p>
-				</div>
-			}
+			<div class="flex-1 min-h-0 overflow-y-auto">
+				<table class="table table-sm data-table">
+					<thead>
+						<tr>
+							<th class="w-8 pr-0">
+								<input
+									type="checkbox"
+									class="checkbox checkbox-xs"
+									aria-label="Select all shown charts"
+									[checked]="allVisibleChecked()"
+									[disabled]="filteredCharts().length === 0"
+									(change)="setVisibleChecked($any($event.target).checked)" />
+							</th>
+							<th class="w-6 px-1"><span class="sr-only">Status</span></th>
+							<th>Song</th>
+							<th class="w-14 text-right">Length</th>
+						</tr>
+					</thead>
+					<tbody>
+						@if (isLoading() && chartsMissingLyrics().length === 0) {
+							@for (i of skeletonRows; track i) {
+								<tr aria-hidden="true">
+									<td class="pr-0"></td>
+									<td class="px-1"><span class="bulb bulb-hollow opacity-40"></span></td>
+									<td>
+										<div class="sk" [style.width.%]="40 + ((i * 37) % 45)"></div>
+										<div class="sk mt-1.5 opacity-60" [style.width.%]="25 + ((i * 23) % 30)"></div>
+									</td>
+									<td><div class="sk ml-auto w-8"></div></td>
+								</tr>
+							}
+						} @else {
+							@for (chart of filteredCharts(); track chart.chartId; let i = $index) {
+								<tr class="chart-row cursor-pointer" [class.is-selected]="selectedChart()?.chartId === chart.chartId" (click)="selectChart(chart)">
+									<td class="pr-0">
+										<input
+											type="checkbox"
+											class="checkbox checkbox-xs checkbox-primary"
+											[checked]="isChecked(chart)"
+											[attr.aria-label]="'Select ' + chart.chartName"
+											(click)="onCheck(chart, i, $event)" />
+									</td>
+									<td class="px-1">
+										<span class="bulb" [class]="bulbClass(chart)" role="img" [attr.aria-label]="bulbLabel(chart)" [title]="bulbLabel(chart)"></span>
+									</td>
+									<td class="max-w-0">
+										<button
+											type="button"
+											class="block w-full text-left truncate text-sm font-medium cursor-pointer"
+											[title]="chart.chartName"
+											[attr.aria-current]="selectedChart()?.chartId === chart.chartId ? 'true' : null">
+											{{ chart.chartName }}
+										</button>
+										<div class="truncate text-xs muted" [title]="chart.chartArtist">{{ chart.chartArtist }}</div>
+									</td>
+									<td class="text-right text-xs muted tabular">
+										<div>{{ chart.songLength ? formatDuration(chart.songLength) : '' }}</div>
+										@if (chart.chartType) {
+											<div title="Chart file type">.{{ chart.chartType }}</div>
+										}
+									</td>
+								</tr>
+							} @empty {
+								<tr>
+									<td colspan="4" class="py-10 text-center text-sm muted">
+										@if (chartsMissingLyrics().length === 0) {
+											No charts are missing lyrics.
+										} @else {
+											No charts match this filter.
+											<button class="link" (click)="clearFilters()">Clear filters</button>
+										}
+									</td>
+								</tr>
+							}
+						}
+					</tbody>
+				</table>
+			</div>
+		</section>
 
-			<!-- Chart selected -->
-			@if (selectedChart()) {
-				<div class="flex flex-col flex-1 overflow-hidden">
-					<!-- Selected chart info -->
-					<div class="bg-base-200 rounded-lg p-3 mb-4">
-						<div class="flex justify-between items-start">
-							<div>
-								<div class="font-semibold">{{ selectedChart()!.chartName }}</div>
-								<div class="text-sm text-base-content/60">{{ selectedChart()!.chartArtist }}</div>
-								@if (selectedChart()!.chartAlbum) {
-									<div class="text-xs text-base-content/50 mt-1">{{ selectedChart()!.chartAlbum }}</div>
-								}
-							</div>
-							<button class="btn btn-sm btn-ghost" (click)="clearSelection()">
-								<i class="bi bi-x"></i>
-							</button>
-						</div>
+		<!-- Work area -->
+		<section class="panel flex-1 min-w-0 min-h-0 flex flex-col overflow-hidden" aria-label="Lyrics for the selected chart">
+			@if (selectedChart(); as chart) {
+				<div class="flex items-start gap-3 px-4 py-3 border-b border-base-content/8">
+					<div class="min-w-0 flex-1">
+						<p class="text-sm truncate" [title]="chart.chartArtist + ' - ' + chart.chartName">
+							<span class="font-semibold">{{ chart.chartName }}</span>
+							<span class="muted"> by {{ chart.chartArtist }}</span>
+							@if (chart.chartAlbum) {
+								<span class="muted"> · {{ chart.chartAlbum }}</span>
+							}
+							@if (chart.songLength) {
+								<span class="muted tabular"> · {{ formatDuration(chart.songLength) }}</span>
+							}
+						</p>
+						<p class="text-xs muted truncate mt-0.5" [title]="chart.chartPath">{{ chart.chartPath }}</p>
 					</div>
-					<!-- Search form -->
-					<div class="flex gap-2 mb-4">
+					<button class="btn btn-sm btn-ghost btn-square" (click)="clearSelection()" aria-label="Close this chart" title="Close">
+						<i class="bi bi-x-lg"></i>
+					</button>
+				</div>
+
+				<!-- Search -->
+				<div class="flex flex-wrap items-center gap-2 px-4 pt-3">
+					<label class="input input-sm flex-1 min-w-40">
+						<span class="text-xs muted">Artist</span>
 						<input
 							type="text"
-							placeholder="Artist"
-							class="input input-sm input-bordered flex-1"
 							[ngModel]="searchArtist()"
 							(ngModelChange)="onSearchArtistChange($event)"
 							(keyup.enter)="searchLyrics()" />
+					</label>
+					<label class="input input-sm flex-1 min-w-40">
+						<span class="text-xs muted">Title</span>
 						<input
 							type="text"
-							placeholder="Title"
-							class="input input-sm input-bordered flex-1"
 							[ngModel]="searchTitle()"
 							(ngModelChange)="onSearchTitleChange($event)"
 							(keyup.enter)="searchLyrics()" />
-						<button class="btn btn-sm btn-primary" (click)="searchLyrics()" [disabled]="isSearching()">
-							@if (!isSearching()) {
-								<i class="bi bi-search"></i>
-							}
+					</label>
+					<button class="btn btn-sm" (click)="searchLyrics()" [disabled]="isSearching()">
+						<i class="bi bi-search" aria-hidden="true"></i>
+						{{ isSearching() ? 'Searching…' : 'Search LRCLIB' }}
+					</button>
+				</div>
+
+				@if (error()) {
+					<div role="alert" class="flex items-start gap-2 rounded-box bg-base-300 px-3 py-2 mx-4 mt-3 text-sm">
+						<span class="bulb bulb-struck mt-1" aria-hidden="true"></span>
+						<span class="flex-1 min-w-0 break-words select-text">{{ error() }}</span>
+						<button class="btn btn-xs btn-ghost btn-square" (click)="dismissError()" aria-label="Dismiss"><i class="bi bi-x-lg"></i></button>
+					</div>
+				}
+				@if (successMessage()) {
+					<div role="status" class="flex items-start gap-2 rounded-box bg-base-300 px-3 py-2 mx-4 mt-3 text-sm">
+						<span class="bulb bulb-lit mt-1" aria-hidden="true"></span>
+						<span class="flex-1 min-w-0">{{ successMessage() }}</span>
+						<button class="btn btn-xs btn-ghost btn-square" (click)="dismissSuccess()" aria-label="Dismiss"><i class="bi bi-x-lg"></i></button>
+					</div>
+				}
+
+				<div class="@container flex-1 min-h-0 px-4 py-3">
+					<div class="grid h-full gap-3 grid-rows-[minmax(0,2fr)_minmax(0,3fr)] @3xl:grid-rows-1 @3xl:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
+						<!-- Results -->
+						<div class="min-h-0 overflow-y-auto">
 							@if (isSearching()) {
-								<span class="loading loading-spinner loading-xs"></span>
-							}
-							Search
-						</button>
-					</div>
-					<!-- Search results -->
-					<div class="flex-1 overflow-y-auto scrollbar scrollbar-w-2 scrollbar-track-base-300 scrollbar-thumb-neutral scrollbar-thumb-rounded-full">
-						<!-- No results message -->
-						@if (searchResults().length === 0 && !isSearching()) {
-							<div class="text-center text-base-content/60 py-8">
-								<i class="bi bi-search text-3xl mb-2"></i>
-								<p>Search LRCLIB for synced lyrics</p>
-							</div>
-						}
-						<!-- Results list -->
-						@for (lyrics of searchResults(); track lyrics) {
-							<div
-								class="p-3 rounded-lg mb-2 cursor-pointer transition-colors"
-								[class.bg-base-200]="selectedLyrics()?.id !== lyrics.id"
-								[class.bg-primary]="selectedLyrics()?.id === lyrics.id"
-								[class.hover:bg-base-300]="selectedLyrics()?.id !== lyrics.id"
-								(click)="selectLyrics(lyrics)">
-								<div class="flex justify-between items-start mb-1">
-									<div class="font-medium">{{ lyrics.trackName }}</div>
-									@if (lyrics.syncedLyrics) {
-										<span class="badge badge-sm badge-success">Synced</span>
-									}
-								</div>
-								<div class="text-sm text-base-content/60">{{ lyrics.artistName }}</div>
-								@if (lyrics.albumName) {
-									<div class="text-xs text-base-content/50">{{ lyrics.albumName }}</div>
-								}
-								<div class="flex gap-3 text-xs text-base-content/50 mt-2">
-									<span><i class="bi bi-clock"></i> {{ formatLyricsDuration(lyrics.duration) }}</span>
-								</div>
-								@if (lyrics.syncedLyrics) {
-									<div class="text-xs text-base-content/40 mt-2 truncate">
-										{{ getLyricsPreview(lyrics.syncedLyrics) }}
-									</div>
-								}
-							</div>
-						}
-					</div>
-					<!-- Download button -->
-					@if (selectedLyrics()) {
-						<div class="pt-4 border-t border-base-300 mt-4">
-							<!-- Sync Tool -->
-							@if (!showSyncTool() && !offsetConfirmed()) {
-								<div class="mb-4 p-3 bg-base-200 rounded-lg">
-									<button class="btn btn-sm btn-outline w-full" (click)="openSyncTool()">
-										<i class="bi bi-music-note-beamed"></i>
-										Open Sync Tool (Recommended)
-									</button>
-									<div class="text-xs text-base-content/50 mt-1 text-center">Sync lyrics timing with the audio before adding</div>
-								</div>
-							}
-							<!-- Sync Tool Panel -->
-							@if (showSyncTool()) {
-								<div class="mb-4 p-3 bg-base-200 rounded-lg">
-									<div class="flex justify-between items-center mb-3">
-										<span class="font-medium text-sm">Sync Tool</span>
-										<button class="btn btn-xs btn-ghost" (click)="closeSyncTool()">
-											<i class="bi bi-x"></i>
-										</button>
-									</div>
-									<!-- Vocals track badge -->
-									@if (hasVocalsTrack()) {
-										<div class="mb-3">
-											<span class="badge badge-success gap-1">
-												<i class="bi bi-mic-fill"></i>
-												Vocals track detected
-											</span>
-											@if (detectedVocalStartMs() !== null) {
-												<span class="text-xs text-base-content/60 ml-2"> Audio starts at {{ (detectedVocalStartMs()! / 1000).toFixed(1) }}s </span>
-											}
-										</div>
-									}
-									<!-- Auto-calculated offset notice -->
-									@if (detectedVocalStartMs() !== null) {
-										<div class="alert alert-info py-2 mb-3">
-											<i class="bi bi-magic"></i>
-											<div class="text-sm">
-												<strong>Auto-detected: First lyric at {{ (syncTargetTime() / 1000).toFixed(1) }}s</strong>
-												<div class="text-xs">Use the slider below to fine-tune, then preview to verify.</div>
+								<ul class="flex flex-col gap-1" aria-hidden="true">
+									@for (i of [1, 2, 3, 4]; track i) {
+										<li class="flex gap-3 p-2">
+											<span class="bulb bulb-hollow opacity-40 mt-1"></span>
+											<div class="flex-1">
+												<div class="sk" [style.width.%]="45 + ((i * 29) % 35)"></div>
+												<div class="sk mt-2 w-1/3 opacity-60"></div>
+												<div class="sk mt-2 w-2/3 opacity-60"></div>
 											</div>
-										</div>
+										</li>
 									}
-									@if (!audioSrc()) {
-										<div class="alert alert-warning text-sm py-2 mb-3">
-											<i class="bi bi-exclamation-triangle"></i>
-											<span>No audio file found in chart folder</span>
-										</div>
-									}
-									<!-- Audio Player (hidden) -->
-									@if (audioSrc()) {
-										<audio #audioPlayer [src]="audioSrc()" class="hidden" (error)="onAudioError($event)" (loadeddata)="onAudioLoaded()"></audio>
-									}
-									@if (audioSrc()) {
-										<div>
-											<!-- First lyrics preview -->
-											@if (lyricsPreviewLines().length > 0) {
-												<div class="mb-3">
-													<div class="text-xs text-base-content/60 mb-1">First lyric: "{{ lyricsPreviewLines()[0].text }}"</div>
-													<div class="text-xs text-base-content/50">LRC timestamp: {{ formatTime(lyricsPreviewLines()[0].time / 1000) }}</div>
-												</div>
-											}
-											<!-- Sync Target Slider -->
-											<div class="mb-4">
-												<div class="flex justify-between items-center mb-1">
-													<label class="text-sm font-medium">When should this lyric appear?</label>
-													<span class="text-sm font-mono text-primary">{{ formatTime(syncTargetTime() / 1000) }}</span>
-												</div>
-												<input
-													type="range"
-													[min]="0"
-													[max]="maxSyncTime()"
-													step="100"
-													class="range range-sm range-primary"
-													[ngModel]="syncTargetTime()"
-													(ngModelChange)="onSyncTargetChange($event)" />
-												<div class="flex justify-between text-xs text-base-content/50 mt-1">
-													<span>0:00</span>
-													<span>{{ formatTime(maxSyncTime() / 1000) }}</span>
-												</div>
-											</div>
-											<!-- Preview Controls -->
-											<div class="flex gap-2 mb-3">
-												<button class="btn btn-sm btn-primary flex-1" (click)="previewFromTarget()" [disabled]="!audioLoaded()">
-													<i class="bi bi-play-fill"></i>
-													Preview from {{ formatTime(syncTargetTime() / 1000) }}
-												</button>
-												<button class="btn btn-sm btn-secondary" (click)="stopPreview()" [disabled]="!isPlaying()">
-													<i class="bi bi-stop-fill"></i>
-												</button>
-											</div>
-											<!-- Current playback position -->
-											@if (isPlaying() || currentTime() > 0) {
-												<div class="text-center text-sm font-mono mb-3">Playing: {{ formatTime(currentTime()) }}</div>
-											}
-											@if (!audioLoaded() && !audioError()) {
-												<div class="text-xs text-base-content/50 mt-1">Loading audio...</div>
-											}
-											@if (audioError()) {
-												<div class="text-xs text-error mt-1">
-													{{ audioError() }}
-												</div>
-											}
-											<!-- Calculated Offset Display -->
-											<div class="bg-base-300 rounded-lg p-3 mb-3">
-												<div class="text-center">
-													<div class="text-xs text-base-content/60">First lyric will appear at</div>
-													<div class="text-2xl font-bold text-primary">{{ formatTime(syncTargetTime() / 1000) }}</div>
-													@if (lyricsPreviewLines().length > 0) {
-														<div class="text-xs text-base-content/50 mt-1">
-															LRC original: {{ formatTime(lyricsPreviewLines()[0].time / 1000) }} → Adjusted: {{ formatTime(syncTargetTime() / 1000) }}
-														</div>
+								</ul>
+							} @else if (searchResults().length > 0) {
+								<ul class="flex flex-col gap-1" role="listbox" aria-label="LRCLIB results">
+									@for (lyrics of searchResults(); track lyrics.id) {
+										<li
+											class="result-row flex items-start gap-3 p-2 rounded-box cursor-pointer"
+											role="option"
+											tabindex="0"
+											[attr.aria-selected]="selectedLyrics()?.id === lyrics.id"
+											(click)="selectLyrics(lyrics)"
+											(keydown.enter)="selectLyrics(lyrics)"
+											(keydown.space)="$event.preventDefault(); selectLyrics(lyrics)">
+											<span
+												class="bulb mt-1"
+												[class.bulb-lit]="!!lyrics.syncedLyrics"
+												[class.bulb-hollow]="!lyrics.syncedLyrics"
+												role="img"
+												[attr.aria-label]="lyrics.syncedLyrics ? 'Synced line by line' : 'No timing'"
+												[title]="lyrics.syncedLyrics ? 'Synced line by line' : 'No timing'"></span>
+											<div class="min-w-0 flex-1">
+												<div class="text-sm font-medium truncate" [title]="lyrics.trackName">{{ lyrics.trackName }}</div>
+												<div class="text-xs muted truncate">
+													{{ lyrics.artistName }}
+													@if (lyrics.albumName) {
+														· {{ lyrics.albumName }}
 													}
 												</div>
+												<div class="flex flex-wrap items-center gap-x-3 gap-y-0.5 text-xs mt-1 tabular">
+													<span class="muted">{{ formatLyricsDuration(lyrics.duration) }}</span>
+													@if (lengthNote(lyrics); as note) {
+														@if (note.match) {
+															<span class="inline-flex items-center gap-1.5"><span class="bulb bulb-owned size-2" aria-hidden="true"></span>{{ note.text }}</span>
+														} @else {
+															<span class="muted">{{ note.text }}</span>
+														}
+													}
+													@if (!lyrics.syncedLyrics) {
+														<span class="muted">Plain text only</span>
+													}
+												</div>
+												@if (lyrics.syncedLyrics) {
+													<div class="text-xs muted truncate mt-1">{{ getLyricsPreview(lyrics.syncedLyrics) }}</div>
+												}
 											</div>
-											<!-- Accept Button -->
-											<button class="btn btn-accent w-full" (click)="acceptSyncTiming()">
-												<i class="bi bi-check-lg"></i>
-												Accept This Timing
-											</button>
-										</div>
+										</li>
 									}
+								</ul>
+								<p class="text-xs muted mt-2 px-2">
+									From <button class="link" (click)="previewLyrics(searchResults()[0])">LRCLIB</button>, the free library of synced lyrics.
+								</p>
+							} @else if (!hasSearched()) {
+								<div class="py-6 px-2 text-sm muted">
+									<p>Search LRCLIB with the chart's artist and title, or edit them first.</p>
+									<p class="mt-1">A lit bulb marks lyrics timed line by line: only those can be added.</p>
 								</div>
 							}
-							<!-- After accepting, show confirmed offset -->
-							@if (!showSyncTool() && offsetConfirmed()) {
-								<div class="mb-4 p-3 bg-base-200 rounded-lg">
-									<div class="flex justify-between items-center">
-										<div>
-											<div class="text-sm font-medium">Timing Confirmed</div>
-											<div class="text-xs text-base-content/60">First lyric at {{ formatTime(syncTargetTime() / 1000) }}</div>
+						</div>
+
+						<!-- Synced preview -->
+						@if (selectedLyrics()) {
+							<div class="min-h-0 flex flex-col overflow-y-auto rounded-box bg-base-300">
+								<div class="flex flex-wrap items-center gap-2 px-3 pt-3">
+									<button
+										class="btn btn-sm"
+										(click)="previewFromTarget()"
+										[disabled]="!audioLoaded()"
+										[title]="audioLoaded() ? 'Play from just before the first line' : 'The song audio is not loaded'">
+										<i class="bi bi-play-fill" aria-hidden="true"></i>
+										Play from first line
+									</button>
+									<button class="btn btn-sm btn-ghost btn-square" (click)="stopPreview()" [disabled]="!isPlaying()" aria-label="Stop" title="Stop">
+										<i class="bi bi-stop-fill"></i>
+									</button>
+									<span class="text-sm tabular">{{ formatTime(currentTime()) }}</span>
+									<span class="flex-1"></span>
+									<span class="text-xs muted">
+										@if (loadingAudio()) {
+											Loading the song…
+										} @else if (audioError()) {
+											{{ audioError() }}
+										} @else if (audioLoaded()) {
+											{{ hasVocalsTrack() ? 'Playing the vocals track' : 'Playing the song' }}
+										}
+									</span>
+								</div>
+
+								<div class="px-3 pt-3">
+									<div class="flex flex-wrap items-center gap-2">
+										<span class="text-sm font-medium">Offset</span>
+										<div class="join" role="group" aria-label="Lyrics offset">
+											<button class="btn btn-xs join-item tabular" (click)="nudgeOffset(-500)" aria-label="Show lyrics 0.5 seconds earlier">−0.5</button>
+											<button class="btn btn-xs join-item tabular" (click)="nudgeOffset(-100)" aria-label="Show lyrics 0.1 seconds earlier">−0.1</button>
+											<label class="input input-xs join-item w-20">
+												<input
+													type="number"
+													step="0.05"
+													class="tabular text-center"
+													aria-label="Offset in seconds"
+													[value]="(offsetMs() / 1000).toFixed(2)"
+													(change)="onOffsetSecondsChange($any($event.target).value)" />
+												<span class="muted">s</span>
+											</label>
+											<button class="btn btn-xs join-item tabular" (click)="nudgeOffset(100)" aria-label="Show lyrics 0.1 seconds later">+0.1</button>
+											<button class="btn btn-xs join-item tabular" (click)="nudgeOffset(500)" aria-label="Show lyrics 0.5 seconds later">+0.5</button>
 										</div>
-										<button class="btn btn-sm btn-ghost" (click)="openSyncTool()"><i class="bi bi-pencil"></i> Adjust</button>
+										<button class="btn btn-xs btn-ghost" (click)="setOffsetMs(0)" [disabled]="offsetMs() === 0" title="Use LRCLIB's timing as is">Reset</button>
+										@if (detectedVocalStartMs() !== null) {
+											<button class="btn btn-xs btn-ghost" (click)="useDetectedTiming()" title="Start the first line where singing starts in the vocals track">
+												Match vocals
+											</button>
+										}
+									</div>
+									<p class="text-xs muted mt-1">
+										@if (offsetMs() > 0) {
+											Lyrics show {{ formatOffset(offsetMs()) }} later than LRCLIB's timing.
+										} @else if (offsetMs() < 0) {
+											Lyrics show {{ formatOffset(-offsetMs()) }} earlier than LRCLIB's timing.
+										} @else {
+											Using LRCLIB's timing as is.
+										}
+										@if (detectedVocalStartMs() !== null) {
+											Singing starts at {{ (detectedVocalStartMs()! / 1000).toFixed(1) }} s in the vocals track.
+										}
+										Play it and nudge until the lit line follows the singer.
+									</p>
+									<div class="flex items-center gap-3 mt-2">
+										<label for="lyrics-first-line-at" class="text-xs muted shrink-0">First line at</label>
+										<input
+											id="lyrics-first-line-at"
+											type="range"
+											min="0"
+											[max]="Math.max(maxSyncTime(), syncTargetTime())"
+											step="100"
+											class="range range-xs range-primary flex-1"
+											[ngModel]="syncTargetTime()"
+											(ngModelChange)="onSyncTargetChange($event)"
+											[disabled]="lyricsPreviewLines().length === 0" />
+										<span class="text-xs tabular w-12 text-right">{{ formatTime(syncTargetTime() / 1000) }}</span>
 									</div>
 								</div>
-							}
-							<div class="flex gap-2">
-								<button class="btn btn-primary flex-1" (click)="downloadLyrics()" [disabled]="isDownloading()">
-									@if (!isDownloading()) {
-										<i class="bi bi-download"></i>
+
+								<ol #linesBox class="relative flex-1 min-h-24 overflow-y-auto mt-2 px-1.5 pb-2" aria-label="Synced lyrics preview">
+									@for (line of lyricsPreviewLines(); track $index) {
+										<li [attr.data-line]="$index">
+											<button
+												type="button"
+												class="line w-full flex items-baseline gap-3 text-left text-sm px-2 py-1 rounded-sm"
+												[class.is-current]="$index === currentLineIndex()"
+												[class.is-past]="$index < currentLineIndex()"
+												[attr.aria-current]="$index === currentLineIndex() ? 'true' : null"
+												[disabled]="!audioLoaded()"
+												[title]="audioLoaded() ? 'Play from this line' : ''"
+												(click)="playFromLine(line)">
+												<span class="line-time tabular text-xs muted w-12 shrink-0">{{ formatTime(Math.max(0, line.time + offsetMs()) / 1000) }}</span>
+												<span class="min-w-0">{{ line.text }}</span>
+											</button>
+										</li>
+									} @empty {
+										<li class="px-2 py-6 text-sm muted text-center">
+											This result has no timed lines, so it can't be previewed or added. Pick one with a lit bulb.
+										</li>
 									}
-									@if (isDownloading()) {
-										<span class="loading loading-spinner loading-sm"></span>
-									}
-									{{ isDownloading() ? 'Adding Lyrics...' : 'Add Lyrics to Chart' }}
-								</button>
+								</ol>
 							</div>
-							<div class="text-xs text-base-content/50 mt-2 text-center">This will add lyric events to the chart file</div>
+						} @else {
+							<div class="min-h-0 overflow-y-auto rounded-box bg-base-300 p-4 text-sm muted">
+								<p>Pick a result to preview it against the song.</p>
+								<p class="mt-1">
+									Bridge Hero plays the chart's audio and lights each line as it is sung, so you can fix the timing before anything is written.
+								</p>
+							</div>
+						}
+					</div>
+				</div>
+
+				<!-- Action bar -->
+				<div class="border-t border-base-content/8 px-4 py-3">
+					@if (isDownloading()) {
+						<div role="status">
+							<div class="flex justify-between gap-3 text-sm">
+								<span class="truncate">{{ progress()?.message || 'Adding lyrics…' }}</span>
+								@if (progress()?.percent) {
+									<span class="tabular muted">{{ progress()!.percent | number: '1.0-0' }}%</span>
+								}
+							</div>
+							<progress class="progress progress-primary w-full mt-1" max="100" [attr.value]="progress()?.percent || null"></progress>
+						</div>
+					} @else {
+						<div class="flex flex-wrap items-center gap-3">
+							<p class="text-xs muted flex-1 min-w-48">
+								@if (selectedLyrics()?.syncedLyrics) {
+									Writes {{ lyricsPreviewLines().length | number }} lines into {{ chartFileLabel(chart) }}
+									@if (offsetMs() !== 0) {
+										with a {{ formatOffset(offsetMs()) }} offset.
+									} @else {
+										with LRCLIB's timing.
+									}
+								} @else {
+									Lyrics are written into {{ chartFileLabel(chart) }} as lyric events.
+								}
+							</p>
+							<button
+								class="btn btn-primary"
+								(click)="downloadLyrics()"
+								[disabled]="!!addBlockedReason()"
+								[title]="addBlockedReason() ?? 'Write these lyrics into the chart'">
+								<i class="bi bi-download" aria-hidden="true"></i>
+								Add lyrics to chart
+							</button>
 						</div>
 					}
-					<!-- Progress -->
-					@if (progress() && progress()!.phase !== 'complete') {
-						<div class="mt-4">
-							<progress class="progress progress-primary w-full" [value]="progress()!.percent" max="100"></progress>
-							<div class="text-xs text-base-content/60 mt-1">{{ progress()!.message }}</div>
+				</div>
+
+				@if (audioSrc()) {
+					<audio #audioPlayer [src]="audioSrc()" class="hidden" (error)="onAudioError($event)" (loadeddata)="onAudioLoaded()"></audio>
+				}
+			} @else {
+				<!-- Nothing selected -->
+				<div class="flex-1 min-h-0 overflow-y-auto p-6 flex flex-col gap-5">
+					@if (lastAdded(); as added) {
+						<div class="flex flex-wrap items-center gap-2 rounded-box bg-base-300 px-3 py-2 text-sm" role="status">
+							<span class="bulb bulb-lit" aria-hidden="true"></span>
+							<span class="flex-1 min-w-48">Lyrics added to <span class="font-medium">{{ added.chartName }}</span>.</span>
+							@if (confirmRemove()) {
+								<span>Remove the lyrics from this chart file?</span>
+								<button class="btn btn-xs btn-secondary" (click)="removeLastLyrics()" [disabled]="removing()">
+									{{ removing() ? 'Removing…' : 'Remove lyrics' }}
+								</button>
+								<button class="btn btn-xs btn-ghost" (click)="confirmRemove.set(false)" [disabled]="removing()">Keep them</button>
+							} @else {
+								<button class="btn btn-xs btn-ghost" (click)="confirmRemove.set(true)">Remove lyrics</button>
+								<button class="btn btn-xs btn-ghost btn-square" (click)="lastAdded.set(null)" aria-label="Dismiss"><i class="bi bi-x-lg"></i></button>
+							}
+						</div>
+					}
+					@if (removeError()) {
+						<div role="alert" class="flex items-start gap-2 rounded-box bg-base-300 px-3 py-2 text-sm">
+							<span class="bulb bulb-struck mt-1" aria-hidden="true"></span>
+							<span class="flex-1 min-w-0 break-words">{{ removeError() }}</span>
+							<button class="btn btn-xs btn-ghost btn-square" (click)="removeError.set(null)" aria-label="Dismiss error"><i class="bi bi-x-lg"></i></button>
+						</div>
+					}
+					@if (error()) {
+						<div role="alert" class="flex items-start gap-2 rounded-box bg-base-300 px-3 py-2 text-sm">
+							<span class="bulb bulb-struck mt-1" aria-hidden="true"></span>
+							<span class="flex-1 min-w-0 break-words select-text">{{ error() }}</span>
+							<button class="btn btn-xs" (click)="loadChartsMissingLyrics()" [disabled]="isLoading()">Try again</button>
+							<button class="btn btn-xs btn-ghost btn-square" (click)="dismissError()" aria-label="Dismiss"><i class="bi bi-x-lg"></i></button>
+						</div>
+					}
+
+					@if (!isLoading() && chartsMissingLyrics().length === 0) {
+						<div class="max-w-lg">
+							<h2 class="text-base font-semibold">Every chart has lyrics</h2>
+							<p class="text-sm muted mt-1">
+								No chart in your library is missing lyrics. If you expected some here, rescan your library in the
+								<a class="link" routerLink="/library">Library tab</a>, then press Refresh.
+							</p>
+						</div>
+					} @else {
+						<div class="max-w-lg">
+							<h2 class="text-base font-semibold">Pick a chart to add its lyrics</h2>
+							<p class="text-sm muted mt-1">
+								Bridge Hero finds synced lyrics on LRCLIB and writes them into the chart as lyric events, so Clone Hero and YARG show them while
+								you play.
+							</p>
+							<ul class="text-sm mt-3 flex flex-col gap-1.5 list-disc pl-5">
+								<li>Search: the chart's artist and title are filled in for you.</li>
+								<li>Preview: the song plays and each line lights up as it is sung. Nudge the offset until they match.</li>
+								<li>Add: the lyrics go into notes.chart or notes.mid.</li>
+								<li>Many at once: tick .chart charts on the left and press Auto-add.</li>
+							</ul>
 						</div>
 					}
 				</div>
 			}
-		</div>
+		</section>
 	</div>
 </div>

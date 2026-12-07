@@ -3,26 +3,43 @@
  * Main UI for browsing and managing local chart library
  */
 
-import { Component, OnInit, OnDestroy, inject, signal, computed, effect, ViewChild, ElementRef, AfterViewInit } from '@angular/core'
+import { Component, OnInit, OnDestroy, inject, signal, computed, effect, ViewChild, ElementRef, AfterViewInit, Injector } from '@angular/core'
+import { DecimalPipe } from '@angular/common'
 import { FormsModule, ReactiveFormsModule, FormControl } from '@angular/forms'
 import { Router } from '@angular/router'
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser'
 import { Subject, debounceTime, distinctUntilChanged } from 'rxjs'
 import { Difficulty, Instrument } from 'scan-chart'
-import { ChartRecord, CatalogStats, ScanProgress, CatalogFilter } from '../../../../src-shared/interfaces/catalog.interface.js'
+import { ChartRecord, CatalogStats, ScanProgress, CatalogFilter, ScanResult } from '../../../../src-shared/interfaces/catalog.interface.js'
 import { ChartData } from '../../../../src-shared/interfaces/search.interface.js'
 import { CatalogService } from '../../core/services/catalog.service'
 import { ArtStudioService } from '../../core/services/art-studio.service'
 import { SettingsService } from '../../core/services/settings.service'
 import { ChartSidebarPreviewComponent } from '../browse/chart-sidebar/chart-sidebar-preview/chart-sidebar-preview.component'
+import { MarqueeComponent } from '../shared/marquee/marquee.component'
 import { difficulties, instruments, shortInstrumentDisplay, difficultyDisplay } from '../../../../src-shared/UtilFunctions.js'
 import { environment } from '../../../environments/environment'
 
 @Component({
 	selector: 'app-library',
 	standalone: true,
-	imports: [FormsModule, ReactiveFormsModule, ChartSidebarPreviewComponent],
+	imports: [FormsModule, ReactiveFormsModule, DecimalPipe, ChartSidebarPreviewComponent, MarqueeComponent],
 	templateUrl: './library.component.html',
+	host: { class: 'flex min-h-0 flex-1 flex-col' },
+	styles: [`
+		.lib-table td { font-size: .8125rem; }
+		.inst {
+			display: inline-block; min-width: 1.125rem; padding: 0 .25rem; border-radius: var(--radius-selector);
+			background: color-mix(in oklab, var(--color-base-content) 10%, transparent);
+			font-size: .75rem; font-weight: 600; line-height: 1.125rem; text-align: center;
+		}
+		.tgl { border-color: color-mix(in oklab, var(--color-base-content) 16%, transparent); }
+		.tgl[aria-pressed='true'] {
+			background: color-mix(in oklab, var(--color-primary) 18%, transparent);
+			border-color: color-mix(in oklab, var(--color-primary) 65%, transparent);
+		}
+		.copyable { user-select: text; }
+	`],
 })
 export class LibraryComponent implements OnInit, OnDestroy, AfterViewInit {
 	private catalogService = inject(CatalogService)
@@ -30,6 +47,7 @@ export class LibraryComponent implements OnInit, OnDestroy, AfterViewInit {
 	settingsService = inject(SettingsService)
 	private router = inject(Router)
 	private sanitizer = inject(DomSanitizer)
+	private injector = inject(Injector)
 
 	private searchSubject = new Subject<string>()
 	private intersectionObserver: IntersectionObserver | null = null
@@ -76,6 +94,20 @@ export class LibraryComponent implements OnInit, OnDestroy, AfterViewInit {
 	assetDeleteChart = signal<ChartRecord | null>(null)
 	assetDeleteType = signal<'Video' | 'Background' | 'Album Art' | 'Lyrics' | null>(null)
 
+	// Scan controls and the outcome of the last scan started from this tab
+	isCancellingScan = signal(false)
+	lastScanResult = signal<ScanResult | null>(null)
+	lastScanCancelled = signal(false)
+	lastScanFailed = signal(false)
+
+	/** Guitar difficulty slots, in order, for the table's difficulty column. */
+	readonly diffSlots = [
+		{ key: 'e', label: 'E', name: 'Easy' },
+		{ key: 'm', label: 'M', name: 'Medium' },
+		{ key: 'h', label: 'H', name: 'Hard' },
+		{ key: 'x', label: 'X', name: 'Expert' },
+	]
+
 	// Duplicates tracking
 	showDuplicatesOnly = signal(false)
 	duplicateKeys = signal<Set<string>>(new Set())  // Set of "artist|name" keys that have duplicates
@@ -120,6 +152,7 @@ export class LibraryComponent implements OnInit, OnDestroy, AfterViewInit {
 			f.hasVideo !== undefined ||
 			f.hasBackground !== undefined ||
 			f.hasAlbumArt !== undefined ||
+			f.hasLyrics !== undefined ||
 			f.hasGuitar !== undefined ||
 			f.hasBass !== undefined ||
 			f.hasDrums !== undefined ||
@@ -163,6 +196,54 @@ export class LibraryComponent implements OnInit, OnDestroy, AfterViewInit {
 		return progress !== null &&
 			progress.phase !== 'complete' &&
 			progress.phase !== 'error'
+	})
+
+	/** The marquee bulb row: a chase while folders are discovered, the scanned share while scanning, none when idle. */
+	marqueeProgress = computed((): number | null | undefined => {
+		if (!this.isScanning()) return undefined
+		const progress = this.scanProgress()
+		if (progress?.phase === 'scanning' && progress.total > 0) return progress.current / progress.total
+		return null
+	})
+
+	/** Filters set in the "More filters" panel, so its toggle can say how many are on while it is closed. */
+	extraFilterCount = computed(() => {
+		const f = this.filter()
+		return [f.genre, f.hasGuitar, f.guitarDiff, f.hasBass, f.hasDrums, f.hasKeys].filter(v => v !== undefined).length
+	})
+
+	/** One line about the last scan started here, shown next to the Scan button. */
+	scanSummary = computed((): string | null => {
+		if (this.lastScanFailed()) return 'The scan could not run. Check that your library folders in Settings still exist, then scan again.'
+		if (this.lastScanCancelled()) return 'Scan cancelled. Charts scanned before that are saved.'
+		const result = this.lastScanResult()
+		if (!result) return null
+		const seconds = (result.duration / 1000).toFixed(1)
+		return `Scan finished in ${seconds} s: ${result.added.toLocaleString()} added, ${result.removed.toLocaleString()} removed.`
+	})
+
+	scanErrorCount = computed(() => this.lastScanResult()?.errors.length ?? 0)
+
+	scanErrorsTitle = computed(() => {
+		const errors = this.lastScanResult()?.errors ?? []
+		const lines = errors.slice(0, 10).map(e => (e.path ? `${e.path}: ${e.error}` : e.error))
+		if (errors.length > 10) lines.push(`and ${errors.length - 10} more`)
+		return lines.join('\n')
+	})
+
+	/** What deleting an asset does to the files, for its confirmation. Asset deletes skip the Recycle Bin. */
+	assetDeleteNote = computed(() => {
+		switch (this.assetDeleteType()) {
+			case 'Video':
+				return 'The video file is deleted from the chart, not moved to the Recycle Bin.'
+			case 'Background':
+			case 'Album Art':
+				return 'The image file is deleted from the chart, not moved to the Recycle Bin.'
+			case 'Lyrics':
+				return 'The lyrics are removed from the chart file. This cannot be undone.'
+			default:
+				return ''
+		}
 	})
 
 	duplicateCount = computed(() => {
@@ -237,14 +318,15 @@ export class LibraryComponent implements OnInit, OnDestroy, AfterViewInit {
 	ngAfterViewInit(): void {
 		this.setupIntersectionObserver()
 
-		// Re-observe sentinel when charts data changes (sentinel may not exist initially)
+		// Re-observe sentinel when charts data changes (sentinel may not exist initially).
+		// effect() outside the constructor needs the injector passed in, or it throws NG0203.
 		effect(() => {
 			const chartsLength = this.charts().length
 			// Use setTimeout to ensure DOM has updated
 			if (chartsLength > 0) {
 				setTimeout(() => this.observeSentinel(), 0)
 			}
-		})
+		}, { injector: this.injector })
 	}
 
 	ngOnDestroy(): void {
@@ -319,11 +401,41 @@ export class LibraryComponent implements OnInit, OnDestroy, AfterViewInit {
 			this.goToSettings()
 			return
 		}
+		this.isCancellingScan.set(false)
+		this.lastScanResult.set(null)
+		this.lastScanCancelled.set(false)
+		this.lastScanFailed.set(false)
 		// Set immediate loading state before async operation starts
 		this.scanProgress.set({ phase: 'starting', current: 0, total: 0, message: 'Starting scan...' })
 
-		await this.catalogService.scanLibrary()
+		const result = await this.catalogService.scanLibrary()
+
+		// A scan cancelled while it is still discovering folders, or one that fails to start, ends without a
+		// "complete" event. Clear the leftover progress so the tab leaves its scanning state, and reload.
+		const leftover = this.catalogService.scanProgress()
+		if (leftover && leftover.phase !== 'complete' && leftover.phase !== 'error') {
+			this.catalogService.scanProgress.set(null)
+			await Promise.all([this.catalogService.refreshCharts(), this.catalogService.refreshStats()])
+		}
+		this.scanProgress.set(null)
+
+		this.lastScanCancelled.set(this.isCancellingScan())
+		this.lastScanFailed.set(result === null && !this.isCancellingScan())
+		this.lastScanResult.set(result)
+		this.isCancellingScan.set(false)
 		await this.loadFilterOptions()
+	}
+
+	/** Asks the backend to stop the running scan; charts scanned so far are kept. */
+	async cancelScan(): Promise<void> {
+		if (!this.isScanning() || this.isCancellingScan()) return
+		this.isCancellingScan.set(true)
+		try {
+			await window.electron.invoke.catalogCancelScan()
+		} catch (err) {
+			console.error('Failed to cancel scan:', err)
+			this.isCancellingScan.set(false)
+		}
 	}
 
 	onSearchInput(event: Event): void {
@@ -355,6 +467,13 @@ export class LibraryComponent implements OnInit, OnDestroy, AfterViewInit {
 		const f = this.filter()
 		if (f.sortBy !== column) return ''
 		return f.sortDirection === 'asc' ? ' ▲' : ' ▼'
+	}
+
+	/** aria-sort value for a sortable column header. */
+	ariaSort(column: string): 'ascending' | 'descending' | 'none' {
+		const f = this.filter()
+		if (f.sortBy !== column) return 'none'
+		return f.sortDirection === 'asc' ? 'ascending' : 'descending'
 	}
 
 	filterByAsset(asset: 'video' | 'background' | 'albumArt' | 'lyrics', hasAsset: boolean | undefined): void {
@@ -431,7 +550,35 @@ export class LibraryComponent implements OnInit, OnDestroy, AfterViewInit {
 
 	clearFilters(): void {
 		this.searchQuery.set('')
-		this.catalogService.clearFilters()
+		// Reset the debounced search too, or typing the same query again would be swallowed by distinctUntilChanged.
+		this.searchSubject.next('')
+		this.showDuplicatesOnly.set(false)
+		// Every filter this tab can set. The service's clearFilters() leaves the type, lyrics, instrument and
+		// difficulty filters on, so the toolbar's "Clear filters" resets them here. The sort order is kept.
+		this.catalogService.setFilter({
+			search: undefined,
+			artist: undefined,
+			charter: undefined,
+			genre: undefined,
+			album: undefined,
+			chartType: undefined,
+			hasVideo: undefined,
+			hasBackground: undefined,
+			hasAlbumArt: undefined,
+			hasLyrics: undefined,
+			hasGuitar: undefined,
+			hasBass: undefined,
+			hasDrums: undefined,
+			hasKeys: undefined,
+			hasVocals: undefined,
+			guitarDiff: undefined,
+			bassDiff: undefined,
+			drumsDiff: undefined,
+			keysDiff: undefined,
+			minDifficulty: undefined,
+			maxDifficulty: undefined,
+			instrument: undefined,
+		})
 	}
 
 	toggleSelection(chart: ChartRecord): void {
@@ -537,7 +684,7 @@ export class LibraryComponent implements OnInit, OnDestroy, AfterViewInit {
 			this.showDeleteConfirm.set(false)
 			this.selectedIds.set(new Set())
 		} catch (err) {
-			this.deleteError.set(`Exception: ${err instanceof Error ? err.message : String(err)}`)
+			this.deleteError.set(`Could not move the chart to the Recycle Bin: ${err instanceof Error ? err.message : String(err)}`)
 			console.error('Deletion exception:', err)
 		}
 	}
@@ -563,13 +710,15 @@ export class LibraryComponent implements OnInit, OnDestroy, AfterViewInit {
 			const result = await this.catalogService.deleteCharts([...ids])
 
 			if (result.failed > 0) {
-				this.deleteError.set(`Deleted ${result.success} charts. ${result.failed} failed.\n${result.errors.join('\n')}`)
+				const total = result.success + result.failed
+				const moved = result.success > 0 ? ` The other ${result.success} were moved.` : ''
+				this.deleteError.set(`${result.failed} of ${total} charts could not be moved to the Recycle Bin.${moved}\n${result.errors.join('\n')}`)
 				console.error('Batch deletion errors:', result.errors)
 			}
 
 			this.selectedIds.set(new Set())
 		} catch (err) {
-			this.deleteError.set(`Exception: ${err instanceof Error ? err.message : String(err)}`)
+			this.deleteError.set(`Could not move the charts to the Recycle Bin: ${err instanceof Error ? err.message : String(err)}`)
 			console.error('Batch deletion exception:', err)
 		}
 	}
@@ -590,6 +739,17 @@ export class LibraryComponent implements OnInit, OnDestroy, AfterViewInit {
 				default: return d.toUpperCase()
 			}
 		}).join('')
+	}
+
+	hasDiff(diffs: string, key: string): boolean {
+		return !!diffs && diffs.split(',').includes(key)
+	}
+
+	/** Tooltip for the guitar difficulty column, e.g. "Guitar: Hard, Expert". */
+	diffTitle(diffs: string): string {
+		if (!diffs) return 'Guitar: not charted'
+		const names = this.diffSlots.filter(d => this.hasDiff(diffs, d.key)).map(d => d.name)
+		return `Guitar: ${names.length ? names.join(', ') : diffs}`
 	}
 
 	// Asset deletion methods
@@ -653,7 +813,7 @@ export class LibraryComponent implements OnInit, OnDestroy, AfterViewInit {
 				this.deleteError.set(result.error || `Failed to delete ${type.toLowerCase()}`)
 			}
 		} catch (err) {
-			this.deleteError.set(`Error: ${err}`)
+			this.deleteError.set(`Could not delete the ${type.toLowerCase()}: ${err}`)
 		} finally {
 			this.assetDeleteChart.set(null)
 			this.assetDeleteType.set(null)

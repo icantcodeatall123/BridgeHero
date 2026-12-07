@@ -11,6 +11,8 @@ import { DownloadService } from '../../core/services/download.service'
 	templateUrl: './toolbar.component.html',
 	changeDetection: ChangeDetectionStrategy.OnPush,
 	styles: `
+		/* Amber reads on dark grounds; on light ones it is pulled towards the text colour to keep its contrast. */
+		.wordmark-hero { color: color-mix(in oklab, var(--color-primary) 78%, var(--color-base-content)); }
 		.tab-link {
 			position: relative;
 			display: flex;

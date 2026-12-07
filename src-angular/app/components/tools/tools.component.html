@@ -1,62 +1,176 @@
-<div class="p-8 flex flex-col gap-3">
-	<div class="text-xl">Chart Issues Scanner</div>
-	<div class="flex gap-3">
-		<label class="form-control w-full">
-			<div class="label">
-				<span class="label-text">Issue scan directory</span>
+<div class="page">
+	<app-marquee title="TOOLS" [progress]="marqueeProgress()" [progressLabel]="marqueeProgressLabel()">
+		@if (readyToolCount() !== null) {
+			<div class="marquee-meta">
+				<div class="marquee-figure">
+					<span class="marquee-letters marquee-md tabular">{{ readyToolCount() }}/{{ toolRows.length }}</span>
+					<span class="marquee-figure-label">video tools ready</span>
+				</div>
 			</div>
-			<div class="join w-full">
-				<input
-					[value]="settingsService.issueScanDirectory || 'No folder selected'"
-					class="join-item input input-bordered cursor-default pointer-events-none flex-1"
-					readonly
-					type="text"
-					placeholder="No directory selected!" />
-				@if (settingsService.issueScanDirectory !== undefined) {
-					<button (click)="openIssueScanDirectory()" class="join-item btn btn-neutral">Open Folder</button>
-				}
-				<button (click)="getIssueScanDirectory()" class="join-item btn btn-primary">Choose</button>
-			</div>
-		</label>
-		<label class="form-control w-full">
-			<div class="label">
-				<span class="label-text">Spreadsheet output directory</span>
-			</div>
-			<div class="join w-full">
-				<input
-					[value]="settingsService.spreadsheetOutputDirectory || 'No folder selected'"
-					class="join-item input input-bordered cursor-default pointer-events-none flex-1"
-					readonly
-					type="text"
-					placeholder="No directory selected!" />
-				@if (settingsService.spreadsheetOutputDirectory !== undefined) {
-					<button (click)="openSpreadsheetOutputDirectory()" class="join-item btn btn-neutral">Open Folder</button>
-				}
-				<button (click)="getSpreadsheetOutputDirectory()" class="join-item btn btn-primary">Choose</button>
-			</div>
-		</label>
-		<button
-			(click)="scanIssues()"
-			class="btn btn-primary self-end"
-			[attr.disabled]="
-				settingsService.issueScanDirectory === undefined || settingsService.spreadsheetOutputDirectory === undefined || scanning() ? true : null
-			">
-			<i class="bi bi-gear-wide-connected text-lg"></i>
-			{{ buttonText() }}
-		</button>
-		<dialog #scanErrorModal class="modal">
-			<div class="modal-box bg-base-100 text-base-content flex flex-col gap-2">
-				<form method="dialog">
-					<button class="btn btn-sm btn-circle btn-ghost absolute right-2 top-2">
-						<i class="bi bi-x-lg text-lg"></i>
+		}
+	</app-marquee>
+
+	<div class="flex-1 min-h-0 overflow-y-auto pb-4">
+		<div class="flex flex-col gap-3 max-w-5xl">
+			<!-- Chart issues scanner -->
+			<section class="panel px-4 pt-4" aria-labelledby="issue-scan-title">
+				<h2 id="issue-scan-title" class="section-title">Chart issues scanner</h2>
+				<p class="muted help mt-0.5">
+					Checks every chart in a folder for problems and saves the list as an Excel spreadsheet, which opens when the scan finishes.
+				</p>
+
+				<div class="field mt-1">
+					<div>
+						<div class="text-sm font-medium">Charts to scan</div>
+						<p class="muted help mt-0.5">Subfolders are scanned too.</p>
+					</div>
+					<div class="flex items-center gap-2 min-w-0">
+						<div class="path flex-1" [class.muted]="!settingsService.issueScanDirectory" [title]="settingsService.issueScanDirectory ?? ''">
+							<span class="truncate">{{ settingsService.issueScanDirectory || 'No folder chosen' }}</span>
+						</div>
+						@if (settingsService.issueScanDirectory !== undefined) {
+							<button class="btn btn-sm btn-ghost btn-square" (click)="openIssueScanDirectory()" title="Open folder" aria-label="Open the scan folder">
+								<i class="bi bi-folder2-open"></i>
+							</button>
+						}
+						<button class="btn btn-sm btn-soft" (click)="getIssueScanDirectory()">Choose...</button>
+					</div>
+				</div>
+
+				<div class="field">
+					<div>
+						<div class="text-sm font-medium">Save spreadsheet to</div>
+						<p class="muted help mt-0.5">Each scan adds a new dated file here.</p>
+					</div>
+					<div class="flex items-center gap-2 min-w-0">
+						<div
+							class="path flex-1"
+							[class.muted]="!settingsService.spreadsheetOutputDirectory"
+							[title]="settingsService.spreadsheetOutputDirectory ?? ''">
+							<span class="truncate">{{ settingsService.spreadsheetOutputDirectory || 'No folder chosen' }}</span>
+						</div>
+						@if (settingsService.spreadsheetOutputDirectory !== undefined) {
+							<button
+								class="btn btn-sm btn-ghost btn-square"
+								(click)="openSpreadsheetOutputDirectory()"
+								title="Open folder"
+								aria-label="Open the spreadsheet folder">
+								<i class="bi bi-folder2-open"></i>
+							</button>
+						}
+						<button class="btn btn-sm btn-soft" (click)="getSpreadsheetOutputDirectory()">Choose...</button>
+					</div>
+				</div>
+
+				<div class="field">
+					<div></div>
+					<div class="flex flex-col gap-2 min-w-0">
+						<div class="flex items-center gap-3">
+							<button
+								(click)="scanIssues()"
+								class="btn btn-sm btn-primary"
+								[disabled]="settingsService.issueScanDirectory === undefined || settingsService.spreadsheetOutputDirectory === undefined || scanning()">
+								{{ scanning() ? 'Scanning...' : scanFinished() ? 'Scan again' : 'Scan for issues' }}
+							</button>
+							@if (scanning()) {
+								<span class="text-sm tabular" aria-live="polite">{{ scanMessage() }}</span>
+							} @else if (settingsService.issueScanDirectory === undefined || settingsService.spreadsheetOutputDirectory === undefined) {
+								<span class="muted help">Choose both folders to start a scan.</span>
+							}
+						</div>
+						@if (!scanning() && scanFinished() && !scanErrorText()) {
+							<div class="flex items-center gap-2 text-sm" aria-live="polite">
+								<span class="bulb bulb-lit" aria-hidden="true"></span>
+								<span class="tabular">{{ scanMessage() }}</span>
+								<button class="link link-hover text-sm" (click)="openSpreadsheetOutputDirectory()">Open spreadsheet folder</button>
+							</div>
+						}
+						@if (scanErrorText()) {
+							<div class="flex items-start gap-2 text-sm" role="alert">
+								<span class="bulb bulb-struck mt-1" aria-hidden="true"></span>
+								<div>
+									<p class="text-error">The scan stopped: {{ scanErrorText() }}</p>
+									<p class="muted help mt-0.5">Check both folders above exist, then scan again.</p>
+								</div>
+							</div>
+						}
+					</div>
+				</div>
+			</section>
+
+			<!-- External tools for the Video tab -->
+			<section class="panel px-4 pt-4" aria-labelledby="video-tools-title">
+				<div class="flex items-center justify-between gap-4">
+					<h2 id="video-tools-title" class="section-title">Video tools</h2>
+					<button
+						class="btn btn-xs btn-ghost"
+						(click)="refreshToolsStatus()"
+						[disabled]="installing() !== null"
+						title="Look for the tools again, for example after installing them yourself">
+						Check again
 					</button>
-				</form>
-				<h3 class="text-lg font-bold">Error scanning charts for issues:</h3>
-				<p class="py-4">{{ scanErrorText() }}</p>
-			</div>
-			<form method="dialog" class="modal-backdrop">
-				<button>close</button>
-			</form>
-		</dialog>
+				</div>
+				<p class="muted help mt-0.5">The Video tab needs both tools to find, download and trim music videos for your charts.</p>
+				@if (toolsStatusError()) {
+					<p class="text-error help mt-2" role="alert">Couldn't check the video tools: {{ toolsStatusError() }}</p>
+				}
+
+				<ul class="mt-1">
+					@for (row of toolRows; track row.id) {
+						@let info = toolsStatus()?.[row.key];
+						<li class="tool-row grid grid-cols-[auto_minmax(0,1fr)_auto] items-start gap-x-3 py-3">
+							<span
+								class="bulb mt-1"
+								[class.bulb-lit]="info?.installed"
+								[class.bulb-hollow]="!info?.installed"
+								[attr.aria-label]="info?.installed ? 'Installed' : 'Missing'"
+								role="img"></span>
+							<div class="min-w-0">
+								<div class="flex items-baseline gap-2">
+									<span class="text-sm font-semibold">{{ row.id }}</span>
+									<span class="muted text-xs">{{ info ? toolSourceText(info) : 'Checking...' }}</span>
+								</div>
+								<p class="muted help mt-0.5">{{ row.purpose }}</p>
+								@if (info?.path) {
+									<p class="muted font-mono text-xs truncate mt-1" [title]="info?.path ?? ''">{{ info?.path }}</p>
+								}
+								@if (info && !info.installed && !info.canInstall) {
+									<p class="help mt-1">{{ row.manualInstall }}</p>
+								}
+								@if (installing() === row.id) {
+									<div class="flex items-center gap-3 mt-2">
+										<progress class="progress progress-primary w-40 shrink-0" max="100" [attr.value]="installPercent()"></progress>
+										<span class="text-xs tabular truncate" aria-live="polite">{{ installMessage() }}</span>
+									</div>
+								}
+								@if (installErrors()[row.id]; as error) {
+									<div class="mt-1" role="alert">
+										<p class="text-error help">Install failed: {{ error }}</p>
+										<p class="muted help mt-0.5">Check your internet connection and try again.</p>
+									</div>
+								}
+							</div>
+							<div>
+								@if (info?.canInstall) {
+									<button
+										class="btn btn-sm"
+										[class.btn-primary]="!info?.installed"
+										[class.btn-soft]="info?.installed"
+										[disabled]="installing() !== null"
+										[title]="
+											installing() !== null && installing() !== row.id
+												? 'Wait for the ' + installing() + ' install to finish'
+												: 'Downloads the official release and checks it against its published checksum'
+										"
+										(click)="installTool(row.id)">
+										{{ installing() === row.id ? 'Installing...' : info?.source === 'bridgeHero' ? 'Reinstall' : 'Install' }}
+									</button>
+								}
+							</div>
+						</li>
+					}
+				</ul>
+			</section>
+		</div>
 	</div>
 </div>

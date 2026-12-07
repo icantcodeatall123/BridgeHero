@@ -1,6 +1,5 @@
 import { AfterViewInit, Component, ElementRef, OnInit, ViewChild, inject, signal, computed, effect } from '@angular/core'
 import { AbstractControl, FormBuilder, FormControl, ReactiveFormsModule, FormsModule } from '@angular/forms'
-import { NgClass } from '@angular/common'
 
 import dayjs from 'dayjs'
 import { distinctUntilChanged, switchMap, throttleTime } from 'rxjs'
@@ -11,7 +10,7 @@ import { difficulties, difficultyDisplay, drumsReviewedDisplay, drumTypeDisplay,
 @Component({
 	selector: 'app-search-bar',
 	standalone: true,
-	imports: [ReactiveFormsModule, FormsModule, NgClass],
+	imports: [ReactiveFormsModule, FormsModule],
 	templateUrl: './search-bar.component.html',
 	host: { class: 'block relative z-20' },
 })
@@ -52,25 +51,41 @@ export class SearchBarComponent implements OnInit, AfterViewInit {
 	// Search control with signal
 	searchValue = signal('')
 
+	/** The text fields of the advanced search (each has a value, "exact" and "exclude"). */
+	readonly textFields = [
+		{ key: 'name', label: 'Name' },
+		{ key: 'artist', label: 'Artist' },
+		{ key: 'album', label: 'Album' },
+		{ key: 'genre', label: 'Genre' },
+		{ key: 'year', label: 'Year' },
+		{ key: 'charter', label: 'Charter' },
+	] as const
+
+	/** The min/max ranges of the advanced search. */
+	readonly ranges = [
+		{ label: 'Length (minutes)', min: 'minLength', max: 'maxLength', tip: null },
+		{ label: 'Intensity', min: 'minIntensity', max: 'maxIntensity', tip: 'Also known as chart difficulty. Usually a number from 0 to 6.' },
+		{ label: 'Average NPS', min: 'minAverageNPS', max: 'maxAverageNPS', tip: 'Average notes per second.' },
+		{ label: 'Max NPS', min: 'minMaxNPS', max: 'maxMaxNPS', tip: 'Notes per second in the densest part of the chart.' },
+		{ label: 'Year', min: 'minYear', max: 'maxYear', tip: null },
+	] as const
+
+	constructor() {
+		// Switches that don't apply to the chosen instrument are disabled; runs again whenever the instrument changes.
+		// (Created here because effect() needs an injection context, which lifecycle hooks don't have.)
+		effect(() => {
+			this.instrument()
+			this.updateDisabledControls()
+		})
+	}
+
 	ngOnInit() {
 		this.initializeAdvancedSearchForm()
-
-		// Watch search value changes
-		effect(() => {
-			const value = this.searchValue()
-			// This will be handled by template binding
-		})
 	}
 
 	ngAfterViewInit() {
 		this.searchInput.nativeElement.focus()
 		this.updateDisabledControls()
-
-		// Watch for instrument changes to update disabled controls
-		effect(() => {
-			const _ = this.instrument() // Track the signal
-			this.updateDisabledControls()
-		})
 	}
 
 	onSearchInput(value: string) {
@@ -80,6 +95,19 @@ export class SearchBarComponent implements OnInit, AfterViewInit {
 		this.searchService.search(value || '*').subscribe()
 	}
 
+	clearSearch() {
+		this.onSearchInput('')
+		this.searchInput.nativeElement.focus()
+	}
+
+	/** Sentence case for option labels ("Any Instrument" becomes "Any instrument"); acronyms such as "GHL" stay as they are. */
+	sentenceCase(label: string) {
+		return label
+			.split(' ')
+			.map((word, index) => (index === 0 || word === word.toUpperCase() ? word : word.toLowerCase()))
+			.join(' ')
+	}
+
 	setShowAdvanced(showAdvanced: boolean) {
 		this.showAdvanced.set(showAdvanced)
 		if (showAdvanced) {
@@ -87,32 +115,21 @@ export class SearchBarComponent implements OnInit, AfterViewInit {
 		}
 	}
 
-	setInstrument(instrument: Instrument | null, event: MouseEvent) {
-		this.searchService.setInstrument(instrument)
-		if (event.target instanceof HTMLElement) {
-			event.target.parentElement?.parentElement?.blur()
-		}
+	/** `value` is the chosen option's value; an empty string means "any". */
+	setInstrument(value: string) {
+		this.searchService.setInstrument(value ? value as Instrument : null)
 	}
 
-	setDifficulty(difficulty: Difficulty | null, event: MouseEvent) {
-		this.searchService.setDifficulty(difficulty)
-		if (event.target instanceof HTMLElement) {
-			event.target.parentElement?.parentElement?.blur()
-		}
+	setDifficulty(value: string) {
+		this.searchService.setDifficulty(value ? value as Difficulty : null)
 	}
 
-	setDrumType(drumType: DrumTypeName | null, event: MouseEvent) {
-		this.searchService.setDrumType(drumType)
-		if (event.target instanceof HTMLElement) {
-			event.target.parentElement?.parentElement?.blur()
-		}
+	setDrumType(value: string) {
+		this.searchService.setDrumType(value ? value as DrumTypeName : null)
 	}
 
-	setDrumsReviewed(drumsReviewed: boolean, event: MouseEvent) {
+	setDrumsReviewed(drumsReviewed: boolean) {
 		this.searchService.setDrumsReviewed(drumsReviewed)
-		if (event.target instanceof HTMLElement) {
-			event.target.parentElement?.parentElement?.blur()
-		}
 	}
 
 	get todayDate() {

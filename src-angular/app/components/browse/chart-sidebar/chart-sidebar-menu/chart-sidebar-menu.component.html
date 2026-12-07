@@ -1,206 +1,199 @@
 <div
-	class="dropdown-content card card-compact p-2 shadow bg-neutral text-neutral-content z-10 cursor-auto border-2 border-base-300 max-w-[90vw] sm:max-w-[80vw] lg:max-w-[70vw] 2xl:max-w-[60vw]">
-	<div class="card-body">
-		<div class="flex flex-row-reverse justify-between menu-title p-0 whitespace-nowrap text-neutral-content">
-			<div>
-				<button class="btn btn-secondary btn-xs flex-nowrap uppercase" (click)="reportModal.showModal()">
-					<i class="bi bi-exclamation-triangle text-sm text-secondary-content"></i> Report issue
-				</button>
-				<dialog #reportModal class="modal">
-					@if (reportState() === 'sent') {
-						<div class="modal-box bg-base-100 text-base-content flex flex-col gap-2">
-							<form method="dialog">
-								<button class="btn btn-sm btn-circle btn-ghost absolute right-2 top-2">
-									<i class="bi bi-x-lg text-lg"></i>
-								</button>
-							</form>
-							<span class="text-xl text-center">{{ reportMessage() }}</span>
-						</div>
-					} @else if (reportState() === 'sending') {
-						<div class="modal-box flex flex-col gap-2 bg-base-100 text-base-content">
-							<span class="loading loading-spinner loading-sm self-center"></span>
-						</div>
-					} @else {
-						<div class="modal-box bg-base-100 text-base-content flex flex-col gap-2">
-							<form method="dialog">
-								<button class="btn btn-sm btn-circle btn-ghost absolute right-2 top-2">
-									<i class="bi bi-x-lg text-lg"></i>
-								</button>
-							</form>
-							<h3 class="font-bold text-lg">Report Issue</h3>
-							<form [formGroup]="reportForm">
-								<div
-									[class.border-error]="reportOption.invalid && reportOption.touched"
-									[class.border]="reportOption.invalid && reportOption.touched">
-									<div class="form-control">
-										<label class="label cursor-pointer justify-normal gap-2">
-											<input type="radio" class="radio checked:bg-red-500" value="Doesn't follow Chorus guidelines" formControlName="reportOption" />
-											<span>
-												Doesn't follow <a class="link link-primary" (click)="openUrl('https://guidelines.enchor.us/')">Chorus guidelines</a>
-											</span>
-										</label>
-									</div>
-									@for (option of reportOptions; track $index) {
-										<div class="form-control">
-											<label class="label cursor-pointer justify-normal gap-2">
-												<input type="radio" class="radio checked:bg-red-500" [value]="option" formControlName="reportOption" />
-												<span>{{ option }}</span>
-											</label>
-										</div>
-									}
-								</div>
-								@if (reportOption.invalid && reportOption.touched) {
-									<span class="text-error">Please select an option.</span>
-								}
-								@if (!isFalseReportOption()) {
-									<div class="form-control">
-										<div class="label">
-											<span class="label-text">More details <span class="text-error">*</span></span>
-										</div>
-										<textarea
-											required
-											class="textarea textarea-bordered h-24"
-											[class.border-error]="reportExtraInfo.invalid && reportExtraInfo.touched"
-											placeholder="Please be specific. Vague reports may be ignored if the problem is not obvious."
-											formControlName="reportExtraInfo">
-										</textarea>
-										@if (reportExtraInfo.invalid && reportExtraInfo.touched) {
-											<span class="text-error">
-												@if (reportExtraInfo.value.length === 0) {
-													Please provide more details.
-												} @else {
-													Reports without a specific explanation will be ignored.
-												}
-											</span>
-										}
-									</div>
-								}
-							</form>
-							@if (isFalseReportOption()) {
-								<span class="text-lg text-warning text-wrap">
-									@if (reportOption.value === 'No notes / chart ends immediately') {
-										This is not a problem with the chart! To fix this, please update Clone Hero to the latest version. You can get the latest version
-										at
-										<a class="link" (click)="openUrl('https://clonehero.net')">clonehero.net</a>. (If that's not the problem, double check that the
-										chart actually has the instrument that you're trying to play)
-									} @else if (reportOption.value === "Download doesn't work") {
-										Please click the progress bar in the lower-right of the program to see the error message. If you need help getting it to work,
-										please ask in the <a class="link" (click)="openUrl('https://discord.gg/cqaUXGm')">Chorus Encore Discord server</a>.
-									} @else if (reportOption.value === "Doesn't appear in Clone Hero") {
-										This is not a problem with the chart! Here are the most common reasons for this:
-										<ul class="list-disc pl-5">
-											<li>.sng files will not work with the latest CH version. They only work on the test build for the next version.</li>
-											<li>Your chart library directory is not set as a song path in CH.</li>
-											<li>You need to rescan songs in CH's settings menu.</li>
-										</ul>
-										If you're still having issues, please ask in the
-										<a class="link" (click)="openUrl('https://discord.gg/cqaUXGm')">Chorus Encore Discord server</a>.
-									}
-								</span>
-							}
-							@if (!isFalseReportOption()) {
-								<div class="form-control flex-row justify-end">
-									<button class="btn btn-primary" (click)="report()">Submit</button>
-								</div>
-							}
-						</div>
+	class="dropdown-content mb-2 flex w-max max-w-[min(52rem,calc(100vw-2rem))] cursor-auto flex-col gap-2 rounded-box border border-base-content/10 bg-base-200 p-3 text-base-content shadow-xl">
+	<div class="flex items-center justify-between gap-6">
+		<h3 class="section-title">{{ displayVersions().length > 1 ? 'Choose a version' : 'Chart details' }}</h3>
+		<button type="button" class="btn btn-ghost btn-sm" (click)="reportModal.showModal()">
+			<i class="bi bi-flag" aria-hidden="true"></i>
+			Report an issue
+		</button>
+	</div>
+
+	<div class="max-h-72 overflow-auto rounded-field border border-base-content/8">
+		<table class="table data-table text-[13px] [&_td]:px-2 [&_td]:py-1.5 [&_th]:px-2 [&_th]:py-1.5">
+			<thead>
+				<tr>
+					@if (displayVersions().length > 1) {
+						<th class="w-px"><span class="sr-only">Selected</span></th>
 					}
-					<form method="dialog" class="modal-backdrop">
-						<button>close</button>
-					</form>
-				</dialog>
-			</div>
-			@if (displayVersions().length > 1) {
-				<span class="uppercase">Select Version</span>
+					<th class="w-px"><span class="sr-only">Link</span></th>
+					<th>Uploaded</th>
+					<th>
+						<span class="cursor-help underline decoration-dotted underline-offset-4" title="The MD5 hash of the chart folder or .sng file.">Hash</span>
+					</th>
+					<th>
+						<span class="cursor-help underline decoration-dotted underline-offset-4" title="The MD5 hash of just the .chart or .mid file.">Chart hash</span>
+					</th>
+					<th>Google Drive location</th>
+				</tr>
+			</thead>
+			<tbody>
+				@for (version of displayVersions(); track version.chartId) {
+					<tr [class.is-selected]="displayVersions().length > 1 && selectedVersion.value === version">
+						@if (displayVersions().length > 1) {
+							<td>
+								<input
+									type="radio"
+									name="chartSidebarVersion"
+									class="radio radio-sm radio-primary"
+									[attr.aria-label]="'Use the version uploaded ' + (version.modifiedTime | date: 'y-MM-dd')"
+									[value]="version"
+									[formControl]="selectedVersion" />
+							</td>
+						}
+						<td>
+							<button type="button" class="btn btn-ghost btn-xs btn-square" aria-label="Copy chart link" title="Copy chart link" (click)="copyLink(version.md5)">
+								<i class="bi bi-link-45deg text-base" aria-hidden="true"></i>
+							</button>
+						</td>
+						<td class="whitespace-nowrap tabular">{{ version.modifiedTime | date: 'y-MM-dd' }}</td>
+						<td>
+							<div class="flex items-center gap-1 whitespace-nowrap font-mono text-xs">
+								{{ version.md5.substring(0, 7) }}
+								<button type="button" class="btn btn-ghost btn-xs btn-square" aria-label="Copy full hash" title="Copy full hash" (click)="copyHash(version.md5)">
+									<i class="bi bi-copy text-[0.6875rem]" aria-hidden="true"></i>
+								</button>
+							</div>
+						</td>
+						<td>
+							<div class="flex items-center gap-1 whitespace-nowrap font-mono text-xs">
+								{{ version.chartHash.substring(0, 7) }}
+								<button
+									type="button"
+									class="btn btn-ghost btn-xs btn-square"
+									aria-label="Copy full chart hash"
+									title="Copy full chart hash"
+									(click)="copyHash(version.chartHash)">
+									<i class="bi bi-copy text-[0.6875rem]" aria-hidden="true"></i>
+								</button>
+							</div>
+						</td>
+						<td>
+							<div class="breadcrumbs overflow-visible py-0 text-[13px]">
+								<ul>
+									@for (breadcrumb of getVersionBreadcrumbs(version); track $index) {
+										<li>
+											@if (breadcrumb.link) {
+												<button type="button" class="link link-hover" (click)="openUrl(breadcrumb.link)">{{ breadcrumb.name }}</button>
+											} @else {
+												{{ breadcrumb.name }}
+											}
+										</li>
+									}
+								</ul>
+							</div>
+						</td>
+					</tr>
+				}
+			</tbody>
+		</table>
+	</div>
+
+	<dialog #reportModal class="modal">
+		<div class="modal-box max-w-lg">
+			<form method="dialog">
+				<button class="btn btn-ghost btn-sm btn-square absolute right-3 top-3" aria-label="Close">
+					<i class="bi bi-x-lg" aria-hidden="true"></i>
+				</button>
+			</form>
+			@if (reportState() === 'sent') {
+				<h3 class="pr-10 text-base font-semibold">Report sent</h3>
+				<p class="mt-2 text-sm">{{ reportMessage() }}</p>
+				<form method="dialog" class="modal-action mt-5">
+					<button class="btn">Close</button>
+				</form>
+			} @else if (reportState() === 'sending') {
+				<h3 class="pr-10 text-base font-semibold">Sending report</h3>
+				<p class="mt-2 flex items-center gap-2 text-sm muted">
+					<span class="loading loading-spinner loading-xs" aria-hidden="true"></span>
+					Sending your report to Chorus Encore...
+				</p>
+			} @else {
+				<h3 class="pr-10 text-base font-semibold">Report an issue with this chart</h3>
+				<p class="mt-1 text-sm muted">Reports go to the Chorus Encore team, who review the chart.</p>
+				<form class="mt-4 flex flex-col gap-4" [formGroup]="reportForm">
+					<fieldset
+						class="flex flex-col gap-1 rounded-field"
+						[class.outline]="reportOption.invalid && reportOption.touched"
+						[class.outline-error]="reportOption.invalid && reportOption.touched"
+						[class.outline-offset-4]="reportOption.invalid && reportOption.touched">
+						<legend class="sr-only">What's wrong?</legend>
+						<label class="flex cursor-pointer items-center gap-2 py-1 text-sm">
+							<input type="radio" class="radio radio-sm radio-primary" value="Doesn't follow Chorus guidelines" formControlName="reportOption" />
+							<span>
+								Doesn't follow
+								<button type="button" class="link link-primary" (click)="openUrl('https://guidelines.enchor.us/')">Chorus guidelines</button>
+							</span>
+						</label>
+						@for (option of reportOptions; track $index) {
+							<label class="flex cursor-pointer items-center gap-2 py-1 text-sm">
+								<input type="radio" class="radio radio-sm radio-primary" [value]="option" formControlName="reportOption" />
+								<span>{{ option }}</span>
+							</label>
+						}
+					</fieldset>
+					@if (reportOption.invalid && reportOption.touched) {
+						<p class="-mt-2 text-sm text-error">Choose what's wrong with the chart.</p>
+					}
+					@if (!isFalseReportOption()) {
+						<label class="flex flex-col gap-1.5">
+							<span class="text-sm font-medium">More details <span class="text-error" aria-hidden="true">*</span></span>
+							<textarea
+								required
+								class="textarea h-24 w-full"
+								[class.textarea-error]="reportExtraInfo.invalid && reportExtraInfo.touched"
+								placeholder="Be specific. Vague reports may be ignored if the problem isn't obvious."
+								formControlName="reportExtraInfo">
+							</textarea>
+						</label>
+						@if (reportExtraInfo.invalid && reportExtraInfo.touched) {
+							<p class="-mt-2 text-sm text-error">
+								@if (reportExtraInfo.value.length === 0) {
+									Describe the problem so it can be checked.
+								} @else {
+									Add a little more detail: reports without a specific explanation are ignored.
+								}
+							</p>
+						}
+					}
+				</form>
+				@if (isFalseReportOption()) {
+					<div class="mt-4 flex gap-3 rounded-field border border-info/40 p-3 text-sm">
+						<i class="bi bi-info-circle-fill text-info" aria-hidden="true"></i>
+						<div class="flex flex-col gap-2">
+							@if (reportOption.value === 'No notes / chart ends immediately') {
+								<p>
+									This isn't a problem with the chart. Update Clone Hero to the latest version from
+									<button type="button" class="link" (click)="openUrl('https://clonehero.net')">clonehero.net</button>. If that isn't it, check that the
+									chart has the instrument you're trying to play.
+								</p>
+							} @else if (reportOption.value === "Download doesn't work") {
+								<p>
+									Open Downloads in the status bar at the bottom of Browse to see the error message. For help getting it to work, ask in the
+									<button type="button" class="link" (click)="openUrl('https://discord.gg/cqaUXGm')">Chorus Encore Discord server</button>.
+								</p>
+							} @else if (reportOption.value === "Doesn't appear in Clone Hero") {
+								<p>This isn't a problem with the chart. The most common reasons are:</p>
+								<ul class="list-disc pl-5">
+									<li>.sng files don't work in the latest Clone Hero release, only in the test build of the next version.</li>
+									<li>Your chart library folder isn't set as a song path in Clone Hero.</li>
+									<li>Clone Hero needs a song rescan (in its settings menu).</li>
+								</ul>
+								<p>
+									Still stuck? Ask in the
+									<button type="button" class="link" (click)="openUrl('https://discord.gg/cqaUXGm')">Chorus Encore Discord server</button>.
+								</p>
+							}
+						</div>
+					</div>
+				} @else {
+					<div class="modal-action mt-5">
+						<button type="button" class="btn btn-primary" (click)="report()">Send report</button>
+					</div>
+				}
 			}
 		</div>
-		<div
-			class="overflow-auto scrollbar scrollbar-w-2 scrollbar-h-2 scrollbar-track-neutral scrollbar-thumb-neutral-content scrollbar-thumb-rounded-full">
-			<table class="table table-xs">
-				<thead>
-					<tr>
-						@if (displayVersions().length > 1) {
-							<th></th>
-						}
-						<th></th>
-						<th class="text-neutral-content">Uploaded</th>
-						<th>
-							<span
-								class="label-text cursor-help underline decoration-dotted text-neutral-content"
-								title="The MD5 hash of the chart folder or .sng file.">
-								Hash
-							</span>
-						</th>
-						<th>
-							<span
-								class="label-text cursor-help underline decoration-dotted text-neutral-content"
-								title="The MD5 hash of just the .chart or .mid file.">
-								Chart Hash
-							</span>
-						</th>
-						<th class="text-neutral-content">Google Drive Location</th>
-					</tr>
-				</thead>
-				<tbody>
-					@for (version of displayVersions(); track version.chartId) {
-						<tr>
-							@if (displayVersions().length > 1) {
-								<td>
-									<input
-										type="radio"
-										name="selectedVersion{{ version.chartId }}"
-										class="radio radio-secondary"
-										[value]="version"
-										[formControl]="selectedVersion" />
-								</td>
-							}
-							<td class="px-0">
-								<div class="tooltip tooltip-accent tooltip-right" data-tip="Copy chart link">
-									<button class="btn btn-circle btn-ghost btn-xs" (click)="copyLink(version.md5)">
-										<i class="bi bi-link-45deg text-lg -mt-0.5"></i>
-									</button>
-								</div>
-							</td>
-							<td>{{ version.modifiedTime | date: 'y/MM/dd' }}</td>
-							<td>
-								<div class="flex flex-nowrap items-center whitespace-nowrap">
-									{{ version.md5.substring(0, 7) }}
-									<div class="tooltip tooltip-accent" data-tip="Copy full hash">
-										<button class="btn btn-circle btn-ghost btn-xs" (click)="copyHash(version.md5)">
-											<i class="bi bi-copy text-xs"></i>
-										</button>
-									</div>
-								</div>
-							</td>
-							<td>
-								<div class="flex flex-nowrap items-center whitespace-nowrap">
-									{{ version.chartHash.substring(0, 7) }}
-									<div class="tooltip tooltip-accent" data-tip="Copy full hash">
-										<button class="btn btn-circle btn-ghost btn-xs" (click)="copyHash(version.chartHash)">
-											<i class="bi bi-copy text-xs"></i>
-										</button>
-									</div>
-								</div>
-							</td>
-							<td>
-								<div class="breadcrumbs overflow-visible">
-									<ul>
-										@for (breadcrumb of getVersionBreadcrumbs(version); track $index) {
-											<li>
-												@if (breadcrumb.link) {
-													<a (click)="openUrl(breadcrumb.link)" class="link link-hover">{{ breadcrumb.name }}</a>
-												} @else {
-													{{ breadcrumb.name }}
-												}
-											</li>
-										}
-									</ul>
-								</div>
-							</td>
-						</tr>
-					}
-				</tbody>
-			</table>
-		</div>
-	</div>
+		<form method="dialog" class="modal-backdrop">
+			<button>close</button>
+		</form>
+	</dialog>
 </div>

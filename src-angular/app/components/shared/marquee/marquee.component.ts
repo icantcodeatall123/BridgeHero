@@ -12,7 +12,7 @@ const BULBS = 56
 	standalone: true,
 	changeDetection: ChangeDetectionStrategy.OnPush,
 	template: `
-		<div class="marquee" [class.min-h-10]="size() === 'sm'" [class.py-1]="size() === 'sm'">
+		<div class="marquee" [class.marquee-compact]="size() === 'sm'">
 			<h1 class="marquee-letters min-w-0" [class]="'marquee-' + size()" [class.marquee-red]="red()" [attr.aria-label]="title()">
 				@for (letter of letters(); track letter.key) {
 					<span class="marquee-letter" aria-hidden="true" [style.--i]="letter.index">{{ letter.char }}</span>

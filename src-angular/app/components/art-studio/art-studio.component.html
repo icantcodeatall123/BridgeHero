@@ -1,744 +1,563 @@
-<div class="flex flex-col flex-1 overflow-hidden p-4" style="height: calc(100vh - 48px)">
-	<!-- Header -->
-	<div class="flex justify-between items-center mb-4">
-		<div class="flex items-baseline gap-3">
-			<h2 class="text-xl font-semibold">Art Studio</h2>
+<div class="page">
+	<app-marquee
+		[title]="marqueeTitle()"
+		size="lg"
+		[progress]="batchProgress()"
+		[progressLabel]="batchStatus() || 'Batch progress'">
+		<div class="marquee-meta">
+			<div class="marquee-figure">
+				<span class="marquee-letters marquee-md">{{ missingArtFigure() }}</span>
+				<span class="marquee-figure-label">missing art</span>
+			</div>
+			<div class="marquee-figure">
+				<span class="marquee-letters marquee-md">{{ missingBackgroundFigure() }}</span>
+				<span class="marquee-figure-label">missing backgrounds</span>
+			</div>
 		</div>
-		<button class="btn btn-sm btn-primary" (click)="loadCharts()" [disabled]="loadingCharts()">
-			<i class="bi bi-arrow-clockwise" [class.animate-spin]="loadingCharts()"></i>
-			Refresh
-		</button>
+	</app-marquee>
+
+	<!-- Toolbar: asset tabs on the left, batch actions for the ticked charts on the right -->
+	<div class="flex flex-wrap items-center gap-x-4 gap-y-2">
+		<div role="tablist" aria-label="Asset" class="tabs tabs-border">
+			<button
+				type="button"
+				role="tab"
+				class="tab [&:not(.tab-active)]:text-base-content/70"
+				[class.tab-active]="isArtMode()"
+				[attr.aria-selected]="isArtMode()"
+				(click)="setAsset('art')">
+				Album art
+			</button>
+			<button
+				type="button"
+				role="tab"
+				class="tab [&:not(.tab-active)]:text-base-content/70"
+				[class.tab-active]="!isArtMode()"
+				[attr.aria-selected]="!isArtMode()"
+				(click)="setAsset('background')">
+				Backgrounds
+			</button>
+		</div>
+
+		<div class="ml-auto flex flex-wrap items-center justify-end gap-2">
+			@if (!isArtMode()) {
+				<label class="mr-2 flex items-center gap-2 text-sm" title="Blur strength for generated backgrounds: 0 is sharp, 50 is heavy">
+					<span>Blur</span>
+					<input
+						type="range"
+						min="0"
+						max="50"
+						class="range range-xs w-28"
+						aria-label="Background blur"
+						[ngModel]="blurAmount()"
+						(ngModelChange)="onBlurAmountChange($event)" />
+					<span class="tabular w-6 text-right">{{ blurAmount() }}</span>
+				</label>
+			}
+			<span class="muted text-sm tabular" aria-live="polite">{{ batchRunning() ? batchStatus() : tickedLabel() }}</span>
+			@switch (viewMode()) {
+				@case ('backgrounds') {
+					<button
+						type="button"
+						class="btn btn-sm btn-ghost"
+						(click)="runBatch('delete')"
+						[disabled]="batchBlocked()"
+						title="Delete the background image from each selected chart">
+						<i class="bi bi-trash text-secondary" aria-hidden="true"></i>
+						Delete
+					</button>
+					<button
+						type="button"
+						class="btn btn-sm btn-ghost"
+						(click)="runBatch('regenerate')"
+						[disabled]="batchBlocked()"
+						title="Replace each selected chart's background with a new blur at the strength set here. Charts without album art are skipped.">
+						<i class="bi bi-arrow-repeat" aria-hidden="true"></i>
+						Regenerate
+					</button>
+					<button
+						type="button"
+						class="btn btn-sm btn-primary"
+						(click)="runBatch('generate')"
+						[disabled]="batchBlocked()"
+						title="Blurred album art at the default strength, or a gradient for charts without art">
+						<i class="bi bi-magic" aria-hidden="true"></i>
+						Generate backgrounds
+					</button>
+				}
+				@case ('browseBackgrounds') {
+					<button
+						type="button"
+						class="btn btn-sm btn-primary"
+						(click)="runBatch('regenerate')"
+						[disabled]="batchBlocked()"
+						title="Replace each selected chart's background with a new blur at the strength set here">
+						<i class="bi bi-arrow-repeat" aria-hidden="true"></i>
+						Regenerate backgrounds
+					</button>
+				}
+				@default {
+					<button
+						type="button"
+						class="btn btn-sm btn-primary"
+						(click)="runBatch('fetchArt')"
+						[disabled]="batchBlocked()"
+						title="Download the first iTunes match into each selected chart. Charts that already have art are skipped.">
+						<i class="bi bi-download" aria-hidden="true"></i>
+						Fetch album art
+					</button>
+				}
+			}
+			<span class="mx-1 h-5 w-px bg-base-content/15" aria-hidden="true"></span>
+			<button type="button" class="btn btn-sm btn-ghost" (click)="reload()" [disabled]="loadingCharts()" title="Reload the chart lists from your library">
+				<i class="bi bi-arrow-clockwise motion-reduce:animate-none" [class.animate-spin]="loadingCharts()" aria-hidden="true"></i>
+				Reload
+			</button>
+		</div>
 	</div>
 
-	<!-- Overview Mode -->
-	@if (viewMode() === 'overview') {
-		<div class="flex-1 overflow-y-auto scrollbar scrollbar-w-2 scrollbar-track-base-300 scrollbar-thumb-neutral scrollbar-thumb-rounded-full">
-			<div class="grid grid-cols-4 gap-4">
-				<!-- Album Art Card -->
-				<div class="card bg-base-200 shadow-lg cursor-pointer hover:bg-base-300 transition-colors" (click)="setViewMode('albumArt')">
-					<div class="card-body">
-						<div class="flex items-center gap-4">
-							<div class="text-4xl text-primary">
-								<i class="bi bi-image"></i>
-							</div>
-							<div>
-								<h3 class="card-title">Album Art</h3>
-								<p class="text-base-content/60 text-sm">Fetch missing</p>
-							</div>
-						</div>
-						<div class="divider my-2"></div>
-						<div class="stats bg-base-100">
-							<div class="stat py-2">
-								<div class="stat-value text-warning">{{ chartsMissingAlbumArt().length }}</div>
-								<div class="stat-title text-xs">Missing art</div>
-							</div>
-						</div>
-					</div>
-				</div>
-				<!-- Backgrounds Card -->
-				<div class="card bg-base-200 shadow-lg cursor-pointer hover:bg-base-300 transition-colors" (click)="setViewMode('backgrounds')">
-					<div class="card-body">
-						<div class="flex items-center gap-4">
-							<div class="text-4xl text-secondary">
-								<i class="bi bi-file-image"></i>
-							</div>
-							<div>
-								<h3 class="card-title">Backgrounds</h3>
-								<p class="text-base-content/60 text-sm">Generate missing</p>
-							</div>
-						</div>
-						<div class="divider my-2"></div>
-						<div class="stats bg-base-100">
-							<div class="stat py-2">
-								<div class="stat-value text-warning">{{ chartsMissingBackground().length }}</div>
-								<div class="stat-title text-xs">Missing BG</div>
-							</div>
-						</div>
-					</div>
-				</div>
-				<!-- Browse All Art Card -->
-				<div class="card bg-base-200 shadow-lg cursor-pointer hover:bg-base-300 transition-colors" (click)="setViewMode('browseAll')">
-					<div class="card-body">
-						<div class="flex items-center gap-4">
-							<div class="text-4xl text-accent">
-								<i class="bi bi-grid-3x3-gap"></i>
-							</div>
-							<div>
-								<h3 class="card-title">Browse Art</h3>
-								<p class="text-base-content/60 text-sm">View & replace</p>
-							</div>
-						</div>
-						<div class="divider my-2"></div>
-						<div class="stats bg-base-100">
-							<div class="stat py-2">
-								<div class="stat-value text-info">{{ catalogService.charts().length }}</div>
-								<div class="stat-title text-xs">Total charts</div>
-							</div>
-						</div>
-					</div>
-				</div>
-				<!-- Browse All Backgrounds Card -->
-				<div class="card bg-base-200 shadow-lg cursor-pointer hover:bg-base-300 transition-colors" (click)="setViewMode('browseBackgrounds')">
-					<div class="card-body">
-						<div class="flex items-center gap-4">
-							<div class="text-4xl text-info">
-								<i class="bi bi-grid-3x3"></i>
-							</div>
-							<div>
-								<h3 class="card-title">Browse BG</h3>
-								<p class="text-base-content/60 text-sm">View & regenerate</p>
-							</div>
-						</div>
-						<div class="divider my-2"></div>
-						<div class="stats bg-base-100">
-							<div class="stat py-2">
-								<div class="stat-value text-info">{{ catalogService.charts().length }}</div>
-								<div class="stat-title text-xs">Total charts</div>
-							</div>
-						</div>
-					</div>
-				</div>
-			</div>
-			<!-- Quick Stats -->
-			<div class="mt-6">
-				<h3 class="text-lg font-semibold mb-3">Quick Actions</h3>
-				<div class="flex gap-3">
-					<button class="btn btn-outline" (click)="setViewMode('albumArt')" [disabled]="chartsMissingAlbumArt().length === 0">
-						<i class="bi bi-download"></i>
-						Fetch All Album Art
-					</button>
-					<button class="btn btn-outline" (click)="setViewMode('backgrounds')" [disabled]="chartsMissingBackground().length === 0">
-						<i class="bi bi-magic"></i>
-						Generate All Backgrounds
-					</button>
-				</div>
-			</div>
+	@if (batchResults(); as result) {
+		<div class="flex flex-wrap items-center gap-x-5 gap-y-1 text-sm" role="status">
+			<span class="font-medium">Batch finished</span>
+			<span class="inline-flex items-center gap-1.5">
+				<span class="bulb bulb-lit" aria-hidden="true"></span>
+				<span class="tabular">{{ result.success }}</span> done
+			</span>
+			@if (result.failed) {
+				<span class="inline-flex items-center gap-1.5">
+					<span class="bulb bulb-struck" aria-hidden="true"></span>
+					<span class="tabular">{{ result.failed }}</span> failed
+					<span class="muted">({{ failedHint() }})</span>
+				</span>
+			}
+			@if (result.skipped) {
+				<span class="inline-flex items-center gap-1.5">
+					<span class="bulb bulb-hollow" aria-hidden="true"></span>
+					<span class="tabular">{{ result.skipped }}</span> skipped
+					<span class="muted">({{ skippedHint() }})</span>
+				</span>
+			}
+			<button type="button" class="btn btn-ghost btn-xs" (click)="clearBatchResults()">Dismiss</button>
 		</div>
 	}
 
-	<!-- Album Art Mode -->
-	@if (viewMode() === 'albumArt') {
-		<div class="flex-1 min-h-0 flex flex-col">
-			<!-- Back and batch controls -->
-			<div class="flex items-center gap-4 mb-4">
-				<button class="btn btn-sm btn-ghost" (click)="setViewMode('overview')"><i class="bi bi-arrow-left"></i> Back</button>
-				<h3 class="font-semibold flex-1">Album Art - {{ filteredAlbumArtCharts().length }} of {{ chartsMissingAlbumArt().length }} charts</h3>
-				<button class="btn btn-sm" [class.btn-primary]="batchMode()" [class.btn-ghost]="!batchMode()" (click)="toggleBatchMode()">
-					<i class="bi bi-check2-square"></i>
-					{{ batchMode() ? 'Cancel Batch' : 'Batch Mode' }}
-				</button>
+	<div class="mb-3 flex min-h-0 flex-1 gap-3">
+		<!-- Chart list -->
+		<aside class="panel flex min-h-0 w-[21rem] shrink-0 flex-col overflow-hidden xl:w-[24rem]" aria-label="Charts">
+			<div class="flex flex-col gap-2 border-b border-base-content/10 p-3">
+				<div role="tablist" aria-label="Which charts" class="tabs tabs-box tabs-xs w-full bg-base-300">
+					<button
+						type="button"
+						role="tab"
+						class="tab flex-1 gap-1.5 [&:not(.tab-active)]:text-base-content/70"
+						[class.tab-active]="!showAll()"
+						[attr.aria-selected]="!showAll()"
+						(click)="setScope(false)">
+						Missing
+						<span class="tabular">{{ isArtMode() ? missingArtFigure() : missingBackgroundFigure() }}</span>
+					</button>
+					<button
+						type="button"
+						role="tab"
+						class="tab flex-1 [&:not(.tab-active)]:text-base-content/70"
+						[class.tab-active]="showAll()"
+						[attr.aria-selected]="showAll()"
+						(click)="setScope(true)">
+						All charts
+					</button>
+				</div>
+				<label class="input input-sm w-full">
+					<i class="bi bi-search muted" aria-hidden="true"></i>
+					<input
+						type="text"
+						class="grow"
+						placeholder="Filter by song or artist"
+						aria-label="Filter charts by song or artist"
+						[ngModel]="filterQuery()"
+						(ngModelChange)="onFilterQueryChange($event); applyCurrentFilter()"
+						(keydown.escape)="onFilterQueryChange(''); applyCurrentFilter()" />
+					@if (filterQuery()) {
+						<button
+							type="button"
+							class="btn btn-ghost btn-xs btn-square -mr-1"
+							aria-label="Clear filter"
+							(click)="onFilterQueryChange(''); applyCurrentFilter()">
+							<i class="bi bi-x-lg" aria-hidden="true"></i>
+						</button>
+					}
+				</label>
+				<select
+					class="select select-sm w-full"
+					aria-label="Filter by artist"
+					[ngModel]="filterArtist()"
+					(ngModelChange)="onFilterArtistChange($event); applyCurrentFilter()">
+					<option value="">All artists</option>
+					@for (artist of artistOptions(); track artist) {
+						<option [value]="artist">{{ artist }}</option>
+					}
+				</select>
 			</div>
-			<!-- Search and Filter Bar -->
-			@if (chartsMissingAlbumArt().length > 0 && !selectedChart()) {
-				<div class="flex gap-2 mb-3 items-center flex-wrap">
-					<div class="join">
-						<input
-							type="text"
-							placeholder="Search artist or song..."
-							class="input input-sm input-bordered join-item w-48"
-							[ngModel]="filterQuery()"
-							(ngModelChange)="onFilterQueryChange($event); applyAlbumArtFilter()" />
-						@if (filterQuery()) {
-							<button class="btn btn-sm btn-ghost join-item" (click)="onFilterQueryChange(''); applyAlbumArtFilter()">
-								<i class="bi bi-x"></i>
-							</button>
+
+			<div class="min-h-0 flex-1 overflow-y-auto">
+				@if (!loadedOnce() || (loadingCharts() && scopeTotal() === 0)) {
+					<div class="flex flex-col gap-2 p-3" aria-hidden="true">
+						@for (row of skeletonRows; track row) {
+							<div class="skeleton h-5 rounded-[var(--radius-field)]"></div>
 						}
 					</div>
-					<select class="select select-sm select-bordered w-40" [ngModel]="filterArtist()" (ngModelChange)="onFilterArtistChange($event); applyAlbumArtFilter()">
-						<option value="">All Artists</option>
-						@for (artist of albumArtArtistOptions(); track artist) {
-							<option [value]="artist">{{ artist }}</option>
+					<span class="sr-only" role="status">Loading charts</span>
+				} @else if (scopeTotal() === 0) {
+					<div class="flex flex-col gap-2 p-4 text-sm">
+						@if (libraryEmpty()) {
+							<p class="font-medium">No charts in your library yet</p>
+							<p class="muted">Add a library folder in Settings, then scan it in the Library tab. Charts show up here once they are in the catalog.</p>
+						} @else if (showAll()) {
+							<p class="font-medium">No library charts loaded</p>
+							<p class="muted">The Library tab's filters may be hiding every chart. Clear them there, then press Reload.</p>
+						} @else {
+							<p class="flex items-center gap-2 font-medium">
+								<span class="bulb bulb-lit" aria-hidden="true"></span>
+								{{ isArtMode() ? 'Every chart has album art' : 'Every chart has a background' }}
+							</p>
+							<p class="muted">Switch to All charts to replace art or regenerate backgrounds.</p>
 						}
-					</select>
-					<select class="select select-sm select-bordered w-32" [ngModel]="sortField()" (ngModelChange)="onSortFieldChange($event); applyAlbumArtFilter()">
-						<option value="artist">Sort: Artist</option>
-						<option value="name">Sort: Song</option>
-					</select>
-					<button class="btn btn-sm btn-ghost" (click)="toggleSortDirection()">
-						<i class="bi" [class.bi-sort-alpha-down]="sortDirection() === 'asc'" [class.bi-sort-alpha-up]="sortDirection() === 'desc'"></i>
-					</button>
-					@if (filterQuery() || filterArtist()) {
-						<button class="btn btn-sm btn-ghost" (click)="clearFilters()"><i class="bi bi-x-circle"></i> Clear</button>
-					}
-				</div>
-			}
-			<!-- Batch controls -->
-			@if (batchMode() && !selectedChart()) {
-				<div class="flex items-center gap-3 mb-4 p-3 bg-base-200 rounded-lg">
-					<button class="btn btn-sm btn-ghost" (click)="selectAll(filteredAlbumArtCharts())">
-						{{ selectedChartIds().size === filteredAlbumArtCharts().length ? 'Deselect All' : 'Select All' }}
-					</button>
-					<span class="text-sm text-base-content/60">{{ selectedChartIds().size }} selected</span>
-					<div class="flex-1"></div>
-					<button class="btn btn-sm btn-primary" (click)="batchFetchAlbumArt()" [disabled]="selectedChartIds().size === 0 || isProcessing()">
-						<i class="bi bi-download"></i>
-						Fetch Selected ({{ selectedChartIds().size }})
-					</button>
-				</div>
-			}
-			<!-- Batch results -->
-			@if (batchResults()) {
-				<div class="alert mb-4" [class.alert-success]="batchResults()!.failed === 0" [class.alert-warning]="batchResults()!.failed > 0">
-					<i class="bi bi-info-circle"></i>
-					<span> Completed: {{ batchResults()!.success }} success, {{ batchResults()!.failed }} failed, {{ batchResults()!.skipped }} skipped </span>
-					<button class="btn btn-sm btn-ghost" (click)="clearBatchResults()">
-						<i class="bi bi-x"></i>
-					</button>
-				</div>
-			}
-			<!-- Progress -->
-			@if (downloadProgress() && isProcessing()) {
-				<div class="mb-4">
-					<div class="flex justify-between text-sm mb-1">
-						<span>{{ downloadProgress()!.message }}</span>
-						<span>{{ downloadProgress()!.percent }}%</span>
 					</div>
-					<progress class="progress progress-primary w-full" [value]="downloadProgress()!.percent" max="100"></progress>
-				</div>
-			}
-			<!-- Chart list or detail view -->
-			@if (!selectedChart()) {
-				<div class="flex-1 overflow-y-auto scrollbar scrollbar-w-2 scrollbar-track-base-300 scrollbar-thumb-neutral scrollbar-thumb-rounded-full">
-					<!-- No filter results -->
-					@if (chartsMissingAlbumArt().length > 0 && filteredAlbumArtCharts().length === 0) {
-						<div class="flex flex-col items-center justify-center h-full">
-							<i class="bi bi-search text-4xl text-base-content/20 mb-4"></i>
-							<h3 class="text-lg font-semibold mb-2">No Matches</h3>
-							<p class="text-base-content/60 mb-4">No charts match your filter criteria.</p>
-							<button class="btn btn-sm btn-ghost" (click)="clearFilters()">Clear Filters</button>
-						</div>
-					}
-					<div class="space-y-2">
-						@for (chart of filteredAlbumArtCharts(); track chart) {
-							<div
-								class="flex items-center gap-3 p-3 bg-base-200 rounded-lg hover:bg-base-300 cursor-pointer"
-								(click)="!batchMode() && selectChart(chart)">
-								@if (batchMode()) {
+				} @else if (currentCharts().length === 0) {
+					<div class="flex flex-col items-start gap-2 p-4 text-sm">
+						<p class="font-medium">No charts match these filters</p>
+						<button type="button" class="btn btn-sm" (click)="resetFilters()">Clear filters</button>
+					</div>
+				} @else {
+					<table class="table data-table w-full table-fixed text-[0.8125rem] [&_td]:px-2 [&_td]:py-1 [&_th]:px-2 [&_th]:py-1.5">
+						<colgroup>
+							<col class="w-9" />
+							<col class="w-8" />
+							<col class="w-8" />
+							<col />
+							<col class="w-[38%]" />
+						</colgroup>
+						<thead>
+							<tr>
+								<th class="pl-3!">
 									<input
 										type="checkbox"
-										class="checkbox checkbox-sm"
-										[checked]="selectedChartIds().has(chart.chartId)"
-										(click)="$event.stopPropagation()"
-										(change)="toggleChartSelection(chart.chartId)" />
-								}
-								<div class="flex-1 min-w-0">
-									<div class="font-medium truncate">{{ chart.chartName }}</div>
-									<div class="text-sm text-base-content/60 truncate">
-										{{ chart.chartArtist }}
-										@if (chart.chartAlbum) {
-											<span>• {{ chart.chartAlbum }}</span>
+										class="checkbox checkbox-xs"
+										[checked]="allTicked()"
+										[indeterminate]="someTicked()"
+										(change)="toggleTickAll()"
+										[attr.aria-label]="'Select all ' + currentCharts().length + ' charts'" />
+								</th>
+								<th class="px-0! text-center" title="Album art">Art</th>
+								<th class="px-0! text-center" title="Background">BG</th>
+								<th [attr.aria-sort]="ariaSort('name')">
+									<button type="button" class="inline-flex items-center gap-1 hover:text-base-content" (click)="sortBy('name')">
+										Song
+										@if (sortField() === 'name') {
+											<i class="bi text-[10px]" [class.bi-caret-up-fill]="sortDirection() === 'asc'" [class.bi-caret-down-fill]="sortDirection() === 'desc'" aria-hidden="true"></i>
 										}
-									</div>
-								</div>
-								@if (!batchMode()) {
-									<button class="btn btn-sm btn-primary"><i class="bi bi-search"></i> Find Art</button>
-								}
-							</div>
-						}
-						@if (chartsMissingAlbumArt().length === 0) {
-							<div class="text-center text-base-content/50 py-8">All charts have album art!</div>
-						}
-					</div>
-				</div>
-			}
-			<!-- Selected chart - search results -->
-			@if (selectedChart()) {
-				<div class="flex-1 min-h-0 flex flex-col">
-					<div class="flex items-center gap-4 mb-4">
-						<button class="btn btn-sm btn-ghost" (click)="goBack()">
-							<i class="bi bi-arrow-left"></i>
-						</button>
-						<div class="flex-1">
-							<div class="font-medium">{{ selectedChart()!.chartName }}</div>
-							<div class="text-sm text-base-content/60">{{ selectedChart()!.chartArtist }}</div>
-						</div>
-						<button class="btn btn-sm btn-ghost" (click)="searchAlbumArt()" [disabled]="isSearchingArt()">
-							<i class="bi bi-arrow-clockwise" [class.animate-spin]="isSearchingArt()"></i>
-							Retry Search
-						</button>
-					</div>
-					@if (searchError()) {
-						<div class="alert alert-error mb-4">
-							<i class="bi bi-exclamation-circle"></i>
-							<span>{{ searchError() }}</span>
-						</div>
-					}
-					<div class="flex-1 overflow-y-auto scrollbar scrollbar-w-2 scrollbar-track-base-300 scrollbar-thumb-neutral scrollbar-thumb-rounded-full">
-						<div class="grid grid-cols-4 gap-3">
-							@for (result of albumArtResults(); track result) {
-								<div class="card bg-base-200 cursor-pointer hover:bg-base-300 transition-colors" (click)="downloadAlbumArt(result)">
-									<figure class="px-2 pt-2">
-										<img [src]="result.url" class="rounded-lg w-full aspect-square object-cover" alt="Album art" loading="lazy" />
-									</figure>
-									<div class="card-body p-2">
-										<div class="text-xs text-base-content/60 text-center">{{ result.source }} • {{ result.size }}</div>
-									</div>
-								</div>
+									</button>
+								</th>
+								<th [attr.aria-sort]="ariaSort('artist')">
+									<button type="button" class="inline-flex items-center gap-1 hover:text-base-content" (click)="sortBy('artist')">
+										Artist
+										@if (sortField() === 'artist') {
+											<i class="bi text-[10px]" [class.bi-caret-up-fill]="sortDirection() === 'asc'" [class.bi-caret-down-fill]="sortDirection() === 'desc'" aria-hidden="true"></i>
+										}
+									</button>
+								</th>
+							</tr>
+						</thead>
+						<tbody>
+							@for (chart of visibleCharts(); track chart.chartId) {
+								<tr
+									tabindex="0"
+									class="cursor-pointer focus-visible:-outline-offset-2"
+									[class.is-selected]="selectedChart()?.chartId === chart.chartId"
+									[attr.aria-current]="selectedChart()?.chartId === chart.chartId ? 'true' : null"
+									(click)="selectChart(chart)"
+									(keydown)="onRowKey($event, chart)">
+									<td class="pl-3!" (click)="$event.stopPropagation()">
+										<label class="flex cursor-pointer items-center">
+											<input
+												type="checkbox"
+												class="checkbox checkbox-xs"
+												[checked]="batchSelection().has(chart.chartId)"
+												(change)="toggleTicked(chart.chartId)"
+												[attr.aria-label]="'Select ' + chart.chartName" />
+										</label>
+									</td>
+									<td class="px-0! text-center">
+										<span
+											class="bulb"
+											[class.bulb-lit]="chart.hasAlbumArt"
+											[class.bulb-hollow]="!chart.hasAlbumArt"
+											role="img"
+											[attr.aria-label]="chart.hasAlbumArt ? 'Has album art' : 'No album art'"
+											[title]="chart.hasAlbumArt ? 'Has album art' : 'No album art'"></span>
+									</td>
+									<td class="px-0! text-center">
+										<span
+											class="bulb"
+											[class.bulb-lit]="chart.hasBackground"
+											[class.bulb-hollow]="!chart.hasBackground"
+											role="img"
+											[attr.aria-label]="chart.hasBackground ? 'Has a background' : 'No background'"
+											[title]="chart.hasBackground ? 'Has a background' : 'No background'"></span>
+									</td>
+									<td class="truncate font-medium" [title]="chart.chartName">{{ chart.chartName }}</td>
+									<td class="muted truncate" [title]="chart.chartAlbum ? chart.chartArtist + ' · ' + chart.chartAlbum : chart.chartArtist">
+										{{ chart.chartArtist }}
+									</td>
+								</tr>
 							}
-						</div>
-						@if (isSearchingArt()) {
-							<div class="flex items-center justify-center h-full">
-								<span class="loading loading-spinner loading-lg"></span>
-							</div>
-						}
-					</div>
-				</div>
-			}
-		</div>
-	}
-
-	<!-- Backgrounds Mode -->
-	@if (viewMode() === 'backgrounds') {
-		<div class="flex-1 min-h-0 flex flex-col">
-			<!-- Back and batch controls -->
-			<div class="flex items-center gap-4 mb-4">
-				<button class="btn btn-sm btn-ghost" (click)="setViewMode('overview')"><i class="bi bi-arrow-left"></i> Back</button>
-				<h3 class="font-semibold flex-1">Backgrounds - {{ filteredBackgroundCharts().length }} of {{ chartsMissingBackground().length }} charts</h3>
-				<button class="btn btn-sm" [class.btn-primary]="batchMode()" [class.btn-ghost]="!batchMode()" (click)="toggleBatchMode()">
-					<i class="bi bi-check2-square"></i>
-					{{ batchMode() ? 'Cancel Batch' : 'Batch Mode' }}
-				</button>
-			</div>
-			<!-- Search and Filter Bar -->
-			@if (chartsMissingBackground().length > 0) {
-				<div class="flex gap-2 mb-3 items-center flex-wrap">
-					<div class="join">
-						<input
-							type="text"
-							placeholder="Search artist or song..."
-							class="input input-sm input-bordered join-item w-48"
-							[ngModel]="filterQuery()"
-							(ngModelChange)="onFilterQueryChange($event); applyBackgroundFilter()" />
-						@if (filterQuery()) {
-							<button class="btn btn-sm btn-ghost join-item" (click)="onFilterQueryChange(''); applyBackgroundFilter()">
-								<i class="bi bi-x"></i>
+						</tbody>
+					</table>
+					@if (currentCharts().length > visibleCharts().length) {
+						<div class="p-3">
+							<button type="button" class="btn btn-sm btn-ghost w-full" (click)="showMoreCharts()">
+								Show more ({{ (currentCharts().length - visibleCharts().length).toLocaleString() }} not shown)
 							</button>
-						}
-					</div>
-					<select class="select select-sm select-bordered w-40" [ngModel]="filterArtist()" (ngModelChange)="onFilterArtistChange($event); applyBackgroundFilter()">
-						<option value="">All Artists</option>
-						@for (artist of backgroundArtistOptions(); track artist) {
-							<option [value]="artist">{{ artist }}</option>
-						}
-					</select>
-					<select class="select select-sm select-bordered w-32" [ngModel]="sortField()" (ngModelChange)="onSortFieldChange($event); applyBackgroundFilter()">
-						<option value="artist">Sort: Artist</option>
-						<option value="name">Sort: Song</option>
-					</select>
-					<button class="btn btn-sm btn-ghost" (click)="toggleSortDirection()">
-						<i class="bi" [class.bi-sort-alpha-down]="sortDirection() === 'asc'" [class.bi-sort-alpha-up]="sortDirection() === 'desc'"></i>
-					</button>
-					@if (filterQuery() || filterArtist()) {
-						<button class="btn btn-sm btn-ghost" (click)="clearFilters()"><i class="bi bi-x-circle"></i> Clear</button>
-					}
-					<!-- Blur control - always visible -->
-					<div class="flex items-center gap-2 ml-auto pl-4 border-l border-base-300">
-						<span class="text-sm">Blur:</span>
-						<input type="range" min="0" max="50" [ngModel]="blurAmount()" (ngModelChange)="onBlurAmountChange($event)" class="range range-xs range-primary w-24" />
-						<span class="text-sm font-mono w-6">{{ blurAmount() }}</span>
-					</div>
-				</div>
-			}
-			<!-- Batch controls -->
-			@if (batchMode()) {
-				<div class="flex flex-col gap-3 mb-4 p-3 bg-base-200 rounded-lg">
-					<div class="flex items-center gap-3">
-						<button class="btn btn-sm btn-ghost" (click)="selectAll(filteredBackgroundCharts())">
-							{{ selectedChartIds().size === filteredBackgroundCharts().length ? 'Deselect All' : 'Select All' }}
-						</button>
-						<span class="text-sm text-base-content/60">{{ selectedChartIds().size }} selected</span>
-						<div class="flex-1"></div>
-						<button class="btn btn-sm btn-primary" (click)="batchGenerateBackgrounds()" [disabled]="selectedChartIds().size === 0 || isProcessing()">
-							<i class="bi bi-magic"></i>
-							Generate Selected
-						</button>
-					</div>
-					<!-- Blur control and additional actions -->
-					<div class="flex items-center gap-3 pt-2 border-t border-base-300">
-						<div class="flex items-center gap-2">
-							<span class="text-sm">Blur:</span>
-							<input type="range" min="0" max="50" [ngModel]="blurAmount()" (ngModelChange)="onBlurAmountChange($event)" class="range range-xs range-primary w-32" />
-							<span class="text-sm font-mono w-8">{{ blurAmount() }}</span>
 						</div>
-						<div class="flex-1"></div>
-						<button
-							class="btn btn-sm btn-warning"
-							(click)="batchRegenerateBackgrounds()"
-							[disabled]="selectedChartIds().size === 0 || isProcessing()"
-							title="Delete and regenerate backgrounds with current blur setting">
-							<i class="bi bi-arrow-repeat"></i>
-							Regenerate
-						</button>
-						<button
-							class="btn btn-sm btn-error"
-							(click)="batchDeleteBackgrounds()"
-							[disabled]="selectedChartIds().size === 0 || isProcessing()"
-							title="Delete backgrounds from selected charts">
-							<i class="bi bi-trash"></i>
-							Delete
-						</button>
-					</div>
-				</div>
-			}
-			<!-- Batch results -->
-			@if (batchResults()) {
-				<div class="alert mb-4" [class.alert-success]="batchResults()!.failed === 0" [class.alert-warning]="batchResults()!.failed > 0">
-					<i class="bi bi-info-circle"></i>
-					<span> Completed: {{ batchResults()!.success }} success, {{ batchResults()!.failed }} failed, {{ batchResults()!.skipped }} skipped </span>
-					<button class="btn btn-sm btn-ghost" (click)="clearBatchResults()">
-						<i class="bi bi-x"></i>
-					</button>
-				</div>
-			}
-			<!-- Progress -->
-			@if (downloadProgress() && isProcessing()) {
-				<div class="mb-4">
-					<div class="flex justify-between text-sm mb-1">
-						<span>{{ downloadProgress()!.message }}</span>
-						<span>{{ downloadProgress()!.percent }}%</span>
-					</div>
-					<progress class="progress progress-secondary w-full" [value]="downloadProgress()!.percent" max="100"></progress>
-				</div>
-			}
-			<!-- Chart list -->
-			<div class="flex-1 overflow-y-auto scrollbar scrollbar-w-2 scrollbar-track-base-300 scrollbar-thumb-neutral scrollbar-thumb-rounded-full">
-				<!-- No filter results -->
-				@if (chartsMissingBackground().length > 0 && filteredBackgroundCharts().length === 0) {
-					<div class="flex flex-col items-center justify-center h-full">
-						<i class="bi bi-search text-4xl text-base-content/20 mb-4"></i>
-						<h3 class="text-lg font-semibold mb-2">No Matches</h3>
-						<p class="text-base-content/60 mb-4">No charts match your filter criteria.</p>
-						<button class="btn btn-sm btn-ghost" (click)="clearFilters()">Clear Filters</button>
-					</div>
+					}
 				}
-				<div class="space-y-2">
-					@for (chart of filteredBackgroundCharts(); track chart) {
-						<div class="flex items-center gap-3 p-3 bg-base-200 rounded-lg">
-							@if (batchMode()) {
-								<input
-									type="checkbox"
-									class="checkbox checkbox-sm"
-									[checked]="selectedChartIds().has(chart.chartId)"
-									(change)="toggleChartSelection(chart.chartId)" />
-							}
-							<div class="flex-1 min-w-0">
-								<div class="font-medium truncate">{{ chart.chartName }}</div>
-								<div class="text-sm text-base-content/60 truncate">
-									{{ chart.chartArtist }}
-									@if (chart.hasAlbumArt) {
-										<span class="badge badge-sm badge-success ml-2">Has Art</span>
-									}
-									@if (!chart.hasAlbumArt) {
-										<span class="badge badge-sm badge-ghost ml-2">No Art</span>
-									}
-								</div>
-							</div>
-							@if (!batchMode()) {
-								<button class="btn btn-sm btn-secondary" (click)="selectedChart.set(chart); generateBackground()" [disabled]="isProcessing()">
-									<i class="bi bi-magic"></i>
-									{{ chart.hasAlbumArt ? 'Generate Blur' : 'Generate Gradient' }}
-								</button>
-							}
-						</div>
-					}
-					@if (chartsMissingBackground().length === 0) {
-						<div class="text-center text-base-content/50 py-8">All charts have backgrounds!</div>
-					}
-				</div>
 			</div>
-		</div>
-	}
 
-	<!-- Browse All Art Mode -->
-	@if (viewMode() === 'browseAll') {
-		<div class="flex-1 min-h-0 flex flex-col">
-			<!-- Header -->
-			<div class="flex items-center gap-4 mb-4">
-				<button class="btn btn-sm btn-ghost" (click)="setViewMode('overview')"><i class="bi bi-arrow-left"></i> Back</button>
-				<h3 class="font-semibold flex-1">Browse All Art - {{ filteredBrowseCharts().length }} charts</h3>
-			</div>
-			<!-- Filter Bar -->
-			<div class="flex gap-2 mb-3 items-center flex-wrap">
-				<div class="join">
-					<input
-						type="text"
-						placeholder="Search artist or song..."
-						class="input input-sm input-bordered join-item w-48"
-						[ngModel]="filterQuery()"
-						(ngModelChange)="onFilterQueryChange($event); applyBrowseFilter()" />
-					@if (filterQuery()) {
-						<button class="btn btn-sm btn-ghost join-item" (click)="onFilterQueryChange(''); applyBrowseFilter()">
-							<i class="bi bi-x"></i>
-						</button>
-					}
-				</div>
-				<select class="select select-sm select-bordered w-40" [ngModel]="filterArtist()" (ngModelChange)="onFilterArtistChange($event); applyBrowseFilter()">
-					<option value="">All Artists</option>
-					@for (artist of browseArtistOptions(); track artist) {
-						<option [value]="artist">{{ artist }}</option>
-					}
-				</select>
-				<label class="cursor-pointer flex items-center gap-2">
-					<input type="checkbox" class="checkbox checkbox-sm" [ngModel]="browseShowMissingOnly()" (ngModelChange)="onBrowseShowMissingOnlyChange($event)" />
-					<span class="text-sm">Show missing only</span>
-				</label>
-			</div>
-			<!-- Selected chart panel -->
-			@if (selectedChart()) {
-				<div class="mb-4 p-4 bg-base-200 rounded-lg">
-					<div class="flex gap-4">
-						<div class="w-32 h-32 bg-base-300 rounded flex items-center justify-center overflow-hidden">
-							@if (selectedChart()!.hasAlbumArt && getAlbumArtUrl(selectedChart()!)) {
-								<img [src]="getAlbumArtUrl(selectedChart()!)" class="w-full h-full object-cover" alt="Current album art" />
-							}
-							@if (selectedChart()!.hasAlbumArt && !getAlbumArtUrl(selectedChart()!)) {
-								<span class="loading loading-spinner"></span>
-							}
-							@if (!selectedChart()!.hasAlbumArt) {
-								<i class="bi bi-image text-4xl text-base-content/30"></i>
-							}
-						</div>
-						<div class="flex-1">
-							<h4 class="font-semibold">{{ selectedChart()!.chartName }}</h4>
-							<p class="text-sm text-base-content/60">{{ selectedChart()!.chartArtist }}</p>
-							<div class="mt-2 flex gap-2 flex-wrap">
-								<button class="btn btn-sm btn-primary" (click)="searchAlbumArt()"><i class="bi bi-search"></i> Search iTunes</button>
-								@if (selectedChart()!.hasAlbumArt) {
-									<button class="btn btn-sm btn-secondary" (click)="regenerateSelectedBackground()"><i class="bi bi-magic"></i> Regenerate BG</button>
-								}
-								@if (selectedChart()!.hasAlbumArt) {
-									<button class="btn btn-sm btn-error" (click)="deleteSelectedAlbumArt()"><i class="bi bi-trash"></i> Delete Art</button>
-								}
-								<button class="btn btn-sm btn-ghost" (click)="selectedChart.set(null)">Cancel</button>
-							</div>
-							<!-- Blur slider for background regeneration -->
-							@if (selectedChart()!.hasAlbumArt) {
-								<div class="mt-2 flex items-center gap-2">
-									<span class="text-xs text-base-content/60">Blur:</span>
-									<input type="range" min="0" max="50" [ngModel]="blurAmount()" (ngModelChange)="onBlurAmountChange($event)" class="range range-xs range-primary w-24" />
-									<span class="text-xs font-mono">{{ blurAmount() }}</span>
-								</div>
-							}
-						</div>
-					</div>
-					<!-- Album art search results -->
-					@if (albumArtResults().length > 0 || isSearchingArt()) {
-						<div class="mt-4">
-							<div class="text-sm text-base-content/60 mb-2">Select new album art:</div>
-							<div class="flex gap-2 flex-wrap">
-								@if (isSearchingArt()) {
-									<div class="w-24 h-24 bg-base-300 rounded flex items-center justify-center">
-										<span class="loading loading-spinner"></span>
-									</div>
-								}
-								@for (result of albumArtResults(); track result) {
-									<div
-										class="w-24 h-24 cursor-pointer rounded overflow-hidden border-2 border-transparent hover:border-primary"
-										(click)="downloadAlbumArt(result)">
-										<img [src]="result.url" class="w-full h-full object-cover" [alt]="result.source + ' - ' + result.size" />
-									</div>
-								}
-							</div>
-						</div>
-					}
-				</div>
-			}
-			<!-- Thumbnail Grid -->
-			<div class="flex-1 overflow-y-auto scrollbar scrollbar-w-2 scrollbar-track-base-300 scrollbar-thumb-neutral scrollbar-thumb-rounded-full">
-				<div class="grid gap-3" style="grid-template-columns: repeat(auto-fill, minmax(140px, 1fr))">
-					@for (chart of filteredBrowseCharts(); track chart) {
-						<div
-							class="cursor-pointer rounded-lg overflow-hidden bg-base-200 hover:bg-base-300 transition-colors"
-							[class.ring-2]="selectedChart()?.chartId === chart.chartId"
-							[class.ring-primary]="selectedChart()?.chartId === chart.chartId"
-							(click)="selectChart(chart)">
-							<div class="aspect-square bg-base-300 flex items-center justify-center overflow-hidden">
-								@if (chart.hasAlbumArt && getAlbumArtUrl(chart)) {
-									<img [src]="getAlbumArtUrl(chart)" class="w-full h-full object-cover" alt="Album art" />
-								}
-								@if (chart.hasAlbumArt && !getAlbumArtUrl(chart)) {
-									<span class="loading loading-spinner loading-sm"></span>
-								}
-								@if (!chart.hasAlbumArt) {
-									<i class="bi bi-image text-3xl text-base-content/20"></i>
-								}
-							</div>
-							<div class="p-2">
-								<div class="text-xs font-medium truncate">{{ chart.chartName }}</div>
-								<div class="text-xs text-base-content/60 truncate">{{ chart.chartArtist }}</div>
-							</div>
-						</div>
-					}
-				</div>
-				@if (filteredBrowseCharts().length === 0 && !loadingCharts()) {
-					<div class="text-center text-base-content/50 py-8">No charts match your filter</div>
-				}
-				@if (loadingCharts()) {
-					<div class="text-center py-8">
-						<span class="loading loading-spinner loading-lg"></span>
-						<div class="text-sm text-base-content/60 mt-2">Loading charts...</div>
-					</div>
-				}
-			</div>
-		</div>
-	}
-
-	<!-- Browse All Backgrounds Mode -->
-	@if (viewMode() === 'browseBackgrounds') {
-		<div class="flex-1 min-h-0 flex flex-col">
-			<!-- Header -->
-			<div class="flex items-center gap-4 mb-4">
-				<button class="btn btn-sm btn-ghost" (click)="setViewMode('overview')"><i class="bi bi-arrow-left"></i> Back</button>
-				<h3 class="font-semibold flex-1">Browse All Backgrounds - {{ filteredBrowseBackgroundCharts().length }} charts</h3>
-			</div>
-			<!-- Filter Bar -->
-			<div class="flex gap-2 mb-3 items-center flex-wrap">
-				<div class="join">
-					<input
-						type="text"
-						placeholder="Search artist or song..."
-						class="input input-sm input-bordered join-item w-48"
-						[ngModel]="filterQuery()"
-						(ngModelChange)="onFilterQueryChange($event); applyBrowseBackgroundsFilter()" />
-					@if (filterQuery()) {
-						<button class="btn btn-sm btn-ghost join-item" (click)="onFilterQueryChange(''); applyBrowseBackgroundsFilter()">
-							<i class="bi bi-x"></i>
-						</button>
-					}
-				</div>
-				<select class="select select-sm select-bordered w-40" [ngModel]="filterArtist()" (ngModelChange)="onFilterArtistChange($event); applyBrowseBackgroundsFilter()">
-					<option value="">All Artists</option>
-					@for (artist of browseBackgroundArtistOptions(); track artist) {
-						<option [value]="artist">{{ artist }}</option>
-					}
-				</select>
-				<label class="cursor-pointer flex items-center gap-2">
-					<input
-						type="checkbox"
-						class="checkbox checkbox-sm"
-						[ngModel]="browseBackgroundsShowMissingOnly()"
-						(ngModelChange)="onBrowseBackgroundsShowMissingOnlyChange($event)" />
-					<span class="text-sm">Show missing only</span>
-				</label>
-				<!-- Blur control -->
-				<div class="flex items-center gap-2 ml-auto pl-4 border-l border-base-300">
-					<span class="text-sm">Blur:</span>
-					<input type="range" min="0" max="50" [ngModel]="blurAmount()" (ngModelChange)="onBlurAmountChange($event)" class="range range-xs range-primary w-24" />
-					<span class="text-sm font-mono w-6">{{ blurAmount() }}</span>
-				</div>
-			</div>
-			<!-- Batch controls -->
-			<div class="flex items-center gap-3 mb-3 p-3 bg-base-200 rounded-lg">
-				<button class="btn btn-sm btn-ghost" (click)="selectAllBrowseBackgrounds()">
-					{{ selectedBrowseBackgroundIds().size === filteredBrowseBackgroundCharts().length ? 'Deselect All' : 'Select All' }}
-				</button>
-				<span class="text-sm text-base-content/60">{{ selectedBrowseBackgroundIds().size }} selected</span>
-				<div class="flex-1"></div>
-				<button
-					class="btn btn-sm btn-primary"
-					(click)="regenerateSelectedBackgrounds()"
-					[disabled]="selectedBrowseBackgroundIds().size === 0 || isProcessing()">
-					<i class="bi bi-arrow-repeat" [class.animate-spin]="isProcessing()"></i>
-					Regenerate Selected
-				</button>
-			</div>
-			<!-- Batch results -->
-			@if (batchResults()) {
-				<div class="alert mb-3" [class.alert-success]="batchResults()!.failed === 0" [class.alert-warning]="batchResults()!.failed > 0">
-					<i class="bi bi-info-circle"></i>
-					<span> Completed: {{ batchResults()!.success }} success, {{ batchResults()!.failed }} failed, {{ batchResults()!.skipped }} skipped </span>
-					<button class="btn btn-sm btn-ghost" (click)="clearBatchResults()">
-						<i class="bi bi-x"></i>
+			<div class="flex items-center gap-2 border-t border-base-content/10 px-3 py-2 text-xs muted tabular">
+				<span>{{ currentCharts().length.toLocaleString() }} of {{ scopeTotal().toLocaleString() }} charts</span>
+				@if (showAll() && catalogService.hasMore()) {
+					<span class="flex-1"></span>
+					<button
+						type="button"
+						class="link"
+						(click)="loadMoreLibrary()"
+						[disabled]="catalogService.isLoadingMore()"
+						title="All charts lists the page of the library loaded in the Library tab, with its filters">
+						Load more from library
 					</button>
-				</div>
-			}
-			<!-- Selected chart panel -->
-			@if (selectedChart()) {
-				<div class="mb-4 p-4 bg-base-200 rounded-lg">
-					<div class="flex gap-4">
-						<div class="w-48 h-28 bg-base-300 rounded flex items-center justify-center overflow-hidden">
-							@if (selectedChart()!.hasBackground && getBackgroundUrl(selectedChart()!)) {
-								<img [src]="getBackgroundUrl(selectedChart()!)" class="w-full h-full object-cover" alt="Current background" />
-							}
-							@if (selectedChart()!.hasBackground && !getBackgroundUrl(selectedChart()!)) {
-								<span class="loading loading-spinner"></span>
-							}
-							@if (!selectedChart()!.hasBackground) {
-								<i class="bi bi-file-image text-4xl text-base-content/30"></i>
-							}
-						</div>
-						<div class="flex-1">
-							<h4 class="font-semibold">{{ selectedChart()!.chartName }}</h4>
-							<p class="text-sm text-base-content/60">{{ selectedChart()!.chartArtist }}</p>
-							<p class="text-xs text-base-content/40 mt-1">
-								@if (selectedChart()!.hasAlbumArt) {
-									<span class="text-success">Has album art</span>
-								}
-								@if (!selectedChart()!.hasAlbumArt) {
-									<span class="text-warning">No album art (will use gradient)</span>
+				}
+			</div>
+		</aside>
+
+		<!-- Selected chart: current art and background, then the album art search -->
+		<section class="min-h-0 min-w-0 flex-1 overflow-y-auto px-1" aria-label="Selected chart">
+			@if (selectedChart(); as chart) {
+				<div class="flex flex-col gap-4">
+					<header class="flex items-start gap-3">
+						<div class="min-w-0 flex-1">
+							<p class="truncate text-base font-semibold">
+								{{ chart.chartArtist || 'Unknown artist' }}
+								@if (chart.chartAlbum) {
+									<span class="muted font-normal">· {{ chart.chartAlbum }}</span>
 								}
 							</p>
-							<div class="mt-2 flex gap-2 flex-wrap items-center">
-								<button class="btn btn-sm btn-primary" (click)="regenerateSingleBackground()" [disabled]="isProcessing()">
-									<i class="bi bi-arrow-repeat" [class.animate-spin]="isProcessing()"></i>
-									{{ selectedChart()!.hasBackground ? 'Regenerate' : 'Generate' }} Background
+							<p class="muted truncate text-xs" [title]="chart.chartPath">{{ chart.chartPath }}</p>
+						</div>
+						<button type="button" class="btn btn-sm btn-ghost" (click)="goBack()">
+							<i class="bi bi-x-lg" aria-hidden="true"></i>
+							Close
+						</button>
+					</header>
+
+					<div class="grid max-w-[46rem] grid-cols-[minmax(0,9fr)_minmax(0,16fr)] gap-x-4 gap-y-2">
+						<div class="flex min-h-6 min-w-0 items-center gap-2 text-sm">
+							<span class="bulb" [class.bulb-lit]="chart.hasAlbumArt" [class.bulb-hollow]="!chart.hasAlbumArt" aria-hidden="true"></span>
+							<span class="font-medium">Album art</span>
+							@if (chart.hasAlbumArt && imageSizes()['art:' + chart.chartPath]; as size) {
+								<span class="muted truncate text-xs tabular">{{ size }}</span>
+							}
+						</div>
+						<div class="flex min-h-6 min-w-0 items-center gap-2 text-sm">
+							<span class="bulb" [class.bulb-lit]="chart.hasBackground" [class.bulb-hollow]="!chart.hasBackground" aria-hidden="true"></span>
+							<span class="font-medium">Background</span>
+							@if (chart.hasBackground && imageSizes()['bg:' + chart.chartPath]; as size) {
+								<span class="muted truncate text-xs tabular">{{ size }}</span>
+							}
+						</div>
+
+						<div class="well aspect-square">
+							@if (!chart.hasAlbumArt) {
+								<div class="muted absolute inset-0 grid place-items-center p-3 text-center text-sm">No album art yet</div>
+							} @else if (albumArtCache().get(chart.chartPath); as url) {
+								<img [src]="url" class="size-full object-cover" alt="Current album art" (load)="noteImageSize('art:' + chart.chartPath, $event)" />
+							} @else if (albumArtCache().has(chart.chartPath)) {
+								<div class="muted absolute inset-0 grid place-items-center p-3 text-center text-sm">Couldn't read this chart's album art</div>
+							} @else {
+								<div class="skeleton absolute inset-0 rounded-none"></div><span class="sr-only">Loading album art</span>
+							}
+						</div>
+						<div class="well aspect-video">
+							@if (!chart.hasBackground) {
+								<div class="muted absolute inset-0 grid place-items-center p-3 text-center text-sm">No background yet</div>
+							} @else if (backgroundCache().get(chart.chartPath); as url) {
+								<img [src]="url" class="size-full object-cover" alt="Current background" (load)="noteImageSize('bg:' + chart.chartPath, $event)" />
+							} @else if (backgroundCache().has(chart.chartPath)) {
+								<div class="muted absolute inset-0 grid place-items-center p-3 text-center text-sm">Couldn't read this chart's background</div>
+							} @else {
+								<div class="skeleton absolute inset-0 rounded-none"></div><span class="sr-only">Loading background</span>
+							}
+						</div>
+
+						<div class="flex flex-wrap items-start gap-2">
+							@if (chart.hasAlbumArt) {
+								<button type="button" class="btn btn-sm btn-ghost" (click)="deleteArt()" [disabled]="isProcessing()" title="Delete this chart's album art">
+									<i class="bi bi-trash text-secondary" aria-hidden="true"></i>
+									Delete art
 								</button>
-								<button class="btn btn-sm btn-ghost" (click)="selectedChart.set(null)">Cancel</button>
-								<div class="flex items-center gap-2 ml-4">
-									<span class="text-xs">Blur:</span>
-									<input type="range" min="0" max="50" [ngModel]="blurAmount()" (ngModelChange)="onBlurAmountChange($event)" class="range range-xs range-primary w-20" />
-									<span class="text-xs font-mono">{{ blurAmount() }}</span>
-								</div>
+							}
+						</div>
+						<div class="flex flex-col gap-2">
+							<div class="flex flex-wrap items-center gap-x-4 gap-y-2">
+								@if (isArtMode()) {
+									<label class="flex items-center gap-2 text-sm" title="Blur strength: 0 is sharp, 50 is heavy">
+										<span class="muted">Blur</span>
+										<input
+											type="range"
+											min="0"
+											max="50"
+											class="range range-xs w-24"
+											aria-label="Background blur"
+											[ngModel]="blurAmount()"
+											(ngModelChange)="onBlurAmountChange($event)" />
+										<span class="tabular w-5 text-right">{{ blurAmount() }}</span>
+									</label>
+								}
+								<button
+									type="button"
+									class="btn btn-sm"
+									[class.btn-primary]="!isArtMode()"
+									(click)="generateSelectedBackground()"
+									[disabled]="isProcessing()">
+									<i class="bi bi-magic" aria-hidden="true"></i>
+									{{ singleJob() === 'background' ? 'Generating...' : chart.hasBackground ? 'Regenerate background' : 'Generate background' }}
+								</button>
 							</div>
+							@if (!chart.hasAlbumArt) {
+								<p class="muted text-xs">Without album art the background is a plain gradient. Save a cover first for a blurred one.</p>
+							}
 						</div>
 					</div>
-				</div>
-			}
-			<!-- Thumbnail Grid -->
-			<div class="flex-1 overflow-y-auto scrollbar scrollbar-w-2 scrollbar-track-base-300 scrollbar-thumb-neutral scrollbar-thumb-rounded-full">
-				<div class="grid gap-3" style="grid-template-columns: repeat(auto-fill, minmax(180px, 1fr))">
-					@for (chart of filteredBrowseBackgroundCharts(); track chart) {
-						<div
-							class="cursor-pointer rounded-lg overflow-hidden bg-base-200 hover:bg-base-300 transition-colors relative"
-							[class.ring-2]="selectedChart()?.chartId === chart.chartId"
-							[class.ring-primary]="selectedChart()?.chartId === chart.chartId"
-							(click)="selectChart(chart)">
-							<!-- Selection checkbox -->
-							<div class="absolute top-2 left-2 z-10" (click)="$event.stopPropagation()">
+
+					<div class="min-h-5 text-sm" aria-live="polite">
+						@if (selectedError(); as error) {
+							<p class="flex items-start gap-2 text-error">
+								<i class="bi bi-exclamation-circle mt-0.5" aria-hidden="true"></i>
+								<span>That didn't work: {{ error }}. Try again, or pick another image.</span>
+							</p>
+						} @else if (singleJob()) {
+							<p class="muted">{{ downloadProgress()?.message }}</p>
+						}
+					</div>
+
+					<section class="flex flex-col gap-3" aria-label="Find album art">
+						<div class="sticky top-0 z-10 flex flex-wrap items-center gap-2 bg-base-100 py-2">
+							<h2 class="section-title mr-2">Find album art</h2>
+							<div class="join min-w-[14rem] max-w-md flex-1">
 								<input
-									type="checkbox"
-									class="checkbox checkbox-sm checkbox-primary"
-									[checked]="selectedBrowseBackgroundIds().has(chart.chartId)"
-									(change)="toggleBrowseBackgroundSelection(chart.chartId)" />
+									type="text"
+									class="input input-sm join-item flex-1"
+									placeholder="Artist and album"
+									aria-label="Search iTunes for album art"
+									[ngModel]="artQuery()"
+									(ngModelChange)="artQuery.set($event)"
+									(keydown.enter)="!isSearchingArt() && searchAlbumArt()" />
+								<button
+									type="button"
+									class="btn btn-sm join-item"
+									[class.btn-primary]="isArtMode() && !albumArtResults().length"
+									(click)="searchAlbumArt()"
+									[disabled]="isSearchingArt()">
+									<i class="bi bi-search" aria-hidden="true"></i>
+									{{ isSearchingArt() ? 'Searching...' : 'Search iTunes' }}
+								</button>
 							</div>
-							<div class="aspect-video bg-base-300 flex items-center justify-center overflow-hidden">
-								@if (chart.hasBackground && getBackgroundUrl(chart)) {
-									<img [src]="getBackgroundUrl(chart)" class="w-full h-full object-cover" alt="Background" />
-								}
-								@if (chart.hasBackground && !getBackgroundUrl(chart)) {
-									<span class="loading loading-spinner loading-sm"></span>
-								}
-								@if (!chart.hasBackground) {
-									<i class="bi bi-file-image text-3xl text-base-content/20"></i>
-								}
-							</div>
-							<div class="p-2">
-								<div class="text-xs font-medium truncate">{{ chart.chartName }}</div>
-								<div class="text-xs text-base-content/60 truncate">{{ chart.chartArtist }}</div>
-							</div>
+							@if (albumArtResults().length) {
+								<button
+									type="button"
+									class="btn btn-sm ml-auto"
+									[class.btn-primary]="isArtMode()"
+									(click)="useChosenArt()"
+									[disabled]="!chosenArt() || isProcessing()"
+									[title]="chosenArt() ? 'Save the chosen image into this chart' : 'Click an image to choose it first'">
+									<i class="bi bi-check2" aria-hidden="true"></i>
+									{{ singleJob() === 'art' ? 'Saving...' : 'Use this art' }}
+								</button>
+							}
 						</div>
+
+						@if (isSearchingArt()) {
+							<div class="grid grid-cols-[repeat(auto-fill,minmax(10.5rem,1fr))] gap-3" aria-hidden="true">
+								@for (tile of skeletonTiles; track tile) {
+									<div class="skeleton aspect-square rounded-[var(--radius-field)]"></div>
+								}
+							</div>
+							<span class="sr-only" role="status">Searching iTunes</span>
+						} @else if (albumArtResults().length) {
+							<div class="grid grid-cols-[repeat(auto-fill,minmax(10.5rem,1fr))] gap-3">
+								@for (result of albumArtResults(); track $index) {
+									<button
+										type="button"
+										class="art-tile"
+										[class.is-chosen]="chosenArt() === result"
+										[attr.aria-pressed]="chosenArt() === result"
+										[attr.aria-label]="resultLabel(result)"
+										(click)="chosenArt.set(result)"
+										(dblclick)="chosenArt.set(result); useChosenArt()">
+										<img
+											[src]="result.url"
+											class="block aspect-square w-full object-cover"
+											alt=""
+											loading="lazy"
+											decoding="async"
+											(load)="noteImageSize(result.url, $event)" />
+										<span class="art-cap tabular">{{ resultLabel(result) }}</span>
+										@if (chosenArt() === result) {
+											<span class="bulb bulb-lit art-pick" aria-hidden="true"></span>
+										}
+									</button>
+								}
+							</div>
+							<p class="muted text-xs">
+								Click an image to choose it, then Use this art; double-click saves it straight away.
+								@if (chart.hasAlbumArt) {
+									It replaces the current album art.
+								}
+							</p>
+						} @else if (searchError()) {
+							<p class="flex items-start gap-2 text-sm">
+								<span class="bulb bulb-struck mt-1" aria-hidden="true"></span>
+								{{ searchError() }}
+							</p>
+						} @else {
+							<p class="muted text-sm">Search iTunes for this chart's cover. Pick one of the results to save it into the chart.</p>
+						}
+					</section>
+				</div>
+			} @else {
+				<div class="mx-auto flex h-full max-w-md flex-col justify-center gap-2 px-4 text-sm">
+					@switch (viewMode()) {
+						@case ('albumArt') {
+							<h2 class="text-base font-semibold">Pick a chart to find its cover</h2>
+							<p class="muted">The charts on the left have no album art. Open one to search iTunes and save the cover you choose into the chart.</p>
+							<p class="muted">To fill many at once, tick them (the header box ticks them all) and press Fetch album art: each chart gets its first iTunes match.</p>
+						}
+						@case ('backgrounds') {
+							<h2 class="text-base font-semibold">Pick a chart to make its background</h2>
+							<p class="muted">A background is a blurred copy of the chart's album art, or a gradient when it has none. Open a chart to preview and generate one.</p>
+							<p class="muted">Tick several and press Generate backgrounds to make them all in one go.</p>
+						}
+						@case ('browseAll') {
+							<h2 class="text-base font-semibold">Pick a chart to see its art</h2>
+							<p class="muted">Open any chart to compare its album art and background, search iTunes for a better cover, or delete the art.</p>
+							<p class="muted">This list is the library page loaded in the Library tab, so its filters apply.</p>
+						}
+						@case ('browseBackgrounds') {
+							<h2 class="text-base font-semibold">Pick a chart to see its background</h2>
+							<p class="muted">Open any chart to preview its background and regenerate it at the blur strength set above.</p>
+							<p class="muted">Tick several and press Regenerate backgrounds to redo them in one go. Charts without album art keep their background.</p>
+						}
 					}
 				</div>
-				@if (filteredBrowseBackgroundCharts().length === 0 && !loadingCharts()) {
-					<div class="text-center text-base-content/50 py-8">No charts match your filter</div>
-				}
-				@if (loadingCharts()) {
-					<div class="text-center py-8">
-						<span class="loading loading-spinner loading-lg"></span>
-						<div class="text-sm text-base-content/60 mt-2">Loading charts...</div>
-					</div>
-				}
-			</div>
-		</div>
-	}
+			}
+		</section>
+	</div>
 </div>

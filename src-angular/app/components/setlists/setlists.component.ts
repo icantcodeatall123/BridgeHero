@@ -21,8 +21,8 @@ import { MarqueeComponent } from '../shared/marquee/marquee.component'
 			background: color-mix(in oklab, var(--color-primary) 9%, var(--color-base-200));
 			box-shadow: inset 0 0 0 1.5px var(--color-primary);
 		}
-		.owned-track { height: 3px; border-radius: 2px; background: color-mix(in oklab, var(--color-base-content) 12%, transparent); overflow: hidden; }
-		.owned-fill { height: 100%; background: var(--color-success); }
+		.owned-track { height: 5px; border-radius: 2px; background: color-mix(in oklab, var(--color-base-content) 12%, transparent); overflow: hidden; }
+		.owned-fill { height: 100%; background: var(--color-primary); }
 		.review-row { content-visibility: auto; contain-intrinsic-size: auto 48px; }
 		.review-row.row-off td:not(:first-child) { opacity: 0.55; }
 		.group-row th { position: sticky; top: 2.1rem; z-index: 1; background: var(--color-base-300); }
@@ -82,7 +82,10 @@ export class SetlistsComponent {
 	/** Review rows with a group header before each game/part run. */
 	readonly reviewItems = computed(() => {
 		const items: ({ kind: 'group'; key: string; label: string; count: number } | { kind: 'row'; row: ReviewRow })[] = []
-		const rows = this.setlists.visibleRows()
+		// Within each game and part, what needs a decision comes first: failures, missing, fallbacks, official, owned.
+		const rank: Record<string, number> = { error: 0, missing: 1, fallback: 2, matched: 3, owned: 4 }
+		const rows = [...this.setlists.visibleRows()].sort((a, b) =>
+			a.gameId === b.gameId && a.part === b.part ? rank[a.status] - rank[b.status] || a.index - b.index : 0)
 		const groupCounts = new Map<string, number>()
 		for (const row of rows) {
 			const key = `${row.gameId}:${row.part}`

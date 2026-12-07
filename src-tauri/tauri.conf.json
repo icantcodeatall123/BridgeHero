@@ -59,7 +59,7 @@
   },
   "plugins": {
     "updater": {
-      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDAxOTU4NTIxQTY4ODgzQzMKUldURGc0aW1JWVdWQVZPeFN6TVlLYXJIeWl3bi9kbmE0WnNlR2JsR09Zc1ZXOWxwc2RTbHdIUDgK",
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDRGOUZDOUJCOTFERUUyMzcKUldRMzR0NlJ1OG1mVDNOaFJVOFlIcjZXclQ2NTgwbUYrcmlhcGlCQWgvdE90MG56cFVwSVowYksK",
       "endpoints": [
         "https://github.com/icantcodeatall123/BridgeHero/releases/latest/download/latest.json"
       ],

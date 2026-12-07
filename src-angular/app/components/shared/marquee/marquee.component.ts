@@ -20,7 +20,13 @@ const BULBS = 56
 			</h1>
 			<ng-content />
 		</div>
-		@if (progress() !== undefined) {
+		@if (progress() === undefined) {
+			<div class="marquee-bulbs" aria-hidden="true">
+				@for (bulb of bulbs(); track bulb.index) {
+					<span class="marquee-bulb"></span>
+				}
+			</div>
+		} @else {
 			<div
 				class="marquee-bulbs"
 				[class.chase]="progress() === null"
@@ -40,7 +46,7 @@ export class MarqueeComponent {
 	title = input.required<string>()
 	size = input<'lg' | 'md' | 'sm'>('lg')
 	red = input(false)
-	/** 0..1, `null` for an unknown total (chase), `undefined` for no bulb row. */
+	/** 0..1, `null` for an unknown total (chase), `undefined` when idle (the sockets rest unlit). */
 	progress = input<number | null | undefined>(undefined)
 	/** Share of the lit bulbs (0..1) to draw in the error colour, counted from the end of the lit run. */
 	errorShare = input(0)

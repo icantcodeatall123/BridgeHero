@@ -28,7 +28,7 @@
 				</th>
 				@for (column of optionalColumns; track column.id) {
 					@if (hasColumn(column.id)) {
-						<th [attr.aria-sort]="ariaSort(column.sort)">
+						<th [class]="'col-' + column.id" [attr.aria-sort]="ariaSort(column.sort)">
 							@if (column.sort) {
 								<button type="button" class="inline-flex items-center gap-1 whitespace-nowrap hover:text-base-content" (click)="sortBy(column.sort)">
 									{{ column.label }}

@@ -24,3 +24,9 @@ FIRST VIEWPORT: Top: 40px title bar, wordmark left, tabs (Browse, Setlists, Libr
 FORM: Venue marquee letterboard, position 7 of the grounded list, seed key 328f59cc.
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
+
+## Cited adaptations
+
+- Browse: the search field owns the top of the screen (it is the task's first action), so Browse's one marquee plate is the bottom status strip (size sm): result count, download progress and failures. Every other tab carries its marquee at the top.
+- Setlists: at the 940px minimum window there is no room for the picker and the review side by side, so the review replaces the game picker ("Change games" returns to it); the marquee keeps the selection's name and counts across both.
+- Idle screens show the bulb row as unlit sockets; bulbs light only for progress (resolve, downloads, scans, batch jobs).

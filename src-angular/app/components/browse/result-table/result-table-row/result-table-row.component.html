@@ -30,10 +30,10 @@
 	<td>{{ song()[0].album || 'Various' }}</td>
 }
 @if (hasColumn('genre')) {
-	<td>{{ song()[0].genre || 'Various' }}</td>
+	<td class="col-genre">{{ song()[0].genre || 'Various' }}</td>
 }
 @if (hasColumn('year')) {
-	<td>{{ song()[0].year || 'Various' }}</td>
+	<td class="col-year">{{ song()[0].year || 'Various' }}</td>
 }
 @if (hasColumn('charter')) {
 	<td>{{ song()[0].charter || 'Various' }}</td>

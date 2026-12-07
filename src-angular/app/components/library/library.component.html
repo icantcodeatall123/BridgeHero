@@ -275,7 +275,7 @@
 									[indeterminate]="selectedCount > 0 && !allSelected()"
 									(change)="selectAll()" />
 							</th>
-							<th [attr.aria-sort]="ariaSort('artist')">
+							<th class="min-w-36" [attr.aria-sort]="ariaSort('artist')">
 								<button type="button" class="inline-flex cursor-pointer items-center gap-1 hover:text-base-content" (click)="sortBy('artist')">
 									Artist
 									@if (filter().sortBy === 'artist') {
@@ -283,7 +283,7 @@
 									}
 								</button>
 							</th>
-							<th [attr.aria-sort]="ariaSort('name')">
+							<th class="min-w-40" [attr.aria-sort]="ariaSort('name')">
 								<button type="button" class="inline-flex cursor-pointer items-center gap-1 hover:text-base-content" (click)="sortBy('name')">
 									Song
 									@if (filter().sortBy === 'name') {
@@ -300,8 +300,8 @@
 								</button>
 							</th>
 							<th class="w-30">Instruments</th>
-							<th class="w-18 text-center" title="Guitar difficulties">Guitar</th>
-							<th class="w-16" [attr.aria-sort]="ariaSort('chartType')">
+							<th class="w-18 text-center max-[1150px]:hidden" title="Guitar difficulties">Guitar</th>
+							<th class="w-16 max-[1150px]:hidden" [attr.aria-sort]="ariaSort('chartType')">
 								<button type="button" class="inline-flex cursor-pointer items-center gap-1 hover:text-base-content" (click)="sortBy('chartType')" title="Chart file type">
 									Type
 									@if (filter().sortBy === 'chartType') {
@@ -354,7 +354,7 @@
 										}
 									</div>
 								</td>
-								<td class="text-center" [title]="diffTitle(chart.guitarDiffs)">
+								<td class="text-center max-[1150px]:hidden" [title]="diffTitle(chart.guitarDiffs)">
 									@if (chart.guitarDiffs) {
 										<span class="font-mono text-xs">
 											@for (d of diffSlots; track d.key) {
@@ -365,7 +365,7 @@
 										<span class="muted">–</span>
 									}
 								</td>
-								<td class="muted">{{ chart.chartType ? '.' + chart.chartType : '–' }}</td>
+								<td class="muted max-[1150px]:hidden">{{ chart.chartType ? '.' + chart.chartType : '–' }}</td>
 
 								<!-- Assets: a lit bulb has it (click to delete), a hollow bulb is missing (click to add it in its tab) -->
 								<td class="text-center">

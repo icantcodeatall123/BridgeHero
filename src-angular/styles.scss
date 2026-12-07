@@ -329,6 +329,16 @@ a:not(.btn) { text-underline-offset: 0.2em; }
 	color: var(--marquee-ink);
 	box-shadow: 0 1px 0 color-mix(in oklab, var(--marquee-ink) 30%, transparent) inset, 0 6px 18px -8px rgb(0 0 0 / 0.45);
 }
+/* Backlight: brightest at the middle of the panel, falling off towards the frame. */
+.marquee::before {
+	content: '';
+	position: absolute;
+	inset: 0;
+	border-radius: inherit;
+	pointer-events: none;
+	background: radial-gradient(120% 160% at 50% 45%, color-mix(in oklab, white 14%, transparent) 0%, transparent 55%, color-mix(in oklab, var(--marquee-ink) 9%, transparent) 100%);
+}
+.marquee > * { position: relative; }
 
 .marquee.marquee-compact {
 	min-height: 2.5rem;
@@ -345,13 +355,15 @@ a:not(.btn) { text-underline-offset: 0.2em; }
 	overflow: hidden;
 	text-overflow: ellipsis;
 }
-.marquee-lg { font-size: 2.125rem; }
+.marquee-lg { font-size: 2.5rem; }
 .marquee-md { font-size: 1.5rem; }
 .marquee-sm { font-size: 1.0625rem; letter-spacing: 0.06em; }
 .marquee-red { color: var(--marquee-red); }
 
 .marquee-letter {
 	display: inline-block;
+	/* each letter sits in its slot on the track */
+	text-shadow: 0 1px 0 color-mix(in oklab, var(--marquee-ink) 22%, transparent);
 	animation: marquee-letter-in 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
 	animation-delay: calc(var(--i, 0) * 14ms);
 }
@@ -414,12 +426,22 @@ a:not(.btn) { text-underline-offset: 0.2em; }
 	vertical-align: middle;
 }
 .bulb-lit { background: var(--color-primary); }
-.bulb-owned { background: var(--color-success); }
+/* Owned: a lit bulb inside its socket ring (shape differs from lit, not only colour). */
+.bulb-owned { background: radial-gradient(closest-side, var(--color-primary) 0 46%, transparent 52% 68%, var(--color-primary) 74% 100%); }
 .bulb-half { background: linear-gradient(90deg, var(--color-primary) 50%, transparent 50%); box-shadow: inset 0 0 0 1.5px var(--color-primary); }
 .bulb-hollow { box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--color-base-content) 55%, transparent); }
 .bulb-struck {
 	box-shadow: inset 0 0 0 1.5px var(--color-error);
 	background: linear-gradient(135deg, transparent calc(50% - 0.75px), var(--color-error) calc(50% - 0.75px), var(--color-error) calc(50% + 0.75px), transparent calc(50% + 0.75px));
+}
+
+/* Segmented controls: the chosen segment reads as chosen; empty ones step back. */
+.join > .btn.btn-active { background: var(--color-base-content); color: var(--color-base-100); border-color: transparent; }
+.join > .btn:disabled { background: transparent; border-color: transparent; opacity: 0.45; }
+
+/* Narrow windows: Browse drops its least-needed columns before it scrolls sideways. */
+@media (max-width: 1100px) {
+	.data-table .col-genre, .data-table .col-year { display: none; }
 }
 
 /* Page frame shared by every tab. */

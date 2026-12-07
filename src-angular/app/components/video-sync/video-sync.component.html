@@ -379,7 +379,7 @@
 													<span class="muted">{{ video.duration }}</span>
 													@if (lengthNote(video); as note) {
 														@if (note.match) {
-															<span class="inline-flex items-center gap-1.5"><span class="bulb bulb-owned size-2" aria-hidden="true"></span>{{ note.text }}</span>
+															<span class="inline-flex items-center gap-1.5"><span class="bulb bulb-lit size-2" aria-hidden="true"></span>{{ note.text }}</span>
 														} @else {
 															<span class="muted">{{ note.text }}</span>
 														}
@@ -579,12 +579,12 @@
 							</p>
 							<ul class="mt-3 flex flex-col gap-1.5 text-sm">
 								<li class="flex items-center gap-2">
-									<span class="bulb" [class.bulb-owned]="toolsAvailable()!.ytDlp" [class.bulb-hollow]="!toolsAvailable()!.ytDlp" aria-hidden="true"></span>
+									<span class="bulb" [class.bulb-lit]="toolsAvailable()!.ytDlp" [class.bulb-hollow]="!toolsAvailable()!.ytDlp" aria-hidden="true"></span>
 									yt-dlp
 									<span class="muted">{{ toolsAvailable()!.ytDlp ? 'installed' : 'missing' }}</span>
 								</li>
 								<li class="flex items-center gap-2">
-									<span class="bulb" [class.bulb-owned]="toolsAvailable()!.ffmpeg" [class.bulb-hollow]="!toolsAvailable()!.ffmpeg" aria-hidden="true"></span>
+									<span class="bulb" [class.bulb-lit]="toolsAvailable()!.ffmpeg" [class.bulb-hollow]="!toolsAvailable()!.ffmpeg" aria-hidden="true"></span>
 									ffmpeg
 									<span class="muted">{{ toolsAvailable()!.ffmpeg ? 'installed' : 'missing' }}</span>
 								</li>
@@ -629,7 +629,7 @@
 								<p class="text-xs muted mt-4">Checking yt-dlp and ffmpeg…</p>
 							} @else if (toolsAvailable()) {
 								<p class="text-xs muted mt-4 flex items-center gap-2">
-									<span class="bulb bulb-owned size-2" aria-hidden="true"></span>
+									<span class="bulb bulb-lit size-2" aria-hidden="true"></span>
 									yt-dlp and ffmpeg are ready.
 									<button class="link" (click)="refreshTools()">Check again</button>
 								</p>

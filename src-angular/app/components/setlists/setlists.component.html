@@ -14,6 +14,12 @@
 					<span class="marquee-letters marquee-md">{{ setlists.counts().owned | number }}</span>
 					<span class="marquee-figure-label">in library</span>
 				</div>
+				@if (setlists.counts().error > 0) {
+					<div class="marquee-figure">
+						<span class="marquee-letters marquee-md marquee-red">{{ setlists.counts().error | number }}</span>
+						<span class="marquee-figure-label">failed</span>
+					</div>
+				}
 			} @else if (setlists.picks().size > 0) {
 				<div class="marquee-figure">
 					<span class="marquee-letters marquee-md">{{ setlists.pickedSongCount() | number }}</span>
@@ -293,7 +299,7 @@
 																	}
 																</select>
 															} @else {
-																<span class="truncate text-sm">
+																<span class="truncate text-xs pl-3">
 																	{{ charter(pick) }} <span class="muted">· {{ tierLabel(pick) }}</span>
 																</span>
 															}

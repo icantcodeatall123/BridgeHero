@@ -120,7 +120,7 @@
 								placeholder="{artist} - {name} ({charter})" />
 							<button
 								type="button"
-								class="link link-hover text-xs w-fit muted"
+								class="link text-xs w-fit muted"
 								[attr.aria-expanded]="showFolderNameHelp()"
 								aria-controls="chart-folder-name-help"
 								(click)="showFolderNameHelp.set(!showFolderNameHelp())">
@@ -164,7 +164,7 @@
 							<p class="muted help mt-0.5">
 								A chart folder works in every game. A .sng is one file per chart that the game reads without extracting; check your
 								game supports it.
-								<button type="button" class="link link-hover" (click)="openUrl('https://github.com/mdsitton/SngFileFormat/releases')">
+								<button type="button" class="link" (click)="openUrl('https://github.com/mdsitton/SngFileFormat/releases')">
 									Get the .sng converter
 								</button>
 							</p>
@@ -244,7 +244,7 @@
 								<button type="button" class="btn btn-sm btn-soft" (click)="chooseSetlistFolder()">Choose...</button>
 							</div>
 							@if (settingsService.setlistFolder) {
-								<button type="button" class="link link-hover text-xs w-fit muted" (click)="useDefaultSetlistFolder()">
+								<button type="button" class="link text-xs w-fit muted" (click)="useDefaultSetlistFolder()">
 									Use the default library folder
 								</button>
 							}

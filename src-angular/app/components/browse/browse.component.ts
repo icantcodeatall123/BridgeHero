@@ -22,7 +22,8 @@ export class BrowseComponent implements AfterViewInit {
 	}
 
 	adjustSidebarWidth() {
-		const newWidth = Math.max(310, Math.min(window.innerHeight * 0.4, 512))
+		// Tall windows get a bigger album art column; narrow ones keep room for the results table.
+		const newWidth = Math.round(Math.max(260, Math.min(window.innerHeight * 0.4, window.innerWidth * 0.3, 512)))
 		this.chartSidebarDiv.nativeElement.style.width = `${newWidth}px`
 	}
 }

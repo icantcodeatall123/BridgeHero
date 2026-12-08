@@ -184,9 +184,17 @@
 							class="btn btn-sm join-item lib-chip"
 							[class.btn-active]="showDuplicatesOnly()"
 							[attr.aria-pressed]="showDuplicatesOnly()"
-							title="Show only songs that appear more than once (same artist and song) among the loaded charts"
+							title="Show only songs that appear more than once in your library (same artist and song)"
 							(click)="toggleDuplicatesFilter()">
 							Duplicates <span class="lib-count">{{ duplicateCount() | number }}</span>
+						</button>
+						<button
+							type="button"
+							class="btn btn-sm join-item lib-chip"
+							[disabled]="eraseCount() === 0 || isErasingDuplicates()"
+							title="Keep the most complete copy of every duplicated song in your library and move the other copies to the Recycle Bin"
+							(click)="confirmEraseDuplicates()">
+							Erase duplicates
 						</button>
 					</div>
 				</div>
@@ -652,6 +660,42 @@
 			</div>
 		</div>
 		<div class="modal-backdrop" (click)="cancelBulkDelete()"></div>
+	</div>
+
+	<!-- Move the extra copies of every duplicated song in the whole library to the Recycle Bin -->
+	<div
+		class="modal"
+		[class.modal-open]="showEraseDuplicatesConfirm()"
+		role="dialog"
+		aria-modal="true"
+		aria-labelledby="lib-erase-dupes-title"
+		(keydown.escape)="cancelEraseDuplicates()">
+		@if (libraryDuplicates(); as dupes) {
+			<div class="modal-box max-w-lg">
+				<h3 id="lib-erase-dupes-title" class="lib-dialog-title">
+					Move {{ dupes.extras.length | number }} duplicate {{ dupes.extras.length === 1 ? 'copy' : 'copies' }} to the Recycle Bin?
+				</h3>
+				<p class="muted mt-3 text-sm">
+					{{ dupes.songs | number }} {{ dupes.songs === 1 ? 'song appears' : 'songs appear' }} more than once across your whole library.
+					One copy of each stays: the one with the most instruments, difficulties and assets. The others move to the Recycle Bin, where you can restore them.
+				</p>
+				<ul class="lib-dupe-list mt-4">
+					@for (e of dupes.extras; track e.id) {
+						<li>
+							<span class="truncate">{{ e.artist || 'Unknown artist' }} · {{ e.name }}</span>
+							<span class="muted truncate text-xs" [title]="e.path">{{ e.path }}</span>
+						</li>
+					}
+				</ul>
+				<div class="modal-action mt-5">
+					<button type="button" class="btn btn-sm" [disabled]="isErasingDuplicates()" (click)="cancelEraseDuplicates()">Cancel</button>
+					<button type="button" class="btn btn-sm lib-danger" [disabled]="isErasingDuplicates()" (click)="executeEraseDuplicates()">
+						<span class="fret fret-red"></span>{{ isErasingDuplicates() ? 'Moving…' : 'Move to Recycle Bin' }}
+					</button>
+				</div>
+			</div>
+		}
+		<div class="modal-backdrop" (click)="cancelEraseDuplicates()"></div>
 	</div>
 
 	<!-- Delete one asset (video, background, album art, lyrics) from a chart -->

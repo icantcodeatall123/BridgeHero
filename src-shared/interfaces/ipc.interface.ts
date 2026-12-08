@@ -1,6 +1,6 @@
 
 import { Settings } from '../Settings.js'
-import { CatalogFilter, CatalogStats, ChartRecord, ScanProgress, ScanResult } from './catalog.interface.js'
+import { CatalogFilter, CatalogStats, ChartRecord, DuplicatesSummary, ScanProgress, ScanResult } from './catalog.interface.js'
 import { VideoDownloadOptions, VideoDownloadProgress, YouTubeSearchResult } from './video-sync.interface.js'
 import { AlbumArtResult, ArtDownloadOptions, ArtDownloadProgress, BackgroundGenerateOptions, ChartArtMatch } from './art-studio.interface.js'
 import { LyricsSearchResult, ChartLyricsMatch, LyricsDownloadProgress } from './lyrics.interface.js'
@@ -238,6 +238,16 @@ export interface IpcInvokeEvents {
 	}
 	catalogDeleteCharts: {
 		input: number[]
+		output: { success: number; failed: number; errors: string[] }
+	}
+	/** Duplicated songs across the whole library, and the copies that erasing them would remove. */
+	catalogFindDuplicates: {
+		input: void
+		output: DuplicatesSummary
+	}
+	/** Moves every extra copy of a duplicated song to the Recycle Bin, keeping the most complete copy. */
+	catalogEraseDuplicates: {
+		input: void
 		output: { success: number; failed: number; errors: string[] }
 	}
 	// Lyrics

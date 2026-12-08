@@ -4,11 +4,11 @@
  */
 
 import { Injectable, signal, inject, computed } from '@angular/core'
-import { ChartRecord, CatalogFilter, CatalogStats, ScanProgress, ScanResult } from '../../../../src-shared/interfaces/catalog.interface.js'
+import { ChartRecord, CatalogFilter, CatalogStats, DuplicatesSummary, ScanProgress, ScanResult } from '../../../../src-shared/interfaces/catalog.interface.js'
 import { SettingsService } from './settings.service'
 
 /** Number of charts to load per page */
-const PAGE_SIZE = 100
+const PAGE_SIZE = 250
 
 @Injectable({
 	providedIn: 'root',
@@ -243,6 +243,24 @@ export class CatalogService {
 		} catch (err) {
 			console.error('Failed to delete charts:', err)
 			return { success: 0, failed: ids.length, errors: [String(err)] }
+		}
+	}
+
+	/** Duplicated songs across the whole library, not only the loaded page. */
+	async findDuplicates(): Promise<DuplicatesSummary> {
+		return window.electron.invoke.catalogFindDuplicates()
+	}
+
+	/** Moves every extra copy of a duplicated song in the whole library to the Recycle Bin, keeping the most complete copy. */
+	async eraseDuplicates(): Promise<{ success: number; failed: number; errors: string[] }> {
+		try {
+			return await window.electron.invoke.catalogEraseDuplicates()
+		} catch (err) {
+			console.error('Failed to erase duplicates:', err)
+			return { success: 0, failed: 0, errors: [String(err)] }
+		} finally {
+			await this.refreshCharts()
+			await this.refreshStats()
 		}
 	}
 

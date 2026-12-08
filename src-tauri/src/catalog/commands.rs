@@ -10,7 +10,7 @@ use tauri::{AppHandle, Emitter, State};
 use tauri_plugin_opener::OpenerExt;
 
 use super::scanner::{self, ScanResult};
-use super::{CatalogFilter, CatalogStats, ChartRecord, ExistenceKey};
+use super::{CatalogFilter, CatalogStats, ChartRecord, DuplicateExtra, ExistenceKey};
 use crate::chartfs::ChartContainer;
 use crate::error::{AppError, CmdResult};
 use crate::AppState;
@@ -167,4 +167,37 @@ pub fn catalog_open_folder(app: AppHandle, state: State<'_, AppState>, input: i6
 		result.map_err(|e| AppError::msg(e.to_string()))?;
 	}
 	Ok(())
+}
+
+#[derive(Debug, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct DuplicatesSummary {
+	/// Songs that appear more than once in the whole library.
+	pub songs: usize,
+	/// Every copy but the one kept for each of those songs.
+	pub extras: Vec<DuplicateExtra>,
+}
+
+/// Finds duplicated songs across the whole library (not only the loaded page) and the copies that would be removed.
+#[tauri::command]
+pub async fn catalog_find_duplicates(state: State<'_, AppState>) -> CmdResult<DuplicatesSummary> {
+	let (songs, extras) = super::duplicate_extras(&state.db)?;
+	Ok(DuplicatesSummary { songs, extras })
+}
+
+/// Moves the extra copy of every duplicated song in the whole library to the Recycle Bin, keeping the most complete copy.
+#[tauri::command]
+pub async fn catalog_erase_duplicates(state: State<'_, AppState>) -> CmdResult<DeleteManyResult> {
+	let (_, extras) = super::duplicate_extras(&state.db)?;
+	let mut out = DeleteManyResult { success: 0, failed: 0, errors: Vec::new() };
+	for e in extras {
+		let r = delete_one(&state, e.id);
+		if r.success {
+			out.success += 1;
+		} else {
+			out.failed += 1;
+			out.errors.extend(r.error);
+		}
+	}
+	Ok(out)
 }

@@ -192,6 +192,8 @@ pub fn run() {
 			catalog::commands::catalog_check_charts_exist,
 			catalog::commands::catalog_delete_chart,
 			catalog::commands::catalog_delete_charts,
+			catalog::commands::catalog_find_duplicates,
+			catalog::commands::catalog_erase_duplicates,
 			catalog::commands::catalog_open_folder,
 			art::commands::art_search_album_art,
 			art::commands::art_download_image,

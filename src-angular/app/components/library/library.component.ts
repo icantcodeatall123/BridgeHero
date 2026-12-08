@@ -3,14 +3,14 @@
  * Main UI for browsing and managing local chart library
  */
 
-import { Component, OnInit, OnDestroy, inject, signal, computed, effect, ViewChild, ElementRef, AfterViewInit, Injector } from '@angular/core'
+import { Component, OnInit, OnDestroy, inject, signal, computed, effect, untracked, ViewChild, ElementRef, AfterViewInit, Injector } from '@angular/core'
 import { DecimalPipe } from '@angular/common'
 import { FormsModule, ReactiveFormsModule, FormControl } from '@angular/forms'
 import { Router } from '@angular/router'
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser'
 import { Subject, debounceTime, distinctUntilChanged } from 'rxjs'
 import { Difficulty, Instrument } from 'scan-chart'
-import { ChartRecord, CatalogStats, ScanProgress, CatalogFilter, ScanResult } from '../../../../src-shared/interfaces/catalog.interface.js'
+import { ChartRecord, CatalogStats, DuplicatesSummary, ScanProgress, CatalogFilter, ScanResult } from '../../../../src-shared/interfaces/catalog.interface.js'
 import { ChartData } from '../../../../src-shared/interfaces/search.interface.js'
 import { CatalogService } from '../../core/services/catalog.service'
 import { ArtStudioService } from '../../core/services/art-studio.service'
@@ -149,6 +149,12 @@ import { environment } from '../../../environments/environment'
 		.lib-dialog-title {
 			font-family: var(--font-menu); font-size: 1.25rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; line-height: 1.15;
 		}
+		.lib-dupe-list {
+			max-height: 14rem; overflow-y: auto; border-radius: var(--radius-box);
+			border: 1px solid color-mix(in oklab, var(--color-base-content) 10%, transparent);
+		}
+		.lib-dupe-list li { display: grid; gap: .125rem; padding: .5rem .75rem; font-size: .875rem; min-width: 0; }
+		.lib-dupe-list li + li { border-top: 1px solid color-mix(in oklab, var(--color-base-content) 6%, transparent); }
 
 		@media (prefers-reduced-motion: reduce) {
 			.gem-btn .gem, .lib-row-actions, .lib-sort-btn, .lib-count { transition: none; }
@@ -226,6 +232,12 @@ export class LibraryComponent implements OnInit, OnDestroy, AfterViewInit {
 	// Duplicates tracking
 	showDuplicatesOnly = signal(false)
 	duplicateKeys = signal<Set<string>>(new Set())  // Set of "artist|name" keys that have duplicates
+	/** Duplicated songs across the whole library (every page, loaded or not). Null until the first check returns. */
+	libraryDuplicates = signal<DuplicatesSummary | null>(null)
+	showEraseDuplicatesConfirm = signal(false)
+	isErasingDuplicates = signal(false)
+	/** Extra copies that erasing duplicates would move to the Recycle Bin. */
+	eraseCount = computed(() => this.libraryDuplicates()?.extras.length ?? 0)
 
 	// Album art preview cache (path -> dataUrl)
 	albumArtCache = signal<Map<string, string | null>>(new Map())
@@ -362,6 +374,9 @@ export class LibraryComponent implements OnInit, OnDestroy, AfterViewInit {
 	})
 
 	duplicateCount = computed(() => {
+		// Every copy of every duplicated song in the whole library, once that is known.
+		const lib = this.libraryDuplicates()
+		if (lib) return lib.songs + lib.extras.length
 		let count = 0
 		const charts = this.charts()
 		for (const chart of charts) {
@@ -391,6 +406,12 @@ export class LibraryComponent implements OnInit, OnDestroy, AfterViewInit {
 		// Effect to react to stats changes
 		effect(() => {
 			this.stats.set(this.catalogService.stats())
+		})
+
+		// Recheck duplicates across the whole library whenever the library changes (scans, deletes, downloads).
+		effect(() => {
+			this.catalogService.stats()
+			untracked(() => void this.refreshLibraryDuplicates())
 		})
 
 		// Effect to react to scanProgress changes
@@ -974,13 +995,25 @@ export class LibraryComponent implements OnInit, OnDestroy, AfterViewInit {
 
 	// ==================== Duplicates Detection ====================
 
+	/** The key two charts share when they are the same song (matches duplicate_key in the catalog). */
+	private duplicateKey(artist: string, name: string): string | null {
+		const n = (name || '').trim().toLowerCase()
+		return n ? `${(artist || '').trim().toLowerCase()}|${n}` : null
+	}
+
 	private computeDuplicates(charts: ChartRecord[]): void {
+		// Once the whole-library check has answered, its songs are the duplicates, even when the other copy is not loaded yet.
+		const lib = this.libraryDuplicates()
+		if (lib) {
+			this.duplicateKeys.set(new Set(lib.extras.map(e => this.duplicateKey(e.artist, e.name)).filter((k): k is string => k !== null)))
+			return
+		}
 		// Count occurrences of each artist+name combo (case insensitive)
 		const counts = new Map<string, number>()
 
 		for (const chart of charts) {
-			const key = `${(chart.artist || '').toLowerCase().trim()}|${(chart.name || '').toLowerCase().trim()}`
-			counts.set(key, (counts.get(key) || 0) + 1)
+			const key = this.duplicateKey(chart.artist, chart.name)
+			if (key) counts.set(key, (counts.get(key) || 0) + 1)
 		}
 
 		// Store keys that have more than one occurrence
@@ -994,8 +1027,45 @@ export class LibraryComponent implements OnInit, OnDestroy, AfterViewInit {
 	}
 
 	isDuplicate(chart: ChartRecord): boolean {
-		const key = `${(chart.artist || '').toLowerCase().trim()}|${(chart.name || '').toLowerCase().trim()}`
-		return this.duplicateKeys().has(key)
+		const key = this.duplicateKey(chart.artist, chart.name)
+		return key !== null && this.duplicateKeys().has(key)
+	}
+
+	async refreshLibraryDuplicates(): Promise<void> {
+		try {
+			this.libraryDuplicates.set(await this.catalogService.findDuplicates())
+		} catch (err) {
+			console.error('Failed to check the library for duplicates:', err)
+			this.libraryDuplicates.set(null)
+		}
+		this.computeDuplicates(this.charts())
+	}
+
+	async confirmEraseDuplicates(): Promise<void> {
+		await this.refreshLibraryDuplicates()
+		if (this.eraseCount() > 0) this.showEraseDuplicatesConfirm.set(true)
+	}
+
+	cancelEraseDuplicates(): void {
+		this.showEraseDuplicatesConfirm.set(false)
+	}
+
+	async executeEraseDuplicates(): Promise<void> {
+		this.deleteError.set(null)
+		this.isErasingDuplicates.set(true)
+		try {
+			const result = await this.catalogService.eraseDuplicates()
+			if (result.failed > 0 || (result.success === 0 && result.errors.length > 0)) {
+				const total = result.success + result.failed
+				const moved = result.success > 0 ? ` The other ${result.success} were moved.` : ''
+				this.deleteError.set(`${result.failed} of ${total} duplicate copies could not be moved to the Recycle Bin.${moved}\n${result.errors.join('\n')}`)
+			}
+			this.selectedIds.set(new Set())
+		} finally {
+			this.isErasingDuplicates.set(false)
+			this.showEraseDuplicatesConfirm.set(false)
+			await this.refreshLibraryDuplicates()
+		}
 	}
 
 	toggleDuplicatesFilter(): void {

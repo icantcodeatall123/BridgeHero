@@ -187,3 +187,19 @@ export interface CatalogStats {
 	uniqueArtists: number
 	uniqueCharters: number
 }
+
+/** One extra copy of a duplicated song (same artist and name), and the copy kept in its place. */
+export interface DuplicateExtra {
+	id: number
+	artist: string
+	name: string
+	path: string
+	keptId: number
+	keptPath: string
+}
+
+/** Duplicated songs across the whole library. */
+export interface DuplicatesSummary {
+	songs: number
+	extras: DuplicateExtra[]
+}

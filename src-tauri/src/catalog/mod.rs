@@ -571,6 +571,76 @@ pub fn delete_orphans(db: &Db, valid: &std::collections::HashSet<String>, roots:
 	Ok(doomed.len())
 }
 
+/// How complete a chart is, for choosing which copy of a duplicated song to keep: more charted instruments, then more
+/// difficulty levels, then more assets. Higher is better.
+fn completeness(c: &ChartRecord) -> (usize, usize, usize) {
+	let instruments = [c.has_guitar, c.has_bass, c.has_drums, c.has_keys, c.has_vocals, c.has_rhythm, c.has_ghl].iter().filter(|b| **b).count();
+	let levels = [&c.guitar_diffs, &c.bass_diffs, &c.drums_diffs, &c.keys_diffs, &c.vocals_diffs, &c.rhythm_diffs, &c.ghl_guitar_diffs, &c.ghl_bass_diffs]
+		.iter()
+		.map(|d| d.split(',').filter(|x| !x.trim().is_empty()).count())
+		.sum();
+	let assets = [c.has_video, c.has_background, c.has_album_art, c.has_stems, c.has_lyrics].iter().filter(|b| **b).count();
+	(instruments, levels, assets)
+}
+
+/// The key two charts share when they are the same song: artist and name, trimmed and case-insensitive. None for
+/// charts without a name, which are never treated as duplicates of each other.
+pub fn duplicate_key(artist: &str, name: &str) -> Option<String> {
+	let name = name.trim().to_lowercase();
+	if name.is_empty() {
+		return None;
+	}
+	Some(format!("{}|{name}", artist.trim().to_lowercase()))
+}
+
+/// One extra copy of a duplicated song, and the copy that is kept in its place.
+#[derive(Debug, Clone, Serialize, PartialEq)]
+#[serde(rename_all = "camelCase")]
+pub struct DuplicateExtra {
+	pub id: i64,
+	pub artist: String,
+	pub name: String,
+	pub path: String,
+	pub kept_id: i64,
+	pub kept_path: String,
+}
+
+/// For every song that appears more than once, keeps the most complete copy (ties go to the one scanned first) and
+/// returns the others. Returns the number of duplicated songs and the extra copies.
+pub fn pick_duplicate_extras(charts: Vec<ChartRecord>) -> (usize, Vec<DuplicateExtra>) {
+	let mut groups: HashMap<String, Vec<ChartRecord>> = HashMap::new();
+	for c in charts {
+		if let Some(key) = duplicate_key(&c.artist, &c.name) {
+			groups.entry(key).or_default().push(c);
+		}
+	}
+	let mut songs = 0;
+	let mut extras = Vec::new();
+	for (_, mut group) in groups {
+		if group.len() < 2 {
+			continue;
+		}
+		songs += 1;
+		group.sort_by(|a, b| completeness(b).cmp(&completeness(a)).then(a.id.cmp(&b.id)));
+		let kept = &group[0];
+		for c in &group[1..] {
+			extras.push(DuplicateExtra { id: c.id, artist: c.artist.clone(), name: c.name.clone(), path: c.path.clone(), kept_id: kept.id, kept_path: kept.path.clone() });
+		}
+	}
+	extras.sort_by(|a, b| a.artist.to_lowercase().cmp(&b.artist.to_lowercase()).then(a.name.to_lowercase().cmp(&b.name.to_lowercase())).then(a.id.cmp(&b.id)));
+	(songs, extras)
+}
+
+/// The extra copies of every duplicated song in the whole library, not only the loaded page.
+pub fn duplicate_extras(db: &Db) -> rusqlite::Result<(usize, Vec<DuplicateExtra>)> {
+	let all = db.with(|c| {
+		let mut stmt = c.prepare("SELECT * FROM charts")?;
+		let rows = stmt.query_map([], row_to_chart)?;
+		rows.collect::<rusqlite::Result<Vec<_>>>()
+	})?;
+	Ok(pick_duplicate_extras(all))
+}
+
 #[cfg(test)]
 mod tests {
 	use super::*;
@@ -587,6 +657,28 @@ mod tests {
 			last_scanned: "2026-01-01".into(),
 			..Default::default()
 		}
+	}
+
+	#[test]
+	fn duplicate_extras_keep_the_most_complete_copy() {
+		let db = Db::open_in_memory().unwrap();
+		let mut full = sample("D:/b", "Living Colour", "Cult of Personality");
+		full.has_drums = true;
+		full.drums_diffs = "e,m,h,x".into();
+		upsert_charts(&db, &[
+			sample("D:/a", "Living Colour", "Cult Of Personality "),
+			full,
+			sample("D:/c", " living colour", "cult of personality"),
+			sample("D:/d", "DragonForce", "Through the Fire and Flames"),
+			sample("D:/e", "X", ""),
+			sample("D:/f", "Y", ""),
+		]).unwrap();
+		let (songs, extras) = duplicate_extras(&db).unwrap();
+		assert_eq!(songs, 1);
+		let mut paths: Vec<_> = extras.iter().map(|e| e.path.as_str()).collect();
+		paths.sort();
+		assert_eq!(paths, ["D:/a", "D:/c"]);
+		assert!(extras.iter().all(|e| e.kept_path == "D:/b"));
 	}
 
 	#[test]

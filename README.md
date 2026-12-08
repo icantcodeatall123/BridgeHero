@@ -1,5 +1,8 @@
-<h3 align="center">Bridge Hero</h3>
+<p align="center"><img src="src-angular/assets/images/logo.svg" width="72" alt="" /></p>
+<h1 align="center">Bridge Hero</h1>
 <p align="center">Search, download and manage rhythm game charts, and pull whole Guitar Hero and Rock Band setlists in one go.</p>
+<p align="center"><a href="https://github.com/icantcodeatall123/BridgeHero/releases/latest/download/Bridge-Hero-Setup.exe"><b>Download for Windows</b></a> · <a href="https://github.com/icantcodeatall123/BridgeHero/releases/latest">Release notes</a></p>
+<p align="center"><img src="docs/screenshot.jpg" alt="The Setlists tab: Guitar Hero and Rock Band games with their song counts and how much of each you already have" /></p>
 <hr>
 
 **Bridge Hero** is a desktop app for players of Clone Hero, YARG and similar games. It searches
@@ -30,14 +33,15 @@ Library tab to rebuild the catalog.
 
 ## Install
 
-Download the installer for your system from the [Releases](https://github.com/icantcodeatall123/BridgeHero/releases)
-page (Windows, macOS and Linux). On Windows run `Bridge Hero_x.y.z_x64-setup.exe`: it installs for your user
-account, with no admin prompt, and adds a Start menu shortcut. Builds are not code-signed, so Windows SmartScreen and
-macOS Gatekeeper will ask you to confirm the first launch.
+1. Download **[Bridge-Hero-Setup.exe](https://github.com/icantcodeatall123/BridgeHero/releases/latest/download/Bridge-Hero-Setup.exe)** (Windows 10 or 11, 64-bit). The link always points to the newest version.
+2. Run it. It installs for your user account, with no admin prompt, and adds a Start menu shortcut. The installer is
+   not code-signed, so Windows SmartScreen may say it "protected your PC": choose **More info**, then **Run anyway**.
+3. Open Bridge Hero from the Start menu and add your songs folder in Settings.
 
 After that there is nothing to download by hand. Bridge Hero checks for a new version when it starts and every six
 hours, downloads it in the background, and installs it silently when you close the app, so the next launch is the new
-version. Settings shows when an update is ready and has a Restart now button if you want it straight away.
+version. Settings shows when an update is ready and has a Restart now button if you want it straight away. To remove
+it, use Windows Settings, Apps, Installed apps.
 
 ## Development
 
@@ -63,18 +67,27 @@ type-check the UI.
 
 ### Releases
 
-To ship an update to everyone who has the app installed:
+To ship an update to everyone who has the app installed (Windows):
 
-1. Bump the version in `src-tauri/tauri.conf.json` (and `package.json`, `src-tauri/Cargo.toml`), commit, and push a
-   matching tag, e.g. `git tag v4.0.2 && git push origin v4.0.2`.
-2. The Build and Release workflow builds every platform, signs the update files, and drafts a GitHub release with
-   `latest.json`.
-3. Publish the draft. Installed apps pick it up within six hours (or on their next start), download it, and install
-   it when they close.
+1. Bump the version in `src-tauri/tauri.conf.json`, `package.json` and `src-tauri/Cargo.toml`.
+2. Build the signed installer with the updater key in the environment (`TAURI_SIGNING_PRIVATE_KEY` and
+   `TAURI_SIGNING_PRIVATE_KEY_PASSWORD`): `npx tauri build --bundles nsis`.
+3. Commit, tag `vX.Y.Z`, and push both.
+4. Publish a GitHub release for the tag (not a draft, marked latest) with two assets:
+   - the installer, renamed `Bridge-Hero-Setup.exe`, so the README's download link keeps working;
+   - `latest.json`: `version`, `notes`, `pub_date`, and under `platforms` the keys `windows-x86_64` and
+     `windows-x86_64-nsis`, each with the installer's `.sig` file contents as `signature` and its release download URL
+     as `url`.
 
-The workflow needs the updater signing key as repository secrets: `TAURI_SIGNING_PRIVATE_KEY` (the private key file's
-contents) and `TAURI_SIGNING_PRIVATE_KEY_PASSWORD`. The matching public key is in `src-tauri/tauri.conf.json`; a release
-signed with any other key is rejected by installed apps.
+   With the GitHub CLI: `gh release create vX.Y.Z --latest Bridge-Hero-Setup.exe latest.json`.
+
+Installed apps read `releases/latest/download/latest.json`, so they pick the release up within six hours (or on their
+next start), download it, and install it when they close. The matching public key is in `src-tauri/tauri.conf.json`;
+an update signed with any other key is rejected.
+
+The Build and Release workflow (`.github/workflows/build-and-release.yaml`) can build macOS and Linux too. It needs
+GitHub Actions enabled on this repository and the two signing values as repository secrets, and its Windows asset
+names include the version, so rename the installer before publishing.
 
 ## Credits
 

@@ -51,7 +51,7 @@ import { difficulties, difficultyDisplay, drumsReviewedDisplay, drumTypeDisplay,
 		}
 
 		.advanced-sheet { padding: 1.25rem 1.25rem 1rem; }
-		.col-head { font-size: 0.75rem; justify-self: center; }
+		.col-head { font-size: 0.75rem; justify-self: center; align-self: baseline; }
 		.field-label { font-size: 0.875rem; color: color-mix(in oklab, var(--color-base-content) 82%, transparent); }
 		.field-label.has-tip {
 			text-decoration: underline dotted;

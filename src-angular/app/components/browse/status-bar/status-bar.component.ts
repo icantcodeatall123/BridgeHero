@@ -40,6 +40,20 @@ const sortOrders: Record<string, [string, string]> = {
 	styles: `
 		:host { display: block; flex-shrink: 0; }
 
+		/* Three things are read on the left: the count, the sort it is in, and the hint (or the running batch).
+		   A wide gap parts them; a number and its caption stay close. All of it sits on the info group's one baseline. */
+		.bar-info { column-gap: 1.25rem; }
+		/* The count and its sort are one group so only they are announced (aria-live). The group is a line of text set
+		   in the figure's size, so its line box is the tallest thing in the bar whatever it holds (a count, "Searching")
+		   and whatever stands beside it (the hint, the tube): the baseline stays where it is from one state to the next. */
+		.bar-group {
+			font-family: var(--font-menu);
+			font-size: 1.375rem;
+			line-height: 1.3;
+			white-space: nowrap;
+		}
+		.bar-group > .sort-line { margin-left: 1.25rem; }
+
 		/* A figure on one line: the number in menu capitals with its caption beside it, like the game's "93 SONGS". */
 		.bar-figure { display: inline-flex; align-items: baseline; gap: 0.4rem; line-height: 1; white-space: nowrap; }
 		.bar-figure .figure-value { font-size: 1.375rem; }
@@ -53,19 +67,32 @@ const sortOrders: Record<string, [string, string]> = {
 			color: color-mix(in oklab, var(--color-base-content) 62%, transparent);
 		}
 
+		/* The sort is a caption in the same voice as the figure's ("charts"). */
 		.sort-line {
 			font-size: 0.75rem;
 			font-weight: 600;
+			line-height: 1;
 			letter-spacing: 0.07em;
-			color: color-mix(in oklab, var(--color-base-content) 55%, transparent);
+			white-space: nowrap;
+			color: color-mix(in oklab, var(--color-base-content) 62%, transparent);
 		}
 
+		/* Marks without a baseline centre on the line of text instead. */
 		.bar-divider {
-			align-self: stretch;
+			align-self: center;
 			width: 1px;
-			margin-block: 0.2rem;
+			height: 1.5rem;
 			background: var(--hairline);
 			box-shadow: 1px 0 0 var(--trim-lo);
+		}
+		.bar-progress {
+			display: flex;
+			flex: 1 1 6rem;
+			flex-direction: column;
+			align-self: center;
+			gap: 0.25rem;
+			min-width: 6rem;
+			max-width: 28rem;
 		}
 	`,
 })

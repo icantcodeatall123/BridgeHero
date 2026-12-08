@@ -27,6 +27,10 @@ interface LyricLine {
 		.hair-b { border-bottom: 1px solid var(--hairline); }
 		.hair-t { border-top: 1px solid var(--hairline); }
 
+		/* The list takes about a third of the window. A percentage lands between device pixels at most window widths,
+		   which blurs the row plates' ends, so the width steps in 4px: whole pixels at 100, 125, 150, 175 and 200% scaling. */
+		.list-panel { width: clamp(18rem, 32%, 25rem); width: round(down, clamp(18rem, 32%, 25rem), 4px); }
+
 		.chart-row { content-visibility: auto; contain-intrinsic-size: auto 46px; }
 		/* The open chart's band points into the work area, like the game's highlighted song. */
 		.chart-row.is-selected > td:last-child { position: relative; }
@@ -51,9 +55,11 @@ interface LyricLine {
 			letter-spacing: 0.01em;
 		}
 
-		/* Notices: a recessed plate with a state gem. */
+		/* Notices: a recessed plate with a state gem. Everything hangs from the top, so the gem and the buttons stay on
+		   the first line when a long message wraps. */
 		.notice {
 			display: flex;
+			align-items: flex-start;
 			gap: 0.625rem;
 			padding: 0.5rem 0.75rem;
 			border-radius: var(--radius-box);
@@ -63,6 +69,9 @@ interface LyricLine {
 			font-size: 0.875rem;
 		}
 		.notice.is-trouble { border-color: color-mix(in oklab, var(--color-error) 45%, transparent); }
+		/* The first line is as tall as the notice's small buttons (1.5rem); the message and the gem centre on it. */
+		.notice > span:not(.gem) { padding-block: calc((1.5rem - 1lh) / 2); }
+		.notice > .gem { margin-top: calc((1.5rem - var(--gem-size)) / 2); }
 
 		/* LRCLIB results: no outlines; the chosen one is a lit band pointing at the preview. */
 		.result-row { position: relative; border-radius: calc(var(--radius-box) - 2px); transition: background-color 150ms ease-out; }
@@ -122,7 +131,22 @@ interface LyricLine {
 		}
 		.line.is-current .line-time { background: var(--color-primary); color: var(--color-primary-content); }
 
+		/* Results beside the preview once the work area is wide enough for both; stacked (results over preview) when it is
+		   narrow. The single column is minmax(0, 1fr) so a long lyric line is cut with an ellipsis instead of widening it. */
+		.work-grid {
+			display: grid;
+			height: 100%;
+			gap: 0.75rem;
+			grid-template-columns: minmax(0, 1fr);
+			grid-template-rows: minmax(0, 2fr) minmax(0, 3fr);
+		}
+		@container (min-width: 48rem) {
+			.work-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); grid-template-rows: minmax(0, 1fr); }
+		}
+
 		/* How-to steps on the idle work area. */
+		.idle-pane { padding: 1.5rem; }
+		.steps { margin-top: 0.5rem; gap: 0.75rem; }
 		.step-n {
 			display: inline-grid;
 			place-items: center;
@@ -138,6 +162,16 @@ interface LyricLine {
 		}
 
 		.sk { height: 0.75rem; border-radius: 3px; background: color-mix(in oklab, var(--color-base-content) 8%, transparent); }
+
+		/* Short windows (the 600px minimum): there is no height to stack two panes, so they go side by side as soon as
+		   each can hold its controls; the idle steps tighten so all four show without scrolling. */
+		@media (max-height: 760px) {
+			@container (min-width: 32rem) {
+				.work-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); grid-template-rows: minmax(0, 1fr); }
+			}
+			.idle-pane { padding-block: 0.5rem; }
+			.steps { margin-top: 0; gap: 0.5rem; }
+		}
 
 		@media (prefers-reduced-motion: reduce) { .result-row, .line, .line-time, .clock { transition: none; } }
 	`,

@@ -195,7 +195,7 @@
 
 		<!-- More filters -->
 		@if (showFiltersExpanded() && s?.totalCharts !== 0) {
-			<div id="library-more-filters" class="panel grid grid-cols-6 gap-3 px-3 pt-2.5 pb-3">
+			<div id="library-more-filters" class="panel grid grid-cols-6 gap-3 px-3 pt-2 pb-3">
 				<label class="flex min-w-0 flex-col gap-1.5">
 					<span class="lib-label">Genre</span>
 					<select class="select select-sm w-full" [value]="filter().genre || ''" (change)="filterByGenre($any($event.target).value)">
@@ -277,7 +277,7 @@
 				<table class="table table-xs table-fixed data-table lib-table w-full">
 					<thead>
 						<tr>
-							<th class="w-9">
+							<th class="w-10">
 								<input
 									type="checkbox"
 									class="checkbox checkbox-xs"
@@ -344,7 +344,7 @@
 									<span [innerHTML]="renderCharterName(chart.charter)"></span>
 								</td>
 								<td>
-									<div class="flex gap-0.5 overflow-hidden">
+									<div class="flex gap-1 overflow-hidden">
 										@if (chart.hasGuitar) {
 											<span class="inst" title="Guitar">G</span>
 										}
@@ -407,14 +407,14 @@
 								</td>
 								<td class="text-center">
 									@if (chart.hasAlbumArt) {
-										<div class="group relative inline-block">
+										<div class="lib-art">
 											<button type="button" class="btn btn-ghost btn-xs btn-square gem-btn" (click)="deleteAlbumArt(chart)">
 												<span class="gem gem-hit"></span><span class="sr-only">Has album art. Delete it</span>
 											</button>
-											<!-- Preview drops below the cell; only built while the row is hovered so art loads on demand -->
+											<!-- Preview hangs below the gem (above it when the window has no room); only built while the row is hovered so art loads on demand -->
 											@if (hoveredChartId() === chart.id) {
 												@let artUrl = getAlbumArtUrl(chart);
-												<div class="lib-pop pointer-events-none absolute top-full left-1/2 z-20 mt-1 hidden w-36 -translate-x-1/2 p-1 text-left group-hover:block">
+												<div class="lib-pop">
 													@if (artUrl) {
 														<img [src]="artUrl" alt="" class="size-34 rounded-field object-cover" />
 													} @else if (albumArtCache().has(chart.path)) {
@@ -422,7 +422,7 @@
 													} @else {
 														<div class="skeleton size-34"></div>
 													}
-													<div class="muted px-1 pt-1 text-xs">Album art. Click to delete it.</div>
+													<div class="muted w-34 px-1 pt-1 text-xs text-balance">Album art. Click to delete it.</div>
 												</div>
 											}
 										</div>
@@ -523,7 +523,7 @@
 
 		<!-- Prompt bar: the selection or load count on the left, the page's actions on the right -->
 		<div class="prompt-bar shrink-0" [class.lib-armed]="selectedCount > 0">
-			<div class="flex min-w-0 flex-1 items-center">
+			<div class="prompt-bar-info">
 				@if (selectedCount > 0) {
 					<span class="prompt-status"><strong>{{ selectedCount | number }}</strong> {{ selectedCount === 1 ? 'chart' : 'charts' }} selected</span>
 				} @else if (s) {
@@ -539,7 +539,7 @@
 					</span>
 				}
 			</div>
-			<div class="flex shrink-0 items-center gap-2">
+			<div class="prompt-bar-actions">
 				@if (selectedCount > 0) {
 					<button type="button" class="btn btn-sm" (click)="clearSelection()"><span class="fret fret-red"></span>Clear selection</button>
 					<button type="button" class="btn btn-sm lib-danger" (click)="deleteSelectedCharts()">

@@ -31,6 +31,9 @@ import { environment } from '../../../environments/environment'
 
 		/* ── The song list ── */
 		.lib-table td { font-size: .8125rem; }
+		/* The list keeps its dense rows but starts on the panel gutter (0.75rem), so the tick boxes stand under the
+		   More-filters labels and over the prompt bar's sentence, as the lists of the other tabs do. */
+		.lib-table :is(th, td):first-child { padding-inline-start: .75rem; }
 		/* Sortable column heads keep the menu capitals of the header row; the sorted one is lit. */
 		.lib-sort-btn {
 			display: inline-flex; align-items: center; gap: .3rem; cursor: pointer;
@@ -40,13 +43,15 @@ import { environment } from '../../../environments/environment'
 		.lib-sort-btn:hover, .lib-sort-btn.is-sorted { color: var(--color-base-content); }
 		.lib-sort-btn .bi { font-size: .625rem; color: var(--color-primary); }
 
-		/* Instrument keycaps: tiny metal plates in menu capitals. */
+		/* Instrument keycaps: tiny metal plates in menu capitals. A 1rem key every 1.25rem (the gap is in the
+		   template) with its rim drawn inside: whole device pixels at 100, 125, 150 and 200% scaling, so every key
+		   in a row is the same width and neighbours never share a rim. */
 		.inst {
-			display: inline-grid; place-items: center; min-width: 1.125rem; height: 1.25rem; padding: 0 .25rem;
+			display: inline-grid; place-items: center; flex-shrink: 0; min-width: 1rem; height: 1.25rem; padding: 0 .1875rem;
 			border-radius: .3rem;
 			background: linear-gradient(to bottom, var(--plate-hi), var(--plate));
-			box-shadow: inset 0 1px 0 var(--trim-hi), 0 0 0 1px var(--hairline), 0 1px 1px rgb(0 0 0 / .3);
-			font-family: var(--font-menu); font-size: .78125rem; font-weight: 700; letter-spacing: .03em; line-height: 1;
+			box-shadow: inset 0 1px 0 var(--trim-hi), inset 0 0 0 1px var(--hairline), 0 1px 1px rgb(0 0 0 / .3);
+			font-family: var(--font-menu); font-size: .75rem; font-weight: 700; letter-spacing: .03em; line-height: 1;
 			color: color-mix(in oklab, var(--color-base-content) 88%, transparent);
 		}
 		/* Guitar difficulties: charted letters lit, the rest dimmed. (Not .diff: daisyUI owns that name.) */
@@ -61,11 +66,13 @@ import { environment } from '../../../environments/environment'
 		}
 		.gem-btn:hover .gem-hit, .gem-btn:focus-visible .gem-hit {
 			background: var(--color-error);
-			box-shadow: 0 0 0 1px color-mix(in oklab, black 30%, var(--color-error));
+			box-shadow: inset 0 0 0 1px color-mix(in oklab, black 30%, var(--color-error));
 		}
 
-		/* Row actions sit back until their row is hovered, focused or selected. */
-		.lib-row-actions { opacity: .45; transition: opacity 150ms ease-out; }
+		/* Row actions sit back until their row is hovered, focused or selected (0.55 keeps the icons at 3:1 on Soundcheck). */
+		.lib-row-actions { opacity: .55; transition: opacity 150ms ease-out; }
+		/* The play triangle fills half the box the other three icons fill: drawn larger so the four carry one weight. */
+		.lib-row-actions .bi-play-fill { font-size: 1.3em; }
 		tr:hover .lib-row-actions, tr:focus-within .lib-row-actions, tr.is-selected .lib-row-actions { opacity: 1; }
 		.lib-trash:hover { color: var(--color-error); }
 
@@ -73,7 +80,7 @@ import { environment } from '../../../environments/environment'
 		.lib-empty-row > td, .lib-empty-row:hover > td { background: transparent; }
 		.lib-end {
 			font-family: var(--font-menu); font-weight: 600; text-transform: uppercase; letter-spacing: .08em;
-			color: color-mix(in oklab, var(--color-base-content) 40%, transparent);
+			color: color-mix(in oklab, var(--color-base-content) 62%, transparent);
 		}
 
 		/* ── Filters ── */
@@ -88,11 +95,12 @@ import { environment } from '../../../environments/environment'
 			background: var(--color-primary); color: var(--color-primary-content);
 			font-size: .6875rem; font-variant-numeric: tabular-nums; letter-spacing: 0;
 		}
-		.lib-strip-label {
-			display: inline-flex; align-items: center; gap: .45rem;
-			font-family: var(--font-menu); font-size: .8125rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em;
+		/* Label voice (as the sort strip's "Sort"): filter captions and the caption in front of the quick filters. */
+		.lib-label, .lib-strip-label {
+			font-family: var(--font-menu); font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .07em;
 			color: color-mix(in oklab, var(--color-base-content) 62%, transparent);
 		}
+		.lib-strip-label { display: inline-flex; align-items: center; gap: .45rem; }
 		/* Quick-filter segments: label in menu capitals, the count beside it in lining figures. */
 		.lib-chip { gap: .5rem; }
 		.lib-count {
@@ -100,10 +108,6 @@ import { environment } from '../../../environments/environment'
 			opacity: .6; transition: opacity 150ms ease-out;
 		}
 		.lib-chip:hover .lib-count, .lib-chip.btn-active .lib-count { opacity: .95; }
-		.lib-label {
-			font-family: var(--font-menu); font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .07em;
-			color: color-mix(in oklab, var(--color-base-content) 62%, transparent);
-		}
 
 		/* ── Prompt bar ── */
 		.prompt-bar.lib-armed { border-color: color-mix(in oklab, var(--color-primary) 38%, transparent); }
@@ -122,11 +126,25 @@ import { environment } from '../../../environments/environment'
 			background: var(--well);
 			box-shadow: inset 0 1px 3px rgb(0 0 0 / .35);
 		}
+		/* Album-art preview: a small plate hung on its gem while the gem is hovered. */
+		.lib-art { position: relative; display: inline-block; }
 		.lib-pop {
+			display: none; position: absolute; top: 100%; left: 50%; translate: -50% 0; z-index: 20;
+			width: max-content; margin-block: .25rem; padding: .25rem; text-align: left; pointer-events: none;
 			border-radius: var(--radius-box);
 			border: 1px solid var(--hairline);
 			background: var(--plate-hi);
 			box-shadow: inset 0 1px 0 var(--trim-hi), 0 14px 30px -12px rgb(0 0 0 / .7);
+		}
+		.lib-art:hover .lib-pop { display: block; }
+		/* Anchored to the gem and taken out of the list's scroll box, which used to cut it off on the lower rows:
+		   it drops below the gem and flips above it when the window has no room below. */
+		@supports (position-area: bottom) and (anchor-scope: --lib-art) {
+			.lib-art { anchor-name: --lib-art; anchor-scope: --lib-art; }
+			.lib-pop {
+				position: fixed; inset: auto; translate: none;
+				position-anchor: --lib-art; position-area: bottom; position-try-fallbacks: flip-block;
+			}
 		}
 		.lib-dialog-title {
 			font-family: var(--font-menu); font-size: 1.25rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; line-height: 1.15;

@@ -1,43 +1,44 @@
 <div class="prompt-bar" role="region" aria-label="Results and downloads">
-	<!-- Left: the result count, like the song count on a setlist, and the sort it is in -->
-	<div class="flex shrink-0 items-center gap-3" aria-live="polite">
-		@if (found() === undefined) {
-			<span class="flex items-center gap-2">
-				@if (searchService.searchLoading()) {
-					<span class="loading loading-spinner loading-xs muted" aria-hidden="true"></span>
-				}
-				<span class="menu-caps text-sm muted">{{ searchService.searchLoading() ? 'Searching' : 'No results' }}</span>
-			</span>
-		} @else {
-			<span class="bar-figure">
-				<span class="figure-value">{{ found() | number }}</span>
-				<span class="figure-label">{{ found() === 1 ? 'chart' : 'charts' }}</span>
-			</span>
+	<!-- What is read. Everything in here shares one text baseline: the count, its caption, the sort, the hint, the download figures. -->
+	<div class="prompt-bar-info bar-info">
+		<!-- The result count, like the song count on a setlist, and the sort it is in -->
+		<div class="bar-group" aria-live="polite">
+			@if (found() === undefined) {
+				<span class="bar-figure">
+					@if (searchService.searchLoading()) {
+						<span class="loading loading-spinner loading-xs muted self-center" aria-hidden="true"></span>
+					}
+					<span class="menu-caps text-sm muted">{{ searchService.searchLoading() ? 'Searching' : 'No results' }}</span>
+				</span>
+			} @else {
+				<span class="bar-figure">
+					<span class="figure-value">{{ found() | number }}</span>
+					<span class="figure-label">{{ found() === 1 ? 'chart' : 'charts' }}</span>
+				</span>
+			}
+			<span class="sort-line menu-caps hidden lg:inline">Sort: {{ sortText() }}</span>
+		</div>
+
+		<!-- After the count: the hint while nothing is ticked or downloading (truncates in narrow windows) -->
+		@if (selectedGroupIds().length === 0 && downloadService.downloadCount() === 0 && (found() ?? 0) > 0) {
+			<span class="prompt-status">Tick charts in the list to download several at once</span>
 		}
-		<span class="sort-line menu-caps hidden lg:inline">Sort: {{ sortText() }}</span>
-	</div>
 
-	<!-- Left, after the count: the hint while nothing is ticked or downloading (truncates in narrow windows) -->
-	@if (selectedGroupIds().length === 0 && downloadService.downloadCount() === 0 && (found() ?? 0) > 0) {
-		<span class="prompt-status">Tick charts in the list to download several at once</span>
-	}
-
-	<!-- Middle: the download figures and the star-power tube while a batch runs -->
-	@if (downloadService.downloadCount() > 0) {
-		<span class="bar-divider" aria-hidden="true"></span>
-		<div class="flex min-w-0 flex-1 items-center gap-4">
-			<span class="bar-figure shrink-0">
+		<!-- While a batch runs: the download figures and the star-power tube -->
+		@if (downloadService.downloadCount() > 0) {
+			<span class="bar-divider" aria-hidden="true"></span>
+			<span class="bar-figure">
 				<span class="figure-value">{{ doneCount() | number }}<span class="figure-of">of</span>{{ batchCount() | number }}</span>
 				<span class="figure-label">downloaded</span>
 			</span>
 			@if (errorCount() > 0) {
-				<span class="bar-figure shrink-0">
+				<span class="bar-figure">
 					<span class="figure-value is-trouble">{{ errorCount() | number }}</span>
 					<span class="figure-label">failed</span>
 				</span>
 			}
 			@if (progress() !== undefined) {
-				<div class="flex min-w-24 max-w-[28rem] flex-1 flex-col gap-1">
+				<div class="bar-progress">
 					<div
 						class="sp-tube is-sm"
 						[class.is-busy]="progress() === null"
@@ -53,11 +54,11 @@
 					}
 				</div>
 			}
-		</div>
-	}
+		}
+	</div>
 
-	<!-- Right: the prompts -->
-	<div class="ml-auto flex shrink-0 items-center gap-2">
+	<!-- What is pressed: the prompts -->
+	<div class="prompt-bar-actions">
 		@if (downloadService.downloadCount() > 0) {
 			<button type="button" class="btn btn-sm" aria-haspopup="dialog" (click)="downloadsModal.showModal()">
 				<span class="fret fret-blue" aria-hidden="true"></span>

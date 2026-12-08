@@ -133,6 +133,10 @@ interface VideoBatchReport {
 			background: color-mix(in oklab, var(--well) 55%, transparent);
 			box-shadow: inset 0 1px 0 var(--trim-lo);
 		}
+		/* Its row: captions sit over a control line. Everything on the control line (a sentence, the trim fields,
+		   the primary button) is one height, so it all shares one centre line and one bottom edge. */
+		.foot-row { display: flex; align-items: flex-end; gap: 0.75rem 1rem; }
+		.foot-line { display: flex; align-items: center; min-width: 0; min-height: 2.5rem; }
 
 		/* Tool status list and the "ways to add a video" list in the empty pane. */
 		.tool-list {
@@ -140,7 +144,9 @@ interface VideoBatchReport {
 			background: var(--well);
 			border: 1px solid var(--hairline);
 		}
-		.tool-list > li { display: flex; align-items: center; gap: 0.625rem; padding: 0.5rem 0.75rem; }
+		/* The tool's name and its smaller state caption share one baseline; the gem has no text, so it centres. */
+		.tool-list > li { display: flex; align-items: baseline; gap: 0.625rem; padding: 0.5rem 0.75rem; }
+		.tool-list > li > .gem { align-self: center; }
 		.tool-list > li + li { border-top: 1px solid var(--hairline); }
 		.way {
 			display: grid;
@@ -155,9 +161,9 @@ interface VideoBatchReport {
 		.way > dt > i { font-size: 1rem; opacity: 0.7; }
 		.way > dd { color: color-mix(in oklab, var(--color-base-content) 72%, transparent); }
 
-		/* Gem sizes (the shared .gem sets its own size, so utilities cannot change it). */
-		.gem.gem-sm { width: 0.5rem; height: 0.5rem; }
-		.gem.gem-lg { width: 1.75rem; height: 1.75rem; }
+		/* Gem sizes: the shared .gem takes its footprint, and its place on a line of text, from --gem-size. */
+		.gem.gem-sm { --gem-size: 0.5rem; }
+		.gem.gem-lg { --gem-size: 1.75rem; }
 
 		@media (prefers-reduced-motion: reduce) { .result-row { transition: none; } }
 	`,

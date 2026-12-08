@@ -93,7 +93,7 @@
 				</select>
 			</div>
 
-			<div class="sort-strip px-3">
+			<div class="sort-strip">
 				<span class="sort-strip-label">Sort</span>
 				<div class="join" role="group" aria-label="Sort by">
 					<button
@@ -139,7 +139,7 @@
 					</div>
 					<span class="sr-only" role="status">Loading charts</span>
 				} @else if (scopeTotal() === 0) {
-					<div class="flex flex-col gap-2 p-5 text-sm">
+					<div class="flex flex-col gap-2 px-3 py-4 text-sm">
 						@if (libraryEmpty()) {
 							<p class="font-semibold">No charts in your library yet</p>
 							<p class="muted">Add a library folder in Settings, then scan it in the Library tab. Charts show up here once they are in the catalog.</p>
@@ -155,7 +155,7 @@
 						}
 					</div>
 				} @else if (currentCharts().length === 0) {
-					<div class="flex flex-col items-start gap-3 p-5 text-sm">
+					<div class="flex flex-col items-start gap-3 px-3 py-4 text-sm">
 						<p class="font-semibold">No charts match these filters</p>
 						<button type="button" class="btn btn-sm" (click)="resetFilters()">Clear filters</button>
 					</div>
@@ -165,7 +165,7 @@
 							<col class="w-10" />
 							<col />
 							<col class="w-9" />
-							<col class="w-10" />
+							<col class="w-9" />
 						</colgroup>
 						<thead>
 							<tr>
@@ -180,7 +180,7 @@
 								</th>
 								<th [attr.aria-sort]="ariaSort(sortField())">Song / Artist</th>
 								<th class="px-0! text-center" title="Album art">Art</th>
-								<th class="px-0! pr-2! text-center" title="Background">BG</th>
+								<th class="px-0! text-center" title="Background">BG</th>
 							</tr>
 						</thead>
 						<tbody>
@@ -217,7 +217,7 @@
 											[attr.aria-label]="chart.hasAlbumArt ? 'Has album art' : 'No album art'"
 											[title]="chart.hasAlbumArt ? 'Has album art' : 'No album art'"></span>
 									</td>
-									<td class="px-0! pr-2! text-center">
+									<td class="px-0! text-center">
 										<span
 											class="gem"
 											[class.gem-hit]="chart.hasBackground"
@@ -312,10 +312,10 @@
 							</div>
 						</div>
 
-						<div class="flex min-w-0 flex-col gap-5">
+						<div class="spot-side flex min-w-0 flex-col gap-5">
 							<div class="flex items-start gap-3">
 								<div class="min-w-0 flex-1">
-									<h2 class="spot-title line-clamp-2" [title]="chart.chartName">{{ chart.chartName || 'Untitled chart' }}</h2>
+									<h2 class="song-title spot-title line-clamp-2" [title]="chart.chartName">{{ chart.chartName || 'Untitled chart' }}</h2>
 									<p class="mt-1 truncate text-base font-medium">
 										{{ chart.chartArtist || 'Unknown artist' }}
 										@if (chart.chartAlbum) {
@@ -330,37 +330,39 @@
 								</button>
 							</div>
 
-							<div class="mt-auto flex flex-wrap items-end gap-x-5 gap-y-3">
-								<div class="flex w-56 max-w-full flex-col gap-2">
-									<div class="art-well aspect-video">
-										@if (!chart.hasBackground) {
-											<div class="art-empty">
-												<i class="bi bi-image text-2xl" aria-hidden="true"></i>
-												<span>No background yet</span>
-											</div>
-										} @else if (backgroundCache().get(chart.chartPath); as url) {
-											<img [src]="url" class="size-full object-cover" alt="Current background" (load)="noteImageSize('bg:' + chart.chartPath, $event)" />
-											@if (imageSizes()['bg:' + chart.chartPath]; as size) {
-												<span class="size-chip tabular">{{ size }}</span>
-											}
-										} @else if (backgroundCache().has(chart.chartPath)) {
-											<div class="art-empty">
-												<span class="gem gem-error" aria-hidden="true"></span>
-												<span>Couldn't read this chart's background</span>
-											</div>
-										} @else {
-											<div class="skeleton absolute inset-0 rounded-none"></div><span class="sr-only">Loading background</span>
+							<!-- The background preview over its caption; the blur and the generate button stand on the preview's bottom edge -->
+							<div class="bg-block mt-auto">
+								<div class="art-well aspect-video">
+									@if (!chart.hasBackground) {
+										<div class="art-empty">
+											<i class="bi bi-image text-2xl" aria-hidden="true"></i>
+											<span>No background yet</span>
+										</div>
+									} @else if (backgroundCache().get(chart.chartPath); as url) {
+										<img [src]="url" class="size-full object-cover" alt="Current background" (load)="noteImageSize('bg:' + chart.chartPath, $event)" />
+										@if (imageSizes()['bg:' + chart.chartPath]; as size) {
+											<span class="size-chip tabular">{{ size }}</span>
 										}
-									</div>
-									<div class="asset-caption">
-										<span class="gem" [class.gem-hit]="chart.hasBackground" [class.gem-miss]="!chart.hasBackground" aria-hidden="true"></span>
-										<span class="asset-label">Background</span>
-									</div>
+									} @else if (backgroundCache().has(chart.chartPath)) {
+										<div class="art-empty">
+											<span class="gem gem-error" aria-hidden="true"></span>
+											<span>Couldn't read this chart's background</span>
+										</div>
+									} @else {
+										<div class="skeleton absolute inset-0 rounded-none"></div><span class="sr-only">Loading background</span>
+									}
+								</div>
+								<div class="asset-caption">
+									<span class="gem" [class.gem-hit]="chart.hasBackground" [class.gem-miss]="!chart.hasBackground" aria-hidden="true"></span>
+									<span class="asset-label">Background</span>
 								</div>
 
-								<div class="flex min-w-[12rem] flex-1 flex-col items-start gap-2.5 pb-0.5">
+								<div class="bg-actions">
+									@if (!chart.hasAlbumArt) {
+										<p class="muted max-w-xs text-xs">Without album art the background is a plain gradient. Save a cover first for a blurred one.</p>
+									}
 									@if (isArtMode()) {
-										<label class="flex items-center gap-2 text-sm" title="Blur strength: 0 is sharp, 50 is heavy">
+										<label class="blur-field" title="Blur strength: 0 is sharp, 50 is heavy">
 											<span class="asset-label">Blur</span>
 											<input
 												type="range"
@@ -370,7 +372,7 @@
 												aria-label="Background blur"
 												[ngModel]="blurAmount()"
 												(ngModelChange)="onBlurAmountChange($event)" />
-											<span class="tabular w-5 text-right">{{ blurAmount() }}</span>
+											<span class="blur-value tabular">{{ blurAmount() }}</span>
 										</label>
 									}
 									<button
@@ -382,9 +384,6 @@
 										<i class="bi bi-magic" aria-hidden="true"></i>
 										{{ singleJob() === 'background' ? 'Generating…' : chart.hasBackground ? 'Regenerate background' : 'Generate background' }}
 									</button>
-									@if (!chart.hasAlbumArt) {
-										<p class="muted max-w-xs text-xs">Without album art the background is a plain gradient. Save a cover first for a blurred one.</p>
-									}
 								</div>
 							</div>
 						</div>
@@ -525,21 +524,22 @@
 	</div>
 
 	@if (batchResults(); as result) {
-		<div class="flex flex-wrap items-center gap-x-5 gap-y-1 px-1 text-sm" role="status">
+		<!-- One line of text on one baseline; the gems sit in the text, centred on its figures -->
+		<div class="batch-result" role="status">
 			<span class="asset-label">Batch finished</span>
-			<span class="inline-flex items-center gap-1.5">
+			<span>
 				<span class="gem gem-hit" aria-hidden="true"></span>
 				<span class="tabular font-semibold">{{ result.success }}</span> done
 			</span>
 			@if (result.failed) {
-				<span class="inline-flex items-center gap-1.5">
+				<span>
 					<span class="gem gem-error" aria-hidden="true"></span>
 					<span class="tabular font-semibold">{{ result.failed }}</span> failed
 					<span class="muted">({{ failedHint() }})</span>
 				</span>
 			}
 			@if (result.skipped) {
-				<span class="inline-flex items-center gap-1.5">
+				<span>
 					<span class="gem gem-miss" aria-hidden="true"></span>
 					<span class="tabular font-semibold">{{ result.skipped }}</span> skipped
 					<span class="muted">({{ skippedHint() }})</span>
@@ -550,116 +550,119 @@
 	}
 
 	<!-- Prompt bar: what is ticked on the left, the batch prompts on the right -->
-	<div class="prompt-bar flex-wrap" role="group" aria-label="Batch actions">
-		<span class="prompt-status" aria-live="polite">
-			@if (batchRunning()) {
-				<span class="gem gem-half mr-1.5" aria-hidden="true"></span>
-				@if (batchPosition(); as position) {
-					Working on <strong>{{ position.toLocaleString() }}</strong> of <strong>{{ batchTotal().toLocaleString() }}</strong>
+	<div class="prompt-bar" role="group" aria-label="Batch actions">
+		<div class="prompt-bar-info">
+			<span class="prompt-status" aria-live="polite">
+				@if (batchRunning()) {
+					<span class="gem gem-half mr-1.5" aria-hidden="true"></span>
+					@if (batchPosition(); as position) {
+						Working on <strong>{{ position.toLocaleString() }}</strong> of <strong>{{ batchTotal().toLocaleString() }}</strong>
+					} @else {
+						Working on <strong>{{ batchTotal().toLocaleString() }}</strong> {{ batchTotal() === 1 ? 'chart' : 'charts' }}
+					}
+				} @else if (tickedCount()) {
+					<strong>{{ tickedCount().toLocaleString() }}</strong> {{ tickedCount() === 1 ? 'chart' : 'charts' }} ticked
 				} @else {
-					Working on <strong>{{ batchTotal().toLocaleString() }}</strong> {{ batchTotal() === 1 ? 'chart' : 'charts' }}
+					Tick charts for batch actions
 				}
-			} @else if (tickedCount()) {
-				<strong>{{ tickedCount().toLocaleString() }}</strong> {{ tickedCount() === 1 ? 'chart' : 'charts' }} ticked
-			} @else {
-				Tick charts for batch actions
+			</span>
+		</div>
+		<div class="prompt-bar-actions">
+			@if (!isArtMode()) {
+				<label class="blur-field" title="Blur strength for generated backgrounds: 0 is sharp, 50 is heavy">
+					<span class="asset-label">Blur</span>
+					<input
+						type="range"
+						min="0"
+						max="50"
+						class="range range-xs w-28"
+						aria-label="Background blur"
+						[ngModel]="blurAmount()"
+						(ngModelChange)="onBlurAmountChange($event)" />
+					<span class="blur-value tabular">{{ blurAmount() }}</span>
+				</label>
+				<span class="prompt-sep" aria-hidden="true"></span>
 			}
-		</span>
-		<span class="flex-1"></span>
-		@if (!isArtMode()) {
-			<label class="flex items-center gap-2 text-sm" title="Blur strength for generated backgrounds: 0 is sharp, 50 is heavy">
-				<span class="asset-label">Blur</span>
-				<input
-					type="range"
-					min="0"
-					max="50"
-					class="range range-xs w-28"
-					aria-label="Background blur"
-					[ngModel]="blurAmount()"
-					(ngModelChange)="onBlurAmountChange($event)" />
-				<span class="tabular w-6 text-right">{{ blurAmount() }}</span>
-			</label>
-			<span class="prompt-sep" aria-hidden="true"></span>
-		}
-		<button
-			type="button"
-			class="btn btn-sm"
-			(click)="toggleTickAll()"
-			[disabled]="currentCharts().length === 0 || batchRunning()"
-			[title]="allTicked() ? 'Untick every chart in the list' : 'Tick every chart in the list, including rows not shown yet'">
-			<span class="fret fret-yellow"></span>
-			{{ allTicked() ? 'Select none' : 'Select all' }}
-		</button>
-		@switch (viewMode()) {
-			@case ('backgrounds') {
-				<button
-					type="button"
-					class="btn btn-sm"
-					(click)="runBatch('delete')"
-					[disabled]="batchBlocked()"
-					title="Delete the background image from each selected chart">
-					<span class="fret fret-red"></span>
-					Delete
-				</button>
-				<button
-					type="button"
-					class="btn btn-sm"
-					(click)="runBatch('regenerate')"
-					[disabled]="batchBlocked()"
-					title="Replace each selected chart's background with a new blur at the strength set here. Charts without album art are skipped.">
-					<span class="fret fret-orange"></span>
-					Regenerate
-				</button>
-				<button
-					type="button"
-					class="btn btn-sm"
-					[class.btn-primary]="batchLit()"
-					(click)="runBatch('generate')"
-					[disabled]="batchBlocked()"
-					title="Blurred album art at the default strength, or a gradient for charts without art">
-					@if (!batchLit()) {
-						<span class="fret fret-green"></span>
-					}
-					Generate backgrounds
-					@if (tickedCount()) {
-						<span class="tabular">{{ tickedCount().toLocaleString() }}</span>
-					}
-				</button>
-			}
-			@case ('browseBackgrounds') {
-				<button
-					type="button"
-					class="btn btn-sm"
-					[class.btn-primary]="batchLit()"
-					(click)="runBatch('regenerate')"
-					[disabled]="batchBlocked()"
-					title="Replace each selected chart's background with a new blur at the strength set here">
-					@if (!batchLit()) {
+			<button
+				type="button"
+				class="btn btn-sm"
+				(click)="toggleTickAll()"
+				[disabled]="currentCharts().length === 0 || batchRunning()"
+				[title]="allTicked() ? 'Untick every chart in the list' : 'Tick every chart in the list, including rows not shown yet'">
+				<span class="fret fret-yellow"></span>
+				{{ allTicked() ? 'Select none' : 'Select all' }}
+			</button>
+			@switch (viewMode()) {
+				@case ('backgrounds') {
+					<button
+						type="button"
+						class="btn btn-sm"
+						(click)="runBatch('delete')"
+						[disabled]="batchBlocked()"
+						title="Delete the background image from each selected chart">
+						<span class="fret fret-red"></span>
+						Delete
+					</button>
+					<button
+						type="button"
+						class="btn btn-sm"
+						(click)="runBatch('regenerate')"
+						[disabled]="batchBlocked()"
+						title="Replace each selected chart's background with a new blur at the strength set here. Charts without album art are skipped.">
 						<span class="fret fret-orange"></span>
-					}
-					Regenerate backgrounds
-					@if (tickedCount()) {
-						<span class="tabular">{{ tickedCount().toLocaleString() }}</span>
-					}
-				</button>
+						Regenerate
+					</button>
+					<button
+						type="button"
+						class="btn btn-sm"
+						[class.btn-primary]="batchLit()"
+						(click)="runBatch('generate')"
+						[disabled]="batchBlocked()"
+						title="Blurred album art at the default strength, or a gradient for charts without art">
+						@if (!batchLit()) {
+							<span class="fret fret-green"></span>
+						}
+						Generate backgrounds
+						@if (tickedCount()) {
+							<span class="tabular">{{ tickedCount().toLocaleString() }}</span>
+						}
+					</button>
+				}
+				@case ('browseBackgrounds') {
+					<button
+						type="button"
+						class="btn btn-sm"
+						[class.btn-primary]="batchLit()"
+						(click)="runBatch('regenerate')"
+						[disabled]="batchBlocked()"
+						title="Replace each selected chart's background with a new blur at the strength set here">
+						@if (!batchLit()) {
+							<span class="fret fret-orange"></span>
+						}
+						Regenerate backgrounds
+						@if (tickedCount()) {
+							<span class="tabular">{{ tickedCount().toLocaleString() }}</span>
+						}
+					</button>
+				}
+				@default {
+					<button
+						type="button"
+						class="btn btn-sm"
+						[class.btn-primary]="batchLit()"
+						(click)="runBatch('fetchArt')"
+						[disabled]="batchBlocked()"
+						title="Download the first iTunes match into each selected chart. Charts that already have art are skipped.">
+						@if (!batchLit()) {
+							<span class="fret fret-green"></span>
+						}
+						Fetch album art
+						@if (tickedCount()) {
+							<span class="tabular">{{ tickedCount().toLocaleString() }}</span>
+						}
+					</button>
+				}
 			}
-			@default {
-				<button
-					type="button"
-					class="btn btn-sm"
-					[class.btn-primary]="batchLit()"
-					(click)="runBatch('fetchArt')"
-					[disabled]="batchBlocked()"
-					title="Download the first iTunes match into each selected chart. Charts that already have art are skipped.">
-					@if (!batchLit()) {
-						<span class="fret fret-green"></span>
-					}
-					Fetch album art
-					@if (tickedCount()) {
-						<span class="tabular">{{ tickedCount().toLocaleString() }}</span>
-					}
-				</button>
-			}
-		}
+		</div>
 	</div>
 </div>

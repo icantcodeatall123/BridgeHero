@@ -60,10 +60,10 @@
 						</div>
 						<div class="field-control">
 							@if (settingsService.libraryFolders.length === 0) {
-								<div class="well empty-slot">
-									<span class="gem gem-miss mt-1" aria-hidden="true"></span>
+								<div class="well empty-slot text-sm">
+									<span class="gem gem-miss gem-lead" aria-hidden="true"></span>
 									<div>
-										<p class="text-sm font-semibold">No library folder yet</p>
+										<p class="font-semibold">No library folder yet</p>
 										<p class="muted field-help">Add the songs folder your game reads (Clone Hero, YARG) so downloads land where you play them.</p>
 									</div>
 								</div>
@@ -134,7 +134,7 @@
 							<input
 								id="chart-folder-name"
 								[formControl]="chartFolderName"
-								class="input input-sm w-full font-mono"
+								class="input input-sm w-full font-mono text-[0.8125rem]"
 								type="text"
 								placeholder="{artist} - {name} ({charter})" />
 							<button
@@ -453,8 +453,8 @@
 									</button>
 								</div>
 								@if (customThemeError()) {
-									<div class="flex items-start gap-2" role="alert">
-										<span class="gem gem-error mt-0.5" aria-hidden="true"></span>
+									<div class="flex items-start gap-2 text-[0.8125rem] leading-[1.4]" role="alert">
+										<span class="gem gem-error gem-lead" aria-hidden="true"></span>
 										<div class="min-w-0">
 											<p class="text-error field-help mt-0! break-all">{{ customThemeError() }}</p>
 											<p class="muted field-help">Pick a .json file that holds a daisyUI theme's colours, then try again.</p>
@@ -578,8 +578,8 @@
 						<div class="field-control gap-3!">
 							<div aria-live="polite">
 								@if (updateAvailable() === 'ready') {
-									<div class="flex items-start gap-2.5 text-sm">
-										<span class="gem gem-hit mt-1" aria-hidden="true"></span>
+									<div class="control-text flex items-start gap-2.5 text-sm">
+										<span class="gem gem-hit gem-lead" aria-hidden="true"></span>
 										<div>
 											<p class="font-semibold">{{ latestVersion() ? 'Version ' + latestVersion() + ' is ready' : 'An update is ready' }}</p>
 											<p class="muted field-help">It installs when you close Bridge Hero, or restart now to get it straight away.</p>
@@ -587,7 +587,7 @@
 									</div>
 								} @else if (updateAvailable() === 'yes') {
 									<div class="flex flex-col gap-2">
-										<p class="flex items-center gap-2.5 text-sm tabular">
+										<p class="flex items-center gap-2.5 text-sm tabular min-h-8">
 											<span class="gem gem-half" aria-hidden="true"></span>
 											Downloading {{ latestVersion() ? 'version ' + latestVersion() : 'the update' }}{{ updatePercent() !== null ? ' · ' + updatePercent()!.toFixed(0) + '%' : '…' }}
 										</p>
@@ -596,8 +596,8 @@
 										</div>
 									</div>
 								} @else if (updateAvailable() === 'error') {
-									<div class="flex items-start gap-2.5 text-sm">
-										<span class="gem gem-error mt-1" aria-hidden="true"></span>
+									<div class="control-text flex items-start gap-2.5 text-sm">
+										<span class="gem gem-error gem-lead" aria-hidden="true"></span>
 										<div>
 											<p class="font-semibold">Couldn't check for updates.</p>
 											<p class="muted field-help">Check your internet connection, then try again.</p>
@@ -636,7 +636,7 @@
 							<div class="field-name tabular">Bridge Hero {{ currentVersion() }}</div>
 							<p class="muted field-help">Free software under the GPL-3.0 license.</p>
 						</div>
-						<p class="text-sm leading-relaxed pt-1">
+						<p class="control-text text-sm leading-relaxed">
 							Bridge Hero is a fork of
 							<button type="button" class="ext-link" (click)="openUrl('https://github.com/Geomitron/Bridge')">Bridge</button>
 							by Geomitron, the desktop version of
@@ -647,7 +647,7 @@
 						<div class="field-label">
 							<div class="field-name">Links</div>
 						</div>
-						<div class="flex flex-wrap gap-x-5 gap-y-1.5 text-sm pt-1">
+						<div class="control-text flex flex-wrap gap-x-5 gap-y-1.5 text-sm">
 							<button type="button" class="ext-link inline-flex items-center gap-1" (click)="openUrl('https://github.com/icantcodeatall123/BridgeHero')">
 								Bridge Hero on GitHub
 								<i class="bi bi-arrow-up-right text-[0.7em] muted" aria-hidden="true"></i>

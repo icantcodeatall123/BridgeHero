@@ -28,7 +28,7 @@ import { ChangeDetectionStrategy, Component, computed, input } from '@angular/co
 							<circle cx="50" cy="50" r="34" style="fill: none; stroke: rgb(255 255 255 / 0.28); stroke-width: 1.5" />
 						</svg>
 						<span aria-hidden="true">
-							<span class="starburst-value" [class.is-long]="badgeDigits() > 4">{{ badgeDisplay() }}</span>
+							<span class="starburst-value" [class.is-long]="badgeDigits() > 4" [class.is-xlong]="badgeDigits() > 5">{{ badgeDisplay() }}</span>
 							@if (badgeLabel()) {
 								<span class="starburst-label">{{ badgeLabel() }}</span>
 							}

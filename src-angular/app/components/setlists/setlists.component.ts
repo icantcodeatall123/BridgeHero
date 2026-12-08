@@ -18,6 +18,15 @@ import { PageHeaderComponent } from '../shared/page-header/page-header.component
 		:host { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; }
 
 		/* ── Game picker: a menu grid of game cards ── */
+		/* The cards run from page gutter to page gutter, like the header above and the prompt bar below, and the
+		   scrollbar lives in the right gutter instead of taking its width out of the grid. The scroller is a gutter
+		   wider than the page column on both sides; what it scrolls is one column sized to the page column itself
+		   (100cqw of .picker), whatever the scrollbar measures, so the grid never moves when the scrollbar comes or
+		   goes and an empty state centres on the page. The spare room on the left is what lets a picked card's ring,
+		   its glow and the focus outline show whole: a scroller that starts at the card's edge cuts them off. */
+		.picker { display: flex; flex: 1 1 0; min-height: 0; container-type: inline-size; }
+		.picker-scroll { flex: 1 1 auto; min-width: 0; margin-inline: -1rem; padding-inline-start: 1rem; overflow: hidden auto; }
+		.picker-column { display: flex; flex-direction: column; width: 100cqw; min-height: 100%; }
 		.shelf-title { display: flex; align-items: center; gap: 0.6rem; letter-spacing: 0.08em; }
 		.shelf-title::after {
 			content: '';
@@ -58,13 +67,15 @@ import { PageHeaderComponent } from '../shared/page-header/page-header.component
 				0 0 0 1px color-mix(in oklab, var(--color-primary) 40%, transparent),
 				0 12px 28px -16px color-mix(in oklab, var(--color-primary) 60%, transparent);
 		}
+		/* The icon and the pick mark hang from the top; the text column takes the card's full height so the counts
+		   can sit on its floor (see .game-counts). */
 		.game-card-hit {
 			display: flex;
 			flex: 1 1 auto;
-			align-items: flex-start;
+			align-items: stretch;
 			gap: 0.85rem;
 			width: 100%;
-			padding: 0.8rem 0.85rem 0.75rem;
+			padding: 0.85rem 0.85rem 0.75rem;
 			text-align: left;
 			border-radius: var(--radius-box);
 			cursor: pointer;
@@ -72,6 +83,7 @@ import { PageHeaderComponent } from '../shared/page-header/page-header.component
 		.game-icon {
 			display: grid;
 			place-items: center;
+			align-self: flex-start;
 			flex-shrink: 0;
 			width: 3rem;
 			height: 3rem;
@@ -91,6 +103,7 @@ import { PageHeaderComponent } from '../shared/page-header/page-header.component
 			font-size: 1rem;
 			letter-spacing: 0.02em;
 		}
+		.game-text { display: flex; flex: 1 1 0; flex-direction: column; min-width: 0; }
 		.game-name {
 			display: -webkit-box;
 			-webkit-line-clamp: 2;
@@ -103,12 +116,15 @@ import { PageHeaderComponent } from '../shared/page-header/page-header.component
 			/* the game's own casing ("Rocks the 80s"), not menu capitals */
 			letter-spacing: 0.01em;
 		}
+		/* Pinned to the floor of the card, so the counts of every card in a row sit on one line however many lines
+		   the names above them take. */
 		.game-counts {
 			display: flex;
 			flex-wrap: wrap;
 			align-items: baseline;
 			gap: 0.25rem 0.85rem;
-			margin-top: 0.45rem;
+			margin-top: auto;
+			padding-top: 0.45rem;
 			font-size: 0.75rem;
 			color: color-mix(in oklab, var(--color-base-content) 62%, transparent);
 		}
@@ -116,10 +132,10 @@ import { PageHeaderComponent } from '../shared/page-header/page-header.component
 		.pick-mark {
 			display: grid;
 			place-items: center;
+			align-self: flex-start;
 			flex-shrink: 0;
 			width: 1.375rem;
 			height: 1.375rem;
-			margin-top: 0.1rem;
 			border-radius: 999px;
 			font-size: 0.875rem;
 			color: transparent;
@@ -142,17 +158,29 @@ import { PageHeaderComponent } from '../shared/page-header/page-header.component
 		}
 		.part-toggle { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.75rem; cursor: pointer; }
 
-		/* Library share: five gold stars next to the exact numbers. */
-		.stars { display: inline-flex; gap: 1px; flex-shrink: 0; }
-		.star { width: 0.8125rem; height: 0.8125rem; fill: color-mix(in oklab, var(--color-base-content) 22%, transparent); }
+		/* Library share: five gold stars next to the exact numbers. Like the note gems, a star is 0.75rem with no gap:
+		   a whole number of device pixels at 100, 125, 150 and 200% scaling, so the five are drawn alike and evenly
+		   spaced (13px stars a pixel apart are 17.5 device pixels apart at 125%, alternately 17 and 18). The star
+		   shape stops short of its box, which is the space between them. */
+		.stars { display: inline-flex; flex-shrink: 0; }
+		.star { width: 0.75rem; height: 0.75rem; fill: color-mix(in oklab, var(--color-base-content) 22%, transparent); }
 		.star.is-on { fill: var(--color-warning); filter: drop-shadow(0 1px 0 rgb(0 0 0 / 0.35)); }
 
 		/* Placeholders while the setlists load or the lookup runs: still shapes, no shimmer. */
 		.ghost-line { height: 0.7rem; border-radius: 999px; background: color-mix(in oklab, var(--color-base-content) 8%, transparent); }
 		.ghost-line.is-thin { height: 0.5rem; background: color-mix(in oklab, var(--color-base-content) 5%, transparent); }
 		.ghost-disc { width: 3rem; height: 3rem; border-radius: 999px; flex-shrink: 0; background: color-mix(in oklab, var(--color-base-content) 6%, transparent); }
-		/* Lookup placeholders take the shape of the plate rows that replace them. */
-		.ghost-row { border-radius: 0.375rem; background: color-mix(in oklab, var(--color-base-content) 3.5%, transparent); }
+		/* Lookup placeholders take the shape of the plate rows that replace them: the gem stands in the status column
+		   (after the 2.5rem tick-box column, inside the cell's 0.75rem padding) and the lines start where the song
+		   titles will, so nothing jumps sideways when the songs arrive. */
+		.ghost-row {
+			display: flex;
+			align-items: center;
+			gap: 1.5rem;
+			padding: 0.625rem 0.75rem 0.625rem 3.25rem;
+			border-radius: 0.375rem;
+			background: color-mix(in oklab, var(--color-base-content) 3.5%, transparent);
+		}
 
 		/* ── Review ── */
 		.panel-head { border-bottom: 1px solid var(--hairline); }
@@ -196,6 +224,9 @@ import { PageHeaderComponent } from '../shared/page-header/page-header.component
 			color: color-mix(in oklab, var(--color-base-content) 58%, transparent);
 			font-variant-numeric: tabular-nums;
 		}
+		/* A song with one candidate shows it as plain text, starting where the text inside a chart select starts
+		   (the select's border plus its padding), so the charter names form one column. */
+		.chart-single { padding-left: calc(0.75rem + var(--border, 1px)); }
 		.check-tag {
 			display: inline-flex;
 			align-items: center;
@@ -218,10 +249,15 @@ import { PageHeaderComponent } from '../shared/page-header/page-header.component
 			flex-wrap: wrap;
 			align-items: center;
 			gap: 0.4rem 0.85rem;
-			padding: 0.5rem 1rem;
+			padding: 0.5rem 0.75rem;
 			border-top: 1px solid var(--hairline);
 			background: color-mix(in oklab, var(--color-base-content) 3%, transparent);
 		}
+
+		/* Review status: the sentence over a note (the folder, or what blocks the download). On tight leading the
+		   two lines fit the bar's 48px, so this bar is as tall as the one-line bars of every other screen. */
+		.status-stack { display: flex; flex: 1 1 0; flex-direction: column; min-width: 0; }
+		.status-stack > .prompt-status { line-height: 1.0625rem; }
 
 		@media (prefers-reduced-motion: reduce) {
 			.game-card, .pick-mark { transition: none; }

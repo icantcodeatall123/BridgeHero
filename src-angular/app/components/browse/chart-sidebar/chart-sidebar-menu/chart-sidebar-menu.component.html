@@ -1,5 +1,5 @@
-<div class="dropdown-content menu-plate mb-2 flex w-max max-w-[min(52rem,calc(100vw-2rem))] cursor-auto flex-col gap-2.5 p-3 text-base-content">
-	<div class="flex items-center justify-between gap-6 pl-1">
+<div class="dropdown-content menu-plate mb-2 flex w-max max-w-[min(64rem,calc(100vw-4rem))] cursor-auto flex-col gap-2.5 p-3 text-base-content">
+	<div class="flex items-center justify-between gap-6">
 		<h3 class="section-title">{{ displayVersions().length > 1 ? 'Choose a version' : 'Chart details' }}</h3>
 		<button type="button" class="btn btn-ghost btn-sm" aria-haspopup="dialog" (click)="reportModal.showModal()">
 			<i class="bi bi-flag" aria-hidden="true"></i>
@@ -29,17 +29,19 @@
 				@for (version of displayVersions(); track version.chartId) {
 					<tr [class.is-selected]="displayVersions().length > 1 && selectedVersion.value === version">
 						@if (displayVersions().length > 1) {
-							<td>
-								<input
-									type="radio"
-									name="chartSidebarVersion"
-									class="radio radio-sm radio-primary"
-									[attr.aria-label]="'Use the version uploaded ' + (version.modifiedTime | date: 'y-MM-dd')"
-									[value]="version"
-									[formControl]="selectedVersion" />
+							<td class="mark">
+								<span class="flex h-6 items-center">
+									<input
+										type="radio"
+										name="chartSidebarVersion"
+										class="radio radio-sm radio-primary"
+										[attr.aria-label]="'Use the version uploaded ' + (version.modifiedTime | date: 'y-MM-dd')"
+										[value]="version"
+										[formControl]="selectedVersion" />
+								</span>
 							</td>
 						}
-						<td>
+						<td class="mark">
 							<button type="button" class="btn btn-ghost btn-xs btn-square" aria-label="Copy chart link" title="Copy chart link" (click)="copyLink(version.md5)">
 								<i class="bi bi-link-45deg text-base" aria-hidden="true"></i>
 							</button>
@@ -67,8 +69,9 @@
 							</div>
 						</td>
 						<td>
+							<!-- a long path wraps onto a second line instead of making the list scroll sideways -->
 							<div class="breadcrumbs overflow-visible py-0 text-[13px]">
-								<ul>
+								<ul class="flex-wrap gap-y-0.5">
 									@for (breadcrumb of getVersionBreadcrumbs(version); track $index) {
 										<li>
 											@if (breadcrumb.link) {

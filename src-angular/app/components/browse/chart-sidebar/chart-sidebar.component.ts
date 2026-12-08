@@ -150,7 +150,8 @@ import { ChartSidebarPreviewComponent } from './chart-sidebar-preview/chart-side
 			display: flex;
 			flex-shrink: 0;
 			gap: 0.5rem;
-			padding: 0.75rem;
+			/* the sides match the inset of the text above (1rem), so Download starts under the title's left edge */
+			padding: 0.75rem 1rem;
 			border-bottom-left-radius: var(--radius-box);
 			border-bottom-right-radius: var(--radius-box);
 			background: color-mix(in oklab, black 12%, var(--plate));

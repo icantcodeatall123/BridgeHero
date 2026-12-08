@@ -38,7 +38,14 @@ import { DownloadService } from '../../core/services/download.service'
 			letter-spacing: 0.01em;
 			white-space: nowrap;
 			text-shadow: 0 1px 0 rgb(0 0 0 / 0.5);
-			transform: translateY(1px);
+		}
+		/* The wordmark's capitals share the tab labels' centre line: its box is trimmed to the capitals, so the bar
+		   centres the letters themselves rather than the display face's lopsided line box. */
+		@supports (text-box: trim-both cap alphabetic) {
+			.brand-word { text-box: trim-both cap alphabetic; }
+		}
+		@supports not (text-box: trim-both cap alphabetic) {
+			.brand-word { transform: translateY(1px); }
 		}
 		/* Flame orange reads on dark grounds; on light ones it is pulled towards the text colour to keep its contrast. */
 		.brand-hero { color: color-mix(in oklab, var(--color-primary) 85%, var(--color-base-content)); }

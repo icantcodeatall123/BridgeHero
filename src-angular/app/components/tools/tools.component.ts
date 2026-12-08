@@ -22,17 +22,72 @@ interface ToolRow {
 	templateUrl: './tools.component.html',
 	host: { class: 'flex flex-col flex-1 min-h-0' },
 	styles: `
-		/* Scanner left and video tools right on a wide window, stacked below that. */
+		/* The stage is exactly as wide as the page's content. The scroller inside it reaches out to the window edge
+		   on the right (and half a gutter on the left, for focus rings), and the grid takes its width from the stage
+		   (100cqw), not from the scroller. So the scrollbar of a short window sits in the page gutter and the plates
+		   keep their right edge on the gutter line, under the header's figures, scrollbar or not. */
+		.tools-stage {
+			display: flex;
+			flex: 1 1 auto;
+			min-height: 0;
+			container-type: inline-size;
+		}
+		.tools-scroll {
+			flex: 1 1 auto;
+			min-width: 0;
+			overflow: hidden auto;
+			margin: 0 -1rem 0 -0.5rem;
+			padding: 0 0 1rem 0.5rem;
+		}
+
+		/* Scanner left and video tools right on a wide window, stacked below that. Both groups are built the same
+		   way (a label and a sentence on the stage, then plates), and on a wide window they share the grid's two
+		   rows, so the labels start on one line and the plates on one edge however the sentences wrap. */
 		.tools-grid {
 			display: grid;
 			gap: 1.25rem 1rem;
-			align-items: start;
+			width: 100cqw;
 		}
+		.tool-group {
+			display: grid;
+			grid-template-rows: auto auto;
+			align-content: start;
+			row-gap: 0.75rem;
+			min-width: 0;
+		}
+		.tool-group > .panel { align-self: start; }
 		@media (min-width: 80rem) {
-			.tools-grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+			.tools-grid {
+				grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+				grid-template-rows: auto auto;
+				row-gap: 0.75rem;
+			}
+			.tool-group { grid-row: span 2; grid-template-rows: subgrid; }
 		}
 
+		/* A group's label and sentence sit on the stage, flush with the plates under them. An action beside them
+		   shares the sentence's baseline; it is taller than that line of text, so it gives its extra height back
+		   and both heads stay exactly as tall as their text. */
+		.group-head {
+			display: flex;
+			align-items: last baseline;
+			align-self: start;
+			justify-content: space-between;
+			gap: 1rem;
+			min-width: 0;
+		}
+		.group-head > .btn { margin-block: -0.375rem; }
+
+		/* the section-title voice sets its own line (1.2), so a label and the sentence under it keep one rhythm on the stage and inside a plate */
+		.section-title { line-height: 1.2; }
 		.help { font-size: 0.8125rem; line-height: 1.4; }
+		/* A tool plate's text. Its top padding puts the title on the baseline of the first folder label in the
+		   scanner plate beside it (that label starts 0.25rem + 0.75rem down; the title's taller line holds 1px more
+		   room over its capitals, which comes off here). */
+		.plate-body {
+			flex: 1 1 auto;
+			padding: calc(1rem - 1px) 1rem 0.75rem;
+		}
 		/* A plate's own title reads a step louder than the group label above it, like a lit menu entry. */
 		.panel-title {
 			font-size: 1rem;
@@ -49,7 +104,9 @@ interface ToolRow {
 			padding: 0.75rem 0;
 		}
 		.field + .field { border-top: 1px solid var(--hairline); }
-		.field-label { font-size: 0.875rem; font-weight: 600; }
+		/* the same label voice as the rows in Settings */
+		.field-label { font-size: 0.9375rem; font-weight: 600; line-height: 1.3; }
+		.field-label + .help { margin-top: 0.2rem; }
 
 		/* A chosen folder sits in a recessed well, a slot in the plate. */
 		.path {
@@ -76,33 +133,23 @@ interface ToolRow {
 			color: color-mix(in oklab, var(--color-base-content) 50%, transparent);
 		}
 
-		/* Each plate's own button legend: where it stands on the left, its action on the right, on a recessed strip. */
+		/* Each plate's own button legend: where it stands on the left, its action on the right, on a recessed strip.
+		   Its side padding is the plate's gutter, so the action ends on the same edge as the buttons and text above. */
 		.panel-foot {
 			display: flex;
 			align-items: center;
 			gap: 0.75rem;
 			min-height: 3.25rem;
-			padding: 0.5rem 0.625rem 0.5rem 1rem;
+			padding: 0.5rem 1rem;
 			border-top: 1px solid var(--hairline);
 			border-radius: 0 0 calc(var(--radius-box) - 1px) calc(var(--radius-box) - 1px);
 			background: color-mix(in oklab, var(--well) 45%, transparent);
 			box-shadow: inset 0 1px 0 color-mix(in oklab, black 18%, transparent);
 		}
-		.status-line {
-			display: flex;
-			align-items: center;
-			gap: 0.625rem;
-			min-width: 0;
-		}
+		/* (the left side of a foot is the shared legend group, .prompt-bar-info: a gem, then what it says) */
 		.status-text { font-size: 0.8125rem; letter-spacing: 0.06em; }
-
-		.group-head {
-			display: flex;
-			align-items: flex-end;
-			justify-content: space-between;
-			gap: 1rem;
-			padding: 0.125rem 0.25rem 0;
-		}
+		/* A gem in front of a message of several lines centres on the first line (1lh is that line's height). */
+		.lead-gem { margin-top: calc((1lh - var(--gem-size)) / 2); }
 
 		.tool-path {
 			margin-top: 0.5rem;

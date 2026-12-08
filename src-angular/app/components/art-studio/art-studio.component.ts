@@ -36,8 +36,9 @@ const SOURCE_LABELS: Record<AlbumArtResult['source'], string> = {
 	styles: `
 		/* Asset switch on top of the list plate: menu capitals, the chosen one sits on a lit bar. */
 		.asset-tabs { display: flex; box-shadow: inset 0 -1px 0 var(--hairline); }
+		/* Equal padding above and below: the capitals sit on the tab's centre line, like the title bar's tabs. */
 		.asset-tab {
-			position: relative; flex: 1 1 0; padding: 0.7rem 0.5rem 0.6rem;
+			position: relative; flex: 1 1 0; padding: 0.65rem 0.5rem;
 			font-family: var(--font-menu); font-size: 0.9375rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
 			color: color-mix(in oklab, var(--color-base-content) 55%, transparent);
 			transition: color 150ms ease-out;
@@ -62,10 +63,11 @@ const SOURCE_LABELS: Record<AlbumArtResult['source'], string> = {
 		}
 		.list-foot { box-shadow: inset 0 1px 0 var(--hairline); }
 
-		/* Detail plate: the album art is the hero, lit by a wash of its own colours. */
+		/* Detail plate: the album art is the hero, lit by a wash of its own colours.
+		   The art column is never narrower than its caption line (gem, "Album art", Delete art) needs, so that line stays one line. */
 		.spot {
 			position: relative; isolation: isolate; overflow: hidden;
-			display: grid; grid-template-columns: clamp(9rem, 26%, 17rem) minmax(0, 1fr); gap: 1.25rem 1.5rem;
+			display: grid; grid-template-columns: clamp(11.5rem, 26%, 17rem) minmax(0, 1fr); gap: 1.25rem 1.5rem;
 			padding: 1.25rem 1.25rem 0.75rem;
 		}
 		.spot-wash {
@@ -73,7 +75,8 @@ const SOURCE_LABELS: Record<AlbumArtResult['source'], string> = {
 			filter: blur(56px) saturate(1.6); opacity: 0.45; pointer-events: none;
 			-webkit-mask-image: linear-gradient(to bottom, black 35%, transparent 92%); mask-image: linear-gradient(to bottom, black 35%, transparent 92%);
 		}
-		.spot-title { font-size: 1.625rem; font-weight: 700; line-height: 1.15; letter-spacing: -0.005em; text-shadow: 0 1px 0 color-mix(in oklab, var(--color-base-100) 45%, transparent); }
+		/* The opened song's name: the shared .song-title voice at hero size, as on Browse, Video and Lyrics. */
+		.spot-title { font-size: 1.75rem; line-height: 1.1; letter-spacing: 0.005em; text-shadow: 0 1px 0 color-mix(in oklab, var(--color-base-100) 45%, transparent); }
 		.spot-art { box-shadow: 0 1px 0 var(--trim-hi), 0 18px 36px -14px rgb(0 0 0 / 0.75); }
 		.art-well { position: relative; overflow: hidden; background: var(--well); border-radius: var(--radius-field); }
 		.art-well::after, .art-tile::after {
@@ -96,6 +99,20 @@ const SOURCE_LABELS: Record<AlbumArtResult['source'], string> = {
 			font-family: var(--font-menu); font-size: 0.8125rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
 			color: color-mix(in oklab, var(--color-base-content) 72%, transparent);
 		}
+		/* Background preview: the picture over its caption. Beside it the blur and the generate button stand on the
+		   picture's bottom edge, which is the album art's bottom edge too; in a narrow plate they go under the caption. */
+		.spot-side { container-type: inline-size; }
+		.bg-block { display: grid; grid-template-columns: minmax(0, 14rem); gap: 0.5rem 1.25rem; }
+		.bg-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 0.625rem; margin-top: 0.25rem; }
+		@container (min-width: 27.25rem) {
+			.bg-block { grid-template-columns: 14rem minmax(0, 1fr); }
+			.bg-actions { grid-area: 1 / 2; align-self: end; margin-top: 0; }
+		}
+		/* Blur strength (label, slider, value): one control, in the hero on Album art and in the prompt bar on Backgrounds.
+		   The label and the value are different sizes, so they share a baseline; the slider centres on their line. */
+		.blur-field { display: flex; align-items: baseline; gap: 0.5rem; font-size: 0.875rem; line-height: 1.25rem; }
+		.blur-field > .range { align-self: center; }
+		.blur-value { min-width: 2ch; text-align: right; }
 		.find-bar { background: var(--plate); box-shadow: 0 1px 0 var(--hairline); }
 		.art-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); gap: 0.75rem; }
 		.art-tile { position: relative; display: block; overflow: hidden; background: var(--well); border-radius: var(--radius-field); transition: transform 150ms ease-out; }
@@ -107,7 +124,18 @@ const SOURCE_LABELS: Record<AlbumArtResult['source'], string> = {
 			background: color-mix(in oklab, var(--color-base-100) 88%, transparent); opacity: 0; transition: opacity 150ms ease-out;
 		}
 		.art-tile:hover .art-cap, .art-tile:focus-visible .art-cap, .art-tile.is-chosen .art-cap { opacity: 1; }
-		.art-pick { position: absolute; top: 8px; right: 8px; width: 1rem; height: 1rem; box-shadow: 0 0 0 2px var(--color-base-100); }
+		/* The chosen tile's mark: a larger hit gem that keeps its own rim, ringed off the picture. */
+		.art-pick {
+			--gem-size: 1rem; position: absolute; top: 0.5rem; right: 0.5rem;
+			box-shadow: inset 0 0 0 1px color-mix(in oklab, black 30%, var(--color-success)), 0 0 0 2px var(--color-base-100);
+		}
+
+		/* Batch result line: starts on the prompt bar's text edge (its border plus its padding); label, counts and hints share a baseline. */
+		.batch-result {
+			display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 1.25rem;
+			padding-inline: calc(0.75rem + 1px); font-size: 0.875rem;
+		}
+		.batch-result .gem { margin-right: 0.375rem; }
 
 		/* Prompt bar: the status sentence is the shared .prompt-status; this is the rule between the blur and the prompts. */
 		.prompt-sep { width: 1px; height: 1.25rem; background: var(--hairline); }

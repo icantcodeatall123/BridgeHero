@@ -131,7 +131,7 @@
 				</div>
 			}
 
-			<div class="flex-1 min-h-0 overflow-y-auto px-1.5">
+			<div class="flex-1 min-h-0 overflow-y-auto">
 				<table class="table table-sm data-table">
 					<thead>
 						<tr>
@@ -146,7 +146,7 @@
 							</th>
 							<th>Song</th>
 							<th class="w-14 text-right pr-1.5">Length</th>
-							<th class="w-8 pl-1.5 pr-3"><span class="sr-only">Status</span></th>
+							<th class="w-9 pl-1.5 pr-4"><span class="sr-only">Status</span></th>
 						</tr>
 					</thead>
 					<tbody>
@@ -159,7 +159,7 @@
 										<div class="sk mt-1.5 opacity-60" [style.width.%]="25 + ((i * 23) % 30)"></div>
 									</td>
 									<td class="pr-1.5"><div class="sk ml-auto w-8"></div></td>
-									<td class="pl-1.5 pr-3"></td>
+									<td class="pl-1.5 pr-4"></td>
 								</tr>
 							}
 						} @else {
@@ -185,7 +185,7 @@
 										<div class="truncate text-xs muted mt-0.5" [title]="chart.chartArtist">{{ chart.chartArtist }}</div>
 									</td>
 									<td class="text-right text-xs muted tabular pr-1.5">{{ chart.songLength ? formatDuration(chart.songLength / 1000) : '' }}</td>
-									<td class="pl-1.5 pr-3">
+									<td class="pl-1.5 pr-4">
 										@if (gem) {
 											<span class="gem" [class]="gem" role="img" [attr.aria-label]="gemLabel(chart)" [title]="gemLabel(chart)"></span>
 										}
@@ -234,7 +234,7 @@
 							<span class="truncate">{{ chart.chartPath }}</span>
 						</p>
 					</div>
-					<button class="btn btn-sm btn-ghost btn-square -mr-2" (click)="goBackToList()" aria-label="Close this chart" title="Close">
+					<button class="btn btn-sm btn-ghost btn-square -mr-2.5" (click)="goBackToList()" aria-label="Close this chart" title="Close">
 						<i class="bi bi-x-lg"></i>
 					</button>
 				</header>
@@ -353,7 +353,7 @@
 					@switch (searchSource()) {
 						@case ('youtube') {
 							@if (isSearching()) {
-								<ul class="flex flex-col gap-1" aria-hidden="true">
+								<ul class="flex flex-col gap-0.5" aria-hidden="true">
 									@for (i of [1, 2, 3, 4, 5]; track i) {
 										<li class="flex gap-3 p-2">
 											<div class="thumb thumb-blank shrink-0"></div>
@@ -468,12 +468,14 @@
 						</div>
 					}
 					@if (isDownloading() && downloadProgress() && !batchRunning()) {
-						<div class="flex items-center gap-3 min-h-10" role="status">
+						<div class="flex items-center gap-3 min-h-10" [class.min-h-15]="searchSource() === 'youtube'" role="status">
 							<span class="gem gem-half" aria-hidden="true"></span>
-							<span class="flex-1 min-w-0 truncate text-sm">{{ downloadProgress()!.message }}</span>
-							@if (downloadProgress()!.percent > 0) {
-								<span class="menu-caps text-xl tabular leading-none">{{ downloadProgress()!.percent | number: '1.0-0' }}%</span>
-							}
+							<span class="flex-1 min-w-0 flex items-baseline gap-3">
+								<span class="flex-1 min-w-0 truncate text-sm">{{ downloadProgress()!.message }}</span>
+								@if (downloadProgress()!.percent > 0) {
+									<span class="menu-caps text-xl tabular leading-none">{{ downloadProgress()!.percent | number: '1.0-0' }}%</span>
+								}
+							</span>
 							@if (searchSource() !== 'local') {
 								<button class="btn btn-sm" (click)="cancelDownload()">
 									<span class="fret fret-red" aria-hidden="true"></span>
@@ -484,13 +486,15 @@
 					} @else {
 						@switch (searchSource()) {
 							@case ('youtube') {
-								<div class="flex flex-wrap items-end gap-x-5 gap-y-3">
-									<div class="min-w-0 flex-1 basis-48">
+								<div class="foot-row flex-wrap">
+									<div class="min-w-0 flex-1 basis-40 flex flex-col gap-1">
 										@if (selectedVideo(); as video) {
 											<div class="menu-caps text-xs muted">Selected</div>
-											<div class="text-sm font-semibold truncate mt-0.5" [title]="video.title">{{ video.title }}</div>
+											<div class="foot-line text-sm font-semibold">
+												<span class="truncate" [title]="video.title">{{ video.title }}</span>
+											</div>
 										} @else {
-											<div class="text-sm muted">Pick a video from the results.</div>
+											<div class="foot-line text-sm muted">Pick a video from the results.</div>
 										}
 									</div>
 									<fieldset
@@ -499,7 +503,7 @@
 										[title]="toolsAvailable()?.ffmpeg === false ? 'Trimming needs ffmpeg. Install it from the Tools tab.' : 'Cut the video so it lines up with the song. Leave empty to keep the whole video.'">
 										<div class="flex flex-col gap-1">
 											<label for="video-trim-start" class="menu-caps text-xs muted">Skip first</label>
-											<label class="input input-sm w-24">
+											<label class="input w-24">
 												<input
 													id="video-trim-start"
 													type="number"
@@ -514,7 +518,7 @@
 										</div>
 										<div class="flex flex-col gap-1">
 											<label for="video-trim-end" class="menu-caps text-xs muted">Stop at</label>
-											<label class="input input-sm w-24">
+											<label class="input w-24">
 												<input
 													id="video-trim-end"
 													type="number"
@@ -539,7 +543,7 @@
 								</div>
 							}
 							@case ('url') {
-								<div class="flex items-center justify-end gap-3">
+								<div class="foot-row justify-end">
 									<button
 										class="btn btn-primary"
 										(click)="downloadFromUrl()"
@@ -551,9 +555,9 @@
 								</div>
 							}
 							@case ('local') {
-								<div class="flex items-center justify-end gap-3">
+								<div class="foot-row justify-end">
 									@if (!selectedLocalFile()) {
-										<span class="text-sm muted">Choose a video file first</span>
+										<span class="foot-line text-sm muted">Choose a video file first</span>
 									}
 									<button
 										class="btn btn-primary"
@@ -684,7 +688,7 @@
 
 	<!-- Prompt bar: the list's batch actions, like the game's button legend -->
 	<div class="prompt-bar" role="group" aria-label="Batch actions">
-		<div class="min-w-0 flex-1 flex items-center">
+		<div class="prompt-bar-info">
 			@if (batchRunning()) {
 				<span class="prompt-status" [title]="downloadProgress()?.message ?? ''">
 					<span role="status">Auto-downloading <strong>{{ batchPosition() | number }}</strong> of <strong>{{ batchTotal() | number }}</strong></span>
@@ -703,7 +707,7 @@
 				<span class="prompt-status">Tick charts to fill many at once</span>
 			}
 		</div>
-		<div class="flex items-center gap-2 shrink-0">
+		<div class="prompt-bar-actions">
 			@if (batchRunning()) {
 				<button
 					class="btn btn-sm"

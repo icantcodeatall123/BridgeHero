@@ -4,7 +4,7 @@ resolver = "3"
 
 [package]
 name = "bridge-hero"
-version = "4.0.1"
+version = "4.1.0"
 description = "Search, download and manage rhythm game charts, and download whole Guitar Hero / Rock Band setlists."
 authors = ["Bridge Hero contributors", "Geo (original Bridge)"]
 license = "GPL-3.0"

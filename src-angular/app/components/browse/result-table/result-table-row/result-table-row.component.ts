@@ -15,6 +15,11 @@ import { SelectionService } from '../../../../core/services/selection.service.js
 	imports: [FormsModule, DatePipe],
 	templateUrl: './result-table-row.component.html',
 	styles: `
+		/* The cells hold text of different sizes (the title is bigger than the artist beside it): they sit on the row's
+		   one baseline instead of each being centred by its own height. The tick box cell has no text and stays centred. */
+		td { vertical-align: baseline; }
+		td:first-child { vertical-align: middle; }
+
 		/* Song title in the shared .song-title face, artist a step down, the rest muted: the song list's reading order. */
 		.cell-artist { color: color-mix(in oklab, var(--color-base-content) 84%, transparent); }
 

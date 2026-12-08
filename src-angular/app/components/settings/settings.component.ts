@@ -20,21 +20,34 @@ const houseThemeNotes: Partial<Record<ThemeName, string>> = { headliner: 'Defaul
 	templateUrl: './settings.component.html',
 	host: { class: 'flex flex-col flex-1 min-h-0' },
 	styles: `
+		:host {
+			/* One control line: buttons, segments, the input, path wells and option chips are all this tall, and a
+			   row's label centres on it. */
+			--control-h: 2rem;
+			/* The heading strip of a section plate; the section index centres its entries on the first one. */
+			--head-h: 3rem;
+			/* A library folder row and the padding of the well around the rows. */
+			--folder-row-h: 2.25rem;
+			--folder-pad: 0.25rem;
+		}
+
 		/* ── Section index: a game menu; the current entry is a lit band that points into the page ── */
 		.settings-nav {
+			--nav-item-h: 2.375rem;
 			display: flex;
 			flex-direction: column;
 			gap: 0.125rem;
 			width: 11rem;
 			flex-shrink: 0;
-			padding: 0.125rem 0 0.75rem;
+			/* the first entry sits on the centre line of the first plate's heading strip (1px is the plate's border) */
+			padding: calc(1px + (var(--head-h) - var(--nav-item-h)) / 2) 0 0.75rem;
 		}
 		.nav-item {
 			position: relative;
 			display: flex;
 			align-items: center;
 			gap: 0.5rem;
-			height: 2.375rem;
+			height: var(--nav-item-h);
 			padding: 0 0.75rem;
 			border-radius: var(--radius-field);
 			font-family: var(--font-menu);
@@ -70,24 +83,40 @@ const houseThemeNotes: Partial<Record<ThemeName, string>> = { headliner: 'Defaul
 			display: flex;
 			align-items: center;
 			gap: 0.75rem;
-			padding: 0.8rem 1.25rem 0.7rem;
-			border-bottom: 1px solid var(--hairline);
+			height: var(--head-h);
+			padding: 0 1.25rem;
 		}
 		.section-head .section-title { font-size: 1rem; color: var(--color-base-content); }
+		/* Every row is ruled off from what is above it (the heading strip or the row before), so all rows are alike. */
 		.field {
+			/* the height of the first line of the row's control: one control line, unless the control is a list */
+			--lead: var(--control-h);
 			display: grid;
 			grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
 			gap: 0.5rem 2rem;
 			align-items: start;
 			padding: 0.95rem 1.25rem;
+			border-top: 1px solid var(--hairline);
 		}
-		.field + .field { border-top: 1px solid var(--hairline); }
-		.field-label { padding-top: 0.3rem; }
-		.field-name { font-size: 0.9375rem; font-weight: 600; line-height: 1.3; }
+		/* the folder list's first line is its first row, inside the well's padding and border */
+		.field:has(.folder-list, .empty-slot) { --lead: calc(var(--folder-row-h) + 2 * (var(--folder-pad) + 1px)); }
+		/* The label's first line shares a centre line with the first line of the control beside it. A <label> is
+		   inline by default and would sit lower than a <div> name; both are blocks here. */
+		.field-name {
+			display: block;
+			padding-top: calc((var(--lead) - 1lh) / 2);
+			font-size: 0.9375rem;
+			font-weight: 600;
+			line-height: 1.3;
+		}
 		.field-help { margin-top: 0.2rem; font-size: 0.8125rem; line-height: 1.4; }
 		.field-control { display: flex; flex-direction: column; gap: 0.5rem; min-width: 0; }
 		/* single controls (toggles, segments, buttons) sit level with the label's first line */
-		.control-line { display: flex; align-items: center; gap: 0.75rem; min-height: 2rem; min-width: 0; }
+		.control-line { display: flex; align-items: center; gap: 0.75rem; min-height: var(--control-h); min-width: 0; }
+		/* a control that is only text: its first line takes the same centre line */
+		.control-text { padding-top: calc((var(--lead) - 1lh) / 2); }
+		/* a gem that leads a block of text sits on the centre of the text's first line */
+		.gem-lead { margin-top: calc((1lh - var(--gem-size)) / 2); }
 		.sub-label {
 			font-family: var(--font-menu);
 			font-weight: 700;
@@ -109,19 +138,19 @@ const houseThemeNotes: Partial<Record<ThemeName, string>> = { headliner: 'Defaul
 			display: flex;
 			align-items: center;
 			min-width: 0;
-			height: 2rem;
+			height: var(--control-h);
 			padding: 0 0.75rem;
 			font-family: var(--font-mono);
 			font-size: 0.8125rem;
 		}
 
 		/* Library folders: a short song list; the default folder is the highlighted row. */
-		.folder-list { display: flex; flex-direction: column; gap: 2px; padding: 0.25rem; }
+		.folder-list { display: flex; flex-direction: column; gap: 2px; padding: var(--folder-pad); }
 		.folder-row {
 			display: flex;
 			align-items: center;
 			gap: 0.5rem;
-			height: 2.25rem;
+			height: var(--folder-row-h);
 			padding: 0 0.25rem;
 			border-radius: calc(var(--radius-field) - 2px);
 			transition: background-color 120ms ease-out;
@@ -143,7 +172,13 @@ const houseThemeNotes: Partial<Record<ThemeName, string>> = { headliner: 'Defaul
 			text-transform: uppercase;
 			letter-spacing: 0.08em;
 		}
-		.empty-slot { display: flex; align-items: flex-start; gap: 0.625rem; padding: 0.7rem 0.75rem; }
+		/* its first line stands where the first folder row would */
+		.empty-slot {
+			display: flex;
+			align-items: flex-start;
+			gap: 0.625rem;
+			padding: calc(var(--folder-pad) + (var(--folder-row-h) - 1lh) / 2) 0.75rem 0.75rem;
+		}
 
 		/* Chart folder name help */
 		.tag-chip {
@@ -167,7 +202,7 @@ const houseThemeNotes: Partial<Record<ThemeName, string>> = { headliner: 'Defaul
 			display: flex;
 			align-items: center;
 			gap: 0.5rem;
-			height: 2.125rem;
+			height: var(--control-h);
 			padding: 0 0.625rem;
 			border-radius: var(--radius-field);
 			border: 1px solid var(--hairline);
@@ -182,42 +217,49 @@ const houseThemeNotes: Partial<Record<ThemeName, string>> = { headliner: 'Defaul
 		}
 
 		/* ── Theme picker: each tile is a small stage drawn in its own theme ── */
-		.theme-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(6.75rem, 1fr)); gap: 0.75rem 0.625rem; }
+		.theme-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr)); gap: 0.875rem; }
 		.theme-grid.is-house { grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr)); }
 		.theme-tile {
 			display: flex;
 			flex-direction: column;
-			gap: 0.375rem;
+			gap: 0.5rem;
 			min-width: 0;
 			text-align: left;
 			border-radius: var(--radius-box);
 			cursor: pointer;
 		}
 		.theme-tile:disabled { opacity: 0.45; cursor: not-allowed; }
-		.theme-tile:focus-visible { outline-offset: 3px; }
+		/* outside the selection ring */
+		.theme-tile:focus-visible { outline-offset: 6px; }
+		/* The frame draws the selection ring as an outline, so it takes no room: the stage fills the tile and its
+		   edges are the column's edges. */
 		.theme-frame {
+			/* Resolved here, in the app's theme. The stage below carries its own data-theme, whose corner radius
+			   (4px to 2rem across the built-in themes) would otherwise give every tile a different outline. */
+			--tile-radius: var(--radius-field);
 			display: block;
-			padding: 2px;
-			border-radius: calc(var(--radius-field) + 2px);
-			transition: box-shadow 150ms ease-out;
+			border-radius: var(--tile-radius);
+			outline: 2px solid transparent;
+			outline-offset: 2px;
+			transition: outline-color 150ms ease-out, transform 150ms var(--ease-out-expo);
 		}
-		.theme-tile.is-active .theme-frame, .theme-frame.is-on { box-shadow: 0 0 0 2px var(--color-primary); }
+		.theme-tile.is-active .theme-frame, .theme-frame.is-on { outline-color: var(--color-primary); }
 		.theme-preview {
 			display: flex;
 			flex-direction: column;
 			justify-content: space-between;
 			height: 3.25rem;
 			padding: 0.45rem 0.55rem 0.55rem;
-			border-radius: var(--radius-field);
+			border-radius: var(--tile-radius);
 			background:
 				radial-gradient(130% 100% at 50% -45%, color-mix(in oklab, var(--color-primary) 30%, transparent), transparent 70%),
 				var(--color-base-100);
 			color: var(--color-base-content);
 			box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--color-base-content) 14%, transparent), 0 6px 14px -10px rgb(0 0 0 / 0.75);
-			transition: transform 150ms var(--ease-out-expo);
 		}
 		.theme-grid.is-house .theme-preview { height: 4.25rem; padding: 0.55rem 0.7rem 0.7rem; }
-		.theme-tile:hover:not(:disabled) .theme-preview { transform: translateY(-2px); }
+		/* the stage lifts with its selection ring */
+		.theme-tile:hover:not(:disabled) .theme-frame { transform: translateY(-2px); }
 		.tp-top { display: flex; align-items: center; justify-content: space-between; gap: 0.375rem; }
 		.tp-text { font-family: var(--font-menu); font-weight: 800; font-size: 1rem; line-height: 1; letter-spacing: 0.02em; }
 		.theme-grid.is-house .tp-text { font-size: 1.375rem; }
@@ -236,17 +278,18 @@ const houseThemeNotes: Partial<Record<ThemeName, string>> = { headliner: 'Defaul
 			background: color-mix(in oklab, var(--color-base-content) 12%, var(--color-base-300));
 		}
 		.tp-fill { position: absolute; inset: 0 38% 0 0; border-radius: 999px; background: var(--color-accent); }
+		/* the name and its smaller note share one baseline; the gem centres on the line */
 		.theme-name {
 			display: flex;
-			align-items: center;
+			align-items: baseline;
 			gap: 0.375rem;
 			min-width: 0;
-			padding: 0 0.125rem;
 			font-size: 0.8125rem;
 			color: color-mix(in oklab, var(--color-base-content) 70%, transparent);
 		}
 		.theme-tile.is-active .theme-name { color: var(--color-base-content); font-weight: 600; }
-		.theme-name .gem { width: 0.5625rem; height: 0.5625rem; }
+		/* a smaller mark for the small name; 0.5rem is a whole number of device pixels at every common display scaling */
+		.theme-name .gem { --gem-size: 0.5rem; align-self: center; }
 
 		/* Links out of the app read as links: always underlined, quietly. */
 		.ext-link {
@@ -262,8 +305,8 @@ const houseThemeNotes: Partial<Record<ThemeName, string>> = { headliner: 'Defaul
 		.figure-link:hover .figure-label { color: var(--color-base-content); }
 
 		@media (prefers-reduced-motion: reduce) {
-			.nav-item, .folder-row, .opt, .theme-frame, .theme-preview, .ext-link { transition: none; }
-			.theme-tile:hover:not(:disabled) .theme-preview { transform: none; }
+			.nav-item, .folder-row, .opt, .theme-frame, .ext-link { transition: none; }
+			.theme-tile:hover:not(:disabled) .theme-frame { transform: none; }
 		}
 	`,
 })

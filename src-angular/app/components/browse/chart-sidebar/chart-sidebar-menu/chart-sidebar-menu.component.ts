@@ -26,6 +26,10 @@ import { driveLink } from 'src-shared/UtilFunctions'
 			background: var(--well);
 			box-shadow: inset 0 0 0 1px var(--hairline);
 		}
+		/* A version's date, hashes and path are different faces and sizes: they sit on one baseline, not each on its own
+		   centre. The marks (radio, link) are as tall as that line (1.5rem) and keep to it when a long path wraps. */
+		.versions td { vertical-align: baseline; }
+		.versions td.mark { vertical-align: top; line-height: 0; }
 		.dialog-title {
 			font-family: var(--font-menu);
 			font-weight: 700;

@@ -6,7 +6,7 @@
 		[progress]="headerProgress()"
 		[errorShare]="headerErrorShare()"
 		[progressLabel]="progressLabel()">
-		@if (setlists.rows().length > 0) {
+		@if (reviewing() && setlists.rows().length > 0) {
 			<div class="figure">
 				<span class="figure-value">{{ setlists.counts().matched + setlists.counts().fallback | number }}</span>
 				<span class="figure-label">charts found</span>
@@ -132,8 +132,16 @@
 								<div class="card-grid">
 									@for (game of group.games; track game.id) {
 										@let picked = setlists.isPicked(game.id);
-										<div class="game-card" [class.is-picked]="picked">
-											<button type="button" class="game-card-hit" [attr.aria-pressed]="picked" (click)="setlists.toggleGame(game)">
+										@let queued = !picked && setlists.isFullyQueued(game);
+										@let inQueue = setlists.isQueued(game.id, 'disc') || setlists.isQueued(game.id, 'dlc');
+										<div class="game-card" [class.is-picked]="picked" [class.is-queued]="queued">
+											<button
+												type="button"
+												class="game-card-hit"
+												[attr.aria-pressed]="picked"
+												[attr.aria-disabled]="queued"
+												[title]="queued ? 'This setlist is already in the queue' : ''"
+												(click)="setlists.toggleGame(game)">
 												<span class="game-icon">
 													@if (!brokenIcons().has(game.icon)) {
 														<img [src]="iconUrl(game.icon)" alt="" loading="lazy" (error)="iconFailed(game.icon)" />
@@ -151,9 +159,9 @@
 														}
 													</span>
 												</span>
-												<span class="pick-mark" aria-hidden="true"><i class="bi bi-check-lg"></i></span>
+												<span class="pick-mark" aria-hidden="true"><i class="bi" [class.bi-check-lg]="!queued" [class.bi-list-check]="queued"></i></span>
 											</button>
-											@if (libraryHasAny() || picked) {
+											@if (libraryHasAny() || picked || inQueue) {
 												<div class="game-card-foot">
 													@if (libraryHasAny()) {
 														<span class="stars" aria-hidden="true">
@@ -168,13 +176,16 @@
 														</span>
 													}
 													<span class="flex-1"></span>
+													@if (inQueue && !picked) {
+														<span class="queue-tag menu-caps">{{ queued ? 'In queue' : (setlists.isQueued(game.id, 'disc') ? 'Disc in queue' : 'DLC in queue') }}</span>
+													}
 													@if (setlists.picks().get(game.id); as pick) {
 														<label class="part-toggle menu-caps">
 															<input
 																type="checkbox"
 																class="checkbox checkbox-xs"
 																[checked]="pick.disc"
-																[disabled]="game.discCount === 0"
+																[disabled]="game.discCount === 0 || setlists.isQueued(game.id, 'disc')"
 																(change)="setlists.setPart(game, 'disc', $any($event.target).checked)" />
 															Disc
 														</label>
@@ -184,6 +195,7 @@
 																	type="checkbox"
 																	class="checkbox checkbox-xs"
 																	[checked]="pick.dlc"
+																	[disabled]="setlists.isQueued(game.id, 'dlc')"
 																	(change)="setlists.setPart(game, 'dlc', $any($event.target).checked)" />
 																DLC
 															</label>
@@ -217,12 +229,36 @@
 			</div>
 		</div>
 
+		@if (setlists.hasQueue()) {
+			<!-- The queue, minimized: what it is doing, and the way back to it -->
+			<div class="queue-dock" role="status">
+				<span
+					class="gem"
+					[class.gem-half]="queueBusy()"
+					[class.gem-error]="!queueBusy() && (!!setlists.resolveError() || (setlists.batchProgress()?.errors ?? 0) > 0)"
+					[class.gem-hit]="!queueBusy() && !setlists.resolveError() && !(setlists.batchProgress()?.errors ?? 0)"
+					aria-hidden="true"></span>
+				<span class="queue-dock-title menu-caps">Queue</span>
+				<span class="text-sm tabular min-w-0 truncate">{{ queueSummary() }}</span>
+				@if (dockProgress() !== null) {
+					<span class="sp-tube is-sm w-28 shrink-0" aria-hidden="true"><span class="sp-fill" [style.width.%]="dockProgress()! * 100"></span></span>
+				}
+				<span class="flex-1"></span>
+				<button type="button" class="btn btn-sm" (click)="setlists.openQueue()">
+					<span class="fret fret-blue" aria-hidden="true"></span>
+					Open queue
+				</button>
+			</div>
+		}
+
 		<div class="prompt-bar">
 			<div class="prompt-bar-info">
 				<p class="prompt-status tabular">
 					@if (setlists.picks().size > 0) {
 						<strong>{{ setlists.picks().size | number }}</strong> {{ setlists.picks().size === 1 ? 'game' : 'games' }} picked ·
 						<strong>{{ setlists.pickedSongCount() | number }}</strong> {{ setlists.pickedSongCount() === 1 ? 'song' : 'songs' }}
+					} @else if (setlists.hasQueue()) {
+						Pick more games to add them to the queue
 					} @else {
 						No games picked yet
 					}
@@ -235,15 +271,20 @@
 						Clear
 					</button>
 				}
-				<button type="button" class="btn btn-sm btn-primary" [disabled]="setlists.picks().size === 0" (click)="setlists.resolve()">
-					<i class="bi bi-search" aria-hidden="true"></i>
-					Find charts
+				<button
+					type="button"
+					class="btn btn-sm btn-primary"
+					[disabled]="setlists.picks().size === 0"
+					[title]="setlists.hasQueue() ? 'Look these games up in the background and add them to the queue' : ''"
+					(click)="setlists.findCharts()">
+					<i class="bi" [class.bi-search]="!setlists.hasQueue()" [class.bi-plus-lg]="setlists.hasQueue()" aria-hidden="true"></i>
+					{{ setlists.hasQueue() ? 'Add to queue' : 'Find charts' }}
 				</button>
 			</div>
 		</div>
 	} @else {
-		<!-- Review -->
-		@let showRows = !setlists.resolving() && !setlists.resolveError() && setlists.rows().length > 0;
+		<!-- Review: the queue -->
+		@let showRows = setlists.rows().length > 0;
 		@if (showRows) {
 			<div class="flex flex-wrap items-center gap-2">
 				<div class="join" role="group" aria-label="Show">
@@ -271,8 +312,9 @@
 		}
 
 		<div class="panel flex-1 min-h-0 flex flex-col overflow-hidden">
+			<!-- A lookup running while songs are already in the queue: a strip over the table, not a blank screen -->
 			@if (setlists.resolving(); as progress) {
-				<div class="panel-head flex items-center gap-3 px-3 py-3">
+				<div class="panel-head flex items-center gap-3 px-3 py-3" role="status">
 					<span class="gem gem-half" aria-hidden="true"></span>
 					<span class="menu-caps text-sm tabular shrink-0">
 						@if (progress.total) {
@@ -281,40 +323,59 @@
 							Starting the lookup
 						}
 					</span>
-					<span class="text-sm muted truncate flex-1">{{ progress.current }}</span>
-				</div>
-				<div class="flex flex-col gap-[3px] pt-[3px]" aria-hidden="true">
-					@for (i of ghostRows; track i) {
-						<div class="ghost-row">
-							<span class="gem gem-miss"></span>
-							<span class="flex-1 flex flex-col gap-1.5">
-								<span class="ghost-line" [style.width.%]="18 + ((i * 37) % 24)"></span>
-								<span class="ghost-line is-thin" [style.width.%]="10 + ((i * 23) % 12)"></span>
-							</span>
-							<span class="ghost-line is-thin" [style.width.%]="14 + ((i * 17) % 12)"></span>
-						</div>
+					<span class="text-sm muted truncate flex-1">{{ lookupNames() }}@if (progress.current) { · {{ progress.current }} }</span>
+					@if (setlists.pendingLookups().length > 0) {
+						<span class="text-xs muted tabular shrink-0">
+							+{{ setlists.pendingLookups().length | number }} {{ setlists.pendingLookups().length === 1 ? 'game' : 'games' }} waiting
+						</span>
 					}
 				</div>
-			} @else if (setlists.resolveError()) {
-				<div class="empty-state" role="alert">
-					<span class="empty-tile" aria-hidden="true"><i class="bi bi-exclamation-octagon text-error"></i></span>
-					<h2 class="empty-title">The lookup stopped</h2>
-					<p class="empty-body break-words">{{ setlists.resolveError() }}</p>
-					<button type="button" class="btn btn-sm mt-1" (click)="setlists.resolve()">
-						<span class="fret fret-orange"></span>
+			} @else if (setlists.resolveError() && showRows) {
+				<div class="panel-head flex items-center gap-3 px-3 py-2" role="alert">
+					<span class="gem gem-error" aria-hidden="true"></span>
+					<span class="text-sm truncate flex-1" [title]="setlists.resolveError()!">The lookup stopped: {{ setlists.resolveError() }}</span>
+					<button type="button" class="btn btn-xs" (click)="setlists.retryLookup()">
+						<span class="fret fret-orange" aria-hidden="true"></span>
 						Try again
 					</button>
 				</div>
-			} @else if (setlists.rows().length === 0) {
-				<div class="empty-state">
-					<span class="empty-tile" aria-hidden="true"><i class="bi bi-stop-circle"></i></span>
-					<h2 class="empty-title">No songs looked up yet</h2>
-					<p class="empty-body">The lookup ended before any song came back.</p>
-					<button type="button" class="btn btn-sm mt-1" (click)="setlists.resolve()">
-						<span class="fret fret-orange"></span>
-						Find charts
-					</button>
-				</div>
+			}
+
+			@if (!showRows) {
+				@if (setlists.resolving()) {
+					<div class="flex flex-col gap-[3px] pt-[3px]" aria-hidden="true">
+						@for (i of ghostRows; track i) {
+							<div class="ghost-row">
+								<span class="gem gem-miss"></span>
+								<span class="flex-1 flex flex-col gap-1.5">
+									<span class="ghost-line" [style.width.%]="18 + ((i * 37) % 24)"></span>
+									<span class="ghost-line is-thin" [style.width.%]="10 + ((i * 23) % 12)"></span>
+								</span>
+								<span class="ghost-line is-thin" [style.width.%]="14 + ((i * 17) % 12)"></span>
+							</div>
+						}
+					</div>
+				} @else if (setlists.resolveError()) {
+					<div class="empty-state" role="alert">
+						<span class="empty-tile" aria-hidden="true"><i class="bi bi-exclamation-octagon text-error"></i></span>
+						<h2 class="empty-title">The lookup stopped</h2>
+						<p class="empty-body break-words">{{ setlists.resolveError() }}</p>
+						<button type="button" class="btn btn-sm mt-1" (click)="setlists.retryLookup()">
+							<span class="fret fret-orange"></span>
+							Try again
+						</button>
+					</div>
+				} @else {
+					<div class="empty-state">
+						<span class="empty-tile" aria-hidden="true"><i class="bi bi-stop-circle"></i></span>
+						<h2 class="empty-title">The queue is empty</h2>
+						<p class="empty-body">Pick games to look up their setlists.</p>
+						<button type="button" class="btn btn-sm mt-1" (click)="setlists.minimize()">
+							<span class="fret fret-green"></span>
+							Pick games
+						</button>
+					</div>
+				}
 			} @else {
 				<div class="flex-1 min-h-0 overflow-auto">
 					<table class="table table-sm data-table review-table">
@@ -332,7 +393,7 @@
 								<th class="w-9"><span class="sr-only">Status</span></th>
 								<th class="w-[38%]">Song</th>
 								<th>Chart</th>
-								<th class="text-right w-24">Size</th>
+								<th class="text-right w-28">Size</th>
 							</tr>
 						</thead>
 						<tbody>
@@ -340,15 +401,26 @@
 								@if (item.kind === 'group') {
 									<tr class="group-row">
 										<th colspan="5" scope="colgroup">
-											{{ item.label }}<span class="group-count">{{ item.count | number }}</span>
+											<span class="flex items-center gap-2">
+												<span class="flex-1 min-w-0 truncate">{{ item.label }}<span class="group-count">{{ item.count | number }}</span></span>
+												<button
+													type="button"
+													class="group-remove"
+													[title]="'Remove ' + item.label + ' from the queue'"
+													[attr.aria-label]="'Remove ' + item.label + ' from the queue'"
+													(click)="setlists.removeGroup(item.gameId, item.part)">
+													<i class="bi bi-x-lg" aria-hidden="true"></i>
+												</button>
+											</span>
 										</th>
 									</tr>
 								} @else {
 									@let row = item.row;
 									@let pick = setlists.pickedCandidate(row);
-									<tr class="review-row" [class.is-selected]="row.selected && !!pick" [class.row-off]="!row.selected && row.status !== 'owned'">
+									@let dl = setlists.rowDownload(row);
+									<tr class="review-row" [class.is-selected]="row.selected && !!pick" [class.row-off]="!row.selected && row.status !== 'owned' && !dl">
 										<td>
-											@if (setlists.canSelect(row) && row.status !== 'owned') {
+											@if (setlists.canSelect(row) && row.status !== 'owned' && dl?.type !== 'done') {
 												<input
 													type="checkbox"
 													class="checkbox checkbox-xs"
@@ -389,7 +461,7 @@
 												@default {
 													@if (pick) {
 														<div class="flex items-center gap-2 min-w-0">
-															@if (setlists.candidates(row).length > 1) {
+															@if (setlists.candidates(row).length > 1 && !dl) {
 																<select
 																	class="select select-sm min-w-0 flex-1 max-w-96 text-[0.8125rem]"
 																	[attr.aria-label]="'Chart for ' + row.title"
@@ -404,7 +476,7 @@
 																	{{ charter(pick) }} <span class="muted">· {{ tierLabel(pick) }}</span>
 																</span>
 															}
-															@if (confidenceNote(row, pick); as note) {
+															@if (!dl && confidenceNote(row, pick); as note) {
 																<span class="check-tag" [title]="note">Check<span class="sr-only">: {{ note }}</span></span>
 															}
 														</div>
@@ -412,9 +484,25 @@
 												}
 											}
 										</td>
-										<td class="text-right text-xs muted tabular">
-											@if (row.selected && setlists.rowSize(row)) {
-												{{ formatBytes(setlists.rowSize(row)) }}
+										<td class="text-right text-xs tabular">
+											@if (dl) {
+												@switch (dl.type) {
+													@case ('done') {
+														<span class="dl-state is-done"><i class="bi bi-check-lg" aria-hidden="true"></i>Downloaded</span>
+													}
+													@case ('error') {
+														<span class="dl-state is-error" [title]="dl.header + (dl.body ? ': ' + dl.body : '')">Failed</span>
+													}
+													@default {
+														@if (dl.percent) {
+															<span class="dl-state is-busy">{{ dl.percent | number: '1.0-0' }}%</span>
+														} @else {
+															<span class="dl-state muted">Queued</span>
+														}
+													}
+												}
+											} @else if (row.selected && setlists.rowSize(row)) {
+												<span class="muted">{{ formatBytes(setlists.rowSize(row)) }}</span>
 											}
 										</td>
 									</tr>
@@ -425,7 +513,7 @@
 										<div class="empty-state">
 											<span class="empty-tile" aria-hidden="true"><i class="bi bi-funnel"></i></span>
 											<p class="empty-title">No songs in this view</p>
-											<p class="empty-body">No song in the setlist matches this filter. Show all to see every song again.</p>
+											<p class="empty-body">No song in the queue matches this filter. Show all to see every song again.</p>
 										</div>
 									</td>
 								</tr>
@@ -479,8 +567,12 @@
 			<div class="prompt-bar-info">
 				@if (!showRows) {
 					<p class="prompt-status tabular">
-						<strong>{{ setlists.picks().size | number }}</strong> {{ setlists.picks().size === 1 ? 'game' : 'games' }} picked ·
-						<strong>{{ setlists.pickedSongCount() | number }}</strong> {{ setlists.pickedSongCount() === 1 ? 'song' : 'songs' }}
+						@if (setlists.lookupSongCount() > 0) {
+							Looking up <strong>{{ setlists.lookupSongCount() | number }}</strong> {{ setlists.lookupSongCount() === 1 ? 'song' : 'songs' }}
+							from <strong>{{ setlists.queuedGames().length | number }}</strong> {{ setlists.queuedGames().length === 1 ? 'game' : 'games' }}
+						} @else {
+							Nothing in the queue
+						}
 					</p>
 				} @else {
 					<div class="status-stack">
@@ -504,43 +596,55 @@
 				}
 			</div>
 			<div class="prompt-bar-actions">
+				<button
+					type="button"
+					class="btn btn-sm"
+					title="Back to the games to pick more. Lookups and downloads keep going."
+					(click)="setlists.minimize()">
+					<span class="fret fret-green"></span>
+					Minimize · add games
+				</button>
 				@if (setlists.resolving()) {
 					<button type="button" class="btn btn-sm" (click)="setlists.cancelResolve()">
 						<span class="fret fret-red"></span>
-						Cancel
+						Stop lookup
 					</button>
 				} @else {
-					<button type="button" class="btn btn-sm" (click)="setlists.closeReview()">
+					<button
+						type="button"
+						class="btn btn-sm"
+						title="Empty the queue. Charts already downloading keep going."
+						(click)="setlists.clearQueue()">
 						<span class="fret fret-red"></span>
-						Change games
+						Clear queue
 					</button>
-					@if (showRows && setlists.counts().error > 0) {
-						<button
-							type="button"
-							class="btn btn-sm"
-							(click)="setlists.retryErrors()"
-							title="Look up the songs that failed again; matches you already have are kept">
-							<span class="fret fret-orange"></span>
-							Retry {{ setlists.counts().error | number }} failed
-						</button>
-					}
-					@if (showRows && filtered()) {
-						<button type="button" class="btn btn-sm" (click)="showAllSongs()">
-							<span class="fret fret-yellow"></span>
-							Show all
-						</button>
-					}
-					@if (showRows) {
-						<button
-							type="button"
-							class="btn btn-sm btn-primary"
-							[disabled]="!!downloadBlockedReason()"
-							[title]="downloadBlockedReason() ?? ''"
-							(click)="setlists.download()">
-							<i class="bi bi-download" aria-hidden="true"></i>
-							Download {{ setlists.selectedRows().length | number }} {{ setlists.selectedRows().length === 1 ? 'chart' : 'charts' }}
-						</button>
-					}
+				}
+				@if (showRows && setlists.counts().error > 0 && !setlists.resolving()) {
+					<button
+						type="button"
+						class="btn btn-sm"
+						(click)="setlists.retryErrors()"
+						title="Look up the songs that failed again; matches you already have are kept">
+						<span class="fret fret-orange"></span>
+						Retry {{ setlists.counts().error | number }} failed
+					</button>
+				}
+				@if (showRows && filtered()) {
+					<button type="button" class="btn btn-sm" (click)="showAllSongs()">
+						<span class="fret fret-yellow"></span>
+						Show all
+					</button>
+				}
+				@if (showRows) {
+					<button
+						type="button"
+						class="btn btn-sm btn-primary"
+						[disabled]="!!downloadBlockedReason()"
+						[title]="downloadBlockedReason() ?? ''"
+						(click)="setlists.download()">
+						<i class="bi bi-download" aria-hidden="true"></i>
+						Download {{ setlists.selectedRows().length | number }} {{ setlists.selectedRows().length === 1 ? 'chart' : 'charts' }}
+					</button>
 				}
 			</div>
 		</div>

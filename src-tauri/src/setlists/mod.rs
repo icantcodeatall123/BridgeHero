@@ -666,6 +666,34 @@ pub fn setlists_cancel_downloads(app: AppHandle, state: State<'_, AppState>, inp
 	})
 }
 
+/// Saves the Setlists review queue (an opaque JSON document owned by the frontend) so it survives restarts and updates.
+/// `null` deletes it.
+#[tauri::command]
+pub fn setlists_save_queue(state: State<'_, AppState>, input: serde_json::Value) -> CmdResult<()> {
+	let path = &state.paths.setlist_queue;
+	if input.is_null() {
+		let _ = std::fs::remove_file(path);
+		return Ok(());
+	}
+	let tmp = path.with_extension("json.tmp");
+	std::fs::write(&tmp, serde_json::to_vec(&input).map_err(|e| AppError::msg(e.to_string()))?).map_err(|e| AppError::msg(e.to_string()))?;
+	std::fs::rename(&tmp, path).map_err(|e| AppError::msg(e.to_string()))?;
+	Ok(())
+}
+
+/// The saved Setlists review queue, if there is one.
+#[tauri::command]
+pub fn setlists_load_queue(state: State<'_, AppState>) -> Option<serde_json::Value> {
+	let text = std::fs::read_to_string(&state.paths.setlist_queue).ok()?;
+	match serde_json::from_str(&text) {
+		Ok(v) => Some(v),
+		Err(err) => {
+			log::warn!("ignoring an unreadable setlist queue: {err}");
+			None
+		}
+	}
+}
+
 #[derive(Debug, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct FreeSpace {

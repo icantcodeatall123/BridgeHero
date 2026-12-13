@@ -10,6 +10,8 @@ pub struct Paths {
 	pub temp: PathBuf,
 	pub database: PathBuf,
 	pub queue: PathBuf,
+	/// The Setlists review queue (looked-up songs and the player's picks), kept across restarts and updates.
+	pub setlist_queue: PathBuf,
 	pub setlist_cache: PathBuf,
 	pub tools: PathBuf,
 }
@@ -27,6 +29,7 @@ impl Paths {
 			temp: data.join("temp"),
 			database: data.join("bridge-hero.db"),
 			queue: data.join("download-queue.json"),
+			setlist_queue: data.join("setlist-queue.json"),
 			setlist_cache: data.join("setlists"),
 			tools: data.join("tools"),
 		}

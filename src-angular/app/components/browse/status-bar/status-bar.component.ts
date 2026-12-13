@@ -1,4 +1,4 @@
-import { Component, ElementRef, ViewChild, inject, computed, effect } from '@angular/core'
+import { Component, ElementRef, Injector, ViewChild, afterNextRender, inject, computed, effect } from '@angular/core'
 import { DecimalPipe } from '@angular/common'
 
 import _ from 'lodash'
@@ -102,6 +102,9 @@ export class StatusBarComponent {
 	private selectionService = inject(SelectionService)
 
 	@ViewChild('downloadsModal', { static: false }) downloadsModalComponent: ElementRef
+	private injector = inject(Injector)
+	/** The toolbar's last request to open the downloads list that this bar has answered. */
+	private panelRequestHandled = this.downloadService.panelRequest()
 
 	selectedGroupIds = computed(() => {
 		const selections = this.selectionService.selections()
@@ -140,6 +143,17 @@ export class StatusBarComponent {
 	canClearCompleted = computed(() => this.downloadService.completedCount() > 0 && this.progress() === undefined)
 
 	constructor() {
+		// The toolbar's downloads chip asks for the downloads list: open it once the bar has rendered.
+		effect(() => {
+			const request = this.downloadService.panelRequest()
+			if (request <= this.panelRequestHandled) return
+			this.panelRequestHandled = request
+			afterNextRender(() => {
+				const dialog = this.downloadsModalComponent?.nativeElement as HTMLDialogElement | undefined
+				if (dialog && !dialog.open && this.downloadService.downloadCount() > 0) dialog.showModal()
+			}, { injector: this.injector })
+		})
+
 		// Watch for download count changes to close modal when empty
 		effect(() => {
 			const count = this.downloadService.downloadCount()

@@ -316,6 +316,15 @@ export interface IpcInvokeEvents {
 		input: void
 		output: FreeSpace
 	}
+	/** Saves the Setlists review queue so it survives restarts and updates (null deletes it). */
+	setlistsSaveQueue: {
+		input: unknown
+		output: void
+	}
+	setlistsLoadQueue: {
+		input: void
+		output: unknown
+	}
 	// External tools (yt-dlp, ffmpeg)
 	toolsStatus: {
 		input: void

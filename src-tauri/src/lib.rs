@@ -181,6 +181,8 @@ pub fn run() {
 			setlists::setlists_download,
 			setlists::setlists_cancel_downloads,
 			setlists::setlists_free_space,
+			setlists::setlists_save_queue,
+			setlists::setlists_load_queue,
 			catalog::commands::catalog_scan,
 			catalog::commands::catalog_cancel_scan,
 			catalog::commands::catalog_get_charts,

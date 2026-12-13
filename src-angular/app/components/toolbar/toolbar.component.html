@@ -12,6 +12,9 @@
 				routerLinkActive="is-active"
 				ariaCurrentWhenActive="page">
 				{{ tab.label }}
+				@if (tab.path === '/setlists' && setlistsBusy()) {
+					<span class="tab-busy" role="img" aria-label="Setlist queue working" title="The setlist queue is looking up or downloading charts"></span>
+				}
 				@if (tab.path === '/settings' && updateAvailable() === 'ready') {
 					<span class="ml-1.5 size-1.5 rounded-full bg-primary shadow-[0_0_6px_var(--color-primary)]" aria-label="Update ready, installs when Bridge Hero restarts" title="Update ready: it installs when Bridge Hero restarts"></span>
 				}
@@ -25,13 +28,27 @@
 	<div class="flex-1" data-tauri-drag-region></div>
 
 	@if (activeDownloads() > 0) {
-		<a
-			routerLink="/browse"
+		<button
+			type="button"
 			class="downloads-chip menu-caps"
-			[attr.aria-label]="'Downloading ' + activeDownloads() + ' charts'">
+			title="Show the downloads"
+			[attr.aria-label]="'Downloading: ' + finishedDownloads() + ' of ' + totalDownloads() + ' done. Show the downloads'"
+			(click)="showDownloads()">
 			<span class="fret fret-green" aria-hidden="true"></span>
 			{{ finishedDownloads() }} / {{ totalDownloads() }}
-		</a>
+		</button>
+	}
+
+	@if (updateAvailable() === 'ready') {
+		<button
+			type="button"
+			class="update-chip menu-caps"
+			[disabled]="restarting()"
+			[title]="'Install ' + (updateVersion() ? 'version ' + updateVersion() : 'the update') + ' and reopen Bridge Hero' + (activeDownloads() > 0 ? '. Downloads pick up where they left off.' : '')"
+			(click)="restartToUpdate()">
+			<i class="bi bi-arrow-repeat" aria-hidden="true"></i>
+			{{ restarting() ? 'Restarting…' : 'Restart to update' }}
+		</button>
 	}
 
 	<div class="flex items-stretch">
@@ -42,3 +59,26 @@
 		<button class="window-btn window-btn-close" (click)="close()" aria-label="Close"><i class="bi bi-x-lg"></i></button>
 	</div>
 </header>
+
+@if (updateAvailable() === 'ready' && !updateToastDismissed()) {
+	<!-- An update finished downloading in the background: offer to install it now -->
+	<div class="update-toast" role="alertdialog" aria-labelledby="update-toast-title" aria-describedby="update-toast-body">
+		<img src="assets/images/logo.svg" class="update-toast-mark" alt="" draggable="false" />
+		<div class="min-w-0 flex-1">
+			<p id="update-toast-title" class="update-toast-title">{{ updateVersion() ? 'Bridge Hero ' + updateVersion() + ' is ready' : 'An update is ready' }}</p>
+			<p id="update-toast-body" class="text-sm muted mt-1">
+				It's already downloaded. Restart to install it in a few seconds. Your settings, library, setlist queue and downloads all carry over.
+			</p>
+			<div class="flex gap-2 mt-3">
+				<button type="button" class="btn btn-sm btn-primary" [disabled]="restarting()" (click)="restartToUpdate()">
+					<i class="bi bi-arrow-repeat" aria-hidden="true"></i>
+					{{ restarting() ? 'Restarting…' : 'Restart now' }}
+				</button>
+				<button type="button" class="btn btn-sm" (click)="updateToastDismissed.set(true)" title="It installs by itself the next time Bridge Hero closes">
+					<span class="fret fret-red" aria-hidden="true"></span>
+					Later
+				</button>
+			</div>
+		</div>
+	</div>
+}

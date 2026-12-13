@@ -13,6 +13,8 @@ import { SettingsService } from './settings.service'
 export class DownloadService {
 
 	readonly downloads = signal<DownloadProgress[]>([])
+	/** Bumped to ask the Browse tab to open its downloads list (from the toolbar's downloads chip). */
+	readonly panelRequest = signal(0)
 
 	// Computed signals for derived state
 	readonly downloadCount = computed(() => this.downloads().length)

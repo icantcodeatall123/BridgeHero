@@ -2,7 +2,7 @@ import { DecimalPipe } from '@angular/common'
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core'
 import { Router } from '@angular/router'
 
-import { MatchCandidate, SetlistGame } from '../../../../src-shared/interfaces/setlists.interface'
+import { MatchCandidate, SetlistGame, SetlistPart } from '../../../../src-shared/interfaces/setlists.interface'
 import { removeStyleTags } from '../../../../src-shared/UtilFunctions'
 import { SearchService } from '../../core/services/search.service'
 import { formatBytes, FranchiseFilter, ReviewRow, SetlistsService, StatusFilter } from '../../core/services/setlists.service'
@@ -244,6 +244,56 @@ import { PageHeaderComponent } from '../shared/page-header/page-header.component
 			letter-spacing: 0.07em;
 			cursor: help;
 		}
+		/* Picker cards whose whole setlist is already in the queue: present, but quieter, with a list mark. */
+		.game-card.is-queued { opacity: 0.62; }
+		.game-card.is-queued .game-card-hit { cursor: default; }
+		.game-card.is-queued:hover { border-color: var(--hairline); }
+		.is-queued .pick-mark {
+			color: var(--color-base-content);
+			background: color-mix(in oklab, var(--color-base-content) 12%, transparent);
+			box-shadow: none;
+		}
+		.queue-tag {
+			flex-shrink: 0;
+			font-size: 0.6875rem;
+			font-weight: 700;
+			letter-spacing: 0.07em;
+			color: color-mix(in oklab, var(--color-info) 80%, var(--color-base-content));
+		}
+
+		/* The queue, minimized on the picker: one plate between the cards and the prompt bar. */
+		.queue-dock {
+			display: flex;
+			align-items: center;
+			gap: 0.75rem;
+			min-width: 0;
+			padding: 0.4rem 0.5rem 0.4rem 0.85rem;
+			border-radius: var(--radius-box);
+			border: 1px solid color-mix(in oklab, var(--color-primary) 35%, var(--hairline));
+			background: linear-gradient(90deg, color-mix(in oklab, var(--color-primary) 12%, var(--plate)), var(--plate) 55%);
+			box-shadow: inset 0 1px 0 var(--trim-hi), 0 10px 24px -18px rgb(0 0 0 / 0.7);
+		}
+		.queue-dock-title { font-size: 0.875rem; font-weight: 700; letter-spacing: 0.06em; flex-shrink: 0; }
+
+		/* A group header's remove button: quiet until the row is pointed at. */
+		.group-remove {
+			display: grid;
+			place-items: center;
+			width: 1.5rem;
+			height: 1.5rem;
+			border-radius: 999px;
+			font-size: 0.75rem;
+			color: color-mix(in oklab, var(--color-base-content) 50%, transparent);
+			transition: background-color 120ms ease-out, color 120ms ease-out;
+		}
+		.group-remove:hover, .group-remove:focus-visible { background: color-mix(in oklab, var(--color-error) 18%, transparent); color: var(--color-error); }
+
+		/* Where a song is in the download queue, in the size column. */
+		.dl-state { display: inline-flex; align-items: center; gap: 0.25rem; font-weight: 600; }
+		.dl-state.is-done { color: var(--color-success); }
+		.dl-state.is-error { color: var(--color-error); cursor: help; }
+		.dl-state.is-busy { color: var(--color-warning); }
+
 		.batch-strip {
 			display: flex;
 			flex-wrap: wrap;
@@ -288,7 +338,43 @@ export class SetlistsComponent {
 	readonly brokenIcons = signal<Set<string>>(new Set())
 	readonly formatBytes = formatBytes
 
-	readonly reviewing = computed(() => this.setlists.resolveStarted())
+	readonly reviewing = computed(() => this.setlists.view() === 'review')
+
+	/** A lookup or a download is running in the queue. */
+	readonly queueBusy = computed(() => !!this.setlists.resolving() || this.setlists.pendingLookups().length > 0 || (!!this.setlists.batchProgress() && !this.setlists.batchProgress()!.finished))
+
+	/** The minimized queue in one line: its songs, the lookup and the downloads. */
+	readonly queueSummary = computed(() => {
+		const parts: string[] = []
+		const rows = this.setlists.rows().length
+		const games = new Set(this.setlists.rows().map(r => r.gameId)).size
+		if (rows > 0) parts.push(`${rows.toLocaleString()} ${rows === 1 ? 'song' : 'songs'} from ${games} ${games === 1 ? 'game' : 'games'}`)
+		if (this.setlists.resolving() || this.setlists.pendingLookups().length > 0) {
+			const n = this.setlists.lookupSongCount()
+			parts.push(n > 0 ? `looking up ${n.toLocaleString()} more` : 'looking up')
+		} else if (this.setlists.resolveError()) {
+			parts.push('the lookup stopped')
+		}
+		const batch = this.setlists.batchProgress()
+		if (batch) {
+			parts.push(batch.finished ? `${batch.done.toLocaleString()} of ${batch.total.toLocaleString()} downloaded` : `downloading ${batch.done.toLocaleString()} of ${batch.total.toLocaleString()}`)
+			if (batch.errors > 0) parts.push(`${batch.errors.toLocaleString()} failed`)
+		}
+		const selected = this.setlists.selectedRows().length
+		if (selected > 0) parts.push(`${selected.toLocaleString()} ready to download`)
+		return parts.join(' · ')
+	})
+
+	/** The dock's tube: the running lookup, else the running downloads. */
+	readonly dockProgress = computed<number | null>(() => {
+		const resolving = this.setlists.resolving()
+		if (resolving) return resolving.total ? resolving.done / resolving.total : 0
+		const batch = this.setlists.batchProgress()
+		return batch && !batch.finished ? batch.fraction : null
+	})
+
+	/** The games of the running lookup, by name. */
+	readonly lookupNames = computed(() => this.setlists.activeLookup().map(r => this.setlists.gamesById().get(r.gameId)?.name ?? r.gameId).join(', '))
 
 	readonly groups = computed(() => {
 		const byFranchise = new Map<string, SetlistGame[]>()
@@ -318,6 +404,11 @@ export class SetlistsComponent {
 	})
 
 	readonly headerTitle = computed(() => {
+		if (this.reviewing()) {
+			const queued = this.setlists.queuedGames()
+			if (queued.length === 1) return queued[0].name
+			if (queued.length > 1) return `${queued.length} Games`
+		}
 		const picked = this.setlists.pickedGames()
 		if (picked.length === 0) return 'Setlists'
 		if (picked.length === 1) return picked[0].name
@@ -326,8 +417,9 @@ export class SetlistsComponent {
 
 	/** The sticker counts what the title names: the catalog's games, or the songs of the picked setlist. */
 	readonly headerBadge = computed<{ value: number; label: string } | null>(() => {
-		const songs = this.setlists.rows().length > 0 ? this.setlists.counts().all : this.setlists.pickedSongCount()
-		if (this.setlists.picks().size > 0 || this.setlists.rows().length > 0) return { value: songs, label: songs === 1 ? 'song' : 'songs' }
+		const inReview = this.reviewing() && this.setlists.rows().length > 0
+		const songs = inReview ? this.setlists.counts().all : this.setlists.pickedSongCount()
+		if (inReview || this.setlists.picks().size > 0) return { value: songs, label: songs === 1 ? 'song' : 'songs' }
 		const games = this.setlists.totals().games
 		return games > 0 ? { value: games, label: games === 1 ? 'game' : 'games' } : null
 	})
@@ -353,7 +445,7 @@ export class SetlistsComponent {
 
 	/** Review rows with a group header before each game/part run. */
 	readonly reviewItems = computed(() => {
-		const items: ({ kind: 'group'; key: string; label: string; count: number } | { kind: 'row'; row: ReviewRow })[] = []
+		const items: ({ kind: 'group'; key: string; label: string; count: number; gameId: string; part: SetlistPart } | { kind: 'row'; row: ReviewRow })[] = []
 		// Within each game and part, what needs a decision comes first: failures, missing, fallbacks, official, owned.
 		const rank: Record<string, number> = { error: 0, missing: 1, fallback: 2, matched: 3, owned: 4 }
 		const rows = [...this.setlists.visibleRows()].sort((a, b) =>
@@ -368,7 +460,7 @@ export class SetlistsComponent {
 			const key = `${row.gameId}:${row.part}`
 			if (key !== lastKey) {
 				const game = this.setlists.gamesById().get(row.gameId)
-				items.push({ kind: 'group', key, label: `${game?.name ?? row.gameId} · ${row.part === 'disc' ? 'On disc' : 'DLC'}`, count: groupCounts.get(key) ?? 0 })
+				items.push({ kind: 'group', key, label: `${game?.name ?? row.gameId} · ${row.part === 'disc' ? 'On disc' : 'DLC'}`, count: groupCounts.get(key) ?? 0, gameId: row.gameId, part: row.part })
 				lastKey = key
 			}
 			items.push({ kind: 'row', row })

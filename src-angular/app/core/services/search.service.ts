@@ -2,13 +2,21 @@ import { HttpClient } from '@angular/common/http'
 import { Injectable, signal, computed } from '@angular/core'
 
 import _ from 'lodash'
-import { catchError, mergeMap, tap, throwError, timer } from 'rxjs'
+import { catchError, EMPTY, expand, map, mergeMap, Observable, tap, throwError, timer, toArray } from 'rxjs'
 import { Difficulty, Instrument } from 'scan-chart'
 import { environment } from 'src-angular/environments/environment'
 import { AdvancedSearch, ChartData, SearchResult } from 'src-shared/interfaces/search.interface'
 import { DrumTypeName } from 'src-shared/UtilFunctions'
 
-const resultsPerPage = 25
+/** The most songs the API sends for one request. */
+const apiPageSize = 250
+/** Browse loads 1,000 songs at a time: four API pages. */
+const pagesPerLoad = 4
+
+/** A page with `apiPageSize` songs means the API may have more. The API counts songs, and a song can have several charts. */
+function isFullPage(data: ChartData[]) {
+	return _.uniqBy(data, c => c.songId ?? -1 * c.chartId).length >= apiPageSize
+}
 
 /** One invalid field of a search the API rejected. `message` is meant to be shown to the user as the API sent it. */
 export interface AdvancedSearchError {
@@ -66,11 +74,9 @@ export class SearchService {
 	// Signal for notifying components of search events
 	readonly searchEvent = signal<{ type: 'new' | 'update'; response: Partial<SearchResult> } | null>(null)
 
-	readonly areMorePages = computed(() => {
-		const response = this.songsResponse()
-		const songs = this.groupedSongs()
-		return response?.page && songs.length === response.page * resultsPerPage
-	})
+	/** Whether the last load came back full, so scrolling to the end loads another 1,000. */
+	private readonly morePages = signal(false)
+	readonly areMorePages = computed(() => this.morePages())
 
 	constructor(private http: HttpClient) {
 		this.http.get<{ "name": string; "sha1": string }[]>('https://sources.clonehero.net/icons.json').subscribe(result => {
@@ -134,26 +140,21 @@ export class SearchService {
 			this.currentPage.set(1)
 		}
 
-		let retries = 10
-		return this.http.post<SearchResult>(`${environment.apiUrl}/search`, {
+		const body = {
 			search,
-			per_page: resultsPerPage,
-			page: this.currentPage(),
+			per_page: apiPageSize,
 			instrument: this.instrument(),
 			difficulty: this.difficulty(),
 			drumType: this.drumType(),
 			drumsReviewed: this.drumsReviewed(),
 			sort: this.sortColumn() !== null ? { type: this.sortColumn(), direction: this.sortDirection() } : null,
 			source: 'bridge',
-		}).pipe(
-			catchError((err, caught) => {
-				if (err.status === 400 || retries-- <= 0) {
-					this.searchLoading.set(false)
-					console.log(err)
-					return throwError(() => err)
-				} else {
-					return timer(2000).pipe(mergeMap(() => caught))
-				}
+		}
+		return this.loadPages(this.currentPage(), page => this.postWithRetry<SearchResult>('/search', { ...body, page })).pipe(
+			catchError(err => {
+				this.searchLoading.set(false)
+				console.log(err)
+				return throwError(() => err)
 			}),
 			tap(response => {
 				this.searchLoading.set(false)
@@ -196,23 +197,16 @@ export class SearchService {
 			this.currentPage.set(1)
 		}
 
-		let retries = 10
-		return this.http.post<{ data: SearchResult['data']; found: number }>(`${environment.apiUrl}/search/advanced`, {
-			per_page: resultsPerPage,
-			page: this.currentPage(),
-			...search,
-		}).pipe(
-			catchError((err, caught) => {
-				if (err.status === 400 || retries-- <= 0) {
-					this.searchLoading.set(false)
-					console.log(err)
-					if (err.status === 400) {
-						this.showRejectedAdvancedSearch(err.error)
-					}
-					return throwError(() => err)
-				} else {
-					return timer(2000).pipe(mergeMap(() => caught))
+		return this.loadPages(this.currentPage(), page =>
+			this.postWithRetry<{ data: SearchResult['data']; found: number }>('/search/advanced', { per_page: apiPageSize, page, ...search })
+		).pipe(
+			catchError(err => {
+				this.searchLoading.set(false)
+				console.log(err)
+				if (err.status === 400) {
+					this.showRejectedAdvancedSearch(err.error)
 				}
+				return throwError(() => err)
 			}),
 			tap(response => {
 				this.searchLoading.set(false)
@@ -243,9 +237,39 @@ export class SearchService {
 		)
 	}
 
+	/** POSTs to the API, retrying network and server errors every 2 seconds, up to 10 times. A 400 (rejected search) fails at once. */
+	private postWithRetry<T>(path: string, body: object): Observable<T> {
+		let retries = 10
+		return this.http.post<T>(`${environment.apiUrl}${path}`, body).pipe(
+			catchError((err, caught) => {
+				if (err.status === 400 || retries-- <= 0) {
+					return throwError(() => err)
+				}
+				return timer(2000).pipe(mergeMap(() => caught))
+			})
+		)
+	}
+
+	/**
+	 * One Browse load of up to `songsPerLoad` songs. The API sends at most 250 songs a request, so a load asks for its
+	 * API pages one after another, stopping early at a short page (the end of the results), and joins them.
+	 */
+	private loadPages<T extends { data: ChartData[] }>(load: number, post: (apiPage: number) => Observable<T>) {
+		const firstPage = (load - 1) * pagesPerLoad + 1
+		return post(firstPage).pipe(
+			expand((response, i) => (isFullPage(response.data) && i + 1 < pagesPerLoad ? post(firstPage + i + 1) : EMPTY)),
+			toArray(),
+			map(responses => {
+				this.morePages.set(responses.length === pagesPerLoad && isFullPage(responses[responses.length - 1].data))
+				return { ...responses[0], page: load, data: responses.flatMap(r => r.data) }
+			})
+		)
+	}
+
 	/** Shows why the API rejected an advanced search, and clears the results of the search before it, which no longer match the form. */
 	private showRejectedAdvancedSearch(body: unknown) {
 		this.advancedSearchErrors.set(parseAdvancedSearchErrors(body))
+		this.morePages.set(false)
 		const response = { found: 0, data: [] }
 		this.groupedSongs.set([])
 		this.songsResponse.set(response)

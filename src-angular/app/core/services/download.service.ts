@@ -23,6 +23,10 @@ export class DownloadService {
 		this.downloads().filter(download => download.type === 'done').length
 	)
 
+	readonly failedCount = computed(() =>
+		this.downloads().filter(download => download.type === 'error').length
+	)
+
 	readonly totalDownloadingPercent = computed(() => {
 		const currentDownloads = this.downloads()
 		let total = 0
@@ -108,6 +112,16 @@ export class DownloadService {
 			}
 		}
 		this.downloads.update(downloads => downloads.filter(d => d.type !== 'done'))
+	}
+
+	/** Removes every failed download from the list. */
+	cancelAllFailed() {
+		for (const download of this.downloads()) {
+			if (download.type === 'error') {
+				window.electron.emit.download({ action: 'remove', md5: download.md5 })
+			}
+		}
+		this.downloads.update(downloads => downloads.filter(d => d.type !== 'error'))
 	}
 
 	retryDownload(md5: string) {

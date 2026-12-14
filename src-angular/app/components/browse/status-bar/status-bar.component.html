@@ -70,6 +70,12 @@
 					Clear completed
 				</button>
 			}
+			@if (downloadService.failedCount() > 0) {
+				<button type="button" class="btn btn-sm" (click)="downloadService.cancelAllFailed()">
+					<span class="fret fret-orange" aria-hidden="true"></span>
+					Clear failed
+				</button>
+			}
 		}
 		@if (selectedGroupIds().length > 0) {
 			<button

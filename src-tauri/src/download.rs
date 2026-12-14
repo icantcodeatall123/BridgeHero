@@ -25,7 +25,8 @@ pub struct BulkTarget {
 	/// Folder under `root` the chart folder is created in (e.g. `Guitar Hero III/DLC`).
 	pub subfolder: PathBuf,
 	pub game_id: String,
-	/// When the destination already exists, finish as "already in library" instead of erroring.
+	/// Kept for saved queues. A destination that already exists is never an error now: the chart is skipped as already in
+	/// the library, for every download.
 	pub skip_existing: bool,
 }
 
@@ -165,18 +166,7 @@ impl DownloadQueue {
 			state.retry.retain(|i| i.md5 != md5);
 			state.errored.remove(md5);
 		}
-		let _ = app.emit(
-			"downloadQueueUpdate",
-			DownloadProgress {
-				md5: md5.to_string(),
-				chart: ChartFolderFields::default(),
-				header: String::new(),
-				body: String::new(),
-				percent: None,
-				kind: "cancel",
-				is_path: false,
-			},
-		);
+		emit_removed(app, md5);
 		self.persist();
 		self.pump(app);
 	}
@@ -286,7 +276,13 @@ impl DownloadQueue {
 							emit(&app, &item, "Download complete", &path.to_string_lossy(), Some(100.0), "done", true);
 						}
 						Ok(Outcome::AlreadyExists(path)) => {
-							emit(&app, &item, "Already in your library", &path.to_string_lossy(), Some(100.0), "done", true);
+							if item.target.is_some() {
+								// Setlists count it as owned, so it shows as done there.
+								emit(&app, &item, "Already in your library", &path.to_string_lossy(), Some(100.0), "done", true);
+							} else {
+								// A redundant download: drop it from the list instead of showing it as failed.
+								emit_removed(&app, &item.md5);
+							}
 						}
 						Ok(Outcome::Canceled) => {}
 						Err(failure) => emit(&app, &item, &failure.header, &failure.body, None, "error", failure.is_path),
@@ -297,6 +293,22 @@ impl DownloadQueue {
 			});
 		}
 	}
+}
+
+/// Tells the UI a download left the queue.
+fn emit_removed(app: &AppHandle, md5: &str) {
+	let _ = app.emit(
+		"downloadQueueUpdate",
+		DownloadProgress {
+			md5: md5.to_string(),
+			chart: ChartFolderFields::default(),
+			header: String::new(),
+			body: String::new(),
+			percent: None,
+			kind: "cancel",
+			is_path: false,
+		},
+	);
 }
 
 fn emit(app: &AppHandle, item: &QueueItem, header: &str, body: &str, percent: Option<f64>, kind: &'static str, is_path: bool) {
@@ -377,11 +389,9 @@ async fn run_download(app: &AppHandle, item: &QueueItem, cancel: &Arc<AtomicBool
 	let relative = resolve_chart_folder_name(&settings.chart_folder_name, &item.chart) + if settings.is_sng { ".sng" } else { "" };
 	let destination = folder.join(&relative);
 	if destination.exists() {
-		if item.target.as_ref().is_some_and(|t| t.skip_existing) {
-			record(app, item, &destination);
-			return Ok(Outcome::AlreadyExists(destination));
-		}
-		return Err(Failure { header: "This chart already exists in your library folder".into(), body: destination.to_string_lossy().into(), is_path: true, retryable: false });
+		// Already in the library: nothing to download, and not a failure.
+		record(app, item, &destination);
+		return Ok(Outcome::AlreadyExists(destination));
 	}
 	if cancel.load(Ordering::SeqCst) {
 		return Ok(Outcome::Canceled);
@@ -468,7 +478,9 @@ async fn run_download(app: &AppHandle, item: &QueueItem, cancel: &Arc<AtomicBool
 
 	emit(app, item, "Moving chart to library folder...", "", Some(100.0), "good", false);
 	if destination.exists() {
-		return Err(Failure { header: "This chart already exists in your library folder".into(), body: destination.to_string_lossy().into(), is_path: true, retryable: false });
+		// Another download put it there meanwhile: the temp copy is dropped by `_cleanup`.
+		record(app, item, &destination);
+		return Ok(Outcome::AlreadyExists(destination));
 	}
 	let (staged2, destination2) = (staged.clone(), destination.clone());
 	tokio::task::spawn_blocking(move || move_path(&staged2, &destination2))

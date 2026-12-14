@@ -88,11 +88,19 @@
 	</ul>
 	<div class="dl-foot">
 		<p class="text-xs muted">Downloads keep going while this window is closed.</p>
-		@if (downloadService.completedCount() > 0) {
-			<button type="button" class="btn btn-sm" (click)="downloadService.cancelAllCompleted()">
-				<span class="fret fret-red" aria-hidden="true"></span>
-				Clear completed
-			</button>
-		}
+		<div class="flex shrink-0 gap-2">
+			@if (downloadService.completedCount() > 0) {
+				<button type="button" class="btn btn-sm" (click)="downloadService.cancelAllCompleted()">
+					<span class="fret fret-red" aria-hidden="true"></span>
+					Clear completed
+				</button>
+			}
+			@if (downloadService.failedCount() > 0) {
+				<button type="button" class="btn btn-sm" (click)="downloadService.cancelAllFailed()">
+					<span class="fret fret-orange" aria-hidden="true"></span>
+					Clear failed
+				</button>
+			}
+		</div>
 	</div>
 }

@@ -426,7 +426,7 @@
 													class="checkbox checkbox-xs"
 													[attr.aria-label]="'Download ' + row.title"
 													[checked]="row.selected"
-													(change)="onRowCheck(row, $event)" />
+													(click)="onRowCheck(row, $event)" />
 											}
 										</td>
 										<td><span class="gem" [class]="gemClass(row)" [title]="statusText(row)" role="img" [attr.aria-label]="statusText(row)"></span></td>

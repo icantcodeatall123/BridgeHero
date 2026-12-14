@@ -19,6 +19,7 @@ import { ChartSidebarPreviewComponent } from '../browse/chart-sidebar/chart-side
 import { PageHeaderComponent } from '../shared/page-header/page-header.component'
 import { difficulties, instruments, shortInstrumentDisplay, difficultyDisplay } from '../../../../src-shared/UtilFunctions.js'
 import { environment } from '../../../environments/environment'
+import { rangeKeys, withKeys } from '../../core/range-select'
 
 @Component({
 	selector: 'app-library',
@@ -727,6 +728,19 @@ export class LibraryComponent implements OnInit, OnDestroy, AfterViewInit {
 			}
 			return newIds
 		})
+	}
+
+	/** The last row ticked or unticked: one end of a Shift-click range. */
+	private selectAnchor: number | null = null
+
+	/** A tick box click. With Shift held, every row from the last one clicked to this one takes this row's new state. */
+	onSelectClick(chart: ChartRecord, event: MouseEvent): void {
+		const on = (event.target as HTMLInputElement).checked
+		const ids = event.shiftKey ? rangeKeys(this.displayedCharts().map(c => c.id), this.selectAnchor, chart.id) : [chart.id]
+		this.selectedIds.update(set => withKeys(set, ids, on))
+		this.selectAnchor = chart.id
+		// Shift-click also selects the page text between the clicks: drop it.
+		if (event.shiftKey) window.getSelection()?.removeAllRanges()
 	}
 
 	isSelected(chart: ChartRecord): boolean {

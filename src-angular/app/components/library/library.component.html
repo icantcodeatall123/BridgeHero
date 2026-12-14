@@ -344,7 +344,7 @@
 										class="checkbox checkbox-xs"
 										[attr.aria-label]="'Select ' + chart.name"
 										[checked]="isSelected(chart)"
-										(change)="toggleSelection(chart)" />
+										(click)="onSelectClick(chart, $event)" />
 								</td>
 								<td class="truncate" [title]="chart.name"><span class="song-title">{{ chart.name }}</span></td>
 								<td class="muted truncate" [title]="chart.artist">{{ chart.artist }}</td>

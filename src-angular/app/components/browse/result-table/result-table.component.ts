@@ -10,6 +10,7 @@ import { SearchService } from '../../../core/services/search.service'
 import { SelectionService } from '../../../core/services/selection.service'
 import { CatalogService } from '../../../core/services/catalog.service'
 import { ResultTableRowComponent } from './result-table-row/result-table-row.component'
+import { rangeKeys } from '../../../core/range-select'
 
 type SortColumn = 'name' | 'artist' | 'album' | 'genre' | 'year' | 'charter' | 'length' | 'modifiedTime'
 
@@ -255,6 +256,18 @@ export class ResultTableComponent implements AfterViewChecked {
 
 	hasColumn(column: string) {
 		return this.settingsService.visibleColumns.includes(column)
+	}
+
+	/** The last song ticked or unticked: one end of a Shift-click range. */
+	private checkAnchor: number | null = null
+
+	/** A tick box click. With Shift held, every song from the last one clicked to this one takes this song's new state. */
+	onCheckClicked(song: ChartData[], click: { on: boolean; shift: boolean }) {
+		const groupId = song[0].groupId
+		const ids = click.shift ? rangeKeys(this.songs().map(s => s[0].groupId), this.checkAnchor, groupId) : [groupId]
+		this.selectionService.setSelections(ids, click.on)
+		this.checkAnchor = groupId
+		if (click.shift) window.getSelection()?.removeAllRanges()
 	}
 
 	onRowClicked(song: ChartData[]) {

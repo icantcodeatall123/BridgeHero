@@ -61,6 +61,14 @@ export class SelectionService {
 		}))
 	}
 
+	setSelections(groupIds: readonly number[], selected: boolean) {
+		this.selections.update(selections => {
+			const updated = { ...selections }
+			for (const groupId of groupIds) updated[groupId] = selected
+			return updated
+		})
+	}
+
 	getSelection(groupId: number): boolean {
 		return this.selections()[groupId] ?? false
 	}

@@ -1,5 +1,4 @@
 import { Component, input, output, OnInit, inject, computed, effect, signal } from '@angular/core'
-import { FormsModule } from '@angular/forms'
 import { DatePipe } from '@angular/common'
 
 import { SearchService } from 'src-angular/app/core/services/search.service.js'
@@ -12,7 +11,7 @@ import { SelectionService } from '../../../../core/services/selection.service.js
 @Component({
 	selector: 'tr[app-result-table-row]',
 	standalone: true,
-	imports: [FormsModule, DatePipe],
+	imports: [DatePipe],
 	templateUrl: './result-table-row.component.html',
 	styles: `
 		/* The cells hold text of different sizes (the title is bigger than the artist beside it): they sit on the row's
@@ -50,6 +49,8 @@ export class ResultTableRowComponent implements OnInit {
 	isInLibrary = input(false)
 
 	rowFocused = output<void>()
+	/** The tick box was clicked: its new state, and whether Shift was held (the table ticks the range). */
+	checkClicked = output<{ on: boolean; shift: boolean }>()
 
 	groupId = computed(() => this.song()[0].groupId)
 
@@ -85,7 +86,8 @@ export class ResultTableRowComponent implements OnInit {
 		return this.settingsService.visibleColumns.includes(column)
 	}
 
-	setSelected(value: boolean) {
-		this.selectionService.setSelection(this.groupId(), value)
+	onCheckClick(event: MouseEvent) {
+		event.stopPropagation()
+		this.checkClicked.emit({ on: (event.target as HTMLInputElement).checked, shift: event.shiftKey })
 	}
 }

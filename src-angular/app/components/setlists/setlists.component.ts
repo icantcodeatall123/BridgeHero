@@ -7,6 +7,7 @@ import { removeStyleTags } from '../../../../src-shared/UtilFunctions'
 import { SearchService } from '../../core/services/search.service'
 import { formatBytes, FranchiseFilter, ReviewRow, SetlistsService, StatusFilter } from '../../core/services/setlists.service'
 import { PageHeaderComponent } from '../shared/page-header/page-header.component'
+import { rangeKeys } from '../../core/range-select'
 
 @Component({
 	selector: 'app-setlists',
@@ -574,8 +575,27 @@ export class SetlistsComponent {
 		this.setlists.setPick(row.key, (event.target as HTMLSelectElement).value)
 	}
 
-	onRowCheck(row: ReviewRow, event: Event) {
-		this.setlists.setRowSelected(row.key, (event.target as HTMLInputElement).checked)
+	/** The last review row ticked or unticked: one end of a Shift-click range. */
+	private rowAnchor: string | null = null
+
+	/** A tick box click. With Shift held, every tickable row from the last one clicked to this one takes this row's new state. */
+	onRowCheck(row: ReviewRow, event: MouseEvent) {
+		const on = (event.target as HTMLInputElement).checked
+		const keys = event.shiftKey ? rangeKeys(this.tickableRowKeys(), this.rowAnchor, row.key) : [row.key]
+		this.setlists.setRowsSelected(keys, on)
+		this.rowAnchor = row.key
+		// Shift-click also selects the page text between the clicks: drop it.
+		if (event.shiftKey) window.getSelection()?.removeAllRanges()
+	}
+
+	/** Rows that show a tick box, in the order the review lists them. */
+	private tickableRowKeys(): string[] {
+		return this.reviewItems().flatMap(item => {
+			if (item.kind !== 'row') return []
+			const row = item.row
+			const tickable = this.setlists.canSelect(row) && row.status !== 'owned' && this.setlists.rowDownload(row)?.type !== 'done'
+			return tickable ? [row.key] : []
+		})
 	}
 
 	searchInBrowse(row: ReviewRow) {

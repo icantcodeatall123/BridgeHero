@@ -7,6 +7,7 @@ import { FormsModule } from '@angular/forms'
 import { ArtStudioService } from '../../core/services/art-studio.service'
 import { CatalogService } from '../../core/services/catalog.service'
 import { PageHeaderComponent } from '../shared/page-header/page-header.component'
+import { rangeKeys, withKeys } from '../../core/range-select'
 import {
 	AlbumArtResult,
 	ArtDownloadProgress,
@@ -1238,6 +1239,20 @@ export class ArtStudioComponent implements OnInit {
 		} else {
 			this.toggleChartSelection(chartId)
 		}
+	}
+
+	/** The last row ticked or unticked: one end of a Shift-click range. */
+	private tickAnchor: number | null = null
+
+	/** A tick box click. With Shift held, every row from the last one clicked to this one takes this row's new state. */
+	onTickClick(chartId: number, event: MouseEvent): void {
+		const on = (event.target as HTMLInputElement).checked
+		const ids = event.shiftKey ? rangeKeys(this.visibleCharts().map(c => c.chartId), this.tickAnchor, chartId) : [chartId]
+		const selection = this.viewMode() === 'browseBackgrounds' ? this.selectedBrowseBackgroundIds : this.selectedChartIds
+		selection.update(set => withKeys(set, ids, on))
+		this.tickAnchor = chartId
+		// Shift-click also selects the page text between the clicks: drop it.
+		if (event.shiftKey) window.getSelection()?.removeAllRanges()
 	}
 
 	toggleTickAll(): void {

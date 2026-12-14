@@ -198,7 +198,7 @@
 												type="checkbox"
 												class="checkbox checkbox-xs"
 												[checked]="batchSelection().has(chart.chartId)"
-												(change)="toggleTicked(chart.chartId)"
+												(click)="onTickClick(chart.chartId, $event)"
 												[attr.aria-label]="'Select ' + chart.chartName" />
 										</label>
 									</td>

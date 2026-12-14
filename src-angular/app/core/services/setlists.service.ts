@@ -490,6 +490,11 @@ export class SetlistsService {
 		this.rows.update(rows => rows.map(r => (r.key === key ? { ...r, selected } : r)))
 	}
 
+	setRowsSelected(keys: readonly string[], selected: boolean) {
+		const set = new Set(keys)
+		this.rows.update(rows => rows.map(r => (set.has(r.key) ? { ...r, selected } : r)))
+	}
+
 	setVisibleSelected(selected: boolean) {
 		const keys = new Set(this.visibleRows().filter(r => this.canSelect(r)).map(r => r.key))
 		this.rows.update(rows => rows.map(r => (keys.has(r.key) ? { ...r, selected } : r)))

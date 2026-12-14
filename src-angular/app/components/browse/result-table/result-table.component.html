@@ -51,6 +51,7 @@
 					class="cursor-pointer"
 					(click)="onRowClicked(song)"
 					(rowFocused)="onRowClicked(song)"
+					(checkClicked)="onCheckClicked(song, $event)"
 					[class.is-selected]="activeSong() === song"
 					[class.in-library-row]="isAnyVersionInLibrary(song)"
 					[song]="song"

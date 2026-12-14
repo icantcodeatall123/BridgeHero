@@ -4,10 +4,9 @@
 			type="checkbox"
 			class="checkbox checkbox-sm"
 			[attr.aria-label]="'Select ' + (song()[0].name ?? 'this chart')"
-			(click)="$event.stopPropagation()"
+			(click)="onCheckClick($event)"
 			(focus)="rowFocused.emit()"
-			[ngModel]="selected()"
-			(ngModelChange)="setSelected($event)" />
+			[checked]="selected()" />
 		@if (isInLibrary()) {
 			<span class="tooltip tooltip-right flex" data-tip="In your library">
 				<span class="gem gem-owned" role="img" aria-label="In your library"></span>
